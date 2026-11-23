@@ -48,7 +48,12 @@ async function route() {
   for (const a of navLinks) a.classList.toggle("on", a.getAttribute("href") === section);
   const shared = hash.match(/^#\/d\/([\w-]+)$/);
   if (shared) {
-    try { const pb = await decodeDrill(shared[1]); store.addDrill(pb); location.replace(`#/play/${pb.id}`); return; }
+    try {
+      const pb = await decodeDrill(shared[1]);
+      store.addDrill(pb);
+      sessionStorage.setItem("bait.sharedArrival", pb.id); // the play page greets whoever opened the link
+      location.replace(`#/play/${pb.id}`); return;
+    }
     catch (err) {
       view.replaceChildren(h("div", { class: "card" }, h("h1", {}, "This practice link can't be opened"), h("p", {}, `Bait didn't open it: ${(err as Error).message}.`), h("a", { class: "btn", href: "#/" }, "Go to Bait's practice scams")));
       return;

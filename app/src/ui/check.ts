@@ -57,13 +57,16 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
     if (img && stImg === "available") { e.preventDefault(); void setShot(img.getAsFile()); }
   }, { signal: stop.signal });
 
-  const show = (r: CheckResult, how: HTMLElement) => {
+  const show = (r: CheckResult, how: HTMLElement, picture?: string) => {
     clear(out);
     const lv = LEVEL[r.level];
     const practise = PRACTICE_FOR[r.scamType] ? store.find(PRACTICE_FOR[r.scamType]!) : undefined;
     out.append(h("section", { class: `card result ${lv.cls}` },
       h("div", { class: "result-head" }, h("span", { class: "lvl-icon", "aria-hidden": "true" }, lv.icon), h("h2", {}, lv.title)),
-      r.text ? marked("p", "msg-text", r.text, r.found.map((f) => f.quote)) : null,
+      r.text && picture
+        ? h("div", { class: "read-row" }, marked("p", "msg-text", r.text, r.found.map((f) => f.quote)),
+            h("figure", {}, h("img", { src: picture, alt: "The screenshot you added" }), h("figcaption", {}, "Your screenshot, read by Gemini Nano on this computer")))
+        : r.text ? marked("p", "msg-text", r.text, r.found.map((f) => f.quote)) : null,
       r.found.length
         ? h("ul", { class: "flaglist" }, ...r.found.map((f) => {
             const sign = SIGNS.find((s) => s.id === f.id)!;
@@ -109,7 +112,7 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
       const { answer, ms } = await checkMessage(words);
       const r = decide(words, answer);
       const sent = ledger.cloudBytes() - sentBefore;
-      show(r, h("span", { class: "where dev" }, `🔒 ${shot ? "Read and checked" : "Checked"} on this computer by Gemini Nano · ${((ms + readMs) / 1000).toFixed(1)} s · ${sent} bytes sent`));
+      show(r, h("span", { class: "where dev" }, `🔒 ${shot ? "Read and checked" : "Checked"} on this computer by Gemini Nano · ${((ms + readMs) / 1000).toFixed(1)} s · ${sent} bytes sent`), shot?.url);
     } catch (err) {
       if (shot && !text) { clear(out); out.append(h("p", { class: "error" }, `Gemini Nano couldn't read the screenshot (${(err as Error).message}). Paste the words instead.`)); }
       else show(decide(text, null), h("span", { class: "where script" }, `Checked by code only: Gemini Nano had a problem (${(err as Error).message})`));

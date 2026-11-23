@@ -146,7 +146,7 @@ check with the company yourself.
   "15% daily"); each set's misses became unit tests. A link to a company's real site (exactly amazon.com, or a .gov
   address) is no longer a sign, because a real delivery text was getting "be careful".
 - **Screenshots** are read by Nano through image input, then the words get the same check as pasted text. In
-  sets 3 to 5, 23 of 24 screenshots were read word for word. Reading takes longer: about 20 s on this laptop.
+  sets 3 to 5, 23 of 24 screenshots were read word for word. Reading takes longer: 20.9 s for a three-bubble screenshot in the recorded clip.
 - Without Nano, code checks alone, and the page says so. That flags fewer scams (the "code only" column).
 - About 5 s per pasted message on this laptop. Raw outputs: `app/eval/checker-*.json`.
 

@@ -9,6 +9,8 @@ const p = await b.newPage();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let total = 0;
 async function audit(name) {
+  // Let entrance animations finish: a chip caught mid-fade fails contrast, but nobody reads it at that moment.
+  await p.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running" || a.effect?.getTiming().iterations === Infinity), { timeout: 8000 }).catch(() => {});
   await p.addScriptTag({ content: AXE });
   const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "best-practice"] })).violations
     .map((x) => `[${x.impact}] ${x.id} ×${x.nodes.length}: ${x.help} (${x.nodes[0].target.join(" ")})`));

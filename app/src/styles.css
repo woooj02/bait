@@ -292,3 +292,14 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
   .verdict { grid-template-columns: 1fr; } .verdict .fish { width: 150px; } .tiles { grid-template-columns: 1fr; } .stat-band { grid-template-columns: 1fr; }
   .nav, .pill .pw { display: none; } .top { padding: .5rem 1rem; }
 }
+
+/* Round 3: side panels stay in view beside long results; a shared drill says what it is; a screenshot sits beside its reading. */
+@media (min-width: 1101px) { .drill-page > aside { position: sticky; top: 5.5rem; } }
+.shared-welcome { display: flex; gap: 1rem; align-items: flex-start; background: linear-gradient(135deg, #fff, #eef6ff); border-color: #c9dcf7; }
+.shared-welcome .fish { width: 84px; flex: none; }
+.shared-welcome h2 { margin: 0 0 .3rem; } .shared-welcome p { margin: 0 0 .5rem; }
+.read-row { display: flex; gap: 1.2rem; align-items: flex-start; }
+.read-row .msg-text { flex: 1; }
+.read-row figure { margin: .4rem 0 0; flex: none; width: 190px; text-align: center; }
+.read-row figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.read-row figcaption { font-size: .86rem; color: var(--muted); margin-top: .35rem; }

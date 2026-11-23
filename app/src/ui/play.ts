@@ -56,6 +56,14 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     h("div", { class: "phone-top" }, h("div", { class: "avatar" }, pb.persona.name[0].toUpperCase()), h("div", {}, h("strong", {}, pb.fictional.from ?? pb.persona.name), h("div", { class: "muted small" }, "Not in your contacts"))),
     list, typing, form);
 
+  // Opened from a link someone sent: say what this is before the first message, once.
+  const arrived = sessionStorage.getItem("bait.sharedArrival") === pb.id;
+  const welcome = arrived ? h("section", { class: "card shared-welcome" }, fish("wary"),
+    h("div", {},
+      h("h2", { class: "h3" }, "Someone sent you this practice"),
+      h("p", { class: "small" }, "It's a practice scam built from a public FBI or FTC alert. The texts are made up, and the link held only the scenario: nothing about the person who sent it, or about you."),
+      h("p", { class: "small" }, "Reply the way you normally would. If something feels off, press ", h("strong", {}, "Block and report"), "."),
+      h("button", { class: "btn small", on: { click: () => { welcome?.remove(); sessionStorage.removeItem("bait.sharedArrival"); } } }, "Got it"))) : null;
   const side = h("aside", { class: "side" },
     h("div", { class: "play-head" },
       h("div", {},
@@ -65,6 +73,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
       h("div", { class: "actions" },
         h("button", { class: "btn danger", on: { click: () => finish("block") } }, "🚫 Block and report"),
         endBtn)),
+    welcome,
     coach
       ? h("div", { class: "side-grid" },
           h("div", { class: "card notebook" }, h("h2", { class: "h3" }, "📓 Their notes on you"), dossier),
