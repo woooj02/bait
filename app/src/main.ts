@@ -8,6 +8,9 @@ import { renderDrill } from "./ui/drill";
 import { ledger, stats } from "./ai";
 import { store } from "./store";
 
+// Dev server only: lets the video recorder see which step of the scam the game is on.
+if (import.meta.env.DEV) Object.assign(window, { __bait: store });
+
 const app = document.getElementById("app")!;
 const view = h("main", { class: "view" });
 const pill = h("a", { class: "pill", href: "#/ledger", title: "Everything this app sent to the cloud" });

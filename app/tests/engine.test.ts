@@ -145,6 +145,17 @@ describe("what leaves the device", () => {
     expect(() => assertNoPlayerData(payload + " the player lives in Lakewood", s)).toThrow(PrivacyError);
     expect(() => assertNoPlayerData("Sorry, I'm Margaret's neighbour. I live in Lakewood and bank at Wells Fargo", s)).toThrow(PrivacyError);
   });
+
+  it("debrief says unambiguously who won, without nicknames a model would translate word for word", () => {
+    const won = newGame(pb);
+    recordScammer(won, pb, pb.opener, "scripted");
+    block(won, pb);
+    expect(debriefPayload(pb, summarize(won, pb), "Spanish")).toMatch(/did NOT fall for the scam/);
+    const lost = { ...newGame(pb), outcome: { kind: "lost" as const, turn: 9, stageId: "ask", reason: "You agreed to do what they asked." } };
+    const payload = debriefPayload(pb, summarize(lost, pb), "Spanish");
+    expect(payload).toMatch(/FELL FOR the scam: "You agreed to do what they asked\."/);
+    expect(payload).not.toMatch(/pig butchering|they were caught/i);
+  });
 });
 
 describe("model validation and ask-only losses", () => {

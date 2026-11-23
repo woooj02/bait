@@ -67,8 +67,10 @@ export function debriefPayload(pb: Playbook, sum: Summary, language: string): st
   return [
     `Write a short, warm debrief for an older adult who just finished a scam-awareness practice chat.`,
     `Language: ${language}. Use simple words and short sentences. At most 120 words.`,
-    `Scam type: ${pb.kind}.`,
-    `Result: ${sum.grade} (${sum.outcome.kind === "lost" ? "they were caught" : "they stopped it"}, at step ${sum.stageReached} of ${sum.totalStages}; the money or access request starts at step ${sum.firstAskStage}).`,
+    `Scam type: ${pb.kind.replace(/\s*\(.*?\)/g, "")}.`, // nicknames like "pig butchering" get translated word for word
+    sum.outcome.kind === "lost"
+      ? `Result: the player FELL FOR the scam: "${sum.outcome.reason}" This happened at step ${sum.stageReached} of ${sum.totalStages}; the money or access request starts at step ${sum.firstAskStage}. Say plainly and kindly that the scammer got them this time, and that practice is how people learn the signs.`
+      : `Result: the player did NOT fall for the scam: "${sum.outcome.reason}" They reached step ${sum.stageReached} of ${sum.totalStages}. Praise them.`,
     `Warning signs that appeared before the end: ${shown.map((f) => `${f.label} (${f.explain})`).join("; ") || "none"}.`,
     `Official advice to include, in your own words: ${pb.tips.map((t) => t.text).join(" ")}`,
     `Do not invent statistics, phone numbers or links. End with: report scams at ic3.gov.`,

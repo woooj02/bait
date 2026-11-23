@@ -45,7 +45,9 @@ export function renderDebrief(root: HTMLElement): void {
   const explainBtn = h("button", { class: "btn" }, "Explain my result in this language");
   explainBtn.addEventListener("click", async () => {
     store.settings.language = sel.value; store.saveSettings();
-    explainBtn.disabled = true; clear(out); out.append(h("p", { class: "muted" }, "Writing…"));
+    explainBtn.disabled = true;
+    out.style.minHeight = `${out.offsetHeight}px`; // a second request keeps the old answer's space: the page doesn't jump
+    clear(out); out.append(h("p", { class: "muted" }, "Writing…"));
     const payload = debriefPayload(pb, sum, sel.value);
     try {
       const r = await debrief(payload, s, sel.value);
@@ -55,7 +57,7 @@ export function renderDebrief(root: HTMLElement): void {
     } catch (err) {
       clear(out);
       out.append(h("p", { class: "error" }, err instanceof PrivacyError ? `Blocked before sending: ${err.message}.` : `Couldn't write it: ${(err as Error).message}`));
-    } finally { explainBtn.disabled = false; }
+    } finally { explainBtn.disabled = false; out.style.minHeight = ""; }
   });
 
   root.append(h("div", { class: "debrief" },

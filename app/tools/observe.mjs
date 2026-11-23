@@ -18,7 +18,7 @@ const out = await p.evaluate(async (pairs, n) => {
     const runs = [];
     for (let i = 0; i < n; i++) {
       const raw = await ai.observe(scammer, reply, "on_device").catch((e) => ({ intent: "ERROR " + e.message, reveals: [] }));
-      runs.push({ raw: raw.intent, answers: raw.answers, merged: mergeObservation(reply, raw, scammer).intent });
+      const m = mergeObservation(reply, raw, scammer); runs.push({ raw: raw.intent, answers: raw.answers, merged: m.intent, reveals: m.reveals });
     }
     rows.push({ reply, regex: backstopIntent(reply), runs });
   }
