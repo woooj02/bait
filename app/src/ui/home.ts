@@ -38,6 +38,15 @@ export async function renderHome(root: HTMLElement): Promise<void> {
       } } }, "Download the private practice partner (one time)"));
     }
     if (!ready) {
+      partnerBox.append(h("details", { class: "help small" },
+        h("summary", {}, "How to turn on the private practice partner"),
+        h("ul", {},
+          h("li", {}, "Desktop Chrome on Windows 10 or 11, macOS 13+, Linux, or a Chromebook Plus."),
+          h("li", {}, "At least 22 GB free on the drive with your Chrome profile."),
+          h("li", {}, "A graphics card with more than 4 GB of memory, or 16 GB of RAM and 4 CPU cores."),
+          h("li", {}, "An unmetered connection for the one-time download. After that, it works offline."),
+          h("li", {}, "To check, open ", h("code", {}, "chrome://on-device-internals"), ".")),
+        h("a", { href: "https://developer.chrome.com/docs/ai/get-started", target: "_blank", rel: "noopener" }, "Chrome's requirements")));
       const pick = (p: Partner) => { store.settings.partner = p; store.saveSettings(); drawPartner(st); };
       partnerBox.append(h("div", { class: "choices" },
         h("label", { class: "choice" },

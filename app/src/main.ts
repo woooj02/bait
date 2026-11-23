@@ -11,9 +11,12 @@ import { store } from "./store";
 const app = document.getElementById("app")!;
 const view = h("main", { class: "view" });
 const pill = h("a", { class: "pill", href: "#/ledger", title: "Everything this app sent to the cloud" });
+const net = h("span", { class: "net", role: "status", hidden: navigator.onLine }, "✈️ Offline: still running on this computer");
+addEventListener("offline", () => { net.hidden = false; });
+addEventListener("online", () => { net.hidden = true; });
 
 function drawPill() {
-  pill.textContent = `What left this device: ${ledger.cloudCount()} request${ledger.cloudCount() === 1 ? "" : "s"} · ${stats.onDevice} on-device calls`;
+  pill.textContent = `What left this device: ${ledger.cloudCount()} request${ledger.cloudCount() === 1 ? "" : "s"} · ${stats.onDevice} on-device call${stats.onDevice === 1 ? "" : "s"}`;
 }
 ledger.onChange(drawPill);
 setInterval(drawPill, 2000);
@@ -21,7 +24,7 @@ setInterval(drawPill, 2000);
 app.append(
   h("header", { class: "top" },
     h("a", { class: "brand", href: "#/" }, h("span", { class: "hook" }, "🪝"), "Bait"),
-    pill),
+    h("div", { class: "top-right" }, net, pill)),
   view,
 );
 

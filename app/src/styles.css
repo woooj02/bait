@@ -17,6 +17,8 @@ h3 { font-size: 1.1rem; margin: .2em 0 .5em; }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1.5rem; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .brand { font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; display: flex; gap: .4rem; align-items: center; }
+.top-right { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.net { font-size: .85rem; padding: .35rem .8rem; border-radius: 99px; background: #1d2433; color: #fff; }
 .pill { font-size: .85rem; padding: .35rem .8rem; border-radius: 99px; background: #eef6f0; color: var(--ok); text-decoration: none; border: 1px solid #cfe6d8; }
 .view { max-width: 1120px; margin: 0 auto; padding: 1.5rem; }
 
@@ -35,6 +37,7 @@ h3 { font-size: 1.1rem; margin: .2em 0 .5em; }
 .stat { background: #fff4ec; border-left: 4px solid var(--accent); padding: .6rem .9rem; border-radius: 6px; }
 .partner-head { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; } .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); }
+.help { margin-top: .6rem; } .help summary { cursor: pointer; color: var(--me); } .help ul { margin: .4rem 0; padding-left: 1.2rem; }
 .choices { display: grid; gap: .5rem; margin-top: .75rem; }
 .choice, .toggle { display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; }
 .choice input, .toggle input { width: 22px; height: 22px; margin-top: .2rem; flex: none; }

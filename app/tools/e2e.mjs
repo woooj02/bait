@@ -22,6 +22,7 @@ await p.waitForSelector(".scenario", { timeout: 30000 });
 await p.screenshot({ path: `${out}/1-home.png`, fullPage: true });
 const SCEN = process.env.SCENARIO || "wrong-number";
 await p.waitForSelector(`a[href="#/play/${SCEN}"]`, { timeout: 30000 });
+if (process.env.OFFLINE === "1") { await p.setOfflineMode(true); console.log("network: offline"); }
 await p.click(`a[href="#/play/${SCEN}"]`);
 await p.waitForSelector(".bubble.scammer", { timeout: 10000 });
 const replies = process.env.REPLIES ? JSON.parse(process.env.REPLIES) : [
