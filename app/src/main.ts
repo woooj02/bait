@@ -1,7 +1,7 @@
 import "./styles.css";
 import { h } from "./ui/dom";
-import { fish } from "./ui/art";
-import { renderHome } from "./ui/home";
+import { fish, shortKind } from "./ui/art";
+import { ensurePartner, renderHome } from "./ui/home";
 import { renderPlay } from "./ui/play";
 import { renderDebrief } from "./ui/debrief";
 import { renderLedger } from "./ui/ledger";
@@ -57,7 +57,13 @@ async function route() {
   const play = hash.match(/^#\/play\/(.+)$/);
   if (play) {
     const pb = store.find(decodeURIComponent(play[1]));
-    if (pb) return renderPlay(view, pb);
+    if (pb) {
+      if (store.settings.partner === null) {
+        view.replaceChildren(h("div", { class: "card" }, h("div", { class: "kind" }, shortKind(pb)), h("h1", {}, pb.title), h("p", {}, pb.subtitle)));
+        if (!(await ensurePartner())) { location.replace("#/"); return; }
+      }
+      return renderPlay(view, pb);
+    }
   }
   if (hash === "#/debrief") return renderDebrief(view);
   if (hash === "#/ledger") return renderLedger(view);

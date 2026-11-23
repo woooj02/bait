@@ -64,6 +64,14 @@ function choosePartner(st: DeviceStatus): Promise<boolean> {
   });
 }
 
+/** Before any game, including one opened from a shared link: Gemini Nano if this computer has it, otherwise ask once. */
+export async function ensurePartner(): Promise<boolean> {
+  if (store.settings.partner !== null) return true;
+  const st = await deviceStatus();
+  if (st === "available") { store.settings.partner = "on_device"; store.saveSettings(); return true; }
+  return choosePartner(st);
+}
+
 export async function renderHome(root: HTMLElement): Promise<void> {
   clear(root);
   const status = await deviceStatus();
