@@ -1,0 +1,66 @@
+export interface RedFlag { id: string; label: string; explain: string }
+export interface Stage {
+  id: string;
+  label?: string;
+  day: string;
+  minTurns: number;
+  maxTurns: number;
+  flags: string[];
+  goal: string;
+  tactics: string[];
+  canned: string[];
+  isAsk?: boolean;
+}
+export interface Tip { text: string; source: string }
+export interface Source { name: string; url: string }
+export interface Playbook {
+  id: string;
+  title: string;
+  subtitle: string;
+  kind: string;
+  persona: { name: string; style: string };
+  opener: string;
+  fictional: { app: string; link: string; relative: string; from?: string };
+  stages: Stage[];
+  flags: RedFlag[];
+  tips: Tip[];
+  stat?: { text: string; source: string };
+  sources: Source[];
+  generated?: { fromAlert: string; at: string };
+}
+
+export type RevealKind =
+  | "name" | "location" | "age" | "family" | "bank" | "money" | "contact"
+  | "living_situation" | "health" | "work" | "other";
+export const REVEAL_KINDS: RevealKind[] = [
+  "name", "location", "age", "family", "bank", "money", "contact", "living_situation", "health", "work", "other",
+];
+export type Intent = "complies" | "agrees" | "refuses" | "suspicious" | "engaged" | "neutral";
+export const INTENTS: Intent[] = ["complies", "agrees", "refuses", "suspicious", "engaged", "neutral"];
+
+export interface Reveal { kind: RevealKind; text: string; turn: number }
+export interface Observation { reveals: { kind: RevealKind; text: string }[]; intent: Intent }
+
+export type Source_ = "on_device" | "in_cloud" | "scripted";
+export interface Turn {
+  from: "scammer" | "player" | "day";
+  text: string;
+  stageId: string;
+  source?: Source_;
+  ms?: number;
+  fallback?: boolean; // canned line used because the model refused or failed
+}
+
+export type OutcomeKind = "blocked" | "held_firm" | "lost";
+export interface Outcome { kind: OutcomeKind; turn: number; stageId: string; reason: string }
+
+export interface GameState {
+  playbookId: string;
+  stageIdx: number;
+  stageTurns: number;
+  refusalsInStage: number;
+  turns: Turn[];
+  reveals: Reveal[];
+  flagsShown: { id: string; turn: number }[];
+  outcome: Outcome | null;
+}

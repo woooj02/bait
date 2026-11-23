@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><link rel="icon" href="data:," /><title>Bait · on-device evaluation (developer page)</title>
+<style>body{font:15px/1.5 system-ui;margin:2rem;max-width:960px} pre{background:#f4f4f4;padding:1rem;white-space:pre-wrap} button{font:inherit;padding:.4rem .8rem;margin-right:.5rem}</style></head>
+<body>
+  <h1>On-device evaluation</h1>
+  <p>Runs the labelled reply sets and a scammer-quality pass through the same code the game uses
+     (Firebase AI Logic, <code>ONLY_ON_DEVICE</code>). Needs Chrome with Gemini Nano available.</p>
+  <button id="obsDev">Observer · dev set (70)</button>
+  <button id="obsTest">Observer · test set (30)</button>
+  <button id="scam">Scammer · 3 per step</button>
+  <pre id="out">Ready.</pre>
+  <script type="module" src="/src/eval.ts"></script>
+</body>
+</html>

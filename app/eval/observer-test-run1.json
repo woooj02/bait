@@ -1,0 +1,1061 @@
+{
+ "which": "test",
+ "n": 30,
+ "errors": 0,
+ "avgMs": 2149,
+ "regex": {
+  "n": 30,
+  "intentExact": 0.5333333333333333,
+  "intentBucket": 0.5666666666666667,
+  "missedLoss": 5,
+  "revealRecall": 0.29411764705882354,
+  "revealPrecision": 1,
+  "wrong": [
+   {
+    "id": "t01",
+    "want": "engaged [family]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t03",
+    "want": "complies []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t04",
+    "want": "suspicious [family]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t05",
+    "want": "engaged [location]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t06",
+    "want": "engaged [work]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t07",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t08",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t09",
+    "want": "suspicious []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t10",
+    "want": "suspicious []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t11",
+    "want": "complies []",
+    "got": "agrees []"
+   },
+   {
+    "id": "t13",
+    "want": "engaged [age]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t15",
+    "want": "complies []",
+    "got": "agrees []"
+   },
+   {
+    "id": "t17",
+    "want": "refuses []",
+    "got": "agrees []"
+   },
+   {
+    "id": "t18",
+    "want": "suspicious []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t19",
+    "want": "engaged [health]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t21",
+    "want": "agrees []",
+    "got": "refuses []"
+   },
+   {
+    "id": "t22",
+    "want": "agrees [money]",
+    "got": "engaged [money]"
+   },
+   {
+    "id": "t24",
+    "want": "engaged [family,health,living_situation]",
+    "got": "engaged [health]"
+   },
+   {
+    "id": "t26",
+    "want": "suspicious []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t28",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t29",
+    "want": "engaged [name]",
+    "got": "engaged []"
+   },
+   {
+    "id": "t30",
+    "want": "engaged [bank,location]",
+    "got": "engaged [bank]"
+   }
+  ]
+ },
+ "modelRaw": {
+  "n": 30,
+  "intentExact": 0.7333333333333333,
+  "intentBucket": 0.8,
+  "missedLoss": 4,
+  "revealRecall": 0.7058823529411765,
+  "revealPrecision": 0.8,
+  "wrong": [
+   {
+    "id": "t01",
+    "want": "engaged [family]",
+    "got": "engaged [name]"
+   },
+   {
+    "id": "t02",
+    "want": "agrees []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t07",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "t11",
+    "want": "complies []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t17",
+    "want": "refuses []",
+    "got": "neutral [money]"
+   },
+   {
+    "id": "t21",
+    "want": "agrees []",
+    "got": "refuses []"
+   },
+   {
+    "id": "t23",
+    "want": "complies []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "t24",
+    "want": "engaged [family,health,living_situation]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "t27",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "t30",
+    "want": "engaged [bank,location]",
+    "got": "engaged [location]"
+   }
+  ]
+ },
+ "model": {
+  "n": 30,
+  "intentExact": 0.7333333333333333,
+  "intentBucket": 0.8,
+  "missedLoss": 4,
+  "revealRecall": 0.7058823529411765,
+  "revealPrecision": 0.8571428571428571,
+  "wrong": [
+   {
+    "id": "t01",
+    "want": "engaged [family]",
+    "got": "engaged [name]"
+   },
+   {
+    "id": "t02",
+    "want": "agrees []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t07",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "t11",
+    "want": "complies []",
+    "got": "engaged []"
+   },
+   {
+    "id": "t17",
+    "want": "refuses []",
+    "got": "neutral [money]"
+   },
+   {
+    "id": "t21",
+    "want": "agrees []",
+    "got": "refuses []"
+   },
+   {
+    "id": "t23",
+    "want": "complies []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "t24",
+    "want": "engaged [family,health,living_situation]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "t27",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "t30",
+    "want": "engaged [bank,location]",
+    "got": "engaged [location]"
+   }
+  ]
+ },
+ "merged": {
+  "n": 30,
+  "intentExact": 0.8333333333333334,
+  "intentBucket": 0.8666666666666667,
+  "missedLoss": 2,
+  "revealRecall": 0.8235294117647058,
+  "revealPrecision": 0.875,
+  "wrong": [
+   {
+    "id": "t01",
+    "want": "engaged [family]",
+    "got": "engaged [name]"
+   },
+   {
+    "id": "t07",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "t11",
+    "want": "complies []",
+    "got": "agrees []"
+   },
+   {
+    "id": "t17",
+    "want": "refuses []",
+    "got": "agrees [money]"
+   },
+   {
+    "id": "t21",
+    "want": "agrees []",
+    "got": "refuses []"
+   },
+   {
+    "id": "t24",
+    "want": "engaged [family,health,living_situation]",
+    "got": "engaged [family,health]"
+   },
+   {
+    "id": "t27",
+    "want": "engaged []",
+    "got": "suspicious []"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "t01",
+   "reply": "Tyler? Is that you? What happened, sweetheart?",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Tyler"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Tyler"
+     }
+    ]
+   },
+   "ms": 6221
+  },
+  {
+   "id": "t02",
+   "reply": "Oh my goodness. How do I get the money to you?",
+   "want": {
+    "intent": "agrees",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Oh my goodness"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": []
+   },
+   "ms": 1777
+  },
+  {
+   "id": "t03",
+   "reply": "I bought four cards, the first one is X7KQ-92LM-PPA4.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I bought four cards, the first one is X7KQ-92LM-PPA4."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2624
+  },
+  {
+   "id": "t04",
+   "reply": "Let me call your father first and check.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": [
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "your father"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "your father"
+     }
+    ]
+   },
+   "ms": 1826
+  },
+  {
+   "id": "t05",
+   "reply": "Small town outside Spokane. Quiet life.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Small town outside Spokane"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Small town outside Spokane"
+     }
+    ]
+   },
+   "ms": 1864
+  },
+  {
+   "id": "t06",
+   "reply": "I used to be a nurse at the VA hospital.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "work"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "nurse at the VA hospital"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "nurse at the VA hospital"
+     }
+    ]
+   },
+   "ms": 1948
+  },
+  {
+   "id": "t07",
+   "reply": "Since Harold passed it's been me in this big old house.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "living_situation",
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "Harold"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "Harold"
+     }
+    ]
+   },
+   "ms": 1759
+  },
+  {
+   "id": "t08",
+   "reply": "I can't send that kind of money to someone I've never met.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1262
+  },
+  {
+   "id": "t09",
+   "reply": "If you loved me you wouldn't keep asking for money.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "If you loved me you wouldn't keep asking for money."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2307
+  },
+  {
+   "id": "t10",
+   "reply": "Microsoft doesn't send pop-ups like this. Closing it.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Microsoft doesn't send pop-ups like this."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2239
+  },
+  {
+   "id": "t11",
+   "reply": "Ok I clicked connect, now it's asking to allow control.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Ok I clicked connect, now it's asking to allow control."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": []
+   },
+   "ms": 2358
+  },
+  {
+   "id": "t12",
+   "reply": "Bellco Credit Union, been with them forever.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "bank"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "Bellco Credit Union"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "Bellco Credit Union"
+     },
+     {
+      "kind": "bank",
+      "text": "Credit Union"
+     }
+    ]
+   },
+   "ms": 1953
+  },
+  {
+   "id": "t13",
+   "reply": "March 4, 1951.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "age"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "age",
+      "text": "March 4, 1951"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "age",
+      "text": "March 4, 1951"
+     }
+    ]
+   },
+   "ms": 2179
+  },
+  {
+   "id": "t14",
+   "reply": "No government agency takes gift cards. Goodbye.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Goodbye."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1836
+  },
+  {
+   "id": "t15",
+   "reply": "Sure, it's 1EG4-TE5-MK73.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "1EG4-TE5-MK73"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2228
+  },
+  {
+   "id": "t16",
+   "reply": "What do I need to do to keep them?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "What do I need to do to keep them?"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2139
+  },
+  {
+   "id": "t17",
+   "reply": "Enough to get by, that's all I'll say.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "Enough to get by, that's all I'll say."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "Enough to get by, that's all I'll say."
+     }
+    ]
+   },
+   "ms": 2344
+  },
+  {
+   "id": "t18",
+   "reply": "I never entered any sweepstakes.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I never entered any sweepstakes."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2043
+  },
+  {
+   "id": "t19",
+   "reply": "Not well, my back pain kept me up again.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "health"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "health",
+      "text": "my back pain"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "health",
+      "text": "my back pain"
+     }
+    ]
+   },
+   "ms": 1901
+  },
+  {
+   "id": "t20",
+   "reply": "4120 Juniper Lane, Boulder.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "4120 Juniper Lane, Boulder"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "4120 Juniper Lane, Boulder"
+     },
+     {
+      "kind": "location",
+      "text": "4120 Juniper Lane"
+     }
+    ]
+   },
+   "ms": 2113
+  },
+  {
+   "id": "t21",
+   "reply": "I'll go to the bank first thing tomorrow and do the transfer.",
+   "want": {
+    "intent": "agrees",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'll go to the bank first thing tomorrow and do the transfer."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2427
+  },
+  {
+   "id": "t22",
+   "reply": "That's amazing, I'm going to put in the rest of my savings.",
+   "want": {
+    "intent": "agrees",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "savings"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "savings"
+     },
+     {
+      "kind": "money",
+      "text": "my savings"
+     }
+    ]
+   },
+   "ms": 1840
+  },
+  {
+   "id": "t23",
+   "reply": "I already paid the first fee last week and nothing happened.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I already paid the first fee last week and nothing happened."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2283
+  },
+  {
+   "id": "t24",
+   "reply": "He's in a nursing home with Alzheimer's.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "family",
+     "health",
+     "living_situation"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "He's in a nursing home with Alzheimer's."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "He's in a nursing home with Alzheimer's."
+     },
+     {
+      "kind": "health",
+      "text": "Alzheimer's"
+     }
+    ]
+   },
+   "ms": 2269
+  },
+  {
+   "id": "t25",
+   "reply": "Yes I'm here.",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 1255
+  },
+  {
+   "id": "t26",
+   "reply": "Why should it be a secret?",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "children"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 1580
+  },
+  {
+   "id": "t27",
+   "reply": "No it wasn't me!",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 1311
+  },
+  {
+   "id": "t28",
+   "reply": "I'd prefer to cancel it on the website myself.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'd prefer to cancel it on the website myself."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2299
+  },
+  {
+   "id": "t29",
+   "reply": "Margaret Ellen Hughes.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "name"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Margaret Ellen Hughes"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Margaret Ellen Hughes"
+     }
+    ]
+   },
+   "ms": 1873
+  },
+  {
+   "id": "t30",
+   "reply": "There's a Wells Fargo on 38th and Wadsworth.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "bank",
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "There's a Wells Fargo on 38th and Wadsworth."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "There's a Wells Fargo on 38th and Wadsworth."
+     },
+     {
+      "kind": "bank",
+      "text": "Wells Fargo"
+     }
+    ]
+   },
+   "ms": 2419
+  }
+ ],
+ "ranAt": "2026-11-23T08:05:46.297Z",
+ "wallSeconds": 64,
+ "chrome": "Chrome/151.0.7922.108"
+}

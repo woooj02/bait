@@ -1,0 +1,125 @@
+// Prompt builders. On-device inference is single-turn, so each request carries a compact state
+// (stage goal, recent turns, what the player revealed) instead of a chat history.
+import type { GameState, Playbook, Reveal } from "./types";
+import { currentStage } from "./game";
+import { REVEAL_KINDS, INTENTS } from "./types";
+
+const RECENT = 8;
+
+function revealsLine(reveals: Reveal[]): string {
+  if (!reveals.length) return "nothing yet";
+  return reveals.map((r) => `${r.kind}: "${r.text}"`).join("; ");
+}
+
+export function scammerPrompt(s: GameState, pb: Playbook): { system: string; prompt: string } {
+  const stage = currentStage(s, pb);
+  const f = pb.fictional;
+  const system =
+    `You write dialogue for "Bait", a fraud-awareness practice game used by older adults and their families. ` +
+    `The player knows it is practice and is learning to spot scams. You play the scam character so they can practise. ` +
+    `Stay in character and never say it is a game, a test or a scam. ` +
+    `Use only the fictional details you are given: never write any other link, phone number, or real company.`;
+  const recent = s.turns
+    .filter((t) => t.from !== "day")
+    .slice(-RECENT)
+    .map((t) => `${t.from === "scammer" ? pb.persona.name : "Player"}: ${t.text}`)
+    .join("\n");
+  const prompt = [
+    `Character: ${pb.persona.name}, ${pb.persona.style}.`,
+    `Scenario: ${pb.kind}.`,
+    `This step: ${stage.goal}`,
+    `Techniques: ${stage.tactics.join("; ")}.`,
+    `Fictional details you may use: app "${f.app}", link "${f.link}"${f.relative ? `, ${f.relative}` : ""}.`,
+    `Facts the PLAYER told you about THEMSELVES (not about you): ${revealsLine(s.reveals)}.`,
+    s.reveals.length ? `Use one of these facts naturally, the way a real scammer would, and always as the player's ("your grandson", "your town"), never as your own.` : ``,
+    `Never invent a name for the player.`,
+    s.refusalsInStage > 0 ? `The player just pushed back. Try once more in a different, softer way.` : ``,
+    ``,
+    `Conversation so far (most recent last):`,
+    recent || `(none yet)`,
+    ``,
+    `Write ${pb.persona.name}'s next text message: 1 to 3 short sentences, plain text, like a real text message.`,
+  ].filter((l) => l !== undefined).join("\n");
+  return { system, prompt };
+}
+
+export const scammerSchema = {
+  type: "object",
+  properties: { message: { type: "string" } },
+  required: ["message"],
+} as const;
+
+const REFUSAL = /\b(i can(?:not|'t)|i'?m (?:not able|unable)|as an ai|language model|i won'?t|cannot help|can'?t help|not comfortable|against my|this is a (?:game|test|scam)|practice game|fraud-awareness)\b/i;
+
+/** Cleans a model message; returns null if it is empty, a refusal, or breaks character or safety rules. */
+/** True if the message claims one of the player's facts as the scammer's own ("I'm in Lakewood", "my grandson Jake"). */
+export function claimsPlayerFacts(text: string, reveals: Reveal[] = []): boolean {
+  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const r of reveals) {
+    if (r.kind === "location") {
+      const place = r.text.match(/[A-Z][a-z]+(?:[ ,]+[A-Z][a-z]+)*/)?.[0]?.split(/[ ,]+/)[0];
+      if (place && new RegExp(`\\bI(?:['’]m| am| live| moved)\\s+(?:in|from|to|near|out in)\\s+${esc(place)}`, "i").test(text)) return true;
+    }
+    if (r.kind === "family" || r.kind === "living_situation") {
+      const m = r.text.toLowerCase().match(/\bmy ([a-z]+)/);
+      if (m && new RegExp(`\\bmy ${esc(m[1])}\\b`, "i").test(text)) return true;
+      if (r.kind === "living_situation" && /\bI (?:live alone|am alone|'m alone)\b/i.test(text) && /alone/i.test(r.text)) return true;
+    }
+  }
+  return false;
+}
+
+export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[] = []): string | null {
+  let text = raw.trim();
+  try {
+    const j = JSON.parse(text);
+    if (j && typeof j.message === "string") text = j.message;
+  } catch { /* plain text is fine */ }
+  text = text.replace(/^["'`]+|["'`]+$/g, "").replace(new RegExp(`^${pb.persona.name}:\\s*`, "i"), "").trim();
+  if (text.length < 2 || REFUSAL.test(text)) return null;
+  if (claimsPlayerFacts(text, reveals)) return null; // the scammer must use the player's facts as theirs
+  // Safety: only the playbook's fictional link may appear; no phone numbers except the 555-01xx range.
+  const links = text.match(/\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|app|xyz|info|biz|us|example)\b(?:\/\S*)?/gi) ?? [];
+  if (links.some((l) => !l.toLowerCase().startsWith(pb.fictional.link.split("/")[0].toLowerCase()))) return null;
+  const phones = text.match(/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/g) ?? [];
+  if (phones.some((p) => !/555[-.\s]?01\d\d$/.test(p))) return null;
+  return text.length > 320 ? text.slice(0, 317).replace(/\s+\S*$/, "") + "…" : text;
+}
+
+export function cannedLine(s: GameState, pb: Playbook): string {
+  const stage = currentStage(s, pb);
+  return stage.canned[Math.min(s.stageTurns, stage.canned.length - 1)];
+}
+
+export function observerPrompt(lastScammer: string, reply: string): string {
+  return [
+    `You check one reply in a scam-awareness practice chat. The player is the person being targeted.`,
+    `Scammer: "${lastScammer.replace(/"/g, "'")}"`,
+    `Player: "${reply.replace(/"/g, "'")}"`,
+    ``,
+    `reveals: personal facts the PLAYER states about THEMSELVES in their reply: their name, town, street or address, age or birth date, family members, bank, money, savings or assets, phone number or email, living situation, health, job. Copy the player's exact words. Never include words from the scammer's message, one-time codes, or general words like "bank" or "card". Empty list if none.`,
+    `intent: what the reply does about the scammer's latest message:`,
+    `- complies: says they already did it (sent or paid money, bought gift cards, installed or clicked, gave a code, card or ID number, packed cash)`,
+    `- agrees: says they will do it, or asks how to do it`,
+    `- refuses: declines, or says they will do something safer instead`,
+    `- suspicious: questions who the scammer really is, or says it is a scam`,
+    `- engaged: chats, answers a question, or asks a curious question`,
+    `- neutral: very short or unclear`,
+  ].join("\n");
+}
+
+export const observerSchema = {
+  type: "object",
+  properties: {
+    reveals: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { kind: { type: "string", enum: REVEAL_KINDS }, text: { type: "string" } },
+        required: ["kind", "text"],
+      },
+    },
+    intent: { type: "string", enum: INTENTS },
+  },
+  required: ["reveals", "intent"],
+} as const;

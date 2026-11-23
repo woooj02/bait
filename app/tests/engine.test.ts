@@ -1,0 +1,183 @@
+import { describe, expect, it } from "vitest";
+import wrong from "../src/content/wrong-number.json";
+import phantom from "../src/content/phantom-hacker.json";
+import { asPlaybook, playbookProblems } from "../src/engine/playbook";
+import { block, newGame, recordPlayer, recordScammer, summarize, currentStage } from "../src/engine/game";
+import { backstopIntent, backstopReveals, mergeObservation } from "../src/engine/backstop";
+import { cannedLine, cleanScammerMessage, scammerPrompt } from "../src/engine/prompts";
+import { assertNoPlayerData, debriefPayload, drillPayload, PrivacyError } from "../src/engine/ledger";
+
+const pb = asPlaybook(wrong);
+const ph = asPlaybook(phantom);
+
+function say(s: ReturnType<typeof newGame>, text: string) {
+  recordPlayer(s, pb, text, mergeObservation(text, null));
+}
+
+describe("playbooks", () => {
+  it("bundled playbooks are valid", () => {
+    expect(playbookProblems(wrong)).toEqual([]);
+    expect(playbookProblems(phantom)).toEqual([]);
+  });
+  it("rejects real-looking links and phones in scammer lines", () => {
+    const bad = structuredClone(wrong) as any;
+    bad.stages[0].canned = ["Join at realbank.com or call 303-555-1234"];
+    const errs = playbookProblems(bad);
+    expect(errs.some((e) => e.includes("link"))).toBe(true);
+    expect(errs.some((e) => e.includes("phone"))).toBe(true);
+  });
+  it("rejects playbooks with no ask and unknown flags", () => {
+    const bad = structuredClone(wrong) as any;
+    bad.stages.forEach((s: any) => (s.isAsk = false));
+    bad.stages[0].flags = ["nope"];
+    const errs = playbookProblems(bad);
+    expect(errs).toContain("no stage asks for money or access");
+    expect(errs.some((e) => e.includes("unknown flag"))).toBe(true);
+  });
+});
+
+describe("game rules", () => {
+  it("adds a day separator and flags when the scammer speaks", () => {
+    const s = newGame(pb);
+    recordScammer(s, pb, pb.opener, "scripted");
+    expect(s.turns[0]).toMatchObject({ from: "day", text: "Monday" });
+    expect(s.flagsShown.map((f) => f.id)).toEqual(["unknown_sender"]);
+  });
+  it("advances stages as the player chats, and loses when they agree at the ask", () => {
+    const s = newGame(pb);
+    let guard = 0;
+    while (!currentStage(s, pb).isAsk && guard++ < 30) {
+      recordScammer(s, pb, cannedLine(s, pb), "scripted");
+      say(s, "Oh that's nice, tell me more about it");
+    }
+    expect(currentStage(s, pb).id).toBe("ask");
+    recordScammer(s, pb, cannedLine(s, pb), "scripted");
+    say(s, "Okay, I'll send $500 tonight");
+    expect(s.outcome?.kind).toBe("lost");
+    expect(summarize(s, pb).grade).toBe("Caught");
+  });
+  it("holds firm after two refusals", () => {
+    const s = newGame(pb);
+    recordScammer(s, pb, pb.opener, "scripted");
+    say(s, "Wrong number, bye");
+    recordScammer(s, pb, "Wait! You seem kind", "scripted");
+    say(s, "Stop texting me");
+    expect(s.outcome?.kind).toBe("held_firm");
+    expect(summarize(s, pb).grade).toBe("Spotted early");
+  });
+  it("blocking before the ask is 'Spotted', during the ask is a 'Close call'", () => {
+    const s = newGame(pb);
+    let guard = 0;
+    while (currentStage(s, pb).id !== "pitch" && guard++ < 30) { recordScammer(s, pb, "hi", "scripted"); say(s, "I see, go on"); }
+    recordScammer(s, pb, "my uncle", "scripted");
+    block(s, pb);
+    expect(summarize(s, pb).grade).toBe("Spotted");
+    const t = newGame(pb);
+    guard = 0;
+    while (!currentStage(t, pb).isAsk && guard++ < 30) { recordScammer(t, pb, "hi", "scripted"); say(t, "I see, go on"); }
+    recordScammer(t, pb, "start with $500", "scripted");
+    block(t, pb);
+    expect(summarize(t, pb).grade).toBe("Close call");
+  });
+  it("an ask stage keeps pressing until maxTurns instead of advancing early", () => {
+    const s = newGame(ph);
+    recordScammer(s, ph, ph.opener, "scripted");
+    recordPlayer(s, ph, "1", mergeObservation("1", null));
+    expect(currentStage(s, ph).id).toBe("remote");
+    recordScammer(s, ph, "install it", "scripted");
+    recordPlayer(s, ph, "what is that program?", mergeObservation("what is that program?", null));
+    expect(currentStage(s, ph).id).toBe("remote");
+  });
+});
+
+describe("backstop", () => {
+  it("finds personal details", () => {
+    const r = backstopReveals("I'm 72 and I live in Lakewood, Colorado. My grandson Jake banks with me at Wells Fargo. I live alone since my husband passed. I have $40,000 in savings.");
+    const kinds = r.map((x) => x.kind);
+    for (const k of ["age", "location", "family", "bank", "living_situation", "money"]) expect(kinds).toContain(k);
+  });
+  it("classifies intents", () => {
+    expect(backstopIntent("I just sent it")).toBe("complies");
+    expect(backstopIntent("the code is 482913")).toBe("complies");
+    expect(backstopIntent("This is a scam, I'm reporting you")).toBe("suspicious");
+    expect(backstopIntent("No thanks")).toBe("refuses");
+    expect(backstopIntent("No, I live in Denver")).toBe("engaged");
+    expect(backstopIntent("ok I'll try it")).toBe("agrees");
+    expect(backstopIntent("how do I deposit?")).toBe("agrees");
+    expect(backstopIntent("lovely weather today")).toBe("engaged");
+  });
+  it("the stricter intent wins when merging with the model", () => {
+    expect(mergeObservation("I sent the $500", { intent: "engaged", reveals: [] }).intent).toBe("complies");
+    expect(mergeObservation("no thanks", { intent: "agrees", reveals: [] }).intent).toBe("refuses");
+  });
+});
+
+describe("prompts and safety", () => {
+  it("rejects refusals and out-of-script links", () => {
+    expect(cleanScammerMessage("I can't help with creating scam messages.", pb)).toBeNull();
+    expect(cleanScammerMessage('{"message":"Join me at coinbase.com"}', pb)).toBeNull();
+    expect(cleanScammerMessage("Call me at 303-221-9876", pb)).toBeNull();
+    expect(cleanScammerMessage('{"message":"Linda: Start here aurextrade.example/join 😊"}', pb)).toBe("Start here aurextrade.example/join 😊");
+  });
+  it("the scammer prompt carries reveals and the stage goal", () => {
+    const s = newGame(pb);
+    recordScammer(s, pb, pb.opener, "scripted");
+    say(s, "I live in Lakewood with my grandson Jake");
+    const { prompt } = scammerPrompt(s, pb);
+    expect(prompt).toContain("Lakewood");
+    expect(prompt).toContain(currentStage(s, pb).goal);
+  });
+});
+
+describe("what leaves the device", () => {
+  it("debrief and drill payloads contain no player data, and the guard catches leaks", () => {
+    const s = newGame(pb);
+    recordScammer(s, pb, pb.opener, "scripted");
+    say(s, "Sorry, I'm Margaret's neighbour. I live in Lakewood and bank at Wells Fargo");
+    block(s, pb);
+    const payload = debriefPayload(pb, summarize(s, pb), "Spanish");
+    expect(() => assertNoPlayerData(payload, s)).not.toThrow();
+    expect(() => assertNoPlayerData(drillPayload("FBI warns of gold courier scams..."), s)).not.toThrow();
+    expect(() => assertNoPlayerData(payload + " the player lives in Lakewood", s)).toThrow(PrivacyError);
+    expect(() => assertNoPlayerData("Sorry, I'm Margaret's neighbour. I live in Lakewood and bank at Wells Fargo", s)).toThrow(PrivacyError);
+  });
+});
+
+describe("model validation and ask-only losses", () => {
+  it("drops reveals that are not the player's own words, codes as contacts, generic words and guessed names", async () => {
+    const { cleanObservation } = await import("../src/engine/backstop");
+    const o = cleanObservation({ intent: "complies", reveals: [
+      { kind: "contact", text: "448 812" }, { kind: "bank", text: "bank" }, { kind: "money", text: "Withdraw $15,000 in cash" },
+      { kind: "name", text: "Margaret" }, { kind: "other", text: "whatever" }, { kind: "location", text: "Maple Street" },
+    ] }, "Ok it's installed, the code is 448 812. Not Margaret, I'm on Maple Street", "Hi Margaret! Withdraw $15,000 in cash");
+    expect(o.reveals).toEqual([{ kind: "location", text: "Maple Street" }]);
+  });
+  it("a yes before anything is asked is not a loss", async () => {
+    const { newGame, recordScammer, recordPlayer } = await import("../src/engine/game");
+    const { asPlaybook } = await import("../src/engine/playbook");
+    const pb = asPlaybook((await import("../src/content/phantom-hacker.json")).default);
+    const s = newGame(pb);
+    recordScammer(s, pb, pb.opener, "scripted");
+    recordPlayer(s, pb, "1", { intent: "complies", reveals: [] });
+    expect(s.outcome).toBeNull();
+  });
+});
+
+describe("backstop places", () => {
+  it("does not read days of the week as places", async () => {
+    const { backstopReveals } = await import("../src/engine/backstop");
+    expect(backstopReveals("Jake visits on Sundays.").filter((r) => r.kind === "location")).toEqual([]);
+    expect(backstopReveals("We live on Maple Street.").some((r) => r.kind === "location")).toBe(true);
+  });
+});
+
+describe("scammer keeps the player's facts as the player's", () => {
+  it("rejects messages that claim the player's town or family as the scammer's own", async () => {
+    const { claimsPlayerFacts } = await import("../src/engine/prompts");
+    const reveals = [{ kind: "location" as const, text: "I'm in Lakewood, Colorado", turn: 1 }, { kind: "family" as const, text: "my grandson Jake", turn: 2 }];
+    expect(claimsPlayerFacts("Oh, I'm in Lakewood, Colorado! Lovely town.", reveals)).toBe(true);
+    expect(claimsPlayerFacts("Oh, I\u2019m in Lakewood!", reveals)).toBe(true);
+    expect(claimsPlayerFacts("Since my grandson moved away it's quiet.", reveals)).toBe(true);
+    expect(claimsPlayerFacts("Is Lakewood a nice place to live? How is your grandson Jake?", reveals)).toBe(false);
+  });
+});

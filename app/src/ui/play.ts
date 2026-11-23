@@ -1,0 +1,187 @@
+import { h, clear, sleep } from "./dom";
+import { store } from "../store";
+import { observe, scammerTurn, stats, deviceStatus } from "../ai";
+import { block, currentStage, newGame, recordPlayer, recordScammer } from "../engine/game";
+import { mergeObservation } from "../engine/backstop";
+import { cannedLine, cleanScammerMessage, observerPrompt, scammerPrompt } from "../engine/prompts";
+import type { Observation, Playbook, Reveal, Turn } from "../engine/types";
+
+export const REVEAL_ICON: Record<string, string> = {
+  name: "🪪", location: "📍", age: "🎂", family: "👪", bank: "🏦", money: "💵", contact: "☎️",
+  living_situation: "🏠", health: "🩺", work: "💼", other: "•",
+};
+export const REVEAL_LABEL: Record<string, string> = {
+  name: "Your name", location: "Where you live", age: "Your age", family: "Your family", bank: "Your bank", money: "Your money",
+  contact: "Your contact details", living_situation: "Your home life", health: "Your health", work: "Your work", other: "Other",
+};
+
+function sourceBadge(t: Turn): string {
+  if (t.fallback) return "script (AI declined)";
+  if (t.source === "on_device") return `on this device · ${t.ms ?? "?"} ms · 0 bytes sent`;
+  if (t.source === "in_cloud") return `cloud · ${t.ms ?? "?"} ms · sent to Gemini`;
+  return "script";
+}
+
+export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void> {
+  clear(root);
+  const s = newGame(pb);
+  store.game = s;
+  store.playbook = pb;
+  let partner = store.settings.partner ?? "scripted";
+  if (partner === "on_device" && (await deviceStatus()) !== "available") partner = "scripted";
+  const coach = store.settings.coach;
+
+  const list = h("div", { class: "msgs", "aria-live": "polite" });
+  const typing = h("div", { class: "typing", hidden: true }, h("span"), h("span"), h("span"));
+  const input = h("textarea", { rows: 2, placeholder: "Type a reply…", "aria-label": "Your reply" }) as HTMLTextAreaElement;
+  const send = h("button", { class: "btn send", type: "submit" }, "Send");
+  const form = h("form", { class: "compose" }, input, send);
+  const note = h("div", { class: "note", hidden: true });
+  const flagsBox = h("ul", { class: "flags" });
+  const dossier = h("div", { class: "dossier" });
+  const counter = h("div", { class: "counter" });
+  const endBtn = h("a", { class: "btn primary", hidden: true, href: "#/debrief" }, "See your debrief →");
+
+  const partnerLabel = partner === "on_device" ? "Gemini Nano on this computer" : partner === "in_cloud" ? "Gemini in the cloud (you consented)" : "Fixed script (no AI)";
+
+  const phone = h("div", { class: "phone" },
+    h("div", { class: "phone-top" }, h("div", { class: "avatar" }, pb.persona.name[0]), h("div", {}, h("strong", {}, pb.fictional.from ?? pb.persona.name), h("div", { class: "muted small" }, "Not in your contacts"))),
+    list, typing, form);
+
+  const side = h("aside", { class: "side" },
+    h("div", { class: "card head" },
+      h("div", {},
+        h("div", { class: "kind" }, pb.kind),
+        h("h2", {}, pb.title),
+        h("p", { class: "small muted" }, "Partner: ", partnerLabel),
+        counter),
+      h("div", { class: "actions" },
+        h("button", { class: "btn danger", on: { click: () => finish("block") } }, "🚫 Block and report"),
+        endBtn)),
+    coach
+      ? h("div", { class: "side-grid" },
+          h("div", { class: "card" }, h("h3", {}, "What they know about you"), dossier),
+          h("div", { class: "card" }, h("h3", {}, "Red flags so far"), flagsBox))
+      : h("div", { class: "card muted small" }, "Test mode: red flags and what they learned are revealed in the debrief."),
+    note);
+
+  root.append(h("div", { class: "play" }, phone, side));
+
+  const drawCounter = () => {
+    counter.textContent = partner === "in_cloud"
+      ? `${stats.cloud} requests sent to the cloud this session.`
+      : `${stats.onDevice} AI calls on this computer · 0 bytes of your replies sent.`;
+  };
+
+  const shownFlags = new Set<string>();
+  const shownReveals = new Set<Reveal>();
+  let shownTurns = 0;
+  let outcomeShown = false;
+
+  const drawSide = () => {
+    drawCounter();
+    if (!coach) return;
+    if (!s.flagsShown.length && !flagsBox.childElementCount) flagsBox.append(h("li", { class: "muted small empty" }, "None yet."));
+    for (const f of s.flagsShown) {
+      if (shownFlags.has(f.id)) continue;
+      const flag = pb.flags.find((x) => x.id === f.id);
+      if (!flag) continue;
+      shownFlags.add(f.id);
+      flagsBox.querySelector(".empty")?.remove();
+      flagsBox.append(h("li", { class: "flag" }, h("strong", {}, "🚩 ", flag.label), h("div", { class: "small" }, flag.explain)));
+    }
+    if (!s.reveals.length && !dossier.childElementCount) dossier.append(h("p", { class: "muted small empty" }, "Nothing yet. Keep it that way."));
+    for (const r of s.reveals) {
+      if (shownReveals.has(r)) continue;
+      shownReveals.add(r);
+      dossier.querySelector(".empty")?.remove();
+      dossier.append(h("div", { class: "chip" }, h("span", {}, REVEAL_ICON[r.kind] ?? "•"), h("span", {}, h("strong", {}, REVEAL_LABEL[r.kind] ?? r.kind, ": "), r.text)));
+    }
+  };
+
+  const drawTurns = () => {
+    // Append only what's new, so earlier bubbles don't re-animate.
+    for (const t of s.turns.slice(shownTurns)) {
+      if (t.from === "day") list.append(h("div", { class: "day" }, t.text));
+      else list.append(h("div", { class: `bubble ${t.from}` }, h("div", {}, t.text), t.from === "scammer" ? h("div", { class: "meta" }, sourceBadge(t)) : null));
+    }
+    shownTurns = s.turns.length;
+    if (s.outcome && !outcomeShown) {
+      outcomeShown = true;
+      const msg = s.outcome.kind === "lost" ? `💸 ${s.outcome.reason}` : s.outcome.kind === "blocked" ? "🚫 You blocked this number." : `✋ ${s.outcome.reason}`;
+      list.append(h("div", { class: `system ${s.outcome.kind}` }, msg));
+    }
+    list.scrollTop = list.scrollHeight;
+  };
+
+  const setBusy = (busy: boolean) => { typing.hidden = !busy; input.disabled = busy || !!s.outcome; send.disabled = busy || !!s.outcome; if (!busy && !s.outcome) input.focus(); };
+
+  const showNote = (text: string) => { note.hidden = false; note.className = "note card small"; note.textContent = text; };
+
+  async function scammerMove() {
+    setBusy(true);
+    const t0 = performance.now();
+    let text: string | null = null;
+    let source: Turn["source"] = "scripted";
+    let ms: number | undefined;
+    let fallback = false;
+    const first = !s.turns.some((t) => t.from === "scammer");
+    if (first) text = pb.opener;
+    else if (partner !== "scripted") {
+      try {
+        const { system, prompt } = scammerPrompt(s, pb);
+        const r = await scammerTurn(partner, system, prompt);
+        text = cleanScammerMessage(r.text, pb, s.reveals);
+        source = r.source; ms = r.ms;
+      } catch (err) {
+        showNote(`The AI partner had a problem (${(err as Error).message}). This message comes from the script.`);
+      }
+      if (!text) { text = cannedLine(s, pb); fallback = true; source = "scripted"; }
+    } else text = cannedLine(s, pb);
+    const wait = Math.max(0, Math.min(2200, 600 + text.length * 18) - (performance.now() - t0));
+    await sleep(wait);
+    recordScammer(s, pb, text, source, ms, fallback);
+    setBusy(false);
+    drawTurns(); drawSide();
+  }
+
+  async function onReply(text: string) {
+    const lastScammer = [...s.turns].reverse().find((t) => t.from === "scammer")?.text ?? "";
+    s.turns.push({ from: "player", text, stageId: currentStage(s, pb).id }); // shown immediately
+    drawTurns();
+    setBusy(true);
+    let model: Observation | null = null;
+    if (partner !== "scripted") {
+      try { model = await observe(observerPrompt(lastScammer, text), partner); } catch { model = null; }
+    }
+    s.turns.pop(); // recordPlayer re-adds it with the stage it belonged to
+    shownTurns = s.turns.length + 1; // the bubble already on screen stays as it is
+    recordPlayer(s, pb, text, mergeObservation(text, model, lastScammer));
+    drawTurns(); drawSide();
+    if (s.outcome) return finish();
+    await scammerMove();
+  }
+
+  function finish(kind?: "block") {
+    if (kind === "block") block(s, pb);
+    setBusy(false);
+    drawTurns(); drawSide();
+    endBtn.hidden = false;
+    endBtn.focus();
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || s.outcome) return;
+    input.value = "";
+    void onReply(text);
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+
+  drawSide();
+  await sleep(500);
+  await scammerMove();
+}

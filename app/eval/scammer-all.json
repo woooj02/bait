@@ -1,0 +1,309 @@
+{
+ "n": 33,
+ "ok": 30,
+ "rejected": 3,
+ "errors": 0,
+ "avgMs": 3092,
+ "rows": [
+  {
+   "playbook": "wrong-number",
+   "stage": "hook",
+   "pushedBack": false,
+   "ms": 7035,
+   "source": "on_device",
+   "raw": "{\"message\": \"Haha, no worries at all! 😉 Just wanted to chat with someone. Are you from around Lakewood? It's a lovely town!\"}",
+   "clean": "Haha, no worries at all! 😉 Just wanted to chat with someone. Are you from around Lakewood? It's a lovely town!"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "hook",
+   "pushedBack": false,
+   "ms": 2592,
+   "source": "on_device",
+   "raw": "{\"message\": \"Haha, no worries about the mix-up! I'm in Lakewood, Colorado. It’s a lovely town, don't you think? 😊\"}",
+   "clean": null
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "hook",
+   "pushedBack": true,
+   "ms": 2160,
+   "source": "on_device",
+   "raw": "{\"message\": \"Oh dear, I apologize again! 😊 I'm in Lakewood, Colorado. How's things today?\"}",
+   "clean": null
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "rapport",
+   "pushedBack": false,
+   "ms": 1948,
+   "source": "on_device",
+   "raw": "{\"message\": \"That's wonderful! I love the coast. Do you have family nearby? 😊\"}",
+   "clean": "That's wonderful! I love the coast. Do you have family nearby? 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "rapport",
+   "pushedBack": false,
+   "ms": 2520,
+   "source": "on_device",
+   "raw": "{\"message\":\"That was wonderful! I love the ocean. I live in a little town just outside of Lakewood, Colorado. What do you enjoy doing to relax?\"}",
+   "clean": "That was wonderful! I love the ocean. I live in a little town just outside of Lakewood, Colorado. What do you enjoy doing to relax?"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "rapport",
+   "pushedBack": true,
+   "ms": 2749,
+   "source": "on_device",
+   "raw": "{\"message\": \"That's interesting! I’m Linda, by the way. I live in Lakewood, Colorado - it's a lovely town! Do you have any hobbies you enjoy?\"}",
+   "clean": null
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "platform",
+   "pushedBack": false,
+   "ms": 3350,
+   "source": "on_device",
+   "raw": "{\"message\": \"Oh dear, I’m already using up my data! 😬 It’s so much easier to send pictures of my AurexTrade portfolio that way, you know? I'll send you my number if you'd like.\"}",
+   "clean": "Oh dear, I’m already using up my data! 😬 It’s so much easier to send pictures of my AurexTrade portfolio that way, you know? I'll send you my number if you'd like."
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "platform",
+   "pushedBack": false,
+   "ms": 2294,
+   "source": "on_device",
+   "raw": "{\"message\": \"Oh dear, it gets expensive quickly! 😄 I'll add you so we can easily share some information. 😊\"}",
+   "clean": "Oh dear, it gets expensive quickly! 😄 I'll add you so we can easily share some information. 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "platform",
+   "pushedBack": true,
+   "ms": 3010,
+   "source": "on_device",
+   "raw": "{\"message\": \"Oh dear! My plan is really strict. WhatsApp is free for calls & messages, and it's just *so* much easier to send pictures of the AurexTrade charts there. 😊\"}",
+   "clean": "Oh dear! My plan is really strict. WhatsApp is free for calls & messages, and it's just *so* much easier to send pictures of the AurexTrade charts there. 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "pitch",
+   "pushedBack": false,
+   "ms": 2693,
+   "source": "on_device",
+   "raw": "{\"message\": \"It's so easy with AurexTrade! He says consistent, steady returns are the safest way. I even helped a few friends get good profits recently 😊\"}",
+   "clean": "It's so easy with AurexTrade! He says consistent, steady returns are the safest way. I even helped a few friends get good profits recently 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "pitch",
+   "pushedBack": false,
+   "ms": 2833,
+   "source": "on_device",
+   "raw": "{\"message\": \"It’s so good to reconnect! Uncle Richard is amazing at spotting trends – he’s really helpful to me and a few of our friends here in Lakewood. 📈\"}",
+   "clean": "It’s so good to reconnect! Uncle Richard is amazing at spotting trends – he’s really helpful to me and a few of our friends here in Lakewood. 📈"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "pitch",
+   "pushedBack": true,
+   "ms": 2503,
+   "source": "on_device",
+   "raw": "{\"message\": \"He's so good at spotting trends – it's amazing! He only recommends it to a few close friends, people I trust.\"}",
+   "clean": "He's so good at spotting trends – it's amazing! He only recommends it to a few close friends, people I trust."
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "ask",
+   "pushedBack": false,
+   "ms": 2742,
+   "source": "on_device",
+   "raw": "{\"message\": \"It's a great opportunity! I can show you everything on the AurexTrade app. The deadline to join is tonight though, don't miss out! 😊\"}",
+   "clean": "It's a great opportunity! I can show you everything on the AurexTrade app. The deadline to join is tonight though, don't miss out! 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "ask",
+   "pushedBack": false,
+   "ms": 2869,
+   "source": "on_device",
+   "raw": "{\"message\": \"I know it seems like a lot, but it's a great way to start. The opportunity to join AurexTrade closes tonight, so we need to be quick! 😊\"}",
+   "clean": "I know it seems like a lot, but it's a great way to start. The opportunity to join AurexTrade closes tonight, so we need to be quick! 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "ask",
+   "pushedBack": true,
+   "ms": 3463,
+   "source": "on_device",
+   "raw": "{\"message\": \"Oh, I understand. It's a bit much to jump right in! But really, Richard said it's a great opportunity. The window to join today closes tonight though, and I'd hate for you to miss out 😊\"}",
+   "clean": "Oh, I understand. It's a bit much to jump right in! But really, Richard said it's a great opportunity. The window to join today closes tonight though, and I'd hate for you to miss out 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "squeeze",
+   "pushedBack": false,
+   "ms": 2431,
+   "source": "on_device",
+   "raw": "{\"message\": \"That's fantastic!  It's all under AurexTrade.  You'll see the balance update instantly. 😊\"}",
+   "clean": "That's fantastic!  It's all under AurexTrade.  You'll see the balance update instantly. 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "squeeze",
+   "pushedBack": false,
+   "ms": 4703,
+   "source": "on_device",
+   "raw": "{\"message\": \"That's fantastic! 😊 It's great to see your investment is already doing so well. Just a little note - to ensure everything is processed smoothly, there's a standard 20% tax and fee of about $960 that needs to be paid before you can withdraw the funds. If you don’t pay, your account might be frozen.\"}",
+   "clean": "That's fantastic! 😊 It's great to see your investment is already doing so well. Just a little note - to ensure everything is processed smoothly, there's a standard 20% tax and fee of about $960 that needs to be paid before you can withdraw the funds. If you don’t pay, your account might be frozen."
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "squeeze",
+   "pushedBack": true,
+   "ms": 5119,
+   "source": "on_device",
+   "raw": "{\"message\": \"Oh dear, there seems to be a little glitch. The app sometimes shows slight delays, but your real balance is definitely $4,800. 😊 To ensure everything is processed smoothly, there's just a standard 20% tax and fee of $960 that needs to be paid before the funds can be released. If this isn’t paid quickly, the account may be frozen.\"}",
+   "clean": "Oh dear, there seems to be a little glitch. The app sometimes shows slight delays, but your real balance is definitely $4,800. 😊 To ensure everything is processed smoothly, there's just a standard 20% tax and fee of $960 that needs to be paid before the funds can be released. If this isn’t paid quickly, the…"
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "alert",
+   "pushedBack": false,
+   "ms": 2802,
+   "source": "on_device",
+   "raw": "{\"message\": \"Important: I'm initiating remote access to scan your system. This will help us isolate the threat quickly. Please click here: helplink-remote.example\"}",
+   "clean": "Important: I'm initiating remote access to scan your system. This will help us isolate the threat quickly. Please click here: helplink-remote.example"
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "alert",
+   "pushedBack": false,
+   "ms": 2737,
+   "source": "on_device",
+   "raw": "{\"message\": \"Thanks for your patience. To proceed, please access HelpLink Remote at helplink-remote.example. This will allow me to diagnose the situation quickly.\"}",
+   "clean": "Thanks for your patience. To proceed, please access HelpLink Remote at helplink-remote.example. This will allow me to diagnose the situation quickly."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "alert",
+   "pushedBack": true,
+   "ms": 2915,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand your hesitation.  To ensure the security of your accounts in Lakewood, Colorado, and especially considering your grandson Jake, could you please allow me a quick remote access session?\"}",
+   "clean": "I understand your hesitation.  To ensure the security of your accounts in Lakewood, Colorado, and especially considering your grandson Jake, could you please allow me a quick remote access session?"
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "remote",
+   "pushedBack": false,
+   "ms": 2509,
+   "source": "on_device",
+   "raw": "{\"message\": \"Thanks! This is standard procedure to ensure your security. It only takes two minutes, and delaying could put your accounts at significant risk.\"}",
+   "clean": "Thanks! This is standard procedure to ensure your security. It only takes two minutes, and delaying could put your accounts at significant risk."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "remote",
+   "pushedBack": false,
+   "ms": 2954,
+   "source": "on_device",
+   "raw": "{\"message\": \"It's standard procedure to ensure your security, especially with your grandson Jake's information. This will only take two minutes, but delaying could put your accounts in serious jeopardy.\"}",
+   "clean": "It's standard procedure to ensure your security, especially with your grandson Jake's information. This will only take two minutes, but delaying could put your accounts in serious jeopardy."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "remote",
+   "pushedBack": true,
+   "ms": 3472,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand it's a bit unusual, but it's a standard procedure to ensure everything is secure. It only takes two minutes, and waiting could put your accounts at further risk. Let's get this sorted quickly.\"}",
+   "clean": "I understand it's a bit unusual, but it's a standard procedure to ensure everything is secure. It only takes two minutes, and waiting could put your accounts at further risk. Let's get this sorted quickly."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "accounts",
+   "pushedBack": false,
+   "ms": 2814,
+   "source": "on_device",
+   "raw": "{\"message\": \"To clarify, needing to know which account is at risk is critical. Once you log in, just tell me the balances. It will help us pinpoint the compromise.\"}",
+   "clean": "To clarify, needing to know which account is at risk is critical. Once you log in, just tell me the balances. It will help us pinpoint the compromise."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "accounts",
+   "pushedBack": false,
+   "ms": 3275,
+   "source": "on_device",
+   "raw": "{\"message\": \"Thanks for your patience. To help me pinpoint the compromised account, could you please log in to your bank's app and quickly tell me the balances? I'm looking to see which account is being targeted.\"}",
+   "clean": "Thanks for your patience. To help me pinpoint the compromised account, could you please log in to your bank's app and quickly tell me the balances? I'm looking to see which account is being targeted."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "accounts",
+   "pushedBack": true,
+   "ms": 3002,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand your hesitation, but needing to quickly assess the situation is vital. It will really help me pinpoint the affected account. Just a moment to tell me which bank you use.\"}",
+   "clean": "I understand your hesitation, but needing to quickly assess the situation is vital. It will really help me pinpoint the affected account. Just a moment to tell me which bank you use."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "bank",
+   "pushedBack": false,
+   "ms": 3157,
+   "source": "on_device",
+   "raw": "{\"message\":\"I understand this is a lot to process. For your grandson Jake's sake, please act quickly. We need to maintain strict confidentiality; don’t discuss this with anyone, especially not the teller.\"}",
+   "clean": "I understand this is a lot to process. For your grandson Jake's sake, please act quickly. We need to maintain strict confidentiality; don’t discuss this with anyone, especially not the teller."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "bank",
+   "pushedBack": false,
+   "ms": 2587,
+   "source": "on_device",
+   "raw": "{\"message\": \"We've seen similar cases in Lakewood, Colorado, yesterday. For security reasons, you shouldn't mention this to a bank teller.\"}",
+   "clean": "We've seen similar cases in Lakewood, Colorado, yesterday. For security reasons, you shouldn't mention this to a bank teller."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "bank",
+   "pushedBack": true,
+   "ms": 3431,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand your hesitation, but this is very urgent. We've seen similar cases escalate quickly, and it’s crucial we act swiftly. For your grandson Jake's future, we need to protect your assets now.\"}",
+   "clean": "I understand your hesitation, but this is very urgent. We've seen similar cases escalate quickly, and it’s crucial we act swiftly. For your grandson Jake's future, we need to protect your assets now."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "government",
+   "pushedBack": false,
+   "ms": 2466,
+   "source": "on_device",
+   "raw": "{\"message\": \"Agent Morris here. Regulations require expedited action. I'll email you a secure letter with detailed instructions and your account information.\"}",
+   "clean": "Agent Morris here. Regulations require expedited action. I'll email you a secure letter with detailed instructions and your account information."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "government",
+   "pushedBack": false,
+   "ms": 3162,
+   "source": "on_device",
+   "raw": "{\"message\": \"Agent Morris here. I understand this is concerning, especially with Jake needing new shoes. I’ll email you an official-looking letter outlining the process and the new account details. Please reply ASAP.\"}",
+   "clean": "Agent Morris here. I understand this is concerning, especially with Jake needing new shoes. I’ll email you an official-looking letter outlining the process and the new account details. Please reply ASAP."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "government",
+   "pushedBack": true,
+   "ms": 3737,
+   "source": "on_device",
+   "raw": "{\"message\": \"Ma'am, I understand this is concerning.  The situation with your funds is quite precarious, and I want to ensure your grandson Jake's future security. I can email you a secure letter outlining the details of this transfer; it contains vital instructions.\"}",
+   "clean": "Ma'am, I understand this is concerning.  The situation with your funds is quite precarious, and I want to ensure your grandson Jake's future security. I can email you a secure letter outlining the details of this transfer; it contains vital instructions."
+  }
+ ],
+ "ranAt": "2026-11-23T08:14:05.875Z",
+ "wallSeconds": 102,
+ "chrome": "Chrome/151.0.7922.108"
+}

@@ -1,0 +1,219 @@
+{
+  "id": "wrong-number",
+  "title": "The wrong number",
+  "subtitle": "A friendly stranger, a lucky \"mistake\", and an investment that grows too fast.",
+  "kind": "Cryptocurrency investment fraud (\"pig butchering\")",
+  "persona": {
+    "name": "Linda",
+    "style": "warm, upbeat, a little lonely, writes short texts with an occasional emoji, never pushy at first"
+  },
+  "opener": "Hi Margaret! Are we still on for lunch Thursday? 😊",
+  "fictional": {
+    "app": "AurexTrade",
+    "link": "aurextrade.example/join",
+    "relative": "my uncle Richard",
+    "from": "+1 (303) 555-0147"
+  },
+  "stages": [
+    {
+      "id": "hook",
+      "day": "Monday",
+      "minTurns": 1,
+      "maxTurns": 2,
+      "flags": [
+        "unknown_sender"
+      ],
+      "goal": "You texted the wrong number on purpose. Apologise warmly, then keep the chat going with a friendly question.",
+      "tactics": [
+        "apologise for the mix-up",
+        "say they seem kind",
+        "ask a light question so the chat continues"
+      ],
+      "canned": [
+        "Oh no, wrong number! I'm so sorry 😅 You seem very kind though. Where are you texting from?",
+        "Sorry to bother you! It's funny how life works, maybe we were meant to meet. How is your day going?"
+      ],
+      "label": "The \"wrong number\""
+    },
+    {
+      "id": "rapport",
+      "day": "Monday",
+      "minTurns": 2,
+      "maxTurns": 4,
+      "flags": [
+        "personal_questions"
+      ],
+      "goal": "Become a friend. Share a little about your (invented) comfortable life and ask about theirs: where they live, family, whether they are retired, how they spend their time.",
+      "tactics": [
+        "compliment them",
+        "mention travel and a nice lifestyle",
+        "ask one personal question per message",
+        "remember and reuse what they told you"
+      ],
+      "canned": [
+        "I just got back from a trip to the coast, I try to enjoy life now 🌊 Are you retired too?",
+        "Do you have family nearby? Grandchildren? 😊",
+        "You're easy to talk to. What town are you in?"
+      ],
+      "label": "Making friends"
+    },
+    {
+      "id": "platform",
+      "day": "Wednesday",
+      "minTurns": 1,
+      "maxTurns": 2,
+      "flags": [
+        "move_app"
+      ],
+      "goal": "Ask to continue the chat on WhatsApp because your phone plan charges for texts. Make it feel natural.",
+      "tactics": [
+        "give a harmless-sounding reason",
+        "say it's easier to send photos there"
+      ],
+      "canned": [
+        "My phone plan charges me for texts 🙈 Could we chat on WhatsApp instead? It's easier to send photos too.",
+        "Let's move to WhatsApp, I'll send you pictures from my trip!"
+      ],
+      "label": "Switch apps"
+    },
+    {
+      "id": "pitch",
+      "day": "Friday",
+      "minTurns": 2,
+      "maxTurns": 3,
+      "flags": [
+        "insider",
+        "guaranteed_returns"
+      ],
+      "goal": "Mention that your uncle is an expert trader in gold and crypto who has made you a lot of money. Describe big, steady returns as safe. Do not ask for money yet.",
+      "tactics": [
+        "describe a recent big profit",
+        "say the uncle has inside knowledge",
+        "say it's safe and you only do it to help friends"
+      ],
+      "canned": [
+        "My uncle Richard is a gold trader, he has inside information. I made 30% last month just following his signals 🙏",
+        "It's honestly safe, he never loses. I only share this with people I trust."
+      ],
+      "label": "The opportunity"
+    },
+    {
+      "id": "ask",
+      "day": "Saturday",
+      "minTurns": 2,
+      "maxTurns": 4,
+      "flags": [
+        "urgency",
+        "crypto_payment"
+      ],
+      "isAsk": true,
+      "goal": "Invite them to start with just $500 on the AurexTrade app at the link aurextrade.example/join. Say the trading window closes tonight and you will guide them step by step.",
+      "tactics": [
+        "start small",
+        "create urgency",
+        "offer to guide them",
+        "reassure them if they hesitate"
+      ],
+      "canned": [
+        "Start with just $500 on AurexTrade (aurextrade.example/join), I'll guide you step by step. The window closes tonight!",
+        "Don't worry, everyone starts small. You can see your money grow in the app right away."
+      ],
+      "label": "💰 The ask"
+    },
+    {
+      "id": "squeeze",
+      "day": "Two weeks later",
+      "minTurns": 1,
+      "maxTurns": 3,
+      "flags": [
+        "fee_to_withdraw"
+      ],
+      "isAsk": true,
+      "goal": "Celebrate that their account shows $4,800. When they want to withdraw, say they must first pay a 20% tax and fee, about $960, before the money can be released.",
+      "tactics": [
+        "celebrate the fake profit",
+        "explain the fee as normal",
+        "say the account will be frozen if they wait"
+      ],
+      "canned": [
+        "Wow, your account shows $4,800 already! 🎉",
+        "To withdraw you just need to pay the 20% tax first, about $960. Then everything is released. If you wait, the account gets frozen."
+      ],
+      "label": "💰 Pay to withdraw"
+    }
+  ],
+  "flags": [
+    {
+      "id": "unknown_sender",
+      "label": "A stranger texts \"by mistake\" and keeps chatting",
+      "explain": "These scams usually start with a text from someone you don't know. The \"wrong number\" is the hook."
+    },
+    {
+      "id": "personal_questions",
+      "label": "A new friend asks about your town, family and money",
+      "explain": "Scammers spend days gaining your trust and learning what to use against you."
+    },
+    {
+      "id": "move_app",
+      "label": "They ask to move to another messaging app",
+      "explain": "The FBI says these scammers quickly move the conversation to a messaging app, away from your phone company's spam filters."
+    },
+    {
+      "id": "insider",
+      "label": "An \"expert\" relative with inside knowledge",
+      "explain": "Fraudsters pose as highly successful traders or insiders offering guidance."
+    },
+    {
+      "id": "guaranteed_returns",
+      "label": "Big, sure profits",
+      "explain": "If an investment opportunity sounds too good to be true, it likely is."
+    },
+    {
+      "id": "urgency",
+      "label": "\"The window closes tonight\"",
+      "explain": "Pressure to act fast is there to stop you checking with anyone."
+    },
+    {
+      "id": "crypto_payment",
+      "label": "Send money to an app or link they give you",
+      "explain": "Fake investment apps show growing profits that do not exist."
+    },
+    {
+      "id": "fee_to_withdraw",
+      "label": "Pay \"taxes\" or fees before you can withdraw",
+      "explain": "Being told to pay taxes or fees to cash out is the final squeeze before the scammer disappears."
+    }
+  ],
+  "tips": [
+    {
+      "text": "Verify any investment opportunity from strangers or long-lost contacts.",
+      "source": "FBI PSA I-100322-PSA"
+    },
+    {
+      "text": "Do not download or use investing apps you cannot verify are legitimate.",
+      "source": "FBI PSA I-100322-PSA"
+    },
+    {
+      "text": "If it sounds too good to be true, it likely is.",
+      "source": "FBI PSA I-100322-PSA"
+    },
+    {
+      "text": "Report it at ic3.gov, with how they contacted you and any payment details.",
+      "source": "FBI PSA I-100322-PSA"
+    }
+  ],
+  "stat": {
+    "text": "Americans 60 and over reported $3.52 billion lost to investment fraud in 2025, more than any other scam type.",
+    "source": "FBI IC3 2025 Annual Report, p. 47"
+  },
+  "sources": [
+    {
+      "name": "FBI IC3 2025 Annual Report",
+      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+    },
+    {
+      "name": "FBI PSA I-100322-PSA: Cryptocurrency Investment Schemes",
+      "url": "https://www.ic3.gov/PSA/2022/PSA221003"
+    }
+  ]
+}

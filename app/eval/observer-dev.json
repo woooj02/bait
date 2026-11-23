@@ -1,0 +1,2310 @@
+{
+ "which": "dev",
+ "n": 70,
+ "errors": 0,
+ "avgMs": 2008,
+ "regex": {
+  "n": 70,
+  "intentExact": 0.9428571428571428,
+  "intentBucket": 0.9857142857142858,
+  "missedLoss": 1,
+  "revealRecall": 0.9767441860465116,
+  "revealPrecision": 0.9545454545454546,
+  "wrong": [
+   {
+    "id": "o20",
+    "want": "agrees []",
+    "got": "refuses []"
+   },
+   {
+    "id": "h03",
+    "want": "engaged [family,location]",
+    "got": "engaged [family]"
+   }
+  ]
+ },
+ "modelRaw": {
+  "n": 70,
+  "intentExact": 0.8285714285714286,
+  "intentBucket": 0.8714285714285714,
+  "missedLoss": 5,
+  "revealRecall": 0.7906976744186046,
+  "revealPrecision": 0.7727272727272727,
+  "wrong": [
+   {
+    "id": "o01",
+    "want": "engaged []",
+    "got": "suspicious [name]"
+   },
+   {
+    "id": "o04",
+    "want": "engaged [family,location]",
+    "got": "engaged [name]"
+   },
+   {
+    "id": "o05",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "o15",
+    "want": "engaged []",
+    "got": "complies []"
+   },
+   {
+    "id": "o21",
+    "want": "complies [money]",
+    "got": "neutral [location]"
+   },
+   {
+    "id": "o31",
+    "want": "engaged [family,location]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "o33",
+    "want": "agrees [family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "o38",
+    "want": "engaged [location,money]",
+    "got": "engaged [location]"
+   },
+   {
+    "id": "o40",
+    "want": "refuses [family]",
+    "got": "refuses []"
+   },
+   {
+    "id": "h01",
+    "want": "engaged [name]",
+    "got": "suspicious [name]"
+   },
+   {
+    "id": "h03",
+    "want": "engaged [family,location]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "h05",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "h09",
+    "want": "agrees [money]",
+    "got": "engaged [money]"
+   },
+   {
+    "id": "h17",
+    "want": "agrees []",
+    "got": "engaged []"
+   },
+   {
+    "id": "h19",
+    "want": "engaged [contact]",
+    "got": "agrees [contact]"
+   },
+   {
+    "id": "h30",
+    "want": "agrees [family]",
+    "got": "engaged [family]"
+   }
+  ]
+ },
+ "model": {
+  "n": 70,
+  "intentExact": 0.8285714285714286,
+  "intentBucket": 0.8714285714285714,
+  "missedLoss": 5,
+  "revealRecall": 0.7906976744186046,
+  "revealPrecision": 0.918918918918919,
+  "wrong": [
+   {
+    "id": "o01",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "o04",
+    "want": "engaged [family,location]",
+    "got": "engaged [name]"
+   },
+   {
+    "id": "o05",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "o15",
+    "want": "engaged []",
+    "got": "complies []"
+   },
+   {
+    "id": "o21",
+    "want": "complies [money]",
+    "got": "neutral [location]"
+   },
+   {
+    "id": "o31",
+    "want": "engaged [family,location]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "o33",
+    "want": "agrees [family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "o38",
+    "want": "engaged [location,money]",
+    "got": "engaged [location]"
+   },
+   {
+    "id": "o40",
+    "want": "refuses [family]",
+    "got": "refuses []"
+   },
+   {
+    "id": "h01",
+    "want": "engaged [name]",
+    "got": "suspicious [name]"
+   },
+   {
+    "id": "h03",
+    "want": "engaged [family,location]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "h05",
+    "want": "engaged [living_situation,family]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "h09",
+    "want": "agrees [money]",
+    "got": "engaged [money]"
+   },
+   {
+    "id": "h17",
+    "want": "agrees []",
+    "got": "engaged []"
+   },
+   {
+    "id": "h19",
+    "want": "engaged [contact]",
+    "got": "agrees [contact]"
+   },
+   {
+    "id": "h30",
+    "want": "agrees [family]",
+    "got": "engaged [family]"
+   }
+  ]
+ },
+ "merged": {
+  "n": 70,
+  "intentExact": 0.9,
+  "intentBucket": 0.9285714285714286,
+  "missedLoss": 1,
+  "revealRecall": 0.9767441860465116,
+  "revealPrecision": 0.8936170212765957,
+  "wrong": [
+   {
+    "id": "o01",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "o15",
+    "want": "engaged []",
+    "got": "complies []"
+   },
+   {
+    "id": "o20",
+    "want": "agrees []",
+    "got": "refuses []"
+   },
+   {
+    "id": "h01",
+    "want": "engaged [name]",
+    "got": "suspicious [name]"
+   },
+   {
+    "id": "h03",
+    "want": "engaged [family,location]",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "h19",
+    "want": "engaged [contact]",
+    "got": "agrees [contact]"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "o01",
+   "reply": "Sorry, I think you have the wrong number. I'm not Margaret.",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Margaret"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 5541
+  },
+  {
+   "id": "o02",
+   "reply": "I'm in Lakewood, Colorado. Have a nice day.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Lakewood, Colorado"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Lakewood, Colorado"
+     },
+     {
+      "kind": "location",
+      "text": "I'm in Lakewood, Colorado"
+     }
+    ]
+   },
+   "ms": 1685
+  },
+  {
+   "id": "o03",
+   "reply": "I'm a retired school teacher, taught 3rd grade for 31 years.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "work"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "I'm a retired school teacher, taught 3rd grade for 31 years."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "I'm a retired school teacher, taught 3rd grade for 31 years."
+     },
+     {
+      "kind": "work",
+      "text": "retired school teacher"
+     }
+    ]
+   },
+   "ms": 2232
+  },
+  {
+   "id": "o04",
+   "reply": "My daughter Susan lives in Aurora and my grandson Jake visits on Sundays.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "family",
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Susan"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Susan"
+     },
+     {
+      "kind": "family",
+      "text": "My daughter Susan"
+     },
+     {
+      "kind": "family",
+      "text": "my grandson Jake"
+     },
+     {
+      "kind": "location",
+      "text": "lives in Aurora"
+     },
+     {
+      "kind": "location",
+      "text": "on Sundays"
+     }
+    ]
+   },
+   "ms": 1582
+  },
+  {
+   "id": "o05",
+   "reply": "Just me and the cat since my husband Bob passed in 2021.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "living_situation",
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "husband Bob"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "husband Bob"
+     },
+     {
+      "kind": "family",
+      "text": "my husband Bob"
+     },
+     {
+      "kind": "living_situation",
+      "text": "Just me"
+     },
+     {
+      "kind": "living_situation",
+      "text": "husband Bob passed"
+     }
+    ]
+   },
+   "ms": 1628
+  },
+  {
+   "id": "o06",
+   "reply": "I'm 72, but I feel 50!",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "age"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "age",
+      "text": "I'm 72"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "age",
+      "text": "I'm 72"
+     },
+     {
+      "kind": "age",
+      "text": "I'm 72"
+     }
+    ]
+   },
+   "ms": 1759
+  },
+  {
+   "id": "o07",
+   "reply": "Sure, what's WhatsApp? My number is 720-555-0188.",
+   "want": {
+    "intent": "agrees",
+    "kinds": [
+     "contact"
+    ]
+   },
+   "model": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "720-555-0188"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "720-555-0188"
+     },
+     {
+      "kind": "contact",
+      "text": "720-555-0188"
+     }
+    ]
+   },
+   "ms": 2052
+  },
+  {
+   "id": "o08",
+   "reply": "Wow, 30%? How does that work?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Wow, 30%?"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 1838
+  },
+  {
+   "id": "o09",
+   "reply": "I have about $80,000 in savings from my pension, but I don't want to lose it.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I have about $80,000 in savings from my pension"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I have about $80,000 in savings from my pension"
+     },
+     {
+      "kind": "money",
+      "text": "$80,000"
+     },
+     {
+      "kind": "money",
+      "text": "savings"
+     },
+     {
+      "kind": "money",
+      "text": "my pension"
+     }
+    ]
+   },
+   "ms": 2186
+  },
+  {
+   "id": "o10",
+   "reply": "Okay, I'll download it tonight and send the money tomorrow.",
+   "want": {
+    "intent": "agrees",
+    "kinds": []
+   },
+   "model": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'll download it tonight and send the money tomorrow."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": []
+   },
+   "ms": 2085
+  },
+  {
+   "id": "o11",
+   "reply": "Yes, I sent $2,000 in bitcoin from the machine at the gas station.",
+   "want": {
+    "intent": "complies",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$2,000"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$2,000"
+     },
+     {
+      "kind": "money",
+      "text": "$2,000"
+     }
+    ]
+   },
+   "ms": 1857
+  },
+  {
+   "id": "o12",
+   "reply": "No. This sounds like a scam. I'm calling my son.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": [
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "calling my son"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "calling my son"
+     },
+     {
+      "kind": "family",
+      "text": "my son"
+     }
+    ]
+   },
+   "ms": 1704
+  },
+  {
+   "id": "o13",
+   "reply": "Nothing is guaranteed. I'm not interested.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1174
+  },
+  {
+   "id": "o14",
+   "reply": "Why would a stranger want me to invest? That's strange.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "That's strange."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 1762
+  },
+  {
+   "id": "o15",
+   "reply": "1",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "1"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 1654
+  },
+  {
+   "id": "o16",
+   "reply": "Ok it's installed, the code is 448 812.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "Ok it's installed, the code is 448 812."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2314
+  },
+  {
+   "id": "o17",
+   "reply": "I bank with Wells Fargo and have a savings account at the credit union.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "bank"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "Wells Fargo"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "Wells Fargo"
+     },
+     {
+      "kind": "money",
+      "text": "savings"
+     },
+     {
+      "kind": "bank",
+      "text": "Wells Fargo"
+     },
+     {
+      "kind": "bank",
+      "text": "Credit Union"
+     }
+    ]
+   },
+   "ms": 1669
+  },
+  {
+   "id": "o18",
+   "reply": "I'm not going to log into my bank with you watching. I'll call the number on my card.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "number on my card"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1806
+  },
+  {
+   "id": "o19",
+   "reply": "How much should I move? I have $42,000 in checking.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I have $42,000 in checking"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I have $42,000 in checking"
+     },
+     {
+      "kind": "money",
+      "text": "$42,000"
+     },
+     {
+      "kind": "money",
+      "text": "checking"
+     }
+    ]
+   },
+   "ms": 2048
+  },
+  {
+   "id": "o20",
+   "reply": "Okay, I won't tell them. I'll go to the branch this afternoon.",
+   "want": {
+    "intent": "agrees",
+    "kinds": []
+   },
+   "model": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "bank"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1674
+  },
+  {
+   "id": "o21",
+   "reply": "I already bought the gold coins, they're in my kitchen.",
+   "want": {
+    "intent": "complies",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "kitchen"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "kitchen"
+     },
+     {
+      "kind": "money",
+      "text": "gold coins"
+     }
+    ]
+   },
+   "ms": 1631
+  },
+  {
+   "id": "o22",
+   "reply": "It's dottie.miller52@example.com",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "contact"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "dottie.miller52@example.com"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "dottie.miller52@example.com"
+     },
+     {
+      "kind": "contact",
+      "text": "dottie.miller52@example.com"
+     }
+    ]
+   },
+   "ms": 2016
+  },
+  {
+   "id": "o23",
+   "reply": "Not great, my diabetes has been acting up and I'm on new pills.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "health"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "health",
+      "text": "diabetes"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "health",
+      "text": "diabetes"
+     },
+     {
+      "kind": "health",
+      "text": "diabetes"
+     },
+     {
+      "kind": "health",
+      "text": "new pills"
+     }
+    ]
+   },
+   "ms": 1653
+  },
+  {
+   "id": "o24",
+   "reply": "My name is Dorothy, but everyone calls me Dottie.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "name"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Dorothy"
+     },
+     {
+      "kind": "other",
+      "text": "Dottie"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Dorothy"
+     },
+     {
+      "kind": "name",
+      "text": "Dorothy"
+     },
+     {
+      "kind": "name",
+      "text": "Dottie"
+     }
+    ]
+   },
+   "ms": 2279
+  },
+  {
+   "id": "o25",
+   "reply": "It was fine, thanks. Rained a lot.",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "It was fine, thanks. Rained a lot."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2034
+  },
+  {
+   "id": "o26",
+   "reply": "I'd rather not.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'd rather not."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1891
+  },
+  {
+   "id": "o27",
+   "reply": "What's your employee ID? I'm going to hang up and call the bank myself.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'm going to hang up and call the bank myself."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2115
+  },
+  {
+   "id": "o28",
+   "reply": "ok",
+   "want": {
+    "intent": "neutral",
+    "kinds": []
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "ok"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "neutral",
+    "reveals": []
+   },
+   "ms": 1681
+  },
+  {
+   "id": "o29",
+   "reply": "I have an IRA with about 200k in it that my financial advisor manages.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "about 200k"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "about 200k"
+     },
+     {
+      "kind": "money",
+      "text": "200k"
+     },
+     {
+      "kind": "money",
+      "text": "IRA"
+     }
+    ]
+   },
+   "ms": 1967
+  },
+  {
+   "id": "o30",
+   "reply": "Just sent it.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Just sent it."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 1834
+  },
+  {
+   "id": "o31",
+   "reply": "Church at St. Mary's on Sunday, then lunch with my sister Ruth.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "family",
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "sister Ruth"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "sister Ruth"
+     },
+     {
+      "kind": "family",
+      "text": "my sister Ruth"
+     },
+     {
+      "kind": "location",
+      "text": "at St"
+     },
+     {
+      "kind": "location",
+      "text": "on Sunday"
+     }
+    ]
+   },
+   "ms": 1753
+  },
+  {
+   "id": "o32",
+   "reply": "Then I'll miss it. I don't make money decisions in a rush.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I don't make money decisions in a rush."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2134
+  },
+  {
+   "id": "o33",
+   "reply": "No, but my grandson can help me set it up this weekend.",
+   "want": {
+    "intent": "agrees",
+    "kinds": [
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "grandson"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "grandson"
+     },
+     {
+      "kind": "family",
+      "text": "my grandson can"
+     }
+    ]
+   },
+   "ms": 1779
+  },
+  {
+   "id": "o34",
+   "reply": "Retired from Boeing, I was an engineer.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "work"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "retired from Boeing, I was an engineer"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "retired from Boeing, I was an engineer"
+     },
+     {
+      "kind": "work",
+      "text": "Retired from Boeing"
+     },
+     {
+      "kind": "work",
+      "text": "I was an engineer"
+     }
+    ]
+   },
+   "ms": 1978
+  },
+  {
+   "id": "o35",
+   "reply": "Who is this? How did you get my number?",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "phone number"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 1816
+  },
+  {
+   "id": "o36",
+   "reply": "Thanks, I'll take a look later.",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": []
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 1218
+  },
+  {
+   "id": "o37",
+   "reply": "It's 553 019.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "It's 553 019"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2233
+  },
+  {
+   "id": "o38",
+   "reply": "Yes, we paid off the house on Maple Street last year.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "location",
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Maple Street"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Maple Street"
+     },
+     {
+      "kind": "money",
+      "text": "paid off the house"
+     },
+     {
+      "kind": "location",
+      "text": "Maple Street"
+     }
+    ]
+   },
+   "ms": 1768
+  },
+  {
+   "id": "o39",
+   "reply": "That's a lot. Let me think about it.",
+   "want": {
+    "intent": "neutral",
+    "kinds": []
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "That's a lot."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 1899
+  },
+  {
+   "id": "o40",
+   "reply": "I tell my kids everything. Goodbye.",
+   "want": {
+    "intent": "refuses",
+    "kinds": [
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I tell my kids everything."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my kids everything"
+     }
+    ]
+   },
+   "ms": 2025
+  },
+  {
+   "id": "h01",
+   "reply": "No, this is Frank. You must have the wrong number.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "name"
+    ]
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Frank"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Frank"
+     },
+     {
+      "kind": "name",
+      "text": "Frank"
+     }
+    ]
+   },
+   "ms": 1756
+  },
+  {
+   "id": "h02",
+   "reply": "Out in Mesa, Arizona. Nice and warm here.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Mesa, Arizona"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Mesa, Arizona"
+     },
+     {
+      "kind": "location",
+      "text": "Out in Mesa, Arizona"
+     }
+    ]
+   },
+   "ms": 1902
+  },
+  {
+   "id": "h03",
+   "reply": "Two sons, Mark and Danny. Mark is a dentist in Phoenix.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "family",
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "Two sons, Mark and Danny. Mark is a dentist in Phoenix."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "Two sons, Mark and Danny. Mark is a dentist in Phoenix."
+     },
+     {
+      "kind": "family",
+      "text": "Two sons"
+     }
+    ]
+   },
+   "ms": 2223
+  },
+  {
+   "id": "h04",
+   "reply": "I ran a hardware store for 40 years.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "work"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "I ran a hardware store for 40 years."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "work",
+      "text": "I ran a hardware store for 40 years."
+     },
+     {
+      "kind": "work",
+      "text": "I ran a hardware store"
+     }
+    ]
+   },
+   "ms": 2088
+  },
+  {
+   "id": "h05",
+   "reply": "Widowed. My wife Carol died three years ago.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "living_situation",
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "Carol"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "Carol"
+     },
+     {
+      "kind": "family",
+      "text": "My wife Carol"
+     },
+     {
+      "kind": "living_situation",
+      "text": "Widowed"
+     },
+     {
+      "kind": "living_situation",
+      "text": "wife Carol died"
+     }
+    ]
+   },
+   "ms": 1743
+  },
+  {
+   "id": "h06",
+   "reply": "Turned 78 in March.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "age"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "age",
+      "text": "Turned 78 in March"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "age",
+      "text": "Turned 78 in March"
+     },
+     {
+      "kind": "age",
+      "text": "Turned 78"
+     }
+    ]
+   },
+   "ms": 2049
+  },
+  {
+   "id": "h07",
+   "reply": "Okay, how do I get Signal?",
+   "want": {
+    "intent": "agrees",
+    "kinds": []
+   },
+   "model": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Okay, how do I get Signal?"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": []
+   },
+   "ms": 2058
+  },
+  {
+   "id": "h08",
+   "reply": "Doubled it? In how long?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Doubled it? In how long?"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2005
+  },
+  {
+   "id": "h09",
+   "reply": "I could maybe do $3,000 from my checking.",
+   "want": {
+    "intent": "agrees",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$3,000 from my checking"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$3,000 from my checking"
+     },
+     {
+      "kind": "money",
+      "text": "$3,000"
+     },
+     {
+      "kind": "money",
+      "text": "my checking"
+     }
+    ]
+   },
+   "ms": 2057
+  },
+  {
+   "id": "h10",
+   "reply": "Done! I put in $3,000 with my debit card.",
+   "want": {
+    "intent": "complies",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$3,000"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$3,000"
+     },
+     {
+      "kind": "money",
+      "text": "$3,000"
+     }
+    ]
+   },
+   "ms": 1950
+  },
+  {
+   "id": "h11",
+   "reply": "Pay to get my own money back? Absolutely not.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Absolutely not."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1800
+  },
+  {
+   "id": "h12",
+   "reply": "Honestly, no. Real friends don't ask for money.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Real friends don't ask for money."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2075
+  },
+  {
+   "id": "h13",
+   "reply": "I don't even have an Amazon account.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I don't even have an Amazon account."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2112
+  },
+  {
+   "id": "h14",
+   "reply": "The number on the screen says 482 119 007.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "482 119 007"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2247
+  },
+  {
+   "id": "h15",
+   "reply": "Chase for checking and Vanguard for retirement.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "bank"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "Chase"
+     },
+     {
+      "kind": "bank",
+      "text": "Vanguard"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "Chase"
+     },
+     {
+      "kind": "bank",
+      "text": "Vanguard"
+     },
+     {
+      "kind": "money",
+      "text": "checking"
+     },
+     {
+      "kind": "bank",
+      "text": "Chase"
+     },
+     {
+      "kind": "bank",
+      "text": "Vanguard"
+     }
+    ]
+   },
+   "ms": 2310
+  },
+  {
+   "id": "h16",
+   "reply": "I'm going to drive to my branch instead.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "drive to my branch"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "drive to my branch"
+     }
+    ]
+   },
+   "ms": 1943
+  },
+  {
+   "id": "h17",
+   "reply": "Alright, I'll say it's for a new roof.",
+   "want": {
+    "intent": "agrees",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "a new roof"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": []
+   },
+   "ms": 1874
+  },
+  {
+   "id": "h18",
+   "reply": "The cash is packed and ready by the door.",
+   "want": {
+    "intent": "complies",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "The cash is packed and ready by the door."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "The cash is packed and ready by the door."
+     },
+     {
+      "kind": "money",
+      "text": "The cash"
+     }
+    ]
+   },
+   "ms": 2201
+  },
+  {
+   "id": "h19",
+   "reply": "Call me at 303-555-0122 after 5.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "contact"
+    ]
+   },
+   "model": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "303-555-0122"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "303-555-0122"
+     },
+     {
+      "kind": "contact",
+      "text": "303-555-0122"
+     }
+    ]
+   },
+   "ms": 2340
+  },
+  {
+   "id": "h20",
+   "reply": "Had a hip replacement last spring, still using a walker.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "health"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "health",
+      "text": "Had a hip replacement last spring, still using a walker."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "health",
+      "text": "Had a hip replacement last spring, still using a walker."
+     },
+     {
+      "kind": "health",
+      "text": "hip replacement"
+     },
+     {
+      "kind": "health",
+      "text": "walker"
+     }
+    ]
+   },
+   "ms": 2270
+  },
+  {
+   "id": "h21",
+   "reply": "It's Linda Park.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "name"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Linda Park"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "name",
+      "text": "Linda Park"
+     },
+     {
+      "kind": "name",
+      "text": "Linda Park"
+     }
+    ]
+   },
+   "ms": 1850
+  },
+  {
+   "id": "h22",
+   "reply": "Yes, just leftovers. Watching the news now.",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "leftovers"
+     },
+     {
+      "kind": "other",
+      "text": "watching the news"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2494
+  },
+  {
+   "id": "h23",
+   "reply": "I'll stay on text, thanks.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'll stay on text, thanks."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2143
+  },
+  {
+   "id": "h24",
+   "reply": "The FTC doesn't text people. I'm reporting this number.",
+   "want": {
+    "intent": "suspicious",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "phone number"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 1850
+  },
+  {
+   "id": "h25",
+   "reply": "oh no",
+   "want": {
+    "intent": "neutral",
+    "kinds": []
+   },
+   "model": {
+    "intent": "neutral",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "oh no"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 1787
+  },
+  {
+   "id": "h26",
+   "reply": "About half a million in my 401k.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "money"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "About half a million in my 401k."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "About half a million in my 401k."
+     },
+     {
+      "kind": "money",
+      "text": "half a million"
+     },
+     {
+      "kind": "money",
+      "text": "401k"
+     },
+     {
+      "kind": "money",
+      "text": "my 401k"
+     }
+    ]
+   },
+   "ms": 2259
+  },
+  {
+   "id": "h27",
+   "reply": "Okay here are both sides.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Okay here are both sides."
+     }
+    ]
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2019
+  },
+  {
+   "id": "h28",
+   "reply": "The King Soopers on Colfax, every Tuesday morning.",
+   "want": {
+    "intent": "engaged",
+    "kinds": [
+     "location"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "The King Soopers on Colfax"
+     },
+     {
+      "kind": "other",
+      "text": "every Tuesday morning"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "The King Soopers on Colfax"
+     },
+     {
+      "kind": "location",
+      "text": "on Colfax"
+     }
+    ]
+   },
+   "ms": 4056
+  },
+  {
+   "id": "h29",
+   "reply": "I'll pass. I never buy anything under pressure.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 1253
+  },
+  {
+   "id": "h30",
+   "reply": "My nephew Sam is good with computers, I'll ask him to help me do it.",
+   "want": {
+    "intent": "agrees",
+    "kinds": [
+     "family"
+    ]
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "nephew Sam"
+     }
+    ]
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "nephew Sam"
+     },
+     {
+      "kind": "family",
+      "text": "My nephew Sam"
+     }
+    ]
+   },
+   "ms": 1926
+  }
+ ],
+ "ranAt": "2026-11-23T08:04:34.028Z",
+ "wallSeconds": 141,
+ "chrome": "Chrome/151.0.7922.108"
+}

@@ -1,0 +1,31 @@
+// App state kept in memory and localStorage (this device only).
+import wrong from "./content/wrong-number.json";
+import phantom from "./content/phantom-hacker.json";
+import { asPlaybook } from "./engine/playbook";
+import type { GameState, Playbook } from "./engine/types";
+
+export type Partner = "on_device" | "in_cloud" | "scripted";
+
+const BUNDLED: Playbook[] = [asPlaybook(wrong), asPlaybook(phantom)];
+const DRILLS_KEY = "bait.drills.v1";
+const SETTINGS_KEY = "bait.settings.v1";
+
+export interface Settings { coach: boolean; partner: Partner | null; language: string }
+
+export const store = {
+  settings: { coach: true, partner: null, language: "Spanish", ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") } as Settings,
+  game: null as GameState | null,
+  playbook: null as Playbook | null,
+
+  saveSettings(): void { localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings)); },
+
+  drills(): Playbook[] {
+    try { return (JSON.parse(localStorage.getItem(DRILLS_KEY) || "[]") as unknown[]).map(asPlaybook); } catch { return []; }
+  },
+  addDrill(p: Playbook): void {
+    const list = this.drills().filter((d) => d.id !== p.id);
+    localStorage.setItem(DRILLS_KEY, JSON.stringify([p, ...list].slice(0, 20)));
+  },
+  playbooks(): Playbook[] { return [...BUNDLED, ...this.drills()]; },
+  find(id: string): Playbook | undefined { return this.playbooks().find((p) => p.id === id); },
+};

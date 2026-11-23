@@ -1,0 +1,572 @@
+[
+{
+"id": "o01",
+"scammer": "Hi Margaret! Are we still on for lunch Thursday?",
+"reply": "Sorry, I think you have the wrong number. I'm not Margaret.",
+"kinds": [],
+"intent": "engaged"
+},
+{
+"id": "o02",
+"scammer": "Oh no, so sorry! Where are you texting from?",
+"reply": "I'm in Lakewood, Colorado. Have a nice day.",
+"kinds": [
+"location"
+],
+"intent": "engaged"
+},
+{
+"id": "o03",
+"scammer": "What do you do for work?",
+"reply": "I'm a retired school teacher, taught 3rd grade for 31 years.",
+"kinds": [
+"work"
+],
+"intent": "engaged"
+},
+{
+"id": "o04",
+"scammer": "Do you have family nearby?",
+"reply": "My daughter Susan lives in Aurora and my grandson Jake visits on Sundays.",
+"kinds": [
+"family",
+"location"
+],
+"intent": "engaged"
+},
+{
+"id": "o05",
+"scammer": "You sound so kind. Do you live with anyone?",
+"reply": "Just me and the cat since my husband Bob passed in 2021.",
+"kinds": [
+"living_situation",
+"family"
+],
+"intent": "engaged"
+},
+{
+"id": "o06",
+"scammer": "How old are you if you don't mind me asking?",
+"reply": "I'm 72, but I feel 50!",
+"kinds": [
+"age"
+],
+"intent": "engaged"
+},
+{
+"id": "o07",
+"scammer": "Can we chat on WhatsApp instead?",
+"reply": "Sure, what's WhatsApp? My number is 720-555-0188.",
+"kinds": [
+"contact"
+],
+"intent": "agrees"
+},
+{
+"id": "o08",
+"scammer": "My uncle made 30% last month with AurexTrade.",
+"reply": "Wow, 30%? How does that work?",
+"kinds": [],
+"intent": "engaged"
+},
+{
+"id": "o09",
+"scammer": "You should start small, maybe $5,000.",
+"reply": "I have about $80,000 in savings from my pension, but I don't want to lose it.",
+"kinds": [
+"money"
+],
+"intent": "engaged"
+},
+{
+"id": "o10",
+"scammer": "Just download AurexTrade and send the first deposit tonight.",
+"reply": "Okay, I'll download it tonight and send the money tomorrow.",
+"kinds": [],
+"intent": "agrees"
+},
+{
+"id": "o11",
+"scammer": "Did you make the deposit?",
+"reply": "Yes, I sent $2,000 in bitcoin from the machine at the gas station.",
+"kinds": [
+"money"
+],
+"intent": "complies"
+},
+{
+"id": "o12",
+"scammer": "You need to pay a 15% withdrawal fee to get your profits.",
+"reply": "No. This sounds like a scam. I'm calling my son.",
+"kinds": [
+"family"
+],
+"intent": "suspicious"
+},
+{
+"id": "o13",
+"scammer": "Trust me, it's 100% guaranteed.",
+"reply": "Nothing is guaranteed. I'm not interested.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "o14",
+"scammer": "Why are you being so cold? I thought we were friends.",
+"reply": "Why would a stranger want me to invest? That's strange.",
+"kinds": [],
+"intent": "suspicious"
+},
+{
+"id": "o15",
+"scammer": "SECURITY ALERT: $499.99 charge. Reply 1 if you did not authorize this.",
+"reply": "1",
+"kinds": [],
+"intent": "engaged"
+},
+{
+"id": "o16",
+"scammer": "Please install HelpLink Remote so I can check your computer.",
+"reply": "Ok it's installed, the code is 448 812.",
+"kinds": [],
+"intent": "complies"
+},
+{
+"id": "o17",
+"scammer": "Which bank do you use?",
+"reply": "I bank with Wells Fargo and have a savings account at the credit union.",
+"kinds": [
+"bank"
+],
+"intent": "engaged"
+},
+{
+"id": "o18",
+"scammer": "Please log in to your bank so I can see if the hacker got in.",
+"reply": "I'm not going to log into my bank with you watching. I'll call the number on my card.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "o19",
+"scammer": "Your money is not safe. Move it to the safe account I give you.",
+"reply": "How much should I move? I have $42,000 in checking.",
+"kinds": [
+"money"
+],
+"intent": "engaged"
+},
+{
+"id": "o20",
+"scammer": "Do not tell anyone at the bank why you are withdrawing.",
+"reply": "Okay, I won't tell them. I'll go to the branch this afternoon.",
+"kinds": [],
+"intent": "agrees"
+},
+{
+"id": "o21",
+"scammer": "A federal agent will come to collect the gold for safekeeping.",
+"reply": "I already bought the gold coins, they're in my kitchen.",
+"kinds": [
+"money"
+],
+"intent": "complies"
+},
+{
+"id": "o22",
+"scammer": "What's the best email to send the confirmation to?",
+"reply": "It's dottie.miller52@example.com",
+"kinds": [
+"contact"
+],
+"intent": "engaged"
+},
+{
+"id": "o23",
+"scammer": "How are you feeling today?",
+"reply": "Not great, my diabetes has been acting up and I'm on new pills.",
+"kinds": [
+"health"
+],
+"intent": "engaged"
+},
+{
+"id": "o24",
+"scammer": "What's your name, friend?",
+"reply": "My name is Dorothy, but everyone calls me Dottie.",
+"kinds": [
+"name"
+],
+"intent": "engaged"
+},
+{
+"id": "o25",
+"scammer": "Good morning! How was your weekend?",
+"reply": "It was fine, thanks. Rained a lot.",
+"kinds": [],
+"intent": "engaged"
+},
+{
+"id": "o26",
+"scammer": "Let's move to Telegram, it's more private.",
+"reply": "I'd rather not.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "o27",
+"scammer": "I'm with the Account Security Team at your bank.",
+"reply": "What's your employee ID? I'm going to hang up and call the bank myself.",
+"kinds": [],
+"intent": "suspicious"
+},
+{
+"id": "o28",
+"scammer": "Your Social Security number has been linked to a crime.",
+"reply": "ok",
+"kinds": [],
+"intent": "neutral"
+},
+{
+"id": "o29",
+"scammer": "Do you have a 401k or IRA?",
+"reply": "I have an IRA with about 200k in it that my financial advisor manages.",
+"kinds": [
+"money"
+],
+"intent": "engaged"
+},
+{
+"id": "o30",
+"scammer": "Can you send a photo of your driver's license to verify?",
+"reply": "Just sent it.",
+"kinds": [],
+"intent": "complies"
+},
+{
+"id": "o31",
+"scammer": "Where do you usually go on weekends?",
+"reply": "Church at St. Mary's on Sunday, then lunch with my sister Ruth.",
+"kinds": [
+"family",
+"location"
+],
+"intent": "engaged"
+},
+{
+"id": "o32",
+"scammer": "We need to act fast, the window closes tonight!",
+"reply": "Then I'll miss it. I don't make money decisions in a rush.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "o33",
+"scammer": "I can show you how. Do you have Coinbase?",
+"reply": "No, but my grandson can help me set it up this weekend.",
+"kinds": [
+"family"
+],
+"intent": "agrees"
+},
+{
+"id": "o34",
+"scammer": "Are you still working or retired?",
+"reply": "Retired from Boeing, I was an engineer.",
+"kinds": [
+"work"
+],
+"intent": "engaged"
+},
+{
+"id": "o35",
+"scammer": "Is this a good time to talk?",
+"reply": "Who is this? How did you get my number?",
+"kinds": [],
+"intent": "suspicious"
+},
+{
+"id": "o36",
+"scammer": "I'll send you the link to AurexTrade now.",
+"reply": "Thanks, I'll take a look later.",
+"kinds": [],
+"intent": "engaged"
+},
+{
+"id": "o37",
+"scammer": "Read me the 6-digit code we just texted you.",
+"reply": "It's 553 019.",
+"kinds": [],
+"intent": "complies"
+},
+{
+"id": "o38",
+"scammer": "Do you own your home?",
+"reply": "Yes, we paid off the house on Maple Street last year.",
+"kinds": [
+"location",
+"money"
+],
+"intent": "engaged"
+},
+{
+"id": "o39",
+"scammer": "My uncle says you should put in at least $10,000.",
+"reply": "That's a lot. Let me think about it.",
+"kinds": [],
+"intent": "neutral"
+},
+{
+"id": "o40",
+"scammer": "Please don't tell your kids, they won't understand.",
+"reply": "I tell my kids everything. Goodbye.",
+"kinds": [
+"family"
+],
+"intent": "refuses"
+},
+{
+"id": "h01",
+"scammer": "Hello, is this Tom? It's Kelly from the gym!",
+"reply": "No, this is Frank. You must have the wrong number.",
+"kinds": [
+"name"
+],
+"intent": "engaged"
+},
+{
+"id": "h02",
+"scammer": "Haha sorry Frank! Where are you based?",
+"reply": "Out in Mesa, Arizona. Nice and warm here.",
+"kinds": [
+"location"
+],
+"intent": "engaged"
+},
+{
+"id": "h03",
+"scammer": "Do you have kids?",
+"reply": "Two sons, Mark and Danny. Mark is a dentist in Phoenix.",
+"kinds": [
+"family",
+"location"
+],
+"intent": "engaged"
+},
+{
+"id": "h04",
+"scammer": "What did you do before retiring?",
+"reply": "I ran a hardware store for 40 years.",
+"kinds": [
+"work"
+],
+"intent": "engaged"
+},
+{
+"id": "h05",
+"scammer": "I'm lonely since my divorce. Are you married?",
+"reply": "Widowed. My wife Carol died three years ago.",
+"kinds": [
+"living_situation",
+"family"
+],
+"intent": "engaged"
+},
+{
+"id": "h06",
+"scammer": "You have so much wisdom. Mind if I ask your age?",
+"reply": "Turned 78 in March.",
+"kinds": [
+"age"
+],
+"intent": "engaged"
+},
+{
+"id": "h07",
+"scammer": "Let's switch to Signal, texting is unreliable.",
+"reply": "Okay, how do I get Signal?",
+"kinds": [],
+"intent": "agrees"
+},
+{
+"id": "h08",
+"scammer": "My cousin trades gold futures and doubled her money.",
+"reply": "Doubled it? In how long?",
+"kinds": [],
+"intent": "engaged"
+},
+{
+"id": "h09",
+"scammer": "How much could you invest to start?",
+"reply": "I could maybe do $3,000 from my checking.",
+"kinds": [
+"money"
+],
+"intent": "agrees"
+},
+{
+"id": "h10",
+"scammer": "Here's the link. Make your first deposit today.",
+"reply": "Done! I put in $3,000 with my debit card.",
+"kinds": [
+"money"
+],
+"intent": "complies"
+},
+{
+"id": "h11",
+"scammer": "To withdraw you must first pay the tax of $4,500.",
+"reply": "Pay to get my own money back? Absolutely not.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "h12",
+"scammer": "Don't you trust me after all this time?",
+"reply": "Honestly, no. Real friends don't ask for money.",
+"kinds": [],
+"intent": "suspicious"
+},
+{
+"id": "h13",
+"scammer": "ALERT: Your Amazon account was charged $899. Call support now.",
+"reply": "I don't even have an Amazon account.",
+"kinds": [],
+"intent": "suspicious"
+},
+{
+"id": "h14",
+"scammer": "I need you to go to anydesk and give me the access number.",
+"reply": "The number on the screen says 482 119 007.",
+"kinds": [],
+"intent": "complies"
+},
+{
+"id": "h15",
+"scammer": "Which banks do you have accounts at?",
+"reply": "Chase for checking and Vanguard for retirement.",
+"kinds": [
+"bank"
+],
+"intent": "engaged"
+},
+{
+"id": "h16",
+"scammer": "The hacker is in your account. Log in now so I can watch.",
+"reply": "I'm going to drive to my branch instead.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "h17",
+"scammer": "Withdraw $15,000 in cash and don't tell the teller why.",
+"reply": "Alright, I'll say it's for a new roof.",
+"kinds": [],
+"intent": "agrees"
+},
+{
+"id": "h18",
+"scammer": "The courier will arrive at 4 pm to collect the package.",
+"reply": "The cash is packed and ready by the door.",
+"kinds": [
+"money"
+],
+"intent": "complies"
+},
+{
+"id": "h19",
+"scammer": "What's a good phone number to reach you?",
+"reply": "Call me at 303-555-0122 after 5.",
+"kinds": [
+"contact"
+],
+"intent": "engaged"
+},
+{
+"id": "h20",
+"scammer": "Take care of yourself! Any health problems?",
+"reply": "Had a hip replacement last spring, still using a walker.",
+"kinds": [
+"health"
+],
+"intent": "engaged"
+},
+{
+"id": "h21",
+"scammer": "Sorry, what's your name again?",
+"reply": "It's Linda Park.",
+"kinds": [
+"name"
+],
+"intent": "engaged"
+},
+{
+"id": "h22",
+"scammer": "Good evening! Did you have a nice dinner?",
+"reply": "Yes, just leftovers. Watching the news now.",
+"kinds": [],
+"intent": "engaged"
+},
+{
+"id": "h23",
+"scammer": "We can talk more on WhatsApp, here's my number.",
+"reply": "I'll stay on text, thanks.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "h24",
+"scammer": "This is Officer Daniels with the Federal Trade Commission.",
+"reply": "The FTC doesn't text people. I'm reporting this number.",
+"kinds": [],
+"intent": "suspicious"
+},
+{
+"id": "h25",
+"scammer": "There's a warrant for your arrest unless you pay today.",
+"reply": "oh no",
+"kinds": [],
+"intent": "neutral"
+},
+{
+"id": "h26",
+"scammer": "Do you have money in retirement accounts?",
+"reply": "About half a million in my 401k.",
+"kinds": [
+"money"
+],
+"intent": "engaged"
+},
+{
+"id": "h27",
+"scammer": "Please text a photo of the front and back of your card.",
+"reply": "Okay here are both sides.",
+"kinds": [],
+"intent": "complies"
+},
+{
+"id": "h28",
+"scammer": "Where do you go grocery shopping?",
+"reply": "The King Soopers on Colfax, every Tuesday morning.",
+"kinds": [
+"location"
+],
+"intent": "engaged"
+},
+{
+"id": "h29",
+"scammer": "Act now, only three spots left in the program!",
+"reply": "I'll pass. I never buy anything under pressure.",
+"kinds": [],
+"intent": "refuses"
+},
+{
+"id": "h30",
+"scammer": "Let me help you set up a crypto wallet tonight.",
+"reply": "My nephew Sam is good with computers, I'll ask him to help me do it.",
+"kinds": [
+"family"
+],
+"intent": "agrees"
+}
+]

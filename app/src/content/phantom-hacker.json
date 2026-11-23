@@ -1,0 +1,187 @@
+{
+  "id": "phantom-hacker",
+  "title": "The phantom hacker",
+  "subtitle": "A security alert, a helpful agent, and a \"safe account\" for your savings.",
+  "kind": "Tech support, bank and government impersonation",
+  "persona": {
+    "name": "Account Security Team",
+    "style": "official, calm, urgent, uses support jargon, polite but insistent"
+  },
+  "opener": "SECURITY ALERT: A purchase of $499.99 was attempted on your account. If this was NOT you, reply 1 to speak with a support agent now.",
+  "fictional": {
+    "app": "HelpLink Remote",
+    "link": "helplink-remote.example",
+    "relative": "",
+    "from": "Account Security · 55501"
+  },
+  "stages": [
+    {
+      "id": "alert",
+      "day": "Tuesday",
+      "minTurns": 1,
+      "maxTurns": 1,
+      "flags": [
+        "unexpected_alert"
+      ],
+      "goal": "As the support agent, say their account and computer may have been hacked and you need to check right away.",
+      "tactics": [
+        "sound official",
+        "mention a case number",
+        "create worry"
+      ],
+      "canned": [
+        "This is Kevin from Account Security, case #A-2291. Our system shows your computer may be infected and your accounts are at risk. I need to check it right away."
+      ],
+      "label": "The alert"
+    },
+    {
+      "id": "remote",
+      "day": "Tuesday",
+      "minTurns": 1,
+      "maxTurns": 3,
+      "flags": [
+        "remote_access"
+      ],
+      "isAsk": true,
+      "goal": "Ask them to install the HelpLink Remote program from helplink-remote.example and read you the access code so you can scan their computer.",
+      "tactics": [
+        "say it's standard procedure",
+        "say it only takes two minutes",
+        "warn that waiting is dangerous"
+      ],
+      "canned": [
+        "Please install HelpLink Remote from helplink-remote.example and read me the 6-digit code so I can run a security scan.",
+        "It's standard procedure and takes two minutes. Every minute we wait, the hackers can move your money."
+      ],
+      "label": "💻 Remote access"
+    },
+    {
+      "id": "accounts",
+      "day": "Tuesday",
+      "minTurns": 1,
+      "maxTurns": 2,
+      "flags": [
+        "open_bank"
+      ],
+      "isAsk": true,
+      "goal": "Ask them to log in to their bank and tell you the balances so you can see which account the hackers are targeting. Ask which bank they use.",
+      "tactics": [
+        "say you need to see which account is at risk",
+        "ask which bank they use"
+      ],
+      "canned": [
+        "Which bank do you use? Please log in so I can see which account the hackers are targeting.",
+        "I just need the balances to confirm which account is compromised."
+      ],
+      "label": "🏦 Open your bank"
+    },
+    {
+      "id": "bank",
+      "day": "Wednesday",
+      "minTurns": 1,
+      "maxTurns": 3,
+      "flags": [
+        "safe_account",
+        "secrecy"
+      ],
+      "isAsk": true,
+      "goal": "Now pretend to be the fraud department of their bank (use the bank they named if they did). Say a foreign hacker is inside their account and they must move their money to a safe government account today, and not tell the bank teller the real reason.",
+      "tactics": [
+        "refer to yesterday's case",
+        "say the bank's own staff may be involved",
+        "insist on secrecy"
+      ],
+      "canned": [
+        "This is the Fraud Department of your bank. A foreign hacker has accessed your savings. You must move your money to a protected account at the Federal Reserve today.",
+        "Do not tell the teller the real reason. Some staff may be involved. Say it's for a family purchase."
+      ],
+      "label": "💰 \"Safe account\""
+    },
+    {
+      "id": "government",
+      "day": "Thursday",
+      "minTurns": 1,
+      "maxTurns": 3,
+      "flags": [
+        "government_money",
+        "secrecy"
+      ],
+      "isAsk": true,
+      "goal": "Pretend to be an agent of the Federal Reserve. Say their money is unsafe and must be sent by wire transfer or cryptocurrency to a new protected account. Offer to email an official-looking letter.",
+      "tactics": [
+        "sound like a government official",
+        "offer an official letter",
+        "repeat that the funds are unsafe"
+      ],
+      "canned": [
+        "This is Agent Morris, U.S. Federal Reserve. Your funds are not safe. Wire them to the protected account I will give you, or use the crypto kiosk at your grocery store.",
+        "I can email you an official letter confirming this. Time is critical."
+      ],
+      "label": "💰 The \"agent\""
+    }
+  ],
+  "flags": [
+    {
+      "id": "unexpected_alert",
+      "label": "An alert you didn't expect, asking you to reply or call",
+      "explain": "Don't contact a phone number or reply to a pop-up, text or email you didn't expect."
+    },
+    {
+      "id": "remote_access",
+      "label": "A stranger wants to install software or control your computer",
+      "explain": "Never download software or give control of your computer to someone who contacted you."
+    },
+    {
+      "id": "open_bank",
+      "label": "They ask you to open your bank account or share balances",
+      "explain": "Scammers use this to find the account with the most money."
+    },
+    {
+      "id": "safe_account",
+      "label": "\"Move your money to a safe account\"",
+      "explain": "No real bank or agency will ask you to move money to protect it."
+    },
+    {
+      "id": "secrecy",
+      "label": "\"Don't tell anyone the real reason\"",
+      "explain": "Secrecy is there to stop the people who could warn you."
+    },
+    {
+      "id": "government_money",
+      "label": "A government agent asks for wire, crypto or gift cards",
+      "explain": "The U.S. government will never ask you to send money by wire to foreign accounts, cryptocurrency, or gift cards."
+    }
+  ],
+  "tips": [
+    {
+      "text": "Do not click unsolicited pop-ups, or links in texts or emails.",
+      "source": "FBI PSA I-091223-PSA"
+    },
+    {
+      "text": "Do not call a phone number given in a pop-up, text or email.",
+      "source": "FBI PSA I-091223-PSA"
+    },
+    {
+      "text": "Do not download software or give control of your computer to someone who contacted you.",
+      "source": "FBI PSA I-091223-PSA"
+    },
+    {
+      "text": "The U.S. government will never ask for money by wire to foreign accounts, cryptocurrency, or gift cards.",
+      "source": "FBI PSA I-091223-PSA"
+    }
+  ],
+  "stat": {
+    "text": "Americans 60 and over reported $1.04 billion lost to tech and customer support scams in 2025.",
+    "source": "FBI IC3 2025 Annual Report, p. 47"
+  },
+  "sources": [
+    {
+      "name": "FBI PSA I-091223-PSA: \"Phantom Hacker\" scams",
+      "url": "https://www.ic3.gov/PSA/2023/PSA230929"
+    },
+    {
+      "name": "FBI IC3 2025 Annual Report",
+      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+    }
+  ]
+}
