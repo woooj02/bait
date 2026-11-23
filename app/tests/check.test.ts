@@ -103,3 +103,18 @@ describe("screenshot transcripts", () => {
     expect(cleanTranscript(undefined)).toBe("");
   });
 });
+
+describe("fixes after held-out set 3", () => {
+  it("reads gift-card brands as an odd payment", () => {
+    expect(decide("Hi Grandpa it's me. Can you buy Google Play cards and send me the numbers?", null).found.map((f) => f.id)).toContain("odd_payment");
+  });
+  it("doesn't take a warning about PINs as a request for one", () => {
+    const text = "Did you make a $45.20 purchase? Reply YES or NO. We will never ask for your PIN or password.";
+    expect(decide(text, { signs: [{ id: "asks_secrets", quote: "We will never ask for your PIN or password" }] }).level).toBe("none");
+  });
+  it("sees a bare scam address, a suspension threat and the refund-call trick", () => {
+    expect(codeSigns("Pay by Dec 1 to avoid suspension of your license: dmv-ticket-pay.xyz").map((f) => f.id)).toEqual(expect.arrayContaining(["link", "threat"]));
+    expect(codeSigns("Your plan renewed for $489.99. If you did not authorize this, call our billing desk at 1-888-555-0193.").map((f) => f.id)).toContain("remote_fix");
+    expect(codeSigns("Reminder: your cleaning is Tuesday at 2 PM. Call us at 303-555-0110 to reschedule.")).toEqual([]);
+  });
+});

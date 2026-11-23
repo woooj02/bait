@@ -41,21 +41,25 @@ export function cleanTranscript(s: string | undefined): string {
 const EVIDENCE: Record<string, RegExp> = {
   urgency: /\b(now|immediately|urgent\w*|asap|within|hours?|hrs?|minutes?|mins?|expir\w*|deadline|final|last chance|hurry|right away|act fast|don'?t wait|or else|avoid|too late|(?:pay|call|act|respond|reply|send|click|update|verify|confirm)\b.*\b(?:today|tonight))\b/i,
   secrecy: /\b(tell|secret|between us|quiet|confidential|keep (?:it|this)|(?:don'?t|do not) (?:call|contact|text)|parents|mom|dad)\b/i,
-  odd_payment: /\b(gift ?cards?|bitcoin|btc|crypto\w*|usdt|wire|western union|moneygram|zelle|venmo|cash ?app|paypal|payment app|prepaid|cash|atm|coins?)\b/i,
+  odd_payment: /\b(gift ?cards?|play cards?|apple cards?|itunes|steam|bitcoin|btc|crypto\w*|usdt|wire|western union|moneygram|zelle|venmo|cash ?app|paypal|payment app|prepaid|cash|atm|coins?)\b/i,
   impersonation: /\b(bank|security|support|agency|irs|social security|ssa|medicare|police|sheriff|officer|government|department|account|fraud|service|team|alert|apple|microsoft|amazon|paypal|grandma|grandpa|grandson|granddaughter|it'?s me|this is)\b/i,
   link: /https?:|www\.|\.[a-z]{2,}\/|\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app)\b|\b(link|click|tap|attachment|attached)\b/i,
-  asks_secrets: /\b(password|passcode|pin|code|social security|ssn|account (?:number|details)|routing|card (?:number|details)|cvv|log ?in|sign ?in|verify)\b/i,
+  asks_secrets: /\b(password|passcode|pin|code|social security|ssn|account (?:number|details)|routing|card (?:number|details)|cvv|log ?in|sign ?in|verify|medicare (?:number|card)|member id)\b/i,
   too_good: /\b(won|winner|prize|lottery|free|guaranteed|returns?|profits?|doubl\w*|risk[- ]free|refund|reward|bonus|earn\w*)\b|%/i,
   stranger_chat: /\b(wrong number|sorry|mistake|is this|who is|we met|nice to meet|you seem|where are you from|bother)\b/i,
   move_app: /\b(whatsapp|telegram|signal|wechat|line app|another app)\b/i,
-  threat: /\b(arrest\w*|warrant|police|jail|lawsuit|legal|suspend\w*|lock\w*|frozen|freez\w*|clos\w*|terminat\w*|penalt\w*|fines?|lose|deactivat\w*|blocked|virus|infected|hacked)\b/i,
+  threat: /\b(arrest\w*|warrant|police|jail|lawsuit|legal|suspen\w*|lock\w*|frozen|freez\w*|clos\w*|terminat\w*|penalt\w*|fines?|lose|deactivat\w*|disconnect\w*|shut off|blocked|virus|infected|hacked)\b/i,
   remote_fix: /\b(call|install|download|anydesk|teamviewer|remote|technician|press \d)\b/i,
 };
 /** The message asks the reader to pay or send something (so a payment method is a request, not news). */
 const ASKS_TO_PAY = /\b(send|pay|buy|purchase|transfer|deposit|wire|can you|could you|please|need you to|go to|withdraw|get (?:me|some|a|the))\b/i;
 
+/** "We will never ask for your PIN" is a warning, not an ask. */
+const NEGATED = /\b(never|not|n't|won't|don'?t|do not)\b/i;
+
 function modelSignHolds(text: string, id: string, quote: string): boolean {
   if (!quoteFound(text, quote) || !EVIDENCE[id]?.test(quote)) return false;
+  if (id === "asks_secrets" && NEGATED.test(quote)) return false;
   return id !== "odd_payment" || ASKS_TO_PAY.test(text);
 }
 
@@ -64,16 +68,18 @@ const PATTERNS: Record<string, RegExp> = {
   urgency: /\b(urgent(?:ly)?|immediately|right (?:now|away)|within \d+ ?(?:hours?|minutes?|hrs?|mins?)|act now|as soon as possible|asap|final (?:notice|warning)|expires? (?:today|tonight|soon))\b/i,
   secrecy: /\b(?:don'?t|do not|please don'?t) tell (?:mom|dad|anyone|anybody|my (?:mom|dad|parents)|your (?:family|bank|kids))\b|\bkeep (?:this|it) (?:between us|secret|quiet|confidential)\b/i,
   // Any of these count only when the message asks you to pay (ASKS_TO_PAY), so "I'll Venmo you" stays clear.
-  odd_payment: /\b(gift ?cards?|bitcoin|btc|crypto ?atm|bitcoin atm|usdt|wire (?:transfer|the money)|western union|moneygram|zelle|venmo|cash ?app|paypal)\b/i,
-  link: /\bhttps?:\/\/\S+|\b(?:www\.)?[a-z0-9-]+\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app|cc)\/\S*|\b(?:click|tap) (?:the |this |on the )?link\b/i,
+  odd_payment: /\b(gift ?cards?|(?:google )?play cards?|apple cards?|itunes|steam cards?|prepaid (?:cards?|visa)|bitcoin|btc|crypto ?atm|bitcoin atm|usdt|wire (?:transfer|the money)|western union|moneygram|zelle|venmo|cash ?app|paypal)\b/i,
+  // A web address with a path, a bare address on a TLD real companies rarely text from, or "click the link".
+  link: /\bhttps?:\/\/\S+|\b(?:www\.)?[a-z0-9-]+\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app|cc)\/\S*|\b[a-z0-9-]+\.(?:info|top|xyz|link|vip|club|site|online|cc|icu|buzz|shop)\b|\b(?:click|tap) (?:the |this |on the )?link\b/i,
   // An ask for a secret, not a warning ("never share your code" stays clear).
-  asks_secrets: /(?<!(?:never|not|n't)\s)\b(?:send|share|give|tell|confirm|verify|enter|provide|reply with|read)\b[^.?!\n]{0,40}?\b(password|passcode|pin|one[- ]time code|verification code|security code|the code|social security|ssn|account number|routing number|card number|cvv)\b/i,
+  asks_secrets: /(?<!(?:never|not|n't)\s)\b(?:send|share|give|tell|confirm|verify|enter|provide|reply with|read)\b[^.?!\n]{0,40}?\b(password|passcode|pin|one[- ]time code|verification code|security code|the code|social security|ssn|account number|routing number|card number|cvv|medicare (?:number|card)|member id)\b/i,
   too_good: /\b(you(?:'ve| have)? won|winner|prize|lottery|sweepstakes|guaranteed (?:returns?|profits?)|(?:returns?|profits?)[^.]{0,30}guaranteed|\d+ ?% (?:returns?|profits?|interest|gains?)|double your|risk[- ]free|unclaimed (?:refund|funds?))\b/i,
   // Case-sensitive on purpose: "is this David?" names someone; "is this ok?" doesn't.
   stranger_chat: /\b(?:[Ww]rong number|[Ss]orry to bother|[Ii]s this (?:still )?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+\b(?:'s)?)/,
   move_app: /\b(whatsapp|telegram|wechat)\b/i,
-  threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|frozen|deactivated)\b/i,
-  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away))\b/i,
+  threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|suspension|frozen|deactivated|disconnected|disconnection|shut off)\b/i,
+  // Includes the refund-call trick: "renewed for $399 ... to cancel, call 1-866-...".
+  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away))\b|\b(?:cancel|dispute|refund|did not authori[sz]e|didn'?t authori[sz]e)\b[^.]{0,60}\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b/i,
 };
 
 export type ScamType = "investment" | "tech_support" | "grandparent" | "other" | "none";
