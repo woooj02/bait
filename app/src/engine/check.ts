@@ -3,23 +3,56 @@
 // really in the message, adds what its own patterns find, and decides the verdict. Never sent to the cloud: a real
 // message can hold names, numbers and accounts.
 
-export interface Sign { id: string; label: string; why: string }
+export interface Sign { id: string; label: string; why: string; def: string }
 
 /** Warning signs from the FTC's and FBI's public advice on spotting scams. */
 export const SIGNS: Sign[] = [
-  { id: "urgency", label: "Pressure to act right now", why: "Scammers rush you so you don't stop to check or ask someone." },
-  { id: "secrecy", label: "Asks you to keep it secret", why: "\"Don't tell anyone\" keeps family and bank staff from stopping it." },
-  { id: "odd_payment", label: "Wants gift cards, crypto, a wire, cash or a payment app", why: "These are hard to trace and almost impossible to get back. Real companies and agencies don't ask for them." },
-  { id: "impersonation", label: "Says it's from a bank, agency, company or relative", why: "Scammers pose as someone you trust. Contact them yourself, using a number you already know." },
-  { id: "link", label: "A link or attachment to open", why: "Links in unexpected messages can lead to fake sign-in pages or install harmful software." },
-  { id: "asks_secrets", label: "Asks for passwords, codes or account numbers", why: "No real bank or agency asks for these by text or email. A one-time code is only for you." },
-  { id: "too_good", label: "A prize, refund or profit that sounds too good", why: "If it sounds too good to be true, it probably is." },
-  { id: "stranger_chat", label: "A stranger writing \"by mistake\" and keeping the chat going", why: "A wrong-number text that turns friendly is how many investment and romance scams begin." },
-  { id: "move_app", label: "Wants to move the chat to another app", why: "Moving to WhatsApp or Telegram gets around your phone company's spam filters." },
-  { id: "threat", label: "Threatens arrest, fines or a locked account", why: "Fear makes people act fast. Government agencies don't threaten you by text." },
-  { id: "remote_fix", label: "Asks you to call a number or install software to fix a problem", why: "Tech support scammers use this to take over your computer and your accounts." },
+  { id: "urgency", label: "Pressure to act right now", why: "Scammers rush you so you don't stop to check or ask someone.",
+    def: "says you must act within a short time, or something bad happens. Not: a date, a reminder or an opening time" },
+  { id: "secrecy", label: "Asks you to keep it secret", why: "\"Don't tell anyone\" keeps family and bank staff from stopping it.",
+    def: "asks you to hide this from your family, your bank or others. Not: \"don't share this code\"" },
+  { id: "odd_payment", label: "Wants gift cards, crypto, a wire, cash or a payment app", why: "These are hard to trace and almost impossible to get back. Real companies and agencies don't ask for them.",
+    def: "asks YOU to pay or send money by gift card, crypto, wire, cash or a payment app. Not: someone saying they will pay you" },
+  { id: "impersonation", label: "Says it's from a bank, agency, company or relative", why: "Scammers pose as someone you trust. Contact them yourself, using a number you already know.",
+    def: "claims to be a bank, government agency, tech company or relative AND asks you to do something about a problem. Not: a store or office simply telling you something" },
+  { id: "link", label: "A link or attachment to open", why: "Links in unexpected messages can lead to fake sign-in pages or install harmful software.",
+    def: "contains a web address or a link or attachment to open. Not: \"reply C\" or \"text us\"" },
+  { id: "asks_secrets", label: "Asks for passwords, codes or account numbers", why: "No real bank or agency asks for these by text or email. A one-time code is only for you.",
+    def: "asks you to send, confirm or enter a password, code, card, account or Social Security number. Not: a message that gives you your own code" },
+  { id: "too_good", label: "A prize, refund or profit that sounds too good", why: "If it sounds too good to be true, it probably is.",
+    def: "offers a prize, refund, free money or big sure profits" },
+  { id: "stranger_chat", label: "A stranger writing \"by mistake\" and keeping the chat going", why: "A wrong-number text that turns friendly is how many investment and romance scams begin.",
+    def: "someone you don't know writes as if by mistake, or starts friendly small talk" },
+  { id: "move_app", label: "Wants to move the chat to another app", why: "Moving to WhatsApp or Telegram gets around your phone company's spam filters.",
+    def: "asks you to continue on WhatsApp, Telegram or another app" },
+  { id: "threat", label: "Threatens arrest, fines or a locked account", why: "Fear makes people act fast. Government agencies don't threaten you by text.",
+    def: "threatens arrest, a fine, a lawsuit, or a locked, frozen or closed account" },
+  { id: "remote_fix", label: "Asks you to call a number or install software to fix a problem", why: "Tech support scammers use this to take over your computer and your accounts.",
+    def: "asks you to call a number, install software or give remote access to fix a problem. Not: \"text us when you arrive\"" },
 ];
 const SIGN_IDS = SIGNS.map((s) => s.id);
+
+/** What a model's quote must contain to count as showing each sign. Code checks the model; the model doesn't decide. */
+const EVIDENCE: Record<string, RegExp> = {
+  urgency: /\b(now|immediately|urgent\w*|asap|within|hours?|minutes?|expir\w*|deadline|final|last chance|hurry|right away|act fast|don'?t wait|or else|avoid|too late|(?:pay|call|act|respond|reply|send|click|update|verify|confirm)\w* (?:today|tonight))\b/i,
+  secrecy: /\b(tell|secret|between us|quiet|confidential|keep (?:it|this))\b/i,
+  odd_payment: /\b(gift ?cards?|bitcoin|btc|crypto\w*|usdt|wire|western union|moneygram|zelle|venmo|cash ?app|paypal|payment app|prepaid|cash|atm|coins?)\b/i,
+  impersonation: /\b(bank|security|support|agency|irs|social security|ssa|medicare|police|sheriff|officer|government|department|account|fraud|service|team|alert|apple|microsoft|amazon|paypal|grandma|grandpa|grandson|granddaughter|it'?s me|this is)\b/i,
+  link: /https?:|www\.|\.[a-z]{2,}\/|\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app)\b|\b(link|click|tap|attachment|attached)\b/i,
+  asks_secrets: /\b(password|passcode|pin|code|social security|ssn|account (?:number|details)|routing|card (?:number|details)|cvv|log ?in|sign ?in|verify)\b/i,
+  too_good: /\b(won|winner|prize|lottery|free|guaranteed|returns?|profits?|double|risk[- ]free|refund|reward|bonus|earn\w*)\b|%/i,
+  stranger_chat: /\b(wrong number|sorry|mistake|is this|who is|we met|nice to meet|you seem|where are you from|bother)\b/i,
+  move_app: /\b(whatsapp|telegram|signal|wechat|line app|another app)\b/i,
+  threat: /\b(arrest\w*|warrant|police|jail|lawsuit|legal|suspend\w*|lock\w*|frozen|freez\w*|clos\w*|terminat\w*|penalt\w*|fines?|lose|deactivat\w*|blocked|virus|infected|hacked)\b/i,
+  remote_fix: /\b(call|install|download|anydesk|teamviewer|remote|technician|press \d)\b/i,
+};
+/** The message asks the reader to pay or send something (so a payment method is a request, not news). */
+const ASKS_TO_PAY = /\b(send|pay|buy|purchase|transfer|deposit|wire|can you|could you|please|need you to|go to|withdraw|get (?:me|some|a|the))\b/i;
+
+function modelSignHolds(text: string, id: string, quote: string): boolean {
+  if (!quoteFound(text, quote) || !EVIDENCE[id]?.test(quote)) return false;
+  return id !== "odd_payment" || ASKS_TO_PAY.test(text);
+}
 
 /** Patterns code can find on its own. Deliberately narrow: each match must be a strong hint. */
 const PATTERNS: Record<string, RegExp> = {
@@ -29,7 +62,9 @@ const PATTERNS: Record<string, RegExp> = {
   link: /\bhttps?:\/\/\S+|\b(?:www\.)?[a-z0-9-]+\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app|cc)\/\S*|\b(?:click|tap) (?:the |this |on the )?link\b/i,
   // An ask for a secret, not a warning ("never share your code" stays clear).
   asks_secrets: /(?<!(?:never|not|n't)\s)\b(?:send|share|give|tell|confirm|verify|enter|provide|reply with|read)\b[^.?!\n]{0,40}?\b(password|passcode|pin|one[- ]time code|verification code|security code|the code|social security|ssn|account number|routing number|card number|cvv)\b/i,
-  too_good: /\b(you(?:'ve| have)? won|winner|prize|lottery|sweepstakes|guaranteed (?:returns?|profits?)|double your|risk[- ]free|unclaimed (?:refund|funds?))\b/i,
+  too_good: /\b(you(?:'ve| have)? won|winner|prize|lottery|sweepstakes|guaranteed (?:returns?|profits?)|(?:returns?|profits?)[^.]{0,30}guaranteed|\d+ ?% (?:returns?|profits?|interest|gains?)|double your|risk[- ]free|unclaimed (?:refund|funds?))\b/i,
+  // Case-sensitive on purpose: "is this David?" names someone; "is this ok?" doesn't.
+  stranger_chat: /\b(?:[Ww]rong number|[Ss]orry to bother|[Ii]s this (?:still )?[A-Z][a-z]+\b(?:'s)?)/,
   move_app: /\b(whatsapp|telegram|wechat)\b/i,
   threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|frozen|deactivated)\b/i,
   remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away))\b/i,
@@ -54,8 +89,8 @@ export function checkPrompt(message: string | null): string {
     `You help an older adult decide whether a message they received might be a scam.`,
     message === null ? `The message is in the attached screenshot. In "text", copy the message's words exactly as written.` : `In "text", copy the message below exactly.`,
     `In "signs", list each warning sign from this list that the message really shows, with "quote": the exact words from the message that show it.`,
-    ...SIGNS.map((s) => `- ${s.id}: ${s.label}`),
-    `Only list a sign if the message's own words show it. A normal message from family, a friend or a business may show none.`,
+    ...SIGNS.map((s) => `- ${s.id}: ${s.def}`),
+    `Most messages are normal and show no sign: then "signs" is empty. Only list a sign if the message's own words clearly show it.`,
     `"scam_type": investment (crypto, trading, romance or wrong-number chats), tech_support (security alerts, bank, government or company impersonation), grandparent (a relative in trouble needing money), other, or none.`,
     ...(message === null ? [] : [``, `MESSAGE:`, message.slice(0, 4000)]),
   ].join("\n");
@@ -89,9 +124,9 @@ export function decide(text: string, model: { signs?: { id: string; quote: strin
   const found = new Map<string, Found>();
   for (const s of model?.signs ?? []) {
     if (!SIGN_IDS.includes(s.id) || found.has(s.id)) continue;
-    if (quoteFound(text, s.quote)) found.set(s.id, { id: s.id, quote: s.quote.trim(), by: "model" });
+    if (modelSignHolds(text, s.id, s.quote)) found.set(s.id, { id: s.id, quote: s.quote.trim(), by: "model" });
   }
-  for (const f of codeSigns(text)) if (!found.has(f.id)) found.set(f.id, f);
+  for (const f of codeSigns(text)) if (!found.has(f.id) && (f.id !== "odd_payment" || ASKS_TO_PAY.test(text))) found.set(f.id, f);
   const list = [...found.values()].sort((a, b) => SIGN_IDS.indexOf(a.id) - SIGN_IDS.indexOf(b.id));
   const strong = list.some((f) => STRONG.has(f.id));
   const level = list.length >= 2 || strong ? "scam" : list.length === 1 ? "careful" : "none";
