@@ -1,7 +1,7 @@
 import { h, clear, marked } from "./dom";
 import { tile } from "./art";
 import { checkMessage, deviceStatus, ledger } from "../ai";
-import { decide, PRACTICE_FOR, SIGNS, type CheckResult } from "../engine/check";
+import { cleanTranscript, decide, PRACTICE_FOR, SIGNS, type CheckResult } from "../engine/check";
 import { store } from "../store";
 
 const EXAMPLES = [
@@ -100,7 +100,7 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
       let words = text, readMs = 0;
       if (shot) {
         const read = await checkMessage(null, { mimeType: shot.mimeType, data: shot.data });
-        words = (read.answer.text ?? "").trim();
+        words = cleanTranscript(read.answer.text);
         readMs = read.ms;
         if (!words) throw new Error("no words found in the picture");
         const status = out.querySelector("[role=status]");

@@ -32,6 +32,11 @@ export const SIGNS: Sign[] = [
 ];
 const SIGN_IDS = SIGNS.map((s) => s.id);
 
+/** The words Nano read from a screenshot, without the JSON instructions it sometimes copies from its prompt. */
+export function cleanTranscript(s: string | undefined): string {
+  return (s ?? "").split(/\s*Remember to respond in JSON/i)[0].trim();
+}
+
 /** What a model's quote must contain to count as showing each sign. Code checks the model; the model doesn't decide. */
 const EVIDENCE: Record<string, RegExp> = {
   urgency: /\b(now|immediately|urgent\w*|asap|within|hours?|hrs?|minutes?|mins?|expir\w*|deadline|final|last chance|hurry|right away|act fast|don'?t wait|or else|avoid|too late|(?:pay|call|act|respond|reply|send|click|update|verify|confirm)\b.*\b(?:today|tonight))\b/i,

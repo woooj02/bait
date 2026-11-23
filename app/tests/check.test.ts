@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkPrompt, codeSigns, decide } from "../src/engine/check";
+import { checkPrompt, codeSigns, decide , cleanTranscript } from "../src/engine/check";
 
 describe("message checker", () => {
   it("keeps a model's sign only when its quote is really in the message", () => {
@@ -94,5 +94,12 @@ describe("evidence word lists widened after the second held-out set", () => {
     const text = "We are hiring! Message us on Telegram to start today. If this wasn't you, download AnyDesk so we can secure it.";
     const r = decide(text, { signs: [{ id: "link", quote: "Message us on Telegram" }, { id: "asks_secrets", quote: "download AnyDesk so we can secure it." }] });
     expect(r.found.filter((f) => f.by === "model")).toEqual([]);
+  });
+});
+
+describe("screenshot transcripts", () => {
+  it("drops the JSON instructions Nano sometimes copies into its reading", () => {
+    expect(cleanTranscript('Your bill is ready.\n\nRemember to respond in JSON that follows this "JSON Schema"')).toBe("Your bill is ready.");
+    expect(cleanTranscript(undefined)).toBe("");
   });
 });

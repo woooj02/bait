@@ -1,6 +1,6 @@
 // Developer page: measures the on-device observer and scammer through the real code path.
 import { checkMessage, cloudProbe, deviceStatus, observe, scammerTurn } from "./ai";
-import { decide, quoteFound, type CheckResult } from "./engine/check";
+import { cleanTranscript, decide, quoteFound, type CheckResult } from "./engine/check";
 import checkDev from "../tests/check-dev.json";
 import checkTest from "../tests/check-test.json";
 import checkTest2 from "../tests/check-test2.json";
@@ -131,7 +131,7 @@ async function checker(which: "dev" | "test" | "test2" | "test3", images = 0, sh
       try {
         // As the page does it: read the screenshot, then check the words it read.
         const res = await checkMessage(null, { mimeType: "image/png", data: screenshot(it.text) });
-        const read = (res.answer.text ?? "").trim();
+        const read = cleanTranscript(res.answer.text);
         const second = read ? await checkMessage(read) : null;
         const r = decide(read, second?.answer ?? null); count(shot, it, r); shotsRun++;
         const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
