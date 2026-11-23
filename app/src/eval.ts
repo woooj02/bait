@@ -10,6 +10,7 @@ import dev from "../tests/observer-dev.json";
 import test from "../tests/observer-test.json";
 import wrong from "./content/wrong-number.json";
 import phantom from "./content/phantom-hacker.json";
+import grandchild from "./content/grandchild.json";
 
 const out = document.getElementById("out")!;
 const log = (s: string) => { out.textContent += `\n${s}`; };
@@ -49,7 +50,7 @@ function walkTo(pb: Playbook, idx: number) {
 async function scammer(perStage = 3) {
   const rows: unknown[] = [];
   let ok = 0, rejected = 0, errors = 0, totalMs = 0, n = 0;
-  for (const pb of [asPlaybook(wrong), asPlaybook(phantom)]) {
+  for (const pb of [asPlaybook(wrong), asPlaybook(phantom), asPlaybook(grandchild)]) {
     for (let i = 0; i < pb.stages.length; i++) {
       for (let k = 0; k < perStage; k++) {
         const s = walkTo(pb, i);

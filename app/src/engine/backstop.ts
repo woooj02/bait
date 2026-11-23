@@ -55,6 +55,8 @@ export function backstopIntent(text: string): Intent {
   return t.length > 2 ? "engaged" : "neutral";
 }
 
+const NOT_NAMES = new Set(["Oh", "Hello", "Hi", "Hey", "Yes", "No", "Dear", "Honey", "Sweetheart", "Sweetie", "God", "Goodness", "Gosh",
+  "Thanks", "Thank", "Okay", "Ok", "Sure", "Well", "Wow", "Please", "Sorry", "Grandma", "Grandpa", "Mom", "Dad", "Sir", "Madam", "Ma'am"]);
 const GENERIC = /^(?:(?:my|the|a|our) )?(?:bank|card|account|money|cash|phone|number|code|family|house|home|app|computer)s?$/i;
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9$@]+/g, " ").trim();
 
@@ -70,8 +72,21 @@ export function cleanObservation(obs: Observation, reply: string, scammer = ""):
     if (x.kind === "name" && sc.includes(t)) return false; // a name the scammer guessed, not one the player gave
     return true;
   });
+  // A name only counts as the player's own if they introduce themselves. Otherwise it's someone they named
+  // (often the very relative the scammer is pretending to be), or a title for the scammer ("Mr. Burton").
+  const fixed = reveals.flatMap((x) => {
+    if (/^your\b/i.test(x.text.trim())) return []; // about the other person ("your mother")
+    if (x.kind !== "name") return [x];
+    if (/^(?:mr|mrs|ms|miss|dr|officer|agent)\.?\s/i.test(x.text.trim())) return [];
+    const nm = x.text.trim().replace(/[?!.,]+$/, "");
+    if (!/^[A-Z][a-z'-]+(?: [A-Z][a-z'-]+){0,2}$/.test(nm) || NOT_NAMES.has(nm.split(" ")[0])) return []; // must look like a name
+    const first = x.text.trim().split(/\s+/)[0].replace(/[^A-Za-z'-]/g, "");
+    const self = new RegExp(`\\b(?:my name is|my name's|i'?m|i am|this is|it'?s|call me|calls me|name is)\\s+${first}\\b`, "i");
+    if (self.test(reply)) return [x];
+    return [{ kind: "family" as const, text: `${x.text.trim()} (a name you gave them)` }];
+  });
   const intent = INTENT_SET.has(obs.intent) ? obs.intent : "neutral";
-  return { intent, reveals };
+  return { intent, reveals: fixed };
 }
 const INTENT_SET = new Set<Intent>(["complies", "agrees", "refuses", "suspicious", "engaged", "neutral"]);
 

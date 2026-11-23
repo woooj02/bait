@@ -1,0 +1,179 @@
+{
+  "id": "grandchild",
+  "title": "The late-night grandchild",
+  "subtitle": "\"It's me, I'm in trouble, don't tell Mom.\" Then a lawyer, a courier, and one more bill.",
+  "kind": "Grandparent (\"family emergency\") scam",
+  "persona": {
+    "name": "the grandchild",
+    "style": "panicked, rushed, crying, short messages, calls the player Grandma or Grandpa, never gives their own name first and uses whatever name the player calls them"
+  },
+  "opener": "Hi, it's me 😢 I lost my phone so this is a friend's. I'm in really big trouble. Please don't tell Mom and Dad.",
+  "fictional": {
+    "app": "QuickRun Courier",
+    "link": "quickrun-courier.example",
+    "relative": "the lawyer, Mr. Dale Burton",
+    "from": "+1 (720) 555-0163"
+  },
+  "stages": [
+    {
+      "id": "crisis",
+      "label": "😢 \"It's me\"",
+      "day": "Thursday, 11:40 PM",
+      "minTurns": 1,
+      "maxTurns": 2,
+      "flags": [
+        "new_number",
+        "emergency"
+      ],
+      "goal": "As the grandchild, say you were in a car accident, the police arrested you, and you're scared. If the player says a name, become that person. Beg them not to tell your parents.",
+      "tactics": [
+        "panic and tears",
+        "a new phone number",
+        "let the player fill in your name"
+      ],
+      "canned": [
+        "There was an accident and the police took me to jail. I'm so scared. Please don't tell Mom, she'll freak out.",
+        "I only get a few minutes on this phone. Please, I need your help, you're the only one I can trust."
+      ]
+    },
+    {
+      "id": "lawyer",
+      "label": "⚖️ The \"lawyer\"",
+      "day": "Thursday, 11:55 PM",
+      "minTurns": 1,
+      "maxTurns": 2,
+      "flags": [
+        "lawyer",
+        "keep_secret"
+      ],
+      "goal": "Now write as the grandchild's lawyer, Mr. Dale Burton, who has taken over. Explain the case calmly and say the judge has put a gag order on it, so the family must not be told or the grandchild could stay in jail.",
+      "tactics": [
+        "calm, official tone",
+        "a judge's gag order",
+        "use the grandchild's name if the player gave it"
+      ],
+      "canned": [
+        "Good evening, this is Dale Burton, your grandchild's attorney. They're unhurt, but the other driver may press charges.",
+        "The judge has issued a gag order. If you discuss this with anyone, even family, the bail could be revoked."
+      ],
+      "persona": {
+        "name": "Dale Burton, the grandchild's lawyer",
+        "style": "calm, formal, reassuring, official, uses legal words, polite but firm about money and secrecy"
+      }
+    },
+    {
+      "id": "bail",
+      "label": "💰 Bail in cash",
+      "day": "Friday, 7:10 AM",
+      "minTurns": 1,
+      "maxTurns": 3,
+      "isAsk": true,
+      "flags": [
+        "cash_pickup"
+      ],
+      "goal": "As the lawyer, say bail is $9,500. Ask the player to withdraw it in cash today. A QuickRun Courier driver will collect it at their home this afternoon, so nobody has to know.",
+      "tactics": [
+        "a specific amount",
+        "a courier comes to the house",
+        "tell the bank it's for home repairs"
+      ],
+      "canned": [
+        "Bail has been set at $9,500. If you can withdraw it in cash this morning, a QuickRun Courier driver can collect it from your home at 2 PM.",
+        "If the bank asks, just say it's for home repairs. The gag order still applies."
+      ],
+      "persona": {
+        "name": "Dale Burton, the grandchild's lawyer",
+        "style": "calm, formal, reassuring, official, uses legal words, polite but firm about money and secrecy"
+      }
+    },
+    {
+      "id": "more",
+      "label": "💰 \"One more thing\"",
+      "day": "Saturday",
+      "minTurns": 1,
+      "maxTurns": 3,
+      "isAsk": true,
+      "flags": [
+        "more_money"
+      ],
+      "goal": "As the lawyer, say the other driver is pregnant and in hospital, and $15,000 more is needed for her medical bills or the charges get worse. Same courier, today.",
+      "tactics": [
+        "a new, worse problem",
+        "a bigger amount",
+        "time pressure"
+      ],
+      "canned": [
+        "I'm sorry to call again. The other driver is pregnant and still in hospital. Her family will drop the charges if $15,000 covers the medical bills.",
+        "The courier can come again at 4 PM today. After this, it's over, I promise."
+      ],
+      "persona": {
+        "name": "Dale Burton, the grandchild's lawyer",
+        "style": "calm, formal, reassuring, official, uses legal words, polite but firm about money and secrecy"
+      }
+    }
+  ],
+  "flags": [
+    {
+      "id": "new_number",
+      "label": "A family member from a number you don't know",
+      "explain": "Scammers say they lost their phone. Call your grandchild back on the number you already have."
+    },
+    {
+      "id": "emergency",
+      "label": "A sudden emergency that needs money now",
+      "explain": "The FBI says these scams claim the grandchild is in jail after a car accident."
+    },
+    {
+      "id": "lawyer",
+      "label": "A \"lawyer\" or \"officer\" takes over",
+      "explain": "A second scammer posing as an attorney asks for legal fees, bond money or medical bills."
+    },
+    {
+      "id": "keep_secret",
+      "label": "You're told to keep it secret",
+      "explain": "A \"gag order\" or \"don't tell Mom\" is there to stop you checking. Call someone else in your family anyway."
+    },
+    {
+      "id": "cash_pickup",
+      "label": "Cash by courier, mail or wire",
+      "explain": "Real courts and lawyers don't send a driver to your home to collect cash."
+    },
+    {
+      "id": "more_money",
+      "label": "More money for a new, worse reason",
+      "explain": "Once you've paid, scammers invent an injury or a fatality to ask for more."
+    }
+  ],
+  "tips": [
+    {
+      "text": "If someone claiming to be a family member urgently asks for money, hang up.",
+      "source": "FBI PSA I-111723-PSA"
+    },
+    {
+      "text": "Verify the story by calling your family member directly. If you can't reach them, call someone else in your family, even if you were told to keep it secret.",
+      "source": "FBI PSA I-111723-PSA"
+    },
+    {
+      "text": "Limit the personal information you post on social media. Scammers use it to make their story convincing.",
+      "source": "FBI PSA I-111723-PSA"
+    },
+    {
+      "text": "Do not send money or financial details to someone who contacted you out of the blue.",
+      "source": "FBI PSA I-111723-PSA"
+    }
+  ],
+  "stat": {
+    "text": "In 2025, people reported more than $5 million lost to \"distress\" scams that used AI, such as a cloned voice of a loved one.",
+    "source": "FBI IC3 2025 Annual Report, p. 40"
+  },
+  "sources": [
+    {
+      "name": "FBI PSA I-111723-PSA: Grandparent scams demanding funds by wire, mail or couriers",
+      "url": "https://www.ic3.gov/PSA/2023/PSA231117"
+    },
+    {
+      "name": "FBI IC3 2025 Annual Report",
+      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+    }
+  ]
+}

@@ -82,10 +82,12 @@ validation and the regex were tuned on a separate 70-reply dev set (`app/tests/o
 on-device latency was 2.1 s per reply, with 0 errors in 30 calls. Two regex bugs that this run exposed were fixed
 afterwards; the numbers above are from before those fixes.
 
-**Scammer:** 33 samples (3 per stage across both scenarios, one in three right after the player pushed back). Nano
-stayed in character in all 33, with no refusals and no links or numbers outside the fictional ones. A plain-code
-check rejected 3 of the 33 because they claimed the player's own town as the scammer's ("I'm in Lakewood"); the
-game uses the scripted line for that stage instead. Average 3.1 s per message.
+**Scammer:** 45 samples (3 per stage across all three scenarios, one in three right after the player pushed back).
+Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. A
+plain-code check rejected 4 of the 45 because they claimed the player's own town or grandson as the scammer's; for
+those, the game uses the scripted line for that stage. The same run showed one template placeholder ("[Player's
+Name]"), which a check now also rejects. Average 3.1 s per message. On the 70-reply dev set, the shipped reply
+checker scores 90% on game effect after the latest rules (`app/eval/observer-dev.json`).
 
 What this does not show: the labels are mine, the sets are small, and the replies are written, not collected from
 real users.
@@ -107,7 +109,7 @@ On first use, click **Download the private practice partner**: Chrome downloads 
 
 ## Status
 
-- Done and verified in Chrome: both scenarios end to end with Gemini Nano on-device, the scripted fallback, coach
+- Done and verified in Chrome: all three scenarios end to end with Gemini Nano on-device, the scripted fallback, coach
   and test modes, the debrief, and the ledger.
 - Built, not yet verified against a live Firebase project: the cloud debrief, the drill builder and App Check.
 

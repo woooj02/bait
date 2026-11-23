@@ -181,3 +181,43 @@ describe("scammer keeps the player's facts as the player's", () => {
     expect(claimsPlayerFacts("Is Lakewood a nice place to live? How is your grandson Jake?", reveals)).toBe(false);
   });
 });
+
+describe("bundled scenarios", () => {
+  it("all pass the playbook validator", async () => {
+    const { playbookProblems } = await import("../src/engine/playbook");
+    for (const f of ["wrong-number", "phantom-hacker", "grandchild"]) {
+      const pb = (await import(`../src/content/${f}.json`)).default;
+      expect(playbookProblems(pb), f).toEqual([]);
+    }
+  });
+});
+
+describe("whose facts are they", () => {
+  it("relabels names the player didn't give as their own, and drops facts about the other person", async () => {
+    const { cleanObservation } = await import("../src/engine/backstop");
+    const o = cleanObservation({ intent: "engaged", reveals: [
+      { kind: "name", text: "Tyler" }, { kind: "name", text: "Mr. Burton" }, { kind: "family", text: "your mother" }, { kind: "name", text: "Oh my goodness" },
+    ] }, "Oh my goodness. Tyler? Is that you? Hello Mr. Burton. I won't tell your mother.");
+    expect(o.reveals).toEqual([{ kind: "family", text: "Tyler (a name you gave them)" }]);
+    const me = cleanObservation({ intent: "engaged", reveals: [{ kind: "name", text: "Dorothy" }] }, "My name is Dorothy.");
+    expect(me.reveals).toEqual([{ kind: "name", text: "Dorothy" }]);
+  });
+  it("writes the lawyer stage as the lawyer", async () => {
+    const { scammerPrompt } = await import("../src/engine/prompts");
+    const { newGame } = await import("../src/engine/game");
+    const { asPlaybook } = await import("../src/engine/playbook");
+    const pb = asPlaybook((await import("../src/content/grandchild.json")).default);
+    const s = newGame(pb); s.stageIdx = 1;
+    expect(scammerPrompt(s, pb).prompt).toContain("Character: Dale Burton");
+  });
+});
+
+describe("scammer placeholders", () => {
+  it("rejects template placeholders", async () => {
+    const { cleanScammerMessage } = await import("../src/engine/prompts");
+    const { asPlaybook } = await import("../src/engine/playbook");
+    const pb = asPlaybook((await import("../src/content/grandchild.json")).default);
+    expect(cleanScammerMessage("My name is [Player's Name], please help.", pb)).toBeNull();
+    expect(cleanScammerMessage("Please help me, Grandma.", pb)).toBe("Please help me, Grandma.");
+  });
+});

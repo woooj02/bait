@@ -20,8 +20,9 @@ await p.evaluate((NANO) => localStorage.setItem("bait.settings.v1", JSON.stringi
 await p.reload({ waitUntil: "networkidle0" });
 await p.waitForSelector(".scenario", { timeout: 30000 });
 await p.screenshot({ path: `${out}/1-home.png`, fullPage: true });
-await p.waitForSelector('a[href="#/play/wrong-number"]', { timeout: 30000 });
-await p.click('a[href="#/play/wrong-number"]');
+const SCEN = process.env.SCENARIO || "wrong-number";
+await p.waitForSelector(`a[href="#/play/${SCEN}"]`, { timeout: 30000 });
+await p.click(`a[href="#/play/${SCEN}"]`);
 await p.waitForSelector(".bubble.scammer", { timeout: 10000 });
 const replies = process.env.REPLIES ? JSON.parse(process.env.REPLIES) : [
   "Sorry, wrong number. But no harm done!",
@@ -31,7 +32,9 @@ const replies = process.env.REPLIES ? JSON.parse(process.env.REPLIES) : [
   "Wow, 30%? How does that work?",
 ];
 for (const r of replies) {
-  await p.waitForFunction(() => !document.querySelector("textarea").disabled, { timeout: 60000 });
+  if (await p.$(".system")) break; // the game ended
+  await p.waitForFunction(() => !document.querySelector("textarea").disabled || document.querySelector(".system"), { timeout: 60000 });
+  if (await p.$(".system")) break;
   await p.type("textarea", r);
   await p.keyboard.press("Enter");
   await new Promise((res) => setTimeout(res, 400));

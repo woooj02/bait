@@ -2,6 +2,8 @@ export interface RedFlag { id: string; label: string; explain: string }
 export interface Stage {
   id: string;
   label?: string;
+  /** Who writes in this stage, if not the scenario's main character (for example a "lawyer" taking over). */
+  persona?: { name: string; style: string };
   day: string;
   minTurns: number;
   maxTurns: number;

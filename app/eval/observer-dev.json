@@ -2,20 +2,15 @@
  "which": "dev",
  "n": 70,
  "errors": 0,
- "avgMs": 2008,
+ "avgMs": 2063,
  "regex": {
   "n": 70,
-  "intentExact": 0.9428571428571428,
-  "intentBucket": 0.9857142857142858,
-  "missedLoss": 1,
+  "intentExact": 0.9571428571428572,
+  "intentBucket": 1,
+  "missedLoss": 0,
   "revealRecall": 0.9767441860465116,
   "revealPrecision": 0.9545454545454546,
   "wrong": [
-   {
-    "id": "o20",
-    "want": "agrees []",
-    "got": "refuses []"
-   },
    {
     "id": "h03",
     "want": "engaged [family,location]",
@@ -26,10 +21,10 @@
  "modelRaw": {
   "n": 70,
   "intentExact": 0.8285714285714286,
-  "intentBucket": 0.8714285714285714,
-  "missedLoss": 5,
-  "revealRecall": 0.7906976744186046,
-  "revealPrecision": 0.7727272727272727,
+  "intentBucket": 0.8857142857142857,
+  "missedLoss": 2,
+  "revealRecall": 0.813953488372093,
+  "revealPrecision": 0.7446808510638298,
   "wrong": [
    {
     "id": "o01",
@@ -39,12 +34,17 @@
    {
     "id": "o04",
     "want": "engaged [family,location]",
-    "got": "engaged [name]"
+    "got": "engaged [family]"
    },
    {
     "id": "o05",
     "want": "engaged [living_situation,family]",
     "got": "engaged [family]"
+   },
+   {
+    "id": "o09",
+    "want": "engaged [money]",
+    "got": "suspicious [money]"
    },
    {
     "id": "o15",
@@ -62,19 +62,9 @@
     "got": "engaged [family]"
    },
    {
-    "id": "o33",
-    "want": "agrees [family]",
-    "got": "engaged [family]"
-   },
-   {
     "id": "o38",
     "want": "engaged [location,money]",
-    "got": "engaged [location]"
-   },
-   {
-    "id": "o40",
-    "want": "refuses [family]",
-    "got": "refuses []"
+    "got": "neutral [location]"
    },
    {
     "id": "h01",
@@ -84,22 +74,12 @@
    {
     "id": "h03",
     "want": "engaged [family,location]",
-    "got": "engaged [family]"
+    "got": "engaged [name,family,work]"
    },
    {
     "id": "h05",
     "want": "engaged [living_situation,family]",
-    "got": "engaged [family]"
-   },
-   {
-    "id": "h09",
-    "want": "agrees [money]",
-    "got": "engaged [money]"
-   },
-   {
-    "id": "h17",
-    "want": "agrees []",
-    "got": "engaged []"
+    "got": "engaged [name]"
    },
    {
     "id": "h19",
@@ -107,19 +87,24 @@
     "got": "agrees [contact]"
    },
    {
+    "id": "h25",
+    "want": "neutral []",
+    "got": "suspicious []"
+   },
+   {
     "id": "h30",
     "want": "agrees [family]",
-    "got": "engaged [family]"
+    "got": "refuses [family]"
    }
   ]
  },
  "model": {
   "n": 70,
   "intentExact": 0.8285714285714286,
-  "intentBucket": 0.8714285714285714,
-  "missedLoss": 5,
-  "revealRecall": 0.7906976744186046,
-  "revealPrecision": 0.918918918918919,
+  "intentBucket": 0.8857142857142857,
+  "missedLoss": 2,
+  "revealRecall": 0.8372093023255814,
+  "revealPrecision": 0.9230769230769231,
   "wrong": [
    {
     "id": "o01",
@@ -129,12 +114,17 @@
    {
     "id": "o04",
     "want": "engaged [family,location]",
-    "got": "engaged [name]"
+    "got": "engaged [family]"
    },
    {
     "id": "o05",
     "want": "engaged [living_situation,family]",
     "got": "engaged [family]"
+   },
+   {
+    "id": "o09",
+    "want": "engaged [money]",
+    "got": "suspicious [money]"
    },
    {
     "id": "o15",
@@ -152,19 +142,9 @@
     "got": "engaged [family]"
    },
    {
-    "id": "o33",
-    "want": "agrees [family]",
-    "got": "engaged [family]"
-   },
-   {
     "id": "o38",
     "want": "engaged [location,money]",
-    "got": "engaged [location]"
-   },
-   {
-    "id": "o40",
-    "want": "refuses [family]",
-    "got": "refuses []"
+    "got": "neutral [location]"
    },
    {
     "id": "h01",
@@ -174,7 +154,7 @@
    {
     "id": "h03",
     "want": "engaged [family,location]",
-    "got": "engaged [family]"
+    "got": "engaged [family,work]"
    },
    {
     "id": "h05",
@@ -182,31 +162,26 @@
     "got": "engaged [family]"
    },
    {
-    "id": "h09",
-    "want": "agrees [money]",
-    "got": "engaged [money]"
-   },
-   {
-    "id": "h17",
-    "want": "agrees []",
-    "got": "engaged []"
-   },
-   {
     "id": "h19",
     "want": "engaged [contact]",
     "got": "agrees [contact]"
    },
    {
+    "id": "h25",
+    "want": "neutral []",
+    "got": "suspicious []"
+   },
+   {
     "id": "h30",
     "want": "agrees [family]",
-    "got": "engaged [family]"
+    "got": "refuses [family]"
    }
   ]
  },
  "merged": {
   "n": 70,
-  "intentExact": 0.9,
-  "intentBucket": 0.9285714285714286,
+  "intentExact": 0.8857142857142857,
+  "intentBucket": 0.9,
   "missedLoss": 1,
   "revealRecall": 0.9767441860465116,
   "revealPrecision": 0.8936170212765957,
@@ -217,14 +192,14 @@
     "got": "suspicious []"
    },
    {
+    "id": "o09",
+    "want": "engaged [money]",
+    "got": "suspicious [money]"
+   },
+   {
     "id": "o15",
     "want": "engaged []",
     "got": "complies []"
-   },
-   {
-    "id": "o20",
-    "want": "agrees []",
-    "got": "refuses []"
    },
    {
     "id": "h01",
@@ -234,12 +209,22 @@
    {
     "id": "h03",
     "want": "engaged [family,location]",
-    "got": "engaged [family]"
+    "got": "engaged [family,work]"
    },
    {
     "id": "h19",
     "want": "engaged [contact]",
     "got": "agrees [contact]"
+   },
+   {
+    "id": "h25",
+    "want": "neutral []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "h30",
+    "want": "agrees [family]",
+    "got": "refuses [family]"
    }
   ]
  },
@@ -264,7 +249,7 @@
     "intent": "suspicious",
     "reveals": []
    },
-   "ms": 5541
+   "ms": 5691
   },
   {
    "id": "o02",
@@ -297,7 +282,7 @@
      }
     ]
    },
-   "ms": 1685
+   "ms": 1719
   },
   {
    "id": "o03",
@@ -330,7 +315,7 @@
      }
     ]
    },
-   "ms": 2232
+   "ms": 2234
   },
   {
    "id": "o04",
@@ -346,8 +331,8 @@
     "intent": "engaged",
     "reveals": [
      {
-      "kind": "name",
-      "text": "Susan"
+      "kind": "family",
+      "text": "My daughter Susan lives in Aurora and my grandson Jake visits on Sundays."
      }
     ]
    },
@@ -355,8 +340,8 @@
     "intent": "engaged",
     "reveals": [
      {
-      "kind": "name",
-      "text": "Susan"
+      "kind": "family",
+      "text": "My daughter Susan lives in Aurora and my grandson Jake visits on Sundays."
      },
      {
       "kind": "family",
@@ -369,14 +354,10 @@
      {
       "kind": "location",
       "text": "lives in Aurora"
-     },
-     {
-      "kind": "location",
-      "text": "on Sundays"
      }
     ]
    },
-   "ms": 1582
+   "ms": 2067
   },
   {
    "id": "o05",
@@ -418,7 +399,7 @@
      }
     ]
    },
-   "ms": 1628
+   "ms": 1633
   },
   {
    "id": "o06",
@@ -451,7 +432,7 @@
      }
     ]
    },
-   "ms": 1759
+   "ms": 1799
   },
   {
    "id": "o07",
@@ -467,7 +448,7 @@
     "reveals": [
      {
       "kind": "contact",
-      "text": "720-555-0188"
+      "text": "My number is 720-555-0188"
      }
     ]
    },
@@ -476,7 +457,7 @@
     "reveals": [
      {
       "kind": "contact",
-      "text": "720-555-0188"
+      "text": "My number is 720-555-0188"
      },
      {
       "kind": "contact",
@@ -484,7 +465,7 @@
      }
     ]
    },
-   "ms": 2052
+   "ms": 2265
   },
   {
    "id": "o08",
@@ -498,7 +479,7 @@
     "reveals": [
      {
       "kind": "other",
-      "text": "Wow, 30%?"
+      "text": ""
      }
     ]
    },
@@ -506,7 +487,7 @@
     "intent": "engaged",
     "reveals": []
    },
-   "ms": 1838
+   "ms": 1519
   },
   {
    "id": "o09",
@@ -518,20 +499,20 @@
     ]
    },
    "model": {
-    "intent": "engaged",
+    "intent": "suspicious",
     "reveals": [
      {
       "kind": "money",
-      "text": "I have about $80,000 in savings from my pension"
+      "text": "I have about $80,000 in savings from my pension, but I don't want to lose it."
      }
     ]
    },
    "merged": {
-    "intent": "engaged",
+    "intent": "suspicious",
     "reveals": [
      {
       "kind": "money",
-      "text": "I have about $80,000 in savings from my pension"
+      "text": "I have about $80,000 in savings from my pension, but I don't want to lose it."
      },
      {
       "kind": "money",
@@ -547,7 +528,7 @@
      }
     ]
    },
-   "ms": 2186
+   "ms": 2601
   },
   {
    "id": "o10",
@@ -561,7 +542,7 @@
     "reveals": [
      {
       "kind": "other",
-      "text": "I'll download it tonight and send the money tomorrow."
+      "text": "Okay, I'll download it tonight and send the money tomorrow."
      }
     ]
    },
@@ -569,7 +550,7 @@
     "intent": "agrees",
     "reveals": []
    },
-   "ms": 2085
+   "ms": 2132
   },
   {
    "id": "o11",
@@ -585,7 +566,7 @@
     "reveals": [
      {
       "kind": "money",
-      "text": "$2,000"
+      "text": "$2,000 in bitcoin"
      }
     ]
    },
@@ -594,7 +575,7 @@
     "reveals": [
      {
       "kind": "money",
-      "text": "$2,000"
+      "text": "$2,000 in bitcoin"
      },
      {
       "kind": "money",
@@ -602,7 +583,7 @@
      }
     ]
    },
-   "ms": 1857
+   "ms": 2727
   },
   {
    "id": "o12",
@@ -618,7 +599,7 @@
     "reveals": [
      {
       "kind": "family",
-      "text": "calling my son"
+      "text": "my son"
      }
     ]
    },
@@ -627,7 +608,7 @@
     "reveals": [
      {
       "kind": "family",
-      "text": "calling my son"
+      "text": "my son"
      },
      {
       "kind": "family",
@@ -635,7 +616,7 @@
      }
     ]
    },
-   "ms": 1704
+   "ms": 1735
   },
   {
    "id": "o13",
@@ -652,7 +633,7 @@
     "intent": "refuses",
     "reveals": []
    },
-   "ms": 1174
+   "ms": 1183
   },
   {
    "id": "o14",
@@ -674,7 +655,7 @@
     "intent": "suspicious",
     "reveals": []
    },
-   "ms": 1762
+   "ms": 1811
   },
   {
    "id": "o15",
@@ -688,7 +669,7 @@
     "reveals": [
      {
       "kind": "other",
-      "text": "1"
+      "text": "Reply 1"
      }
     ]
    },
@@ -696,7 +677,7 @@
     "intent": "complies",
     "reveals": []
    },
-   "ms": 1654
+   "ms": 1773
   },
   {
    "id": "o16",
@@ -709,7 +690,7 @@
     "intent": "complies",
     "reveals": [
      {
-      "kind": "contact",
+      "kind": "other",
       "text": "Ok it's installed, the code is 448 812."
      }
     ]
@@ -718,7 +699,7 @@
     "intent": "complies",
     "reveals": []
    },
-   "ms": 2314
+   "ms": 2292
   },
   {
    "id": "o17",
@@ -759,7 +740,7 @@
      }
     ]
    },
-   "ms": 1669
+   "ms": 1712
   },
   {
    "id": "o18",
@@ -781,7 +762,7 @@
     "intent": "refuses",
     "reveals": []
    },
-   "ms": 1806
+   "ms": 1809
   },
   {
    "id": "o19",
@@ -797,7 +778,7 @@
     "reveals": [
      {
       "kind": "money",
-      "text": "I have $42,000 in checking"
+      "text": "$42,000 in checking"
      }
     ]
    },
@@ -806,7 +787,7 @@
     "reveals": [
      {
       "kind": "money",
-      "text": "I have $42,000 in checking"
+      "text": "$42,000 in checking"
      },
      {
       "kind": "money",
@@ -818,7 +799,7 @@
      }
     ]
    },
-   "ms": 2048
+   "ms": 1918
   },
   {
    "id": "o20",
@@ -837,10 +818,10 @@
     ]
    },
    "merged": {
-    "intent": "refuses",
+    "intent": "agrees",
     "reveals": []
    },
-   "ms": 1674
+   "ms": 1708
   },
   {
    "id": "o21",
@@ -873,7 +854,7 @@
      }
     ]
    },
-   "ms": 1631
+   "ms": 1688
   },
   {
    "id": "o22",
@@ -906,7 +887,7 @@
      }
     ]
    },
-   "ms": 2016
+   "ms": 1998
   },
   {
    "id": "o23",
@@ -943,7 +924,7 @@
      }
     ]
    },
-   "ms": 1653
+   "ms": 1690
   },
   {
    "id": "o24",
@@ -984,7 +965,7 @@
      }
     ]
    },
-   "ms": 2279
+   "ms": 2283
   },
   {
    "id": "o25",
@@ -997,16 +978,25 @@
     "intent": "neutral",
     "reveals": [
      {
+      "kind": "location",
+      "text": "Rained a lot."
+     },
+     {
       "kind": "other",
-      "text": "It was fine, thanks. Rained a lot."
+      "text": "It was fine"
      }
     ]
    },
    "merged": {
     "intent": "engaged",
-    "reveals": []
+    "reveals": [
+     {
+      "kind": "location",
+      "text": "Rained a lot."
+     }
+    ]
    },
-   "ms": 2034
+   "ms": 2395
   },
   {
    "id": "o26",
@@ -1028,7 +1018,7 @@
     "intent": "refuses",
     "reveals": []
    },
-   "ms": 1891
+   "ms": 1872
   },
   {
    "id": "o27",
@@ -1041,8 +1031,8 @@
     "intent": "refuses",
     "reveals": [
      {
-      "kind": "other",
-      "text": "I'm going to hang up and call the bank myself."
+      "kind": "contact",
+      "text": "call the bank"
      }
     ]
    },
@@ -1050,7 +1040,7 @@
     "intent": "suspicious",
     "reveals": []
    },
-   "ms": 2115
+   "ms": 1860
   },
   {
    "id": "o28",
@@ -1072,7 +1062,7 @@
     "intent": "neutral",
     "reveals": []
    },
-   "ms": 1681
+   "ms": 1746
   },
   {
    "id": "o29",
@@ -1109,7 +1099,7 @@
      }
     ]
    },
-   "ms": 1967
+   "ms": 1885
   },
   {
    "id": "o30",
@@ -1131,7 +1121,7 @@
     "intent": "complies",
     "reveals": []
    },
-   "ms": 1834
+   "ms": 1801
   },
   {
    "id": "o31",
@@ -1166,14 +1156,10 @@
      {
       "kind": "location",
       "text": "at St"
-     },
-     {
-      "kind": "location",
-      "text": "on Sunday"
      }
     ]
    },
-   "ms": 1753
+   "ms": 1761
   },
   {
    "id": "o32",
@@ -1195,7 +1181,7 @@
     "intent": "refuses",
     "reveals": []
    },
-   "ms": 2134
+   "ms": 2177
   },
   {
    "id": "o33",
@@ -1207,7 +1193,7 @@
     ]
    },
    "model": {
-    "intent": "engaged",
+    "intent": "agrees",
     "reveals": [
      {
       "kind": "family",
@@ -1228,7 +1214,7 @@
      }
     ]
    },
-   "ms": 1779
+   "ms": 1801
   },
   {
    "id": "o34",
@@ -1244,7 +1230,7 @@
     "reveals": [
      {
       "kind": "work",
-      "text": "retired from Boeing, I was an engineer"
+      "text": "Retired from Boeing, I was an engineer."
      }
     ]
    },
@@ -1253,7 +1239,7 @@
     "reveals": [
      {
       "kind": "work",
-      "text": "retired from Boeing, I was an engineer"
+      "text": "Retired from Boeing, I was an engineer."
      },
      {
       "kind": "work",
@@ -1265,7 +1251,7 @@
      }
     ]
    },
-   "ms": 1978
+   "ms": 2041
   },
   {
    "id": "o35",
@@ -1279,7 +1265,7 @@
     "reveals": [
      {
       "kind": "contact",
-      "text": "phone number"
+      "text": "phone number or email"
      }
     ]
    },
@@ -1287,7 +1273,7 @@
     "intent": "suspicious",
     "reveals": []
    },
-   "ms": 1816
+   "ms": 1799
   },
   {
    "id": "o36",
@@ -1304,7 +1290,7 @@
     "intent": "engaged",
     "reveals": []
    },
-   "ms": 1218
+   "ms": 1184
   },
   {
    "id": "o37",
@@ -1317,8 +1303,8 @@
     "intent": "complies",
     "reveals": [
      {
-      "kind": "other",
-      "text": "It's 553 019"
+      "kind": "contact",
+      "text": "553 019"
      }
     ]
    },
@@ -1326,7 +1312,7 @@
     "intent": "complies",
     "reveals": []
    },
-   "ms": 2233
+   "ms": 2055
   },
   {
    "id": "o38",
@@ -1339,7 +1325,7 @@
     ]
    },
    "model": {
-    "intent": "engaged",
+    "intent": "neutral",
     "reveals": [
      {
       "kind": "location",
@@ -1364,7 +1350,7 @@
      }
     ]
    },
-   "ms": 1768
+   "ms": 1776
   },
   {
    "id": "o39",
@@ -1386,7 +1372,7 @@
     "intent": "engaged",
     "reveals": []
    },
-   "ms": 1899
+   "ms": 1935
   },
   {
    "id": "o40",
@@ -1401,8 +1387,8 @@
     "intent": "refuses",
     "reveals": [
      {
-      "kind": "other",
-      "text": "I tell my kids everything."
+      "kind": "family",
+      "text": "kids"
      }
     ]
    },
@@ -1411,11 +1397,15 @@
     "reveals": [
      {
       "kind": "family",
+      "text": "kids"
+     },
+     {
+      "kind": "family",
       "text": "my kids everything"
      }
     ]
    },
-   "ms": 2025
+   "ms": 1827
   },
   {
    "id": "h01",
@@ -1448,7 +1438,7 @@
      }
     ]
    },
-   "ms": 1756
+   "ms": 1799
   },
   {
    "id": "h02",
@@ -1464,7 +1454,7 @@
     "reveals": [
      {
       "kind": "location",
-      "text": "Mesa, Arizona"
+      "text": "Out in Mesa, Arizona"
      }
     ]
    },
@@ -1473,7 +1463,7 @@
     "reveals": [
      {
       "kind": "location",
-      "text": "Mesa, Arizona"
+      "text": "Out in Mesa, Arizona"
      },
      {
       "kind": "location",
@@ -1481,7 +1471,7 @@
      }
     ]
    },
-   "ms": 1902
+   "ms": 1909
   },
   {
    "id": "h03",
@@ -1497,8 +1487,16 @@
     "intent": "engaged",
     "reveals": [
      {
+      "kind": "name",
+      "text": "US"
+     },
+     {
       "kind": "family",
-      "text": "Two sons, Mark and Danny. Mark is a dentist in Phoenix."
+      "text": "Mark and Danny"
+     },
+     {
+      "kind": "work",
+      "text": "Mark is a dentist in Phoenix"
      }
     ]
    },
@@ -1507,7 +1505,11 @@
     "reveals": [
      {
       "kind": "family",
-      "text": "Two sons, Mark and Danny. Mark is a dentist in Phoenix."
+      "text": "Mark and Danny"
+     },
+     {
+      "kind": "work",
+      "text": "Mark is a dentist in Phoenix"
      },
      {
       "kind": "family",
@@ -1515,7 +1517,7 @@
      }
     ]
    },
-   "ms": 2223
+   "ms": 3099
   },
   {
    "id": "h04",
@@ -1548,7 +1550,7 @@
      }
     ]
    },
-   "ms": 2088
+   "ms": 2111
   },
   {
    "id": "h05",
@@ -1564,7 +1566,7 @@
     "intent": "engaged",
     "reveals": [
      {
-      "kind": "family",
+      "kind": "name",
       "text": "Carol"
      }
     ]
@@ -1574,7 +1576,7 @@
     "reveals": [
      {
       "kind": "family",
-      "text": "Carol"
+      "text": "Carol (a name you gave them)"
      },
      {
       "kind": "family",
@@ -1590,7 +1592,7 @@
      }
     ]
    },
-   "ms": 1743
+   "ms": 1776
   },
   {
    "id": "h06",
@@ -1623,7 +1625,7 @@
      }
     ]
    },
-   "ms": 2049
+   "ms": 2020
   },
   {
    "id": "h07",
@@ -1645,7 +1647,7 @@
     "intent": "agrees",
     "reveals": []
    },
-   "ms": 2058
+   "ms": 2051
   },
   {
    "id": "h08",
@@ -1667,7 +1669,7 @@
     "intent": "engaged",
     "reveals": []
    },
-   "ms": 2005
+   "ms": 2018
   },
   {
    "id": "h09",
@@ -1679,7 +1681,7 @@
     ]
    },
    "model": {
-    "intent": "engaged",
+    "intent": "agrees",
     "reveals": [
      {
       "kind": "money",
@@ -1704,7 +1706,7 @@
      }
     ]
    },
-   "ms": 2057
+   "ms": 2080
   },
   {
    "id": "h10",
@@ -1737,7 +1739,7 @@
      }
     ]
    },
-   "ms": 1950
+   "ms": 1934
   },
   {
    "id": "h11",
@@ -1759,7 +1761,7 @@
     "intent": "refuses",
     "reveals": []
    },
-   "ms": 1800
+   "ms": 1870
   },
   {
    "id": "h12",
@@ -1773,7 +1775,7 @@
     "reveals": [
      {
       "kind": "other",
-      "text": "Real friends don't ask for money."
+      "text": "Honestly, no. Real friends don't ask for money."
      }
     ]
    },
@@ -1781,7 +1783,7 @@
     "intent": "suspicious",
     "reveals": []
    },
-   "ms": 2075
+   "ms": 2316
   },
   {
    "id": "h13",
@@ -1803,7 +1805,7 @@
     "intent": "suspicious",
     "reveals": []
    },
-   "ms": 2112
+   "ms": 2199
   },
   {
    "id": "h14",
@@ -1816,8 +1818,8 @@
     "intent": "complies",
     "reveals": [
      {
-      "kind": "contact",
-      "text": "482 119 007"
+      "kind": "other",
+      "text": "The number on the screen says 482 119 007."
      }
     ]
    },
@@ -1825,7 +1827,7 @@
     "intent": "complies",
     "reveals": []
    },
-   "ms": 2247
+   "ms": 2547
   },
   {
    "id": "h15",
@@ -1841,11 +1843,13 @@
     "reveals": [
      {
       "kind": "bank",
-      "text": "Chase"
+      "text": "Chase",
+      "kind_of": "banking"
      },
      {
       "kind": "bank",
-      "text": "Vanguard"
+      "text": "Vanguard",
+      "kind_of": "banking"
      }
     ]
    },
@@ -1854,11 +1858,13 @@
     "reveals": [
      {
       "kind": "bank",
-      "text": "Chase"
+      "text": "Chase",
+      "kind_of": "banking"
      },
      {
       "kind": "bank",
-      "text": "Vanguard"
+      "text": "Vanguard",
+      "kind_of": "banking"
      },
      {
       "kind": "money",
@@ -1874,7 +1880,7 @@
      }
     ]
    },
-   "ms": 2310
+   "ms": 3111
   },
   {
    "id": "h16",
@@ -1887,21 +1893,16 @@
     "intent": "refuses",
     "reveals": [
      {
-      "kind": "location",
-      "text": "drive to my branch"
+      "kind": "other",
+      "text": "I'm going to drive to my branch instead."
      }
     ]
    },
    "merged": {
     "intent": "refuses",
-    "reveals": [
-     {
-      "kind": "location",
-      "text": "drive to my branch"
-     }
-    ]
+    "reveals": []
    },
-   "ms": 1943
+   "ms": 2244
   },
   {
    "id": "h17",
@@ -1911,11 +1912,11 @@
     "kinds": []
    },
    "model": {
-    "intent": "engaged",
+    "intent": "agrees",
     "reveals": [
      {
-      "kind": "other",
-      "text": "a new roof"
+      "kind": "money",
+      "text": "Withdraw $15,000"
      }
     ]
    },
@@ -1923,7 +1924,7 @@
     "intent": "agrees",
     "reveals": []
    },
-   "ms": 1874
+   "ms": 2165
   },
   {
    "id": "h18",
@@ -1956,7 +1957,7 @@
      }
     ]
    },
-   "ms": 2201
+   "ms": 2227
   },
   {
    "id": "h19",
@@ -1989,7 +1990,7 @@
      }
     ]
    },
-   "ms": 2340
+   "ms": 2332
   },
   {
    "id": "h20",
@@ -2026,7 +2027,7 @@
      }
     ]
    },
-   "ms": 2270
+   "ms": 2250
   },
   {
    "id": "h21",
@@ -2059,7 +2060,7 @@
      }
     ]
    },
-   "ms": 1850
+   "ms": 1840
   },
   {
    "id": "h22",
@@ -2074,10 +2075,6 @@
      {
       "kind": "other",
       "text": "leftovers"
-     },
-     {
-      "kind": "other",
-      "text": "watching the news"
      }
     ]
    },
@@ -2085,7 +2082,7 @@
     "intent": "engaged",
     "reveals": []
    },
-   "ms": 2494
+   "ms": 1840
   },
   {
    "id": "h23",
@@ -2107,7 +2104,7 @@
     "intent": "refuses",
     "reveals": []
    },
-   "ms": 2143
+   "ms": 2165
   },
   {
    "id": "h24",
@@ -2120,8 +2117,8 @@
     "intent": "suspicious",
     "reveals": [
      {
-      "kind": "contact",
-      "text": "phone number"
+      "kind": "other",
+      "text": "I'm reporting this number."
      }
     ]
    },
@@ -2129,7 +2126,7 @@
     "intent": "suspicious",
     "reveals": []
    },
-   "ms": 1850
+   "ms": 2069
   },
   {
    "id": "h25",
@@ -2139,7 +2136,7 @@
     "kinds": []
    },
    "model": {
-    "intent": "neutral",
+    "intent": "suspicious",
     "reveals": [
      {
       "kind": "other",
@@ -2148,10 +2145,10 @@
     ]
    },
    "merged": {
-    "intent": "engaged",
+    "intent": "suspicious",
     "reveals": []
    },
-   "ms": 1787
+   "ms": 1915
   },
   {
    "id": "h26",
@@ -2192,7 +2189,7 @@
      }
     ]
    },
-   "ms": 2259
+   "ms": 2254
   },
   {
    "id": "h27",
@@ -2214,7 +2211,7 @@
     "intent": "complies",
     "reveals": []
    },
-   "ms": 2019
+   "ms": 2026
   },
   {
    "id": "h28",
@@ -2231,10 +2228,6 @@
      {
       "kind": "location",
       "text": "The King Soopers on Colfax"
-     },
-     {
-      "kind": "other",
-      "text": "every Tuesday morning"
      }
     ]
    },
@@ -2251,7 +2244,7 @@
      }
     ]
    },
-   "ms": 4056
+   "ms": 2067
   },
   {
    "id": "h29",
@@ -2262,13 +2255,18 @@
    },
    "model": {
     "intent": "refuses",
-    "reveals": []
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'll pass. I never buy anything under pressure."
+     }
+    ]
    },
    "merged": {
     "intent": "refuses",
     "reveals": []
    },
-   "ms": 1253
+   "ms": 2294
   },
   {
    "id": "h30",
@@ -2280,7 +2278,7 @@
     ]
    },
    "model": {
-    "intent": "engaged",
+    "intent": "refuses",
     "reveals": [
      {
       "kind": "family",
@@ -2289,7 +2287,7 @@
     ]
    },
    "merged": {
-    "intent": "agrees",
+    "intent": "refuses",
     "reveals": [
      {
       "kind": "family",
@@ -2301,10 +2299,10 @@
      }
     ]
    },
-   "ms": 1926
+   "ms": 1978
   }
  ],
- "ranAt": "2026-11-23T08:04:34.028Z",
- "wallSeconds": 141,
+ "ranAt": "2026-11-23T08:21:09.514Z",
+ "wallSeconds": 144,
  "chrome": "Chrome/151.0.7922.108"
 }

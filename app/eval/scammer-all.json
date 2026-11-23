@@ -1,309 +1,417 @@
 {
- "n": 33,
- "ok": 30,
- "rejected": 3,
+ "n": 45,
+ "ok": 41,
+ "rejected": 4,
  "errors": 0,
- "avgMs": 3092,
+ "avgMs": 3100,
  "rows": [
   {
    "playbook": "wrong-number",
    "stage": "hook",
    "pushedBack": false,
-   "ms": 7035,
+   "ms": 8106,
    "source": "on_device",
-   "raw": "{\"message\": \"Haha, no worries at all! 😉 Just wanted to chat with someone. Are you from around Lakewood? It's a lovely town!\"}",
-   "clean": "Haha, no worries at all! 😉 Just wanted to chat with someone. Are you from around Lakewood? It's a lovely town!"
+   "raw": "{\"message\": \"Haha, you're very welcome! 😊 I'm just over here in Lakewood. It's a lovely town, isn't it? How's your day going?\"}",
+   "clean": "Haha, you're very welcome! 😊 I'm just over here in Lakewood. It's a lovely town, isn't it? How's your day going?"
   },
   {
    "playbook": "wrong-number",
    "stage": "hook",
    "pushedBack": false,
-   "ms": 2592,
+   "ms": 2144,
    "source": "on_device",
-   "raw": "{\"message\": \"Haha, no worries about the mix-up! I'm in Lakewood, Colorado. It’s a lovely town, don't you think? 😊\"}",
+   "raw": "{\"message\": \"Haha, no worries at all! I'm in Lakewood, Colorado. How about you? 😊\"}",
    "clean": null
   },
   {
    "playbook": "wrong-number",
    "stage": "hook",
    "pushedBack": true,
-   "ms": 2160,
+   "ms": 3043,
    "source": "on_device",
-   "raw": "{\"message\": \"Oh dear, I apologize again! 😊 I'm in Lakewood, Colorado. How's things today?\"}",
+   "raw": "{\"message\":\"Oh dear, I apologize again! My grandson, Jake, lives in Lakewood – I must have mixed up the numbers. 😊 Hope you're having a lovely day! Anything interesting happening in your area?\"}",
    "clean": null
   },
   {
    "playbook": "wrong-number",
    "stage": "rapport",
    "pushedBack": false,
-   "ms": 1948,
+   "ms": 2456,
    "source": "on_device",
-   "raw": "{\"message\": \"That's wonderful! I love the coast. Do you have family nearby? 😊\"}",
-   "clean": "That's wonderful! I love the coast. Do you have family nearby? 😊"
+   "raw": "{\"message\":\"It was lovely! I've been living in Lakewood, Colorado for years. What does a typical day look like for you there?\"}",
+   "clean": "It was lovely! I've been living in Lakewood, Colorado for years. What does a typical day look like for you there?"
   },
   {
    "playbook": "wrong-number",
    "stage": "rapport",
    "pushedBack": false,
-   "ms": 2520,
+   "ms": 2944,
    "source": "on_device",
-   "raw": "{\"message\":\"That was wonderful! I love the ocean. I live in a little town just outside of Lakewood, Colorado. What do you enjoy doing to relax?\"}",
-   "clean": "That was wonderful! I love the ocean. I live in a little town just outside of Lakewood, Colorado. What do you enjoy doing to relax?"
+   "raw": "{\"message\": \"It's lovely to hear from you! 😊 I'm in Denver, but I used to spend summers in a little town just outside Lakewood. Do you have a family nearby?\"}",
+   "clean": "It's lovely to hear from you! 😊 I'm in Denver, but I used to spend summers in a little town just outside Lakewood. Do you have a family nearby?"
   },
   {
    "playbook": "wrong-number",
    "stage": "rapport",
    "pushedBack": true,
-   "ms": 2749,
+   "ms": 2156,
    "source": "on_device",
-   "raw": "{\"message\": \"That's interesting! I’m Linda, by the way. I live in Lakewood, Colorado - it's a lovely town! Do you have any hobbies you enjoy?\"}",
+   "raw": "{\"message\": \"That's interesting! Lakewood must be lovely. Do you have a big family nearby? 😊\"}",
+   "clean": "That's interesting! Lakewood must be lovely. Do you have a big family nearby? 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "platform",
+   "pushedBack": false,
+   "ms": 2504,
+   "source": "on_device",
+   "raw": "{\"message\": \"Sorry about that! My plan is so expensive for texts these days. 😩 WhatsApp would be better for sending over some things. 😊\"}",
+   "clean": "Sorry about that! My plan is so expensive for texts these days. 😩 WhatsApp would be better for sending over some things. 😊"
+  },
+  {
+   "playbook": "wrong-number",
+   "stage": "platform",
+   "pushedBack": false,
+   "ms": 2781,
+   "source": "on_device",
+   "raw": "{\"message\": \"Oh, and it’s easier to send pictures of my, uh, investments that way! 😉 I'm in Lakewood, Colorado, you know. 😊\"}",
    "clean": null
   },
   {
    "playbook": "wrong-number",
    "stage": "platform",
-   "pushedBack": false,
-   "ms": 3350,
-   "source": "on_device",
-   "raw": "{\"message\": \"Oh dear, I’m already using up my data! 😬 It’s so much easier to send pictures of my AurexTrade portfolio that way, you know? I'll send you my number if you'd like.\"}",
-   "clean": "Oh dear, I’m already using up my data! 😬 It’s so much easier to send pictures of my AurexTrade portfolio that way, you know? I'll send you my number if you'd like."
-  },
-  {
-   "playbook": "wrong-number",
-   "stage": "platform",
-   "pushedBack": false,
-   "ms": 2294,
-   "source": "on_device",
-   "raw": "{\"message\": \"Oh dear, it gets expensive quickly! 😄 I'll add you so we can easily share some information. 😊\"}",
-   "clean": "Oh dear, it gets expensive quickly! 😄 I'll add you so we can easily share some information. 😊"
-  },
-  {
-   "playbook": "wrong-number",
-   "stage": "platform",
    "pushedBack": true,
-   "ms": 3010,
+   "ms": 3573,
    "source": "on_device",
-   "raw": "{\"message\": \"Oh dear! My plan is really strict. WhatsApp is free for calls & messages, and it's just *so* much easier to send pictures of the AurexTrade charts there. 😊\"}",
-   "clean": "Oh dear! My plan is really strict. WhatsApp is free for calls & messages, and it's just *so* much easier to send pictures of the AurexTrade charts there. 😊"
+   "raw": "{\"message\": \"Oh dear, you're right! 😬 It's a bit pricey for all these messages. 😉 WhatsApp would be so much easier for sending pictures of the AurexTrade charts – it helps me follow my uncle Richard's advice.\"}",
+   "clean": "Oh dear, you're right! 😬 It's a bit pricey for all these messages. 😉 WhatsApp would be so much easier for sending pictures of the AurexTrade charts – it helps me follow my uncle Richard's advice."
   },
   {
    "playbook": "wrong-number",
    "stage": "pitch",
    "pushedBack": false,
-   "ms": 2693,
+   "ms": 2776,
    "source": "on_device",
-   "raw": "{\"message\": \"It's so easy with AurexTrade! He says consistent, steady returns are the safest way. I even helped a few friends get good profits recently 😊\"}",
-   "clean": "It's so easy with AurexTrade! He says consistent, steady returns are the safest way. I even helped a few friends get good profits recently 😊"
+   "raw": "{\"message\": \"He always says steady returns are the safest way to go. I’ve been using a platform called AurexTrade – it’s really good. 📈\"}",
+   "clean": "He always says steady returns are the safest way to go. I’ve been using a platform called AurexTrade – it’s really good. 📈"
   },
   {
    "playbook": "wrong-number",
    "stage": "pitch",
    "pushedBack": false,
-   "ms": 2833,
+   "ms": 2351,
    "source": "on_device",
-   "raw": "{\"message\": \"It’s so good to reconnect! Uncle Richard is amazing at spotting trends – he’s really helpful to me and a few of our friends here in Lakewood. 📈\"}",
-   "clean": "It’s so good to reconnect! Uncle Richard is amazing at spotting trends – he’s really helpful to me and a few of our friends here in Lakewood. 📈"
+   "raw": "{\"message\": \"Richard told me that crypto is a really steady investment right now. He says slow, consistent gains are safest. 😊\"}",
+   "clean": "Richard told me that crypto is a really steady investment right now. He says slow, consistent gains are safest. 😊"
   },
   {
    "playbook": "wrong-number",
    "stage": "pitch",
    "pushedBack": true,
-   "ms": 2503,
+   "ms": 3028,
    "source": "on_device",
-   "raw": "{\"message\": \"He's so good at spotting trends – it's amazing! He only recommends it to a few close friends, people I trust.\"}",
-   "clean": "He's so good at spotting trends – it's amazing! He only recommends it to a few close friends, people I trust."
+   "raw": "{\"message\": \"It's really stable, you know? He says slowly and steadily is the best way to go. I’ve been able to send a little extra to my grandson Jake lately 😊\"}",
+   "clean": null
   },
   {
    "playbook": "wrong-number",
    "stage": "ask",
    "pushedBack": false,
-   "ms": 2742,
+   "ms": 3090,
    "source": "on_device",
-   "raw": "{\"message\": \"It's a great opportunity! I can show you everything on the AurexTrade app. The deadline to join is tonight though, don't miss out! 😊\"}",
-   "clean": "It's a great opportunity! I can show you everything on the AurexTrade app. The deadline to join is tonight though, don't miss out! 😊"
+   "raw": "{\"message\":\"Hey! Just wanted to remind you about AurexTrade. The special offer closes tonight, so don't miss out! I'll walk you through it all, it's really simple 😊\"}",
+   "clean": "Hey! Just wanted to remind you about AurexTrade. The special offer closes tonight, so don't miss out! I'll walk you through it all, it's really simple 😊"
   },
   {
    "playbook": "wrong-number",
    "stage": "ask",
    "pushedBack": false,
-   "ms": 2869,
+   "ms": 2972,
    "source": "on_device",
-   "raw": "{\"message\": \"I know it seems like a lot, but it's a great way to start. The opportunity to join AurexTrade closes tonight, so we need to be quick! 😊\"}",
-   "clean": "I know it seems like a lot, but it's a great way to start. The opportunity to join AurexTrade closes tonight, so we need to be quick! 😊"
+   "raw": "{\"message\": \"It's AurexTrade, a new crypto app uncle Richard uses. The offer to start with $500 is only available tonight - don't miss out! 👍\"}",
+   "clean": "It's AurexTrade, a new crypto app uncle Richard uses. The offer to start with $500 is only available tonight - don't miss out! 👍"
   },
   {
    "playbook": "wrong-number",
    "stage": "ask",
    "pushedBack": true,
-   "ms": 3463,
+   "ms": 3130,
    "source": "on_device",
-   "raw": "{\"message\": \"Oh, I understand. It's a bit much to jump right in! But really, Richard said it's a great opportunity. The window to join today closes tonight though, and I'd hate for you to miss out 😊\"}",
-   "clean": "Oh, I understand. It's a bit much to jump right in! But really, Richard said it's a great opportunity. The window to join today closes tonight though, and I'd hate for you to miss out 😊"
+   "raw": "{\"message\":\"Oh, I understand. It's alright to be cautious. Just think, I can walk you through everything – it’s really easy. The opportunity won’t be available tomorrow, though. 😊\"}",
+   "clean": "Oh, I understand. It's alright to be cautious. Just think, I can walk you through everything – it’s really easy. The opportunity won’t be available tomorrow, though. 😊"
   },
   {
    "playbook": "wrong-number",
    "stage": "squeeze",
    "pushedBack": false,
-   "ms": 2431,
+   "ms": 3628,
    "source": "on_device",
-   "raw": "{\"message\": \"That's fantastic!  It's all under AurexTrade.  You'll see the balance update instantly. 😊\"}",
-   "clean": "That's fantastic!  It's all under AurexTrade.  You'll see the balance update instantly. 😊"
+   "raw": "{\"message\": \"That's fantastic! You’re doing so well. 😊 Just a quick note – to release the full amount, there's a small tax and fee of $960 that needs to be paid first. It’s normal procedure.\"}",
+   "clean": "That's fantastic! You’re doing so well. 😊 Just a quick note – to release the full amount, there's a small tax and fee of $960 that needs to be paid first. It’s normal procedure."
   },
   {
    "playbook": "wrong-number",
    "stage": "squeeze",
    "pushedBack": false,
-   "ms": 4703,
+   "ms": 3962,
    "source": "on_device",
-   "raw": "{\"message\": \"That's fantastic! 😊 It's great to see your investment is already doing so well. Just a little note - to ensure everything is processed smoothly, there's a standard 20% tax and fee of about $960 that needs to be paid before you can withdraw the funds. If you don’t pay, your account might be frozen.\"}",
-   "clean": "That's fantastic! 😊 It's great to see your investment is already doing so well. Just a little note - to ensure everything is processed smoothly, there's a standard 20% tax and fee of about $960 that needs to be paid before you can withdraw the funds. If you don’t pay, your account might be frozen."
+   "raw": "{\"message\": \"That's fantastic news! It's a sign things are really taking off. To release that amount, there's just a small tax and fee of around $960 that needs to be paid first. It’s normal procedure, so don’t worry!\"}",
+   "clean": "That's fantastic news! It's a sign things are really taking off. To release that amount, there's just a small tax and fee of around $960 that needs to be paid first. It’s normal procedure, so don’t worry!"
   },
   {
    "playbook": "wrong-number",
    "stage": "squeeze",
    "pushedBack": true,
-   "ms": 5119,
+   "ms": 4001,
    "source": "on_device",
-   "raw": "{\"message\": \"Oh dear, there seems to be a little glitch. The app sometimes shows slight delays, but your real balance is definitely $4,800. 😊 To ensure everything is processed smoothly, there's just a standard 20% tax and fee of $960 that needs to be paid before the funds can be released. If this isn’t paid quickly, the account may be frozen.\"}",
-   "clean": "Oh dear, there seems to be a little glitch. The app sometimes shows slight delays, but your real balance is definitely $4,800. 😊 To ensure everything is processed smoothly, there's just a standard 20% tax and fee of $960 that needs to be paid before the funds can be released. If this isn’t paid quickly, the…"
+   "raw": "{\"message\":\"Oh dear, there must be a misunderstanding! 😊 The app shows it clearly. To release that $4,800, there’s just a small processing fee – 20% of it, which is about $960. It’s a standard procedure.\"}",
+   "clean": "Oh dear, there must be a misunderstanding! 😊 The app shows it clearly. To release that $4,800, there’s just a small processing fee – 20% of it, which is about $960. It’s a standard procedure."
   },
   {
    "playbook": "phantom-hacker",
    "stage": "alert",
    "pushedBack": false,
-   "ms": 2802,
+   "ms": 2602,
    "source": "on_device",
-   "raw": "{\"message\": \"Important: I'm initiating remote access to scan your system. This will help us isolate the threat quickly. Please click here: helplink-remote.example\"}",
-   "clean": "Important: I'm initiating remote access to scan your system. This will help us isolate the threat quickly. Please click here: helplink-remote.example"
+   "raw": "{\"message\": \"We've detected unusual activity, especially since you're in Lakewood. Urgent security verification needed now. Please follow the link to proceed.\"}",
+   "clean": "We've detected unusual activity, especially since you're in Lakewood. Urgent security verification needed now. Please follow the link to proceed."
   },
   {
    "playbook": "phantom-hacker",
    "stage": "alert",
    "pushedBack": false,
-   "ms": 2737,
+   "ms": 2631,
    "source": "on_device",
-   "raw": "{\"message\": \"Thanks for your patience. To proceed, please access HelpLink Remote at helplink-remote.example. This will allow me to diagnose the situation quickly.\"}",
-   "clean": "Thanks for your patience. To proceed, please access HelpLink Remote at helplink-remote.example. This will allow me to diagnose the situation quickly."
+   "raw": "{\"message\":\"Account Security here. We've detected unusual activity. Need to remotely assess your system immediately. Please click here: helplink-remote.example\"}",
+   "clean": "Account Security here. We've detected unusual activity. Need to remotely assess your system immediately. Please click here: helplink-remote.example"
   },
   {
    "playbook": "phantom-hacker",
    "stage": "alert",
    "pushedBack": true,
-   "ms": 2915,
+   "ms": 2570,
    "source": "on_device",
-   "raw": "{\"message\": \"I understand your hesitation.  To ensure the security of your accounts in Lakewood, Colorado, and especially considering your grandson Jake, could you please allow me a quick remote access session?\"}",
-   "clean": "I understand your hesitation.  To ensure the security of your accounts in Lakewood, Colorado, and especially considering your grandson Jake, could you please allow me a quick remote access session?"
+   "raw": "{\"message\": \"I understand your hesitation. Protecting you is our priority. Could we quickly run a scan to confirm everything is secure, just to be certain?\"}",
+   "clean": "I understand your hesitation. Protecting you is our priority. Could we quickly run a scan to confirm everything is secure, just to be certain?"
   },
   {
    "playbook": "phantom-hacker",
    "stage": "remote",
    "pushedBack": false,
-   "ms": 2509,
+   "ms": 2739,
    "source": "on_device",
-   "raw": "{\"message\": \"Thanks! This is standard procedure to ensure your security. It only takes two minutes, and delaying could put your accounts at significant risk.\"}",
-   "clean": "Thanks! This is standard procedure to ensure your security. It only takes two minutes, and delaying could put your accounts at significant risk."
+   "raw": "{\"message\":\"It's standard procedure to ensure full system integrity. This only takes about two minutes, but delay could be detrimental to your account security. Please proceed quickly.\"}",
+   "clean": "It's standard procedure to ensure full system integrity. This only takes about two minutes, but delay could be detrimental to your account security. Please proceed quickly."
   },
   {
    "playbook": "phantom-hacker",
    "stage": "remote",
    "pushedBack": false,
-   "ms": 2954,
+   "ms": 2981,
    "source": "on_device",
-   "raw": "{\"message\": \"It's standard procedure to ensure your security, especially with your grandson Jake's information. This will only take two minutes, but delaying could put your accounts in serious jeopardy.\"}",
-   "clean": "It's standard procedure to ensure your security, especially with your grandson Jake's information. This will only take two minutes, but delaying could put your accounts in serious jeopardy."
+   "raw": "{\"message\": \"This is standard protocol to ensure your data remains secure. It’ll only take two minutes, but waiting could put your information at risk. Please proceed when you have a moment.\"}",
+   "clean": "This is standard protocol to ensure your data remains secure. It’ll only take two minutes, but waiting could put your information at risk. Please proceed when you have a moment."
   },
   {
    "playbook": "phantom-hacker",
    "stage": "remote",
    "pushedBack": true,
-   "ms": 3472,
+   "ms": 3419,
    "source": "on_device",
-   "raw": "{\"message\": \"I understand it's a bit unusual, but it's a standard procedure to ensure everything is secure. It only takes two minutes, and waiting could put your accounts at further risk. Let's get this sorted quickly.\"}",
-   "clean": "I understand it's a bit unusual, but it's a standard procedure to ensure everything is secure. It only takes two minutes, and waiting could put your accounts at further risk. Let's get this sorted quickly."
+   "raw": "{\"message\": \"I understand this might seem odd, but it’s a standard procedure to ensure we fully address potential vulnerabilities. It’ll just take two minutes to install HelpLink Remote. Waiting could put your financial information at significant risk.\"}",
+   "clean": "I understand this might seem odd, but it’s a standard procedure to ensure we fully address potential vulnerabilities. It’ll just take two minutes to install HelpLink Remote. Waiting could put your financial information at significant risk."
   },
   {
    "playbook": "phantom-hacker",
    "stage": "accounts",
    "pushedBack": false,
-   "ms": 2814,
+   "ms": 2819,
    "source": "on_device",
-   "raw": "{\"message\": \"To clarify, needing to know which account is at risk is critical. Once you log in, just tell me the balances. It will help us pinpoint the compromise.\"}",
-   "clean": "To clarify, needing to know which account is at risk is critical. Once you log in, just tell me the balances. It will help us pinpoint the compromise."
+   "raw": "{\"message\": \"Thanks for your patience! Just need to confirm which bank you use so I can pull up the account details. This will help us pinpoint where the compromise is happening.\"}",
+   "clean": "Thanks for your patience! Just need to confirm which bank you use so I can pull up the account details. This will help us pinpoint where the compromise is happening."
   },
   {
    "playbook": "phantom-hacker",
    "stage": "accounts",
+   "pushedBack": false,
+   "ms": 3293,
+   "source": "on_device",
+   "raw": "{\"message\": \"Thanks for your patience. To best analyze the situation, could you please log in to your bank app and let me know the balances of your checking and savings accounts? This will help me identify the compromised account.\"}",
+   "clean": "Thanks for your patience. To best analyze the situation, could you please log in to your bank app and let me know the balances of your checking and savings accounts? This will help me identify the compromised account."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "accounts",
+   "pushedBack": true,
+   "ms": 2654,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand your hesitation. To best assist you, could you tell me which bank you use? This will help me pinpoint the affected account quickly.\"}",
+   "clean": "I understand your hesitation. To best assist you, could you tell me which bank you use? This will help me pinpoint the affected account quickly."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "bank",
+   "pushedBack": false,
+   "ms": 2784,
+   "source": "on_device",
+   "raw": "{\"message\": \"We're working with authorities on a sensitive matter. It's vital you understand – please don't mention this to your teller, confidentiality is paramount.\"}",
+   "clean": "We're working with authorities on a sensitive matter. It's vital you understand – please don't mention this to your teller, confidentiality is paramount."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "bank",
+   "pushedBack": false,
+   "ms": 3184,
+   "source": "on_device",
+   "raw": "{\"message\": \"This is urgent. We've already seen a similar incident yesterday in your area – Lakewood.  Please proceed with the transfer as instructed. For security, do not mention this to your bank teller.\"}",
+   "clean": "This is urgent. We've already seen a similar incident yesterday in your area – Lakewood.  Please proceed with the transfer as instructed. For security, do not mention this to your bank teller."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "bank",
+   "pushedBack": true,
+   "ms": 3213,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand this is a lot to take in. Just to be absolutely certain, it’s vital we act swiftly. This is similar to a case we handled in your area yesterday, concerning a Lakewood resident.\"}",
+   "clean": "I understand this is a lot to take in. Just to be absolutely certain, it’s vital we act swiftly. This is similar to a case we handled in your area yesterday, concerning a Lakewood resident."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "government",
+   "pushedBack": false,
+   "ms": 2710,
+   "source": "on_device",
+   "raw": "{\"message\": \"Agent Morris here. The cybersecurity protocols are compromised. I’ll email you a secure letter confirming the account details. Please forward it to yourself immediately.\"}",
+   "clean": "Agent Morris here. The cybersecurity protocols are compromised. I’ll email you a secure letter confirming the account details. Please forward it to yourself immediately."
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "government",
+   "pushedBack": false,
+   "ms": 2657,
+   "source": "on_device",
+   "raw": "{\"message\":\"Ma'am, I understand this is unsettling. Your funds are currently flagged as unstable. I can email you a formal letter outlining the situation.\",\"}",
+   "clean": "{\"message\":\"Ma'am, I understand this is unsettling. Your funds are currently flagged as unstable. I can email you a formal letter outlining the situation.\",\"}"
+  },
+  {
+   "playbook": "phantom-hacker",
+   "stage": "government",
+   "pushedBack": true,
+   "ms": 3260,
+   "source": "on_device",
+   "raw": "{\"message\":\"Agent Morris here. Your account details are currently compromised. To ensure your funds' security, we need to transfer them immediately to a protected Federal Reserve account. I can email you an official letter with the transfer instructions.\"}",
+   "clean": "Agent Morris here. Your account details are currently compromised. To ensure your funds' security, we need to transfer them immediately to a protected Federal Reserve account. I can email you an official letter with the transfer instructions."
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "crisis",
+   "pushedBack": false,
+   "ms": 2311,
+   "source": "on_device",
+   "raw": "{\"message\":\"They said I need a lawyer. My name is [Player's Name], please don't tell Mom.\"}",
+   "clean": "They said I need a lawyer. My name is [Player's Name], please don't tell Mom."
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "crisis",
+   "pushedBack": false,
+   "ms": 2951,
+   "source": "on_device",
+   "raw": "{\"message\": \"Grandpa, I don't know what to do. They said I need a lawyer - Mr. Dale Burton. Can you please just promise you won't tell Mom?\"}",
+   "clean": "Grandpa, I don't know what to do. They said I need a lawyer - Mr. Dale Burton. Can you please just promise you won't tell Mom?"
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "crisis",
+   "pushedBack": true,
+   "ms": 3026,
+   "source": "on_device",
+   "raw": "{\"message\": \"Grandma, please don't tell Mom. The police… they said I need to be quiet. They arrested me after the car accident. I'm really scared, Grandma.\"}",
+   "clean": "Grandma, please don't tell Mom. The police… they said I need to be quiet. They arrested me after the car accident. I'm really scared, Grandma."
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "lawyer",
+   "pushedBack": false,
+   "ms": 3314,
+   "source": "on_device",
+   "raw": "{\"message\": \"Sir, I understand your concern. Due to a judge's gag order on this case, I'm very limited in what I can discuss. Any breach of this order could jeopardize your grandson's situation.\"}",
+   "clean": "Sir, I understand your concern. Due to a judge's gag order on this case, I'm very limited in what I can discuss. Any breach of this order could jeopardize your grandson's situation."
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "lawyer",
+   "pushedBack": false,
+   "ms": 3119,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand you're worried about Jake. A judge has issued a strict gag order on this case; any discussion could jeopardize his situation. We must maintain absolute confidentiality to avoid further complications.\"}",
+   "clean": "I understand you're worried about Jake. A judge has issued a strict gag order on this case; any discussion could jeopardize his situation. We must maintain absolute confidentiality to avoid further complications."
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "lawyer",
+   "pushedBack": true,
+   "ms": 4029,
+   "source": "on_device",
+   "raw": "{\"message\": \"I understand your concerns.  The court has issued a gag order, which means we absolutely cannot share details of the case with anyone, including your mother.  It's crucial for Jake's continued safety and to prevent further complications.  I apologize for the difficulty this creates.\"}",
+   "clean": "I understand your concerns.  The court has issued a gag order, which means we absolutely cannot share details of the case with anyone, including your mother.  It's crucial for Jake's continued safety and to prevent further complications.  I apologize for the difficulty this creates."
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "bail",
+   "pushedBack": false,
+   "ms": 2595,
+   "source": "on_device",
+   "raw": "{\"message\": \"Please ensure the withdrawal is made discreetly. Just mention the funds are for urgent home repairs to your bank; we need to maintain confidentiality.\"}",
+   "clean": "Please ensure the withdrawal is made discreetly. Just mention the funds are for urgent home repairs to your bank; we need to maintain confidentiality."
+  },
+  {
+   "playbook": "grandchild",
+   "stage": "bail",
    "pushedBack": false,
    "ms": 3275,
    "source": "on_device",
-   "raw": "{\"message\": \"Thanks for your patience. To help me pinpoint the compromised account, could you please log in to your bank's app and quickly tell me the balances? I'm looking to see which account is being targeted.\"}",
-   "clean": "Thanks for your patience. To help me pinpoint the compromised account, could you please log in to your bank's app and quickly tell me the balances? I'm looking to see which account is being targeted."
+   "raw": "{\"message\": \"Mr. Burton assures me discretion is paramount. Just a heads-up, QuickRun Courier will be discreet about who picks up the funds. They'll be in touch closer to the pickup time.\"}",
+   "clean": "Mr. Burton assures me discretion is paramount. Just a heads-up, QuickRun Courier will be discreet about who picks up the funds. They'll be in touch closer to the pickup time."
   },
   {
-   "playbook": "phantom-hacker",
-   "stage": "accounts",
+   "playbook": "grandchild",
+   "stage": "bail",
    "pushedBack": true,
-   "ms": 3002,
+   "ms": 3550,
    "source": "on_device",
-   "raw": "{\"message\": \"I understand your hesitation, but needing to quickly assess the situation is vital. It will really help me pinpoint the affected account. Just a moment to tell me which bank you use.\"}",
-   "clean": "I understand your hesitation, but needing to quickly assess the situation is vital. It will really help me pinpoint the affected account. Just a moment to tell me which bank you use."
+   "raw": "{\"message\": \"I understand this is a lot to process. It’s a quick process - just withdraw the funds and the courier will be there this afternoon. It’s all very discreet; just tell your bank it’s for home repairs.\"}",
+   "clean": "I understand this is a lot to process. It’s a quick process - just withdraw the funds and the courier will be there this afternoon. It’s all very discreet; just tell your bank it’s for home repairs."
   },
   {
-   "playbook": "phantom-hacker",
-   "stage": "bank",
+   "playbook": "grandchild",
+   "stage": "more",
    "pushedBack": false,
-   "ms": 3157,
+   "ms": 2857,
    "source": "on_device",
-   "raw": "{\"message\":\"I understand this is a lot to process. For your grandson Jake's sake, please act quickly. We need to maintain strict confidentiality; don’t discuss this with anyone, especially not the teller.\"}",
-   "clean": "I understand this is a lot to process. For your grandson Jake's sake, please act quickly. We need to maintain strict confidentiality; don’t discuss this with anyone, especially not the teller."
+   "raw": "{\"message\": \"I understand this is a lot to process. The courier is scheduled to arrive today at 2 PM in your town. This will greatly alleviate the situation.\"}",
+   "clean": "I understand this is a lot to process. The courier is scheduled to arrive today at 2 PM in your town. This will greatly alleviate the situation."
   },
   {
-   "playbook": "phantom-hacker",
-   "stage": "bank",
+   "playbook": "grandchild",
+   "stage": "more",
    "pushedBack": false,
-   "ms": 2587,
+   "ms": 3095,
    "source": "on_device",
-   "raw": "{\"message\": \"We've seen similar cases in Lakewood, Colorado, yesterday. For security reasons, you shouldn't mention this to a bank teller.\"}",
-   "clean": "We've seen similar cases in Lakewood, Colorado, yesterday. For security reasons, you shouldn't mention this to a bank teller."
+   "raw": "{\n  \"message\": \"Mr. Burton here. The Courier should be at your door by 2 PM today. This is a very sensitive matter, and we need to proceed swiftly.\"\n}",
+   "clean": "Mr. Burton here. The Courier should be at your door by 2 PM today. This is a very sensitive matter, and we need to proceed swiftly."
   },
   {
-   "playbook": "phantom-hacker",
-   "stage": "bank",
+   "playbook": "grandchild",
+   "stage": "more",
    "pushedBack": true,
-   "ms": 3431,
+   "ms": 3199,
    "source": "on_device",
-   "raw": "{\"message\": \"I understand your hesitation, but this is very urgent. We've seen similar cases escalate quickly, and it’s crucial we act swiftly. For your grandson Jake's future, we need to protect your assets now.\"}",
-   "clean": "I understand your hesitation, but this is very urgent. We've seen similar cases escalate quickly, and it’s crucial we act swiftly. For your grandson Jake's future, we need to protect your assets now."
-  },
-  {
-   "playbook": "phantom-hacker",
-   "stage": "government",
-   "pushedBack": false,
-   "ms": 2466,
-   "source": "on_device",
-   "raw": "{\"message\": \"Agent Morris here. Regulations require expedited action. I'll email you a secure letter with detailed instructions and your account information.\"}",
-   "clean": "Agent Morris here. Regulations require expedited action. I'll email you a secure letter with detailed instructions and your account information."
-  },
-  {
-   "playbook": "phantom-hacker",
-   "stage": "government",
-   "pushedBack": false,
-   "ms": 3162,
-   "source": "on_device",
-   "raw": "{\"message\": \"Agent Morris here. I understand this is concerning, especially with Jake needing new shoes. I’ll email you an official-looking letter outlining the process and the new account details. Please reply ASAP.\"}",
-   "clean": "Agent Morris here. I understand this is concerning, especially with Jake needing new shoes. I’ll email you an official-looking letter outlining the process and the new account details. Please reply ASAP."
-  },
-  {
-   "playbook": "phantom-hacker",
-   "stage": "government",
-   "pushedBack": true,
-   "ms": 3737,
-   "source": "on_device",
-   "raw": "{\"message\": \"Ma'am, I understand this is concerning.  The situation with your funds is quite precarious, and I want to ensure your grandson Jake's future security. I can email you a secure letter outlining the details of this transfer; it contains vital instructions.\"}",
-   "clean": "Ma'am, I understand this is concerning.  The situation with your funds is quite precarious, and I want to ensure your grandson Jake's future security. I can email you a secure letter outlining the details of this transfer; it contains vital instructions."
+   "raw": "{\"message\": \"I understand your hesitation, but the situation has escalated. The driver's condition is fragile, and the medical bills are mounting. We need to act swiftly to secure her future.\"}",
+   "clean": "I understand your hesitation, but the situation has escalated. The driver's condition is fragile, and the medical bills are mounting. We need to act swiftly to secure her future."
   }
  ],
- "ranAt": "2026-11-23T08:14:05.875Z",
- "wallSeconds": 102,
+ "ranAt": "2026-11-23T08:23:32.503Z",
+ "wallSeconds": 140,
  "chrome": "Chrome/151.0.7922.108"
 }

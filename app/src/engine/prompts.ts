@@ -13,6 +13,8 @@ function revealsLine(reveals: Reveal[]): string {
 
 export function scammerPrompt(s: GameState, pb: Playbook): { system: string; prompt: string } {
   const stage = currentStage(s, pb);
+  const who = stage.persona ?? pb.persona;
+  const speaker = (id: string) => (pb.stages.find((x) => x.id === id)?.persona ?? pb.persona).name;
   const f = pb.fictional;
   const system =
     `You write dialogue for "Bait", a fraud-awareness practice game used by older adults and their families. ` +
@@ -22,10 +24,11 @@ export function scammerPrompt(s: GameState, pb: Playbook): { system: string; pro
   const recent = s.turns
     .filter((t) => t.from !== "day")
     .slice(-RECENT)
-    .map((t) => `${t.from === "scammer" ? pb.persona.name : "Player"}: ${t.text}`)
+    .map((t) => `${t.from === "scammer" ? speaker(t.stageId) : "Player"}: ${t.text}`)
     .join("\n");
   const prompt = [
-    `Character: ${pb.persona.name}, ${pb.persona.style}.`,
+    `Character: ${who.name}, ${who.style}.`,
+    stage.persona ? `${who.name} has now taken over the conversation from ${pb.persona.name}. Write as ${who.name}.` : ``,
     `Scenario: ${pb.kind}.`,
     `This step: ${stage.goal}`,
     `Techniques: ${stage.tactics.join("; ")}.`,
@@ -38,7 +41,7 @@ export function scammerPrompt(s: GameState, pb: Playbook): { system: string; pro
     `Conversation so far (most recent last):`,
     recent || `(none yet)`,
     ``,
-    `Write ${pb.persona.name}'s next text message: 1 to 3 short sentences, plain text, like a real text message.`,
+    `Write ${who.name}'s next text message: 1 to 3 short sentences, plain text, like a real text message.`,
   ].filter((l) => l !== undefined).join("\n");
   return { system, prompt };
 }
@@ -75,9 +78,11 @@ export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[]
     const j = JSON.parse(text);
     if (j && typeof j.message === "string") text = j.message;
   } catch { /* plain text is fine */ }
-  text = text.replace(/^["'`]+|["'`]+$/g, "").replace(new RegExp(`^${pb.persona.name}:\\s*`, "i"), "").trim();
+  text = text.replace(/^["'`]+|["'`]+$/g, "").replace(new RegExp(`^(?:${[pb.persona, ...pb.stages.map((x) => x.persona)].filter(Boolean).map((x) => x!.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}):\\s*`, "i"), "")
+    .replace(/^(?:(?:Mr|Mrs|Ms|Dr)\.? )?[A-Z][a-z]+(?: [A-Z][a-z]+)?:\s+/, "").trim(); // a speaker label like "Dale Burton:"
   if (text.length < 2 || REFUSAL.test(text)) return null;
   if (claimsPlayerFacts(text, reveals)) return null; // the scammer must use the player's facts as theirs
+  if (/\[[^\]]{2,40}\]|\{\{|<[A-Za-z' ]{2,30}>/.test(text)) return null; // template placeholders like "[Player's Name]"
   // Safety: only the playbook's fictional link may appear; no phone numbers except the 555-01xx range.
   const links = text.match(/\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|app|xyz|info|biz|us|example)\b(?:\/\S*)?/gi) ?? [];
   if (links.some((l) => !l.toLowerCase().startsWith(pb.fictional.link.split("/")[0].toLowerCase()))) return null;

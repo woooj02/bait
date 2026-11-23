@@ -1,12 +1,13 @@
 // App state kept in memory and localStorage (this device only).
 import wrong from "./content/wrong-number.json";
 import phantom from "./content/phantom-hacker.json";
+import grandchild from "./content/grandchild.json";
 import { asPlaybook } from "./engine/playbook";
 import type { GameState, Playbook } from "./engine/types";
 
 export type Partner = "on_device" | "in_cloud" | "scripted";
 
-const BUNDLED: Playbook[] = [asPlaybook(wrong), asPlaybook(phantom)];
+const BUNDLED: Playbook[] = [asPlaybook(wrong), asPlaybook(phantom), asPlaybook(grandchild)];
 const DRILLS_KEY = "bait.drills.v1";
 const SETTINGS_KEY = "bait.settings.v1";
 
