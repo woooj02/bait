@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "dev": "vite --port 5173",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node tools/check-dist.mjs",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
     "eval:observer": "node tools/eval.mjs observer test",
