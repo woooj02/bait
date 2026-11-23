@@ -13,9 +13,10 @@ p.on("response", (r) => {
   if (/googleapis\.com/.test(r.url())) cloud.push(`${r.status()} ${r.url().replace(/\?.*$/, "").replace(/projects\/[^/]+/, "projects/…")}`);
   else if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
 });
-await p.goto("http://localhost:5173/", { waitUntil: "networkidle0" });
+const BASE = process.env.BASE || "http://localhost:5173";
+await p.goto(BASE + "/", { waitUntil: "networkidle0" });
 await p.evaluate(() => { localStorage.clear(); localStorage.setItem("bait.settings.v1", JSON.stringify({ coach: true, partner: "scripted", language: "Spanish" })); });
-await p.goto("http://localhost:5173/#/new", { waitUntil: "networkidle0" });
+await p.goto(BASE + "/#/new", { waitUntil: "networkidle0" });
 await p.waitForSelector("textarea.alert-text");
 // Use the bundled public FBI alert (the "Or start from a real FBI alert" button).
 await p.$$eval("button.btn.small", (bs) => bs[0].click());
@@ -50,7 +51,7 @@ else {
   await p.click('a[href="#/debrief"]');
   await p.waitForSelector(".verdict");
 }
-if (!link) { await p.goto("http://localhost:5173/#/play/wrong-number"); await p.waitForSelector(".bubble.scammer"); await p.click(".btn.danger"); await p.click('a[href="#/debrief"]'); await p.waitForSelector(".verdict"); }
+if (!link) { await p.goto(BASE + "/#/play/wrong-number"); await p.waitForSelector(".bubble.scammer"); await p.click(".btn.danger"); await p.click('a[href="#/debrief"]'); await p.waitForSelector(".verdict"); }
 await p.select("select", "Spanish");
 await p.$$eval("button", (bs) => bs.find((x) => x.textContent.includes("Explain"))?.click());
 await p.waitForSelector(".explain, .explain-out .error", { timeout: 120000 });

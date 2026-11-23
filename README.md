@@ -115,15 +115,17 @@ npm run dev                  # http://localhost:5173
 npm test                     # engine, privacy guard and reply-checker baseline tests
 ```
 
-On first use, click **Download the private practice partner**: Chrome downloads Gemini Nano once (about 4 GB).
+**Try it: https://bait-cfef0.web.app** in desktop Chrome. On first use, click **Download the private practice
+partner**: Chrome downloads Gemini Nano once (about 4 GB). Without Nano, a fixed-script partner plays the same scams.
 
 ## Status
 
 - Done and verified in Chrome: all three scenarios end to end with Gemini Nano on-device, the scripted fallback, coach
   and test modes, the debrief, and the ledger. With the network cut, a whole game still plays, and the debrief falls
   back from the cloud to Nano (verified in Spanish).
-- Verified against a live Firebase project (Gemini Developer API, `gemini-3.5-flash-lite`, App Check with reCAPTCHA
-  Enterprise, enforcement on): the cloud debrief and the drill builder. When Google's free tier is busy it rejects
+- Deployed to Firebase Hosting and verified there, and on localhost, against a live Firebase project (Gemini
+  Developer API, `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise, enforcement on): the cloud debrief
+  and the drill builder. When Google's free tier is busy it rejects
   long answers, so a drill is built in three short requests (outline, days, messages). Each is retried, and finished
   steps are kept, so pressing **Build** again continues where it stopped.
 

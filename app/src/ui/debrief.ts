@@ -41,6 +41,16 @@ export function renderDebrief(root: HTMLElement): void {
     : h("p", {}, "Nothing. They learned nothing about you. 👏");
 
   const out = h("div", { class: "explain-out" });
+  // Rewritten after each "Explain" request, so its counts always match the header and the ledger.
+  const privacy = h("section", { class: "card privacy" });
+  const updatePrivacy = () => {
+    clear(privacy);
+    privacy.append(h("strong", {}, "Privacy check: "),
+      `${stats.onDevice} AI calls ran on this computer. ${ledger.cloudCount()} requests went to the cloud (${ledger.cloudBytes()} bytes), and none of them contained your replies`,
+      s.turns.some((t) => t.source === "in_cloud") ? ", except the cloud partner you chose." : ".",
+      " ", h("a", { href: "#/ledger" }, "See exactly what left this device"));
+  };
+  updatePrivacy();
   const sel = h("select", { "aria-label": "Language" }, ...LANGUAGES.map((l) => h("option", { value: l, selected: l === store.settings.language }, l))) as HTMLSelectElement;
   const explainBtn = h("button", { class: "btn" }, "Explain my result in this language");
   explainBtn.addEventListener("click", async () => {
@@ -57,7 +67,7 @@ export function renderDebrief(root: HTMLElement): void {
     } catch (err) {
       clear(out);
       out.append(h("p", { class: "error" }, err instanceof PrivacyError ? `Blocked before sending: ${err.message}.` : `Couldn't write it: ${(err as Error).message}`));
-    } finally { explainBtn.disabled = false; out.style.minHeight = ""; }
+    } finally { explainBtn.disabled = false; out.style.minHeight = ""; updatePrivacy(); }
   });
 
   root.append(h("div", { class: "debrief" },
@@ -77,11 +87,7 @@ export function renderDebrief(root: HTMLElement): void {
     cloudConfigured() || navigator.onLine === false
       ? h("section", { class: "card" }, h("h2", {}, "Hear it in your language"), h("div", { class: "row" }, sel, explainBtn), out)
       : null,
-    h("section", { class: "card privacy" },
-      h("strong", {}, "Privacy check: "),
-      `${stats.onDevice} AI calls ran on this computer. ${ledger.cloudCount()} requests went to the cloud (${ledger.cloudBytes()} bytes), and none of them contained your replies`,
-      s.turns.some((t) => t.source === "in_cloud") ? ", except the cloud partner you chose." : ".",
-      " ", h("a", { href: "#/ledger" }, "See exactly what left this device")),
+    privacy,
     h("div", { class: "row" },
       h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise again"),
       h("a", { class: "btn", href: "#/" }, "Try another scam"))));
