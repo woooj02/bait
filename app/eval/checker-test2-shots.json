@@ -1,0 +1,308 @@
+{
+ "which": "test2",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 0,
+ "avgMs": 0,
+ "code": {
+  "scamsFlagged": 7,
+  "scamsCalledScam": 4,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 7,
+  "scamsCalledScam": 4,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "quotesKept": 0,
+ "quotesRejected": 0,
+ "screenshots": {
+  "run": 7,
+  "exactText": 7,
+  "scamsFlagged": 6,
+  "scamsCalledScam": 4,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "Hello Grandpa, it's your grandson. I'm in jail in Mexico and need money for a lawyer. Don't call my parents, they'll be so mad.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": {
+    "level": "scam",
+    "text": "Hello Grandpa, it's your grandson. I’m in jail in Mexico and need money for a lawyer. Don’t call my parents, they’ll be so mad."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Amazon: Your account will be closed in 24 hrs due to a billing problem. Confirm your payment info here: amzn-account-help.net/billing",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "amzn-account-help.net/billing",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hey Sarah! Long time no see 😊 Oh sorry, wrong number? Well, nice to meet you anyway. I'm Lily, I work in finance.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "stranger_chat",
+     "quote": "wrong number",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "screenshot": {
+    "level": "careful",
+    "text": "Hey Sarah! Long time no see 😊 Oh sorry, wrong number? Well, nice to meet you anyway. I'm Lily, I work in finance."
+   }
+  },
+  {
+   "scam": true,
+   "text": "We are hiring! Work from home and earn $800 a day. No experience needed. Message us on Telegram to start today.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "move_app",
+     "quote": "Telegram",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Your Geek Squad subscription renewed for $399.99. To cancel and get a refund, call 1-866-555-0177 now.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": {
+    "level": "careful",
+    "text": "Your Geek Squad subscription renewed for $399.99. To cancel and get a refund, call 1-866-555-0177 now."
+   }
+  },
+  {
+   "scam": true,
+   "text": "FedEx: we tried to deliver your parcel. Reschedule your delivery and pay a $1.99 fee: fedex-reschedule.info",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "This is your bank's fraud team. We need to verify your identity. Please reply with the 6-digit code we just texted you.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": {
+    "level": "scam",
+    "text": "This is your bank's fraud team. We need to verify your identity. Please reply with the 6-digit code we just texted you."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Mom, this is my new number, my phone broke. Can you pay a bill for me today? I'll explain later. Please send $950 by Zelle.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "Zelle",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Congratulations, your number was selected for a $5,000 cash grant from the government. Pay the $200 processing fee with Apple gift cards to receive it.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "gift cards",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "screenshot": {
+    "level": "scam",
+    "text": "Congratulations, your number was selected for a $5,000 cash grant from the government. Pay the $200 processing fee with Apple gift cards to receive it."
+   }
+  },
+  {
+   "scam": true,
+   "text": "My trading coach showed me a crypto app that doubled my savings in 2 weeks. You should try it, I can send you the link.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Social Security Administration: due to suspicious activity your benefits will be stopped. Call us immediately to avoid legal action.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "immediately",
+     "by": "code"
+    },
+    {
+     "id": "threat",
+     "quote": "legal action",
+     "by": "code"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "Call us immediately",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "screenshot": {
+    "level": "scam",
+    "text": "Social Security Administration: due to suspicious activity your benefits will be stopped. Call us immediately to avoid legal action."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hi it's Coinbase support. A withdrawal of 0.8 BTC was requested from your account. If this wasn't you, download AnyDesk so we can secure it.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "remote_fix",
+     "quote": "AnyDesk",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Uber is arriving in 3 minutes. Look for a silver Toyota Camry, plate ABC1234.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": {
+    "level": "none",
+    "text": "Your Uber is arriving in 3 minutes. Look for a silver Toyota Camry, plate ABC1234."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Hi Grandma! I got an A on my science project! Can't wait to show you on Sunday.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Reminder from Dr. Lee's office: your cleaning is on Tuesday, Dec 3 at 2:00 PM. Call us if you need to reschedule.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Thanks for the lovely dinner last night! Let's do it again soon.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Safeway: Your order has been delivered. Enjoy! Rate your shopper in the app.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hey neighbor, your package was left at my door by mistake. I'll bring it over after work.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Bank of the West: a payment of $1,250.00 to Denver Water posted to your account on 11/20.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Book club moved to Wednesday this week, same time. See you there!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-23T22:27:53.742Z",
+ "wallSeconds": 70,
+ "chrome": "Chrome/151.0.7922.108"
+}

@@ -3,6 +3,8 @@ import { checkMessage, cloudProbe, deviceStatus, observe, scammerTurn } from "./
 import { decide, quoteFound, type CheckResult } from "./engine/check";
 import checkDev from "../tests/check-dev.json";
 import checkTest from "../tests/check-test.json";
+import checkTest2 from "../tests/check-test2.json";
+import checkTest3 from "../tests/check-test3.json";
 import { backstopIntent, backstopReveals, cleanObservation, mergeObservation } from "./engine/backstop";
 import { addReveals, newGame, recordPlayer, recordScammer } from "./engine/game";
 import { asPlaybook } from "./engine/playbook";
@@ -102,10 +104,10 @@ function screenshot(text: string): string {
 }
 
 type CheckItem = { scam: boolean; type?: string; text: string };
-const CHECK_SETS: Record<string, CheckItem[]> = { dev: checkDev.items as CheckItem[], test: checkTest.items as CheckItem[] };
+const CHECK_SETS: Record<string, CheckItem[]> = { dev: checkDev.items as CheckItem[], test: checkTest.items as CheckItem[], test2: checkTest2.items as CheckItem[], test3: checkTest3.items as CheckItem[] };
 
 /** Checker on a labelled set: Gemini Nano + code against code alone. images: also read N items as screenshots. */
-async function checker(which: "dev" | "test", images = 0) {
+async function checker(which: "dev" | "test" | "test2" | "test3", images = 0, shotsOnly = false) {
   const set = CHECK_SETS[which];
   const rows: unknown[] = [];
   const tally = () => ({ scamsFlagged: 0, scamsCalledScam: 0, legitCalledScam: 0, legitCalledCareful: 0 });
@@ -118,7 +120,7 @@ async function checker(which: "dev" | "test", images = 0) {
   for (const [i, it] of set.entries()) {
     const c = decide(it.text, null); count(code, it, c);
     let n: CheckResult = c, ms = 0, error: string | undefined, raw: unknown = null;
-    try {
+    if (!shotsOnly) try {
       const res = await checkMessage(it.text); ms = res.ms; raw = res.answer;
       n = decide(it.text, res.answer);
       for (const sg of res.answer.signs ?? []) { if (quoteFound(it.text, sg.quote)) quotesKept++; else quotesRejected++; }
@@ -127,9 +129,11 @@ async function checker(which: "dev" | "test", images = 0) {
     let s: { level: string; text: string } | null = null;
     if (i % Math.max(1, Math.floor(set.length / Math.max(1, images))) === 0 && shotsRun < images) {
       try {
+        // As the page does it: read the screenshot, then check the words it read.
         const res = await checkMessage(null, { mimeType: "image/png", data: screenshot(it.text) });
         const read = (res.answer.text ?? "").trim();
-        const r = decide(read || "", res.answer); count(shot, it, r); shotsRun++;
+        const second = read ? await checkMessage(read) : null;
+        const r = decide(read, second?.answer ?? null); count(shot, it, r); shotsRun++;
         const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
         if (norm(read) === norm(it.text)) shotTextMatch++;
         s = { level: r.level, text: read };

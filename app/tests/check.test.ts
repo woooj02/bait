@@ -68,3 +68,31 @@ describe("share links", () => {
     await expect(decodeDrill("not-a-real-link")).rejects.toThrow(/damaged/);
   });
 });
+
+describe("checker fixes after the first held-out set", () => {
+  it("doesn't read a weekday as a stranger's name", () => {
+    expect(codeSigns("Church potluck is this Sunday after the 10am service.")).toEqual([]);
+    expect(codeSigns("Hi, is this Margaret? Sorry to bother you.").map((f) => f.id)).toEqual(["stranger_chat"]);
+  });
+  it("counts a payment app only when the message asks you to pay", () => {
+    expect(decide("I'll Venmo you for the concert tickets tonight, thanks!", null).level).toBe("none");
+    expect(decide("I accidentally sent you $500 on Cash App, could you please send it back?", null).found.map((f) => f.id)).toContain("odd_payment");
+  });
+});
+
+describe("evidence word lists widened after the second held-out set", () => {
+  it("accepts the correct signs it used to reject", () => {
+    const cases: [string, string, string][] = [
+      ["urgency", "Your account will be closed in 24 hrs", "Amazon: Your account will be closed in 24 hrs due to a billing problem."],
+      ["secrecy", "Don't call my parents, they'll be so mad.", "I'm in jail and need money for a lawyer. Don't call my parents, they'll be so mad."],
+      ["urgency", "pay a bill for me today", "Can you pay a bill for me today? I'll explain later."],
+      ["too_good", "doubled my savings in 2 weeks", "My coach showed me an app that doubled my savings in 2 weeks."],
+    ];
+    for (const [id, quote, text] of cases) expect(decide(text, { signs: [{ id, quote }] }).found.some((f) => f.id === id && f.by === "model"), quote).toBe(true);
+  });
+  it("still rejects the signs that were rightly dropped", () => {
+    const text = "We are hiring! Message us on Telegram to start today. If this wasn't you, download AnyDesk so we can secure it.";
+    const r = decide(text, { signs: [{ id: "link", quote: "Message us on Telegram" }, { id: "asks_secrets", quote: "download AnyDesk so we can secure it." }] });
+    expect(r.found.filter((f) => f.by === "model")).toEqual([]);
+  });
+});

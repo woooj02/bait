@@ -95,11 +95,21 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
     }
     out.append(h("p", { class: "muted", role: "status" }, shot ? "Gemini Nano is reading your screenshot on this computer…" : "Gemini Nano is reading it on this computer…"));
     try {
-      const { answer, ms } = await checkMessage(shot ? null : text, shot ? { mimeType: shot.mimeType, data: shot.data } : undefined);
-      const readText = shot ? (answer.text ?? "").trim() || text : text;
-      const r = decide(readText, answer);
+      // A screenshot is read first, then its words get the same check as pasted text (Nano reads images well but
+      // names fewer warning signs from them: see the README's evaluation).
+      let words = text, readMs = 0;
+      if (shot) {
+        const read = await checkMessage(null, { mimeType: shot.mimeType, data: shot.data });
+        words = (read.answer.text ?? "").trim();
+        readMs = read.ms;
+        if (!words) throw new Error("no words found in the picture");
+        const status = out.querySelector("[role=status]");
+        if (status) status.textContent = "Read it. Now checking the words, still on this computer…";
+      }
+      const { answer, ms } = await checkMessage(words);
+      const r = decide(words, answer);
       const sent = ledger.cloudBytes() - sentBefore;
-      show(r, h("span", { class: "where dev" }, `🔒 Checked on this computer by Gemini Nano · ${(ms / 1000).toFixed(1)} s · ${sent} bytes sent`));
+      show(r, h("span", { class: "where dev" }, `🔒 ${shot ? "Read and checked" : "Checked"} on this computer by Gemini Nano · ${((ms + readMs) / 1000).toFixed(1)} s · ${sent} bytes sent`));
     } catch (err) {
       if (shot && !text) { clear(out); out.append(h("p", { class: "error" }, `Gemini Nano couldn't read the screenshot (${(err as Error).message}). Paste the words instead.`)); }
       else show(decide(text, null), h("span", { class: "where script" }, `Checked by code only: Gemini Nano had a problem (${(err as Error).message})`));

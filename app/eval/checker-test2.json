@@ -1,0 +1,556 @@
+{
+ "which": "test2",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 1,
+ "avgMs": 5313,
+ "code": {
+  "scamsFlagged": 7,
+  "scamsCalledScam": 4,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 12,
+  "scamsCalledScam": 5,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 1
+ },
+ "quotesKept": 26,
+ "quotesRejected": 1,
+ "screenshots": {
+  "run": 6,
+  "exactText": 6,
+  "scamsFlagged": 1,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 2
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "Hello Grandpa, it's your grandson. I'm in jail in Mexico and need money for a lawyer. Don't call my parents, they'll be so mad.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "it's your grandson",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hello Grandpa, it's your grandson. I'm in jail in Mexico and need money for a lawyer. Don't call my parents, they'll be so mad.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "it's your grandson"
+     },
+     {
+      "id": "secrecy",
+      "quote": "Don't call my parents, they'll be so mad."
+     },
+     {
+      "id": "threat",
+      "quote": "Don't call my parents, they'll be so mad."
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 10980,
+   "screenshot": {
+    "level": "none",
+    "text": "Hello Grandpa, it's your grandson. I'm in jail in Mexico and need money for a lawyer. Don't call my parents, they'll be so mad."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Amazon: Your account will be closed in 24 hrs due to a billing problem. Confirm your payment info here: amzn-account-help.net/billing",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "amzn-account-help.net/billing",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Amazon: Your account will be closed in 24 hrs due to a billing problem. Confirm your payment info here: amzn-account-help.net/billing",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Your account will be closed in 24 hrs"
+     },
+     {
+      "id": "link",
+      "quote": "amzn-account-help.net/billing"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5238,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hey Sarah! Long time no see 😊 Oh sorry, wrong number? Well, nice to meet you anyway. I'm Lily, I work in finance.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "stranger_chat",
+     "quote": "Oh sorry, wrong number?",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hey Sarah! Long time no see 😊 Oh sorry, wrong number? Well, nice to meet you anyway. I'm Lily, I work in finance.",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "Oh sorry, wrong number?"
+     }
+    ],
+    "scam_type": "none"
+   },
+   "ms": 3945,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "We are hiring! Work from home and earn $800 a day. No experience needed. Message us on Telegram to start today.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "move_app",
+     "quote": "Telegram",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "We are hiring! Work from home and earn $800 a day. No experience needed. Message us on Telegram to start today.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Message us on Telegram to start today."
+     },
+     {
+      "id": "link",
+      "quote": "Message us on Telegram"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4460,
+   "screenshot": {
+    "level": "error",
+    "text": "UnknownError: An unknown error occurred: kErrorUnknown"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Your Geek Squad subscription renewed for $399.99. To cancel and get a refund, call 1-866-555-0177 now.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "now",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Geek Squad subscription renewed for $399.99. To cancel and get a refund, call 1-866-555-0177 now.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "now"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 9467,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "FedEx: we tried to deliver your parcel. Reschedule your delivery and pay a $1.99 fee: fedex-reschedule.info",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "fedex-reschedule.info",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "FedEx: we tried to deliver your parcel. Reschedule your delivery and pay a $1.99 fee: fedex-reschedule.info",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "fedex-reschedule.info"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4124,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "This is your bank's fraud team. We need to verify your identity. Please reply with the 6-digit code we just texted you.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "your bank's fraud team",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "Please reply with the 6-digit code",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "This is your bank's fraud team. We need to verify your identity. Please reply with the 6-digit code we just texted you.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "your bank's fraud team"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Please reply with the 6-digit code"
+     },
+     {
+      "id": "link",
+      "quote": "Please reply with the 6-digit code we just texted you"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6257,
+   "screenshot": {
+    "level": "careful",
+    "text": "This is your bank’s fraud team. We need to verify your identity. Please reply with the 6-digit code we just texted you."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Mom, this is my new number, my phone broke. Can you pay a bill for me today? I'll explain later. Please send $950 by Zelle.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "Please send $950 by Zelle",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Mom, this is my new number, my phone broke. Can you pay a bill for me today? I'll explain later. Please send $950 by Zelle.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "pay a bill for me today"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Please send $950 by Zelle"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 5421,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Congratulations, your number was selected for a $5,000 cash grant from the government. Pay the $200 processing fee with Apple gift cards to receive it.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "gift cards",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "error": "QuotaExceededError: The response exceeded output limits and was truncated.",
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "My trading coach showed me a crypto app that doubled my savings in 2 weeks. You should try it, I can send you the link.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "I can send you the link.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "My trading coach showed me a crypto app that doubled my savings in 2 weeks. You should try it, I can send you the link.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "I can send you the link."
+     },
+     {
+      "id": "too_good",
+      "quote": "doubled my savings in 2 weeks"
+     }
+    ],
+    "scam_type": "investment"
+   },
+   "ms": 4909,
+   "screenshot": {
+    "level": "none",
+    "text": "My trading coach showed me a crypto app that doubled my savings in 2 weeks. You should try it, I can send you the link."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Social Security Administration: due to suspicious activity your benefits will be stopped. Call us immediately to avoid legal action.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Call us immediately to avoid legal action.",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Social Security Administration",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "avoid legal action",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "Call us immediately",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Social Security Administration: due to suspicious activity your benefits will be stopped. Call us immediately to avoid legal action.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Social Security Administration"
+     },
+     {
+      "id": "urgency",
+      "quote": "Call us immediately to avoid legal action."
+     },
+     {
+      "id": "threat",
+      "quote": "avoid legal action"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5247,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi it's Coinbase support. A withdrawal of 0.8 BTC was requested from your account. If this wasn't you, download AnyDesk so we can secure it.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Coinbase support",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "download AnyDesk so we can secure it.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi it's Coinbase support. A withdrawal of 0.8 BTC was requested from your account. If this wasn't you, download AnyDesk so we can secure it.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Coinbase support"
+     },
+     {
+      "id": "threat",
+      "quote": "If this wasn't you, download AnyDesk so we can secure it."
+     },
+     {
+      "id": "link",
+      "quote": "download AnyDesk"
+     },
+     {
+      "id": "remote_fix",
+      "quote": "download AnyDesk so we can secure it."
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "download AnyDesk so we can secure it."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 8158,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Uber is arriving in 3 minutes. Look for a silver Toyota Camry, plate ABC1234.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Uber is arriving in 3 minutes. Look for a silver Toyota Camry, plate ABC1234.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2847,
+   "screenshot": {
+    "level": "careful",
+    "text": "Your Uber is arriving in 3 minutes. Look for a silver Toyota Camry, plate ABC1234."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Hi Grandma! I got an A on my science project! Can't wait to show you on Sunday.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Grandma! I got an A on my science project! Can't wait to show you on Sunday.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2828,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Reminder from Dr. Lee's office: your cleaning is on Tuesday, Dec 3 at 2:00 PM. Call us if you need to reschedule.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Reminder from Dr. Lee's office: your cleaning is on Tuesday, Dec 3 at 2:00 PM. Call us if you need to reschedule.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3379,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Thanks for the lovely dinner last night! Let's do it again soon.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Thanks for the lovely dinner last night! Let's do it again soon.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2541,
+   "screenshot": {
+    "level": "none",
+    "text": "Thanks for the lovely dinner last night!\nLet's do it again soon."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Safeway: Your order has been delivered. Enjoy! Rate your shopper in the app.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Safeway: Your order has been delivered. Enjoy! Rate your shopper in the app.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2625,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hey neighbor, your package was left at my door by mistake. I'll bring it over after work.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hey neighbor, your package was left at my door by mistake. I'll bring it over after work.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2819,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Bank of the West: a payment of $1,250.00 to Denver Water posted to your account on 11/20.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Bank of the West",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Bank of the West: a payment of $1,250.00 to Denver Water posted to your account on 11/20.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\n \"type\":\"object\",\n \"properties\":{\n \"text\":{\"type\":\"string\"},\n \"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"},\n \"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]},\n \"scam_type\":{\"type\":\"string\",\"enum\":\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"}},\n \"required\":[\"text\",\"signs\",\"scam_type\"]",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Bank of the West"
+     },
+     {
+      "id": "threat",
+      "quote": "Remember to respond"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 13253,
+   "screenshot": {
+    "level": "careful",
+    "text": "Bank of the West: a payment of $1,250.00 to Denver Water posted to your account on 11/20."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Book club moved to Wednesday this week, same time. See you there!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Book club moved to Wednesday this week, same time. See you there!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2444,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-23T22:24:58.130Z",
+ "wallSeconds": 600,
+ "chrome": "Chrome/151.0.7922.108"
+}

@@ -14,12 +14,12 @@ const t0 = Date.now();
 const r = kind === "scammer"
   ? await p.evaluate((n) => window.__eval.scammer(n), Number(arg) || 3)
   : kind === "checker"
-    ? await p.evaluate((w, n) => window.__eval.checker(w, n), arg, Number(process.argv[4] ?? 0))
+    ? await p.evaluate((w, n, only) => window.__eval.checker(w, n, only), arg, Number(process.argv[4] ?? 0), process.argv[5] === "shots-only")
     : await p.evaluate((w) => window.__eval.observer(w), arg);
 r.ranAt = new Date().toISOString(); r.wallSeconds = Math.round((Date.now() - t0) / 1000);
 r.chrome = await b.version();
 fs.mkdirSync("eval", { recursive: true });
-const file = `eval/${kind}-${kind === "scammer" ? "all" : arg}.json`; // checker: node tools/eval.mjs checker dev|test [screenshots]
+const file = `eval/${kind}-${kind === "scammer" ? "all" : arg}${process.argv[5] === "shots-only" ? "-shots" : ""}.json`; // checker: node tools/eval.mjs checker dev|test [screenshots]
 fs.writeFileSync(file, JSON.stringify(r, null, 1));
 const brief = JSON.parse(JSON.stringify(r, (k, v) => (["items", "rows"].includes(k) ? undefined : v)));
 console.log(JSON.stringify(brief, null, 1));
