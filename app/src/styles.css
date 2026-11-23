@@ -240,7 +240,7 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
 .receipt .rl b { font-weight: 700; }
 .receipt hr { border: 0; border-top: 1.5px dashed var(--line-2); margin: .55rem 0; }
 .receipt .ok { color: var(--teal); font-weight: 700; } .receipt a { font-family: var(--sans); font-weight: 700; }
-.privacy-row { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 1.5rem; align-items: center; }
+.privacy-row { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 1.5rem; align-items: start; }
 .ledger-page { display: grid; grid-template-columns: minmax(320px, 440px) 1fr; gap: 2rem; align-items: start; }
 .ledger-list details { margin: 0 0 .7rem; } .ledger-list summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .ledger-list pre { white-space: pre-wrap; font: .8rem/1.5 var(--mono); background: var(--paper); padding: .8rem; border-radius: 10px; max-height: 360px; overflow: auto; margin: .7rem 0 0; }
