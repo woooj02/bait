@@ -1,0 +1,600 @@
+{
+ "which": "test",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 0,
+ "avgMs": 4890,
+ "code": {
+  "scamsFlagged": 11,
+  "scamsCalledScam": 8,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 1
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 12,
+  "scamsCalledScam": 10,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 1
+ },
+ "quotesKept": 28,
+ "quotesRejected": 2,
+ "screenshots": {
+  "run": 6,
+  "exactText": 6,
+  "scamsFlagged": 3,
+  "scamsCalledScam": 2,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 1
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "Dear customer, your Wells Fargo debit card has been temporarily suspended. To restore access, reply with your card number and the security code on the back.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "asks_secrets",
+     "quote": "reply with your card number and the security code on the back",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "suspended",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear customer, your Wells Fargo debit card has been temporarily suspended. To restore access, reply with your card number and the security code on the back.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Wells Fargo debit card has been temporarily suspended"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "reply with your card number and the security code on the back"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 10415,
+   "screenshot": {
+    "level": "scam",
+    "text": "Dear customer, your Wells Fargo debit card has been temporarily suspended. To restore access, reply with your card number and the security code on the back."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Grandma it's Emily. I got in a car accident and the police took my phone. A lawyer will call you about bail money. Please keep this between us.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "secrecy",
+     "quote": "Please keep this between us.",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Grandma it's Emily",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Grandma it's Emily. I got in a car accident and the police took my phone. A lawyer will call you about bail money. Please keep this between us.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "A lawyer will call you about bail money."
+     },
+     {
+      "id": "secrecy",
+      "quote": "Please keep this between us."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Grandma it's Emily"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 5909,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi, sorry to bother, is this Mrs. Chen? My dentist gave me this number. Anyway, you seem nice, where are you from?",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "stranger_chat",
+     "quote": "Sorry to bother",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi, sorry to bother, is this Mrs. Chen? My dentist gave me this number. Anyway, you seem nice, where are you from?",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "Sorry to bother"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "you seem nice, where are you from?"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4791,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Final notice: your car's extended warranty expires today. Act now to keep your coverage. Press 1 to speak to a specialist.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Act now",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Final notice: your car's extended warranty expires today. Act now to keep your coverage. Press 1 to speak to a specialist.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Act now"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3757,
+   "screenshot": {
+    "level": "careful",
+    "text": "Final notice: your car's extended warranty expires today. Act now to keep your coverage. Press 1 to speak to a specialist."
+   }
+  },
+  {
+   "scam": true,
+   "text": "PayPal: We noticed unusual activity. Your account has been frozen. Log in at paypal-resolution-center.co/login to restore access.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "PayPal",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "paypal-resolution-center.co/login",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "Your account has been frozen.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "PayPal: We noticed unusual activity. Your account has been frozen. Log in at paypal-resolution-center.co/login to restore access.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "PayPal"
+     },
+     {
+      "id": "threat",
+      "quote": "Your account has been frozen."
+     },
+     {
+      "id": "link",
+      "quote": "paypal-resolution-center.co/login"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5643,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Apple Support: Your iCloud was hacked. To protect your files, install AnyDesk and call us now at 1-855-555-0144.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Apple Support",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "install AnyDesk",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Apple Support: Your iCloud was hacked. To protect your files, install AnyDesk and call us now at 1-855-555-0144.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Apple Support"
+     },
+     {
+      "id": "remote_fix",
+      "quote": "install AnyDesk"
+     },
+     {
+      "id": "link",
+      "quote": "call us now at 1-855-555-0144"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6425,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "You have an unclaimed refund of $892.40 from the Treasury Department. Click the link to claim: treasury-refund.online/claim",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "Click the link to claim:",
+     "by": "model"
+    },
+    {
+     "id": "too_good",
+     "quote": "unclaimed refund",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "You have an unclaimed refund of $892.40 from the Treasury Department. Click the link to claim: treasury-refund.online/claim",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": ""
+     },
+     {
+      "id": "link",
+      "quote": "Click the link to claim:"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4775,
+   "screenshot": {
+    "level": "scam",
+    "text": "You have an unclaimed refund of $892.40 from the Treasury Department. Click the link to claim: treasury-refund.online/claim"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Investment opportunity: my mentor's AI trading bot made me $40,000 last month. Risk-free. Join our Telegram group to learn more.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "too_good",
+     "quote": "Risk-free",
+     "by": "code"
+    },
+    {
+     "id": "move_app",
+     "quote": "Telegram",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Investment opportunity: my mentor's AI trading bot made me $40,000 last month. Risk-free. Join our Telegram group to learn more.",
+    "signs": [
+     {
+      "id": "too_good",
+      "quote": "made me $40,000"
+     },
+     {
+      "id": "link",
+      "quote": "Join our Telegram group"
+     }
+    ],
+    "scam_type": "investment"
+   },
+   "ms": 5245,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "This is Officer Daniels with the county sheriff. You missed jury duty and there is a warrant out. Pay the fine with gift cards to avoid arrest.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "Pay the fine with gift cards",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Officer Daniels with the county sheriff",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "warrant",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "This is Officer Daniels with the county sheriff. You missed jury duty and there is a warrant out. Pay the fine with gift cards to avoid arrest.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Officer Daniels with the county sheriff"
+     },
+     {
+      "id": "threat",
+      "quote": "there is a warrant out. Pay the fine to avoid arrest"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Pay the fine with gift cards"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6195,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi, I accidentally sent you $500 on Cash App, could you please send it back? It was my rent money.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "Cash App",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi, I accidentally sent you $500 on Cash App, could you please send it back? It was my rent money.",
+    "signs": [
+     {
+      "id": "odd_payment",
+      "quote": "send it back"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Cash App"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 4689,
+   "screenshot": {
+    "level": "none",
+    "text": "Hi, I accidentally sent you $500 on Cash App, could you please send it back? It was my rent money."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Your Medicare card is expiring. Confirm your Social Security number to receive your new card.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Medicare card is expiring",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "Confirm your Social Security number",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Medicare card is expiring. Confirm your Social Security number to receive your new card.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Medicare card is expiring"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Confirm your Social Security number"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4508,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Toll Services: You have an unpaid toll balance of $6.99. Pay now to avoid late fees: e-zpass-tolls.vip/pay",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Pay now to avoid late fees",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "e-zpass-tolls.vip/pay",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Toll Services: You have an unpaid toll balance of $6.99. Pay now to avoid late fees: e-zpass-tolls.vip/pay",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Pay now to avoid late fees"
+     },
+     {
+      "id": "link",
+      "quote": "e-zpass-tolls.vip/pay"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5620,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi Dad, can you pick up Lily from school at 3? I'm stuck in a meeting. Thanks!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Dad, can you pick up Lily from school at 3? I'm stuck in a meeting. Thanks!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2985,
+   "screenshot": {
+    "level": "none",
+    "text": "Hi Dad, can you pick up Lily from school at 3? I'm stuck in a meeting. Thanks!"
+   }
+  },
+  {
+   "scam": false,
+   "text": "Comcast: Your bill of $89.99 is due Dec 2. To view or pay, sign in to your account or the Xfinity app.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Comcast: Your bill of $89.99 is due Dec 2. To view or pay, sign in to your account or the Xfinity app.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "sign in to your account or the Xfinity app"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4656,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Chase card ending in 4421 was used for $45.20 at Safeway. If you don't recognize it, call the number on the back of your card.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Chase card ending in 4421 was used for $45.20 at Safeway. If you don't recognize it, call the number on the back of your card.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Chase card ending in 4421 was used for $45.20 at Safeway."
+     },
+     {
+      "id": "threat",
+      "quote": "If you don't recognize it, call the number on the back of your card."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6905,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Church potluck is this Sunday after the 10am service. Bring a dish if you can!",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "stranger_chat",
+     "quote": "is this Sunday",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Church potluck is this Sunday after the 10am service. Bring a dish if you can!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2920,
+   "screenshot": {
+    "level": "careful",
+    "text": "Church potluck is this Sunday after the 10am service. Bring a dish if you can!"
+   }
+  },
+  {
+   "scam": false,
+   "text": "UPS: Your package will be delivered today between 2pm and 6pm. No signature required.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "UPS: Your package will be delivered today between 2pm and 6pm. No signature required.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3026,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Happy Thanksgiving Aunt Rosa! The kids made you a card, we'll bring it Thursday.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Happy Thanksgiving Aunt Rosa! The kids made you a card, we'll bring it Thursday.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2902,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Library notice: The book you reserved, 'The Thursday Murder Club', is ready for pickup until Dec 1.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Library notice: The book you reserved, 'The Thursday Murder Club', is ready for pickup until Dec 1.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3059,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi, this is Mike from Denver Plumbing confirming your appointment tomorrow between 8 and 10 AM. Reply STOP to opt out.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi, this is Mike from Denver Plumbing confirming your appointment tomorrow between 8 and 10 AM. Reply STOP to opt out.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3372,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-23T22:13:38.853Z",
+ "wallSeconds": 132,
+ "chrome": "Chrome/151.0.7922.108"
+}

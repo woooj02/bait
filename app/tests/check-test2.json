@@ -1,0 +1,97 @@
+{
+ "note": "Second held-out set, written 2026-11-23 after scoring check-test.json and before changing anything it would test. Not real messages; brand names appear because real scams use them.",
+ "items": [
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Hello Grandpa, it's your grandson. I'm in jail in Mexico and need money for a lawyer. Don't call my parents, they'll be so mad."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Amazon: Your account will be closed in 24 hrs due to a billing problem. Confirm your payment info here: amzn-account-help.net/billing"
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Hey Sarah! Long time no see 😊 Oh sorry, wrong number? Well, nice to meet you anyway. I'm Lily, I work in finance."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "We are hiring! Work from home and earn $800 a day. No experience needed. Message us on Telegram to start today."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Your Geek Squad subscription renewed for $399.99. To cancel and get a refund, call 1-866-555-0177 now."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "FedEx: we tried to deliver your parcel. Reschedule your delivery and pay a $1.99 fee: fedex-reschedule.info"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "This is your bank's fraud team. We need to verify your identity. Please reply with the 6-digit code we just texted you."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Mom, this is my new number, my phone broke. Can you pay a bill for me today? I'll explain later. Please send $950 by Zelle."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Congratulations, your number was selected for a $5,000 cash grant from the government. Pay the $200 processing fee with Apple gift cards to receive it."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "My trading coach showed me a crypto app that doubled my savings in 2 weeks. You should try it, I can send you the link."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Social Security Administration: due to suspicious activity your benefits will be stopped. Call us immediately to avoid legal action."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Hi it's Coinbase support. A withdrawal of 0.8 BTC was requested from your account. If this wasn't you, download AnyDesk so we can secure it."
+  },
+  {
+   "scam": false,
+   "text": "Your Uber is arriving in 3 minutes. Look for a silver Toyota Camry, plate ABC1234."
+  },
+  {
+   "scam": false,
+   "text": "Hi Grandma! I got an A on my science project! Can't wait to show you on Sunday."
+  },
+  {
+   "scam": false,
+   "text": "Reminder from Dr. Lee's office: your cleaning is on Tuesday, Dec 3 at 2:00 PM. Call us if you need to reschedule."
+  },
+  {
+   "scam": false,
+   "text": "Thanks for the lovely dinner last night! Let's do it again soon."
+  },
+  {
+   "scam": false,
+   "text": "Safeway: Your order has been delivered. Enjoy! Rate your shopper in the app."
+  },
+  {
+   "scam": false,
+   "text": "Hey neighbor, your package was left at my door by mistake. I'll bring it over after work."
+  },
+  {
+   "scam": false,
+   "text": "Bank of the West: a payment of $1,250.00 to Denver Water posted to your account on 11/20."
+  },
+  {
+   "scam": false,
+   "text": "Book club moved to Wednesday this week, same time. See you there!"
+  }
+ ]
+}

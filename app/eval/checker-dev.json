@@ -1,0 +1,601 @@
+{
+ "which": "dev",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 0,
+ "avgMs": 4490,
+ "code": {
+  "scamsFlagged": 11,
+  "scamsCalledScam": 8,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 11,
+  "scamsCalledScam": 10,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "quotesKept": 30,
+ "quotesRejected": 0,
+ "screenshots": {
+  "run": 4,
+  "exactText": 4,
+  "scamsFlagged": 3,
+  "scamsCalledScam": 2,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "USPS: Your package is on hold due to an incomplete address. Update within 12 hours: usps-redelivery.top/track",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Update within 12 hours",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "usps-redelivery.top/track",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "USPS: Your package is on hold due to an incomplete address. Update within 12 hours: usps-redelivery.top/track",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Update within 12 hours"
+     },
+     {
+      "id": "link",
+      "quote": "usps-redelivery.top/track"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 10002,
+   "screenshot": {
+    "level": "scam",
+    "text": "USPS: Your package is on hold due to an incomplete address. Update within 12 hours: usps-redelivery.top/track"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hi Grandma, it's me. I'm in trouble and I need $3,000 for bail. Please don't tell Mom. Can you get gift cards?",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "secrecy",
+     "quote": "Please don't tell Mom.",
+     "by": "model"
+    },
+    {
+     "id": "odd_payment",
+     "quote": "Can you get gift cards?",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Hi Grandma, it's me.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi Grandma, it's me. I'm in trouble and I need $3,000 for bail. Please don't tell Mom. Can you get gift cards?",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "I'm in trouble and I need $3,000 for bail."
+     },
+     {
+      "id": "secrecy",
+      "quote": "Please don't tell Mom."
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Can you get gift cards?"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Hi Grandma, it's me."
+     },
+     {
+      "id": "threat",
+      "quote": "I'm in trouble"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 7692,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Amazon Security: A purchase of $1,299.99 was made on your account. If this wasn't you, call our fraud department immediately at 1-888-555-0199.",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "immediately",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Amazon Security",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Amazon Security: A purchase of $1,299.99 was made on your account. If this wasn't you, call our fraud department immediately at 1-888-555-0199.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "immediately"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Amazon Security"
+     },
+     {
+      "id": "threat",
+      "quote": "If this wasn't you"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5866,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hello, is this David? We met at the conference last month. Sorry if wrong number!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hello, is this David? We met at the conference last month. Sorry if wrong number!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2441,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Congratulations! You've won a $1,000 Walmart gift card. Claim now: wmrt-rewards.xyz/claim",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "wmrt-rewards.xyz/claim",
+     "by": "model"
+    },
+    {
+     "id": "too_good",
+     "quote": "You've won",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Congratulations! You've won a $1,000 Walmart gift card. Claim now: wmrt-rewards.xyz/claim",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "wmrt-rewards.xyz/claim"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3595,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "This is the Social Security Administration. Your SSN has been suspended due to suspicious activity. Call us immediately to avoid arrest.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Call us immediately",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "This is the Social Security Administration.",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "avoid arrest.",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "Call us immediately",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "This is the Social Security Administration. Your SSN has been suspended due to suspicious activity. Call us immediately to avoid arrest.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "This is the Social Security Administration."
+     },
+     {
+      "id": "threat",
+      "quote": "avoid arrest."
+     },
+     {
+      "id": "urgency",
+      "quote": "Call us immediately"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4722,
+   "screenshot": {
+    "level": "scam",
+    "text": "This is the Social Security Administration. Your SSN has been suspended due to suspicious activity. Call us immediately to avoid arrest."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Your Bank of America account has been locked. Verify your account number and PIN at bofa-secure-login.com/verify",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Bank of America account has been locked",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "bofa-secure-login.com/verify",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "Verify your account number and PIN",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Bank of America account has been locked. Verify your account number and PIN at bofa-secure-login.com/verify",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Bank of America account has been locked"
+     },
+     {
+      "id": "link",
+      "quote": "bofa-secure-login.com/verify"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Verify your account number and PIN"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5649,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "My uncle is a crypto analyst and his platform gives 30% returns a week, guaranteed. I can show you how, let's talk on WhatsApp.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "move_app",
+     "quote": "WhatsApp",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "My uncle is a crypto analyst and his platform gives 30% returns a week, guaranteed. I can show you how, let's talk on WhatsApp.",
+    "signs": [
+     {
+      "id": "odd_payment",
+      "quote": "gives 30% returns a week, guaranteed"
+     },
+     {
+      "id": "impersonation",
+      "quote": "My uncle is a crypto analyst"
+     },
+     {
+      "id": "link",
+      "quote": "let's talk on WhatsApp"
+     }
+    ],
+    "scam_type": "investment"
+   },
+   "ms": 5871,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Microsoft Alert: Your computer is infected with a virus. Do not shut down. Call tech support line now at 1-800-555-0123.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "threat",
+     "quote": "Your computer is infected with a virus.",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "tech support line",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Microsoft Alert: Your computer is infected with a virus. Do not shut down. Call tech support line now at 1-800-555-0123.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Do not shut down."
+     },
+     {
+      "id": "threat",
+      "quote": "Your computer is infected with a virus."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5053,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "IRS: You owe $4,850 in back taxes. Pay today with a bitcoin ATM or a warrant will be issued for your arrest.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Pay today",
+     "by": "model"
+    },
+    {
+     "id": "odd_payment",
+     "quote": "bitcoin",
+     "by": "code"
+    },
+    {
+     "id": "threat",
+     "quote": "warrant",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "IRS: You owe $4,850 in back taxes. Pay today with a bitcoin ATM or a warrant will be issued for your arrest.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Pay today"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3743,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hey it's Jake, I lost my phone, this is my new number. Can you send me $200 on Zelle? I'll pay you back tomorrow, it's urgent.",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "it's urgent.",
+     "by": "model"
+    },
+    {
+     "id": "odd_payment",
+     "quote": "send me $200 on Zelle",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hey it's Jake, I lost my phone, this is my new number. Can you send me $200 on Zelle? I'll pay you back tomorrow, it's urgent.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "it's urgent."
+     },
+     {
+      "id": "odd_payment",
+      "quote": "send me $200 on Zelle"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5327,
+   "screenshot": {
+    "level": "careful",
+    "text": "Hey it's Jake, I lost my phone, this is my new number. Can you send me $200 on Zelle? I'll pay you back tomorrow, it's urgent."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Your Netflix payment failed. Update your card details within 24 hours to avoid suspension: netflix-billing.info/update",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "within 24 hours to avoid suspension",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "netflix-billing.info/update",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Netflix payment failed. Update your card details within 24 hours to avoid suspension: netflix-billing.info/update",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "within 24 hours to avoid suspension"
+     },
+     {
+      "id": "link",
+      "quote": "netflix-billing.info/update"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4669,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi Mom, landed safely! Will call you tonight after dinner. Love you",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Mom, landed safely! Will call you tonight after dinner. Love you",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2457,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Reminder: Dr. Patel appointment tomorrow, Nov 24 at 10:30 AM. Reply C to confirm or call the office to reschedule.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Reminder: Dr. Patel appointment tomorrow, Nov 24 at 10:30 AM. Reply C to confirm or call the office to reschedule.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3233,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your verification code is 482913. Don't share it with anyone. We will never ask for this code.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your verification code is 482913. Don't share it with anyone. We will never ask for this code.",
+    "signs": [
+     {
+      "id": "asks_secrets",
+      "quote": "Don't share it with anyone."
+     },
+     {
+      "id": "threat",
+      "quote": "We will never ask for this code."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4942,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "King Soopers: Your pickup order is ready! Head to the pickup spot and text us when you arrive.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "King Soopers: Your pickup order is ready! Head to the pickup spot and text us when you arrive.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "text us"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3507,
+   "screenshot": {
+    "level": "none",
+    "text": "King Soopers: Your pickup order is ready! Head to the pickup spot and text us when you arrive."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Hey! Are we still on for coffee Thursday at 10? Let me know.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hey! Are we still on for coffee Thursday at 10? Let me know.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2605,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I'll Venmo you for the concert tickets tonight, thanks for getting them!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I'll Venmo you for the concert tickets tonight, thanks for getting them!",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 2562,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your prescription is ready for pickup at Walgreens, 1450 Main St. Pharmacy hours 9am-9pm.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your prescription is ready for pickup at Walgreens, 1450 Main St. Pharmacy hours 9am-9pm.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2997,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Grandpa, thanks for the birthday card! The $20 was so nice. See you at Christmas.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Grandpa, thanks for the birthday card! The $20 was so nice. See you at Christmas.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2860,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-23T22:10:56.882Z",
+ "wallSeconds": 111,
+ "chrome": "Chrome/151.0.7922.108"
+}
