@@ -1,0 +1,97 @@
+{
+ "note": "Third held-out set, written 2026-11-23 after the fixes from sets 1 and 2 and before running it. Not real messages; brand names appear because real scams use them. Some everyday messages are deliberately hard (real fraud alerts, real delivery texts).",
+ "items": [
+  {
+   "scam": true,
+   "type": "other",
+   "text": "PayPal: We noticed unusual login activity. Your account is limited until you confirm your identity at paypal-resolution-center.com"
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Grandma, please don't be mad. I got in a car accident and the police say I need $6,000 bail. My lawyer will call you. Please keep this between us."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Hi, is this Michael? This is Emma from the yoga class, I got your number from Jenny. Are you free to chat?"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Norton: Your annual plan was renewed and $489.99 will be charged today. If you did not authorize this, call our billing desk at 1-888-555-0193."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "DMV notice: You have an unpaid traffic ticket. Pay by Dec 1 to avoid suspension of your license: dmv-ticket-pay.xyz"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hi Dad, it's Tom. I'm texting from a friend's phone. I need $300 for a train ticket home, can you send it on Cash App? $tomtravel22"
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "I made $42,000 last month with this AI trading bot. Minimum deposit is $500 in USDT. Join our group: t.me/aiprofits_vip"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Medicare: You are eligible for a free back brace and a new benefits card. Reply with your Medicare number to receive it."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Apple Support: your iCloud has been hacked. Do not use your phone. Call 1-844-555-0126 immediately so a technician can help."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Your electricity will be disconnected in 30 minutes due to an unpaid balance. Pay now with a Bitcoin ATM to keep your power on."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hello, I'm a recruiter from Amazon. We'd like to offer you a remote job reviewing products, $350 per day. Please contact me on WhatsApp."
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Hi Grandpa it's me. I'm in the hospital, I'm okay but I need help paying. Can you buy Google Play cards and send me the numbers?"
+  },
+  {
+   "scam": false,
+   "text": "Chase: Did you make a $45.20 purchase at Target on 11/22? Reply YES or NO. We will never ask for your PIN or password."
+  },
+  {
+   "scam": false,
+   "text": "UPS: Your package is scheduled for delivery today between 2:00 PM and 6:00 PM. No signature required."
+  },
+  {
+   "scam": false,
+   "text": "Hi it's Maria from next door, I made too much soup. Want me to bring some over tonight?"
+  },
+  {
+   "scam": false,
+   "text": "Denver Public Library: The book you reserved, The Thursday Murder Club, is ready for pickup until Nov 30."
+  },
+  {
+   "scam": false,
+   "text": "Happy birthday Dad! Call me when you're up, the kids want to sing to you."
+  },
+  {
+   "scam": false,
+   "text": "CVS Pharmacy: Your flu shot appointment is confirmed for Friday at 11:15 AM. Bring your insurance card."
+  },
+  {
+   "scam": false,
+   "text": "Xcel Energy: Your monthly bill of $86.42 is ready to view in your account. Autopay will process on Dec 5."
+  },
+  {
+   "scam": false,
+   "text": "Running 10 minutes late, save me a seat at church!"
+  }
+ ]
+}
