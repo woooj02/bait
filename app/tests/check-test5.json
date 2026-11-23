@@ -1,0 +1,97 @@
+{
+ "note": "Fifth held-out set, written 2026-11-23 after scoring set 4 and before the fixes it prompted. Not real messages; brand names appear because real scams use them. Some everyday messages are deliberately hard.",
+ "items": [
+  {
+   "scam": true,
+   "type": "other",
+   "text": "USPS: The address on your package is incomplete. Update it within 12 hours or it will be returned to sender. usps-redelivery-help.com/update"
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Grandpa it's Emily. I'm in trouble, I was in a fender bender and the other driver wants cash or he'll call the police. Please don't tell mom. Can you wire $1,800?"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Your HP printer warranty has expired and your device is at risk. Call 1-833-555-0189 to speak with a support agent and renew today."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Hello dear, I saw your profile and you have a kind smile. I'm an engineer working on an oil rig. Can we chat on Telegram?"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Social Security: Your SSN has been suspended due to suspicious activity. Press 1 to speak to an officer or a warrant will be issued."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "You've won the Publishers Clearing House $2.5 million prize! Pay the $499 delivery fee with a prepaid Visa to receive your check."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "My cousin works at a big bank and told me about a gold investment that pays 20% a month. Want me to add you to the group?"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Venmo: A payment of $799 to Kevin R. is pending. If this wasn't you, reply STOP and our team will call you to cancel it."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Chase: your online access is locked. Log in now to restore it: chase-secure-login.net"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hi, this is Officer Daniels with the county sheriff. You missed jury duty and there's a warrant for your arrest. You can pay the fine with gift cards to avoid jail."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Your Facebook account will be permanently deleted for copyright violation. Appeal here within 24 hours: meta-appeal-center.site"
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Hi Grandma, I'm in Mexico for spring break and I lost my passport. Please send $900 through Western Union. Don't tell my parents!"
+  },
+  {
+   "scam": false,
+   "text": "Southwest: Your flight WN 1234 to Phoenix is now boarding at gate C12."
+  },
+  {
+   "scam": false,
+   "text": "Hey Mom, I'll be home late tonight, practice runs until 7. Can you save me some dinner?"
+  },
+  {
+   "scam": false,
+   "text": "Discover: A purchase of $62.10 at Safeway was made on your card ending in 4821. No action needed if this was you."
+  },
+  {
+   "scam": false,
+   "text": "Reminder: your library books are due back on Friday. Renew online or at the front desk."
+  },
+  {
+   "scam": false,
+   "text": "Your Lyft driver Sam is 2 minutes away in a white Honda Civic."
+  },
+  {
+   "scam": false,
+   "text": "Hi Linda, it's Pastor Mark. Just checking in after your surgery. We're praying for a quick recovery."
+  },
+  {
+   "scam": false,
+   "text": "Comcast: Scheduled maintenance tonight from 1 AM to 4 AM may briefly interrupt your internet service."
+  },
+  {
+   "scam": false,
+   "text": "Your Microsoft account security code is 551093. If you didn't request it, you can ignore this message."
+  }
+ ]
+}

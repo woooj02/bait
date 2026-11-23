@@ -6,6 +6,7 @@ import checkTest from "../tests/check-test.json";
 import checkTest2 from "../tests/check-test2.json";
 import checkTest3 from "../tests/check-test3.json";
 import checkTest4 from "../tests/check-test4.json";
+import checkTest5 from "../tests/check-test5.json";
 import { backstopIntent, backstopReveals, cleanObservation, mergeObservation } from "./engine/backstop";
 import { addReveals, newGame, recordPlayer, recordScammer } from "./engine/game";
 import { asPlaybook } from "./engine/playbook";
@@ -105,10 +106,10 @@ function screenshot(text: string): string {
 }
 
 type CheckItem = { scam: boolean; type?: string; text: string };
-const CHECK_SETS: Record<string, CheckItem[]> = { dev: checkDev.items as CheckItem[], test: checkTest.items as CheckItem[], test2: checkTest2.items as CheckItem[], test3: checkTest3.items as CheckItem[], test4: checkTest4.items as CheckItem[] };
+const CHECK_SETS: Record<string, CheckItem[]> = { dev: checkDev.items as CheckItem[], test: checkTest.items as CheckItem[], test2: checkTest2.items as CheckItem[], test3: checkTest3.items as CheckItem[], test4: checkTest4.items as CheckItem[], test5: checkTest5.items as CheckItem[] };
 
 /** Checker on a labelled set: Gemini Nano + code against code alone. images: also read N items as screenshots. */
-async function checker(which: "dev" | "test" | "test2" | "test3" | "test4", images = 0, shotsOnly = false) {
+async function checker(which: "dev" | "test" | "test2" | "test3" | "test4" | "test5", images = 0, shotsOnly = false) {
   const set = CHECK_SETS[which];
   const rows: unknown[] = [];
   const tally = () => ({ scamsFlagged: 0, scamsCalledScam: 0, legitCalledScam: 0, legitCalledCareful: 0 });
