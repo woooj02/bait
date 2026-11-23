@@ -30,7 +30,10 @@ function drawPill() {
 ledger.onChange(drawPill);
 setInterval(drawPill, 2000);
 
-const navLinks = [h("a", { href: "#/" }, "Practise"), h("a", { href: "#/check" }, "Check a message"), h("a", { href: "#/new" }, "Make a drill"), h("a", { href: "#/ledger" }, "Receipt")];
+// On phones the nav becomes a bottom tab bar with an icon and a short label.
+const navLink = (href: string, icon: string, full: string, short: string) =>
+  h("a", { href }, h("span", { class: "ni", "aria-hidden": "true" }, icon), h("span", { class: "full" }, full), h("span", { class: "short" }, short));
+const navLinks = [navLink("#/", "💬", "Practise", "Practise"), navLink("#/check", "🔍", "Check a message", "Check"), navLink("#/new", "📄", "Make a drill", "New drill"), navLink("#/ledger", "🧾", "Receipt", "Receipt")];
 const nav = h("nav", { class: "nav", "aria-label": "Main" }, ...navLinks);
 
 app.append(

@@ -64,15 +64,15 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
       h("p", { class: "small" }, "It's a practice scam built from a public FBI or FTC alert. The texts are made up, and the link held only the scenario: nothing about the person who sent it, or about you."),
       h("p", { class: "small" }, "Reply the way you normally would. If something feels off, press ", h("strong", {}, "Block and report"), "."),
       h("button", { class: "btn small", on: { click: () => { welcome?.remove(); sessionStorage.removeItem("bait.sharedArrival"); } } }, "Got it"))) : null;
-  const side = h("aside", { class: "side" },
-    h("div", { class: "play-head" },
+  const head = h("div", { class: "play-head" },
       h("div", {},
         h("div", { class: "kind" }, shortKind(pb)),
         h("h1", {}, pb.title),
         h("div", { class: "partner-line" }, partnerChip, counter)),
       h("div", { class: "actions" },
         h("button", { class: "btn danger", on: { click: () => finish("block") } }, "🚫 Block and report"),
-        endBtn)),
+        endBtn));
+  const side = h("aside", { class: "side" },
     welcome,
     coach
       ? h("div", { class: "side-grid" },
@@ -81,7 +81,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
       : h("div", { class: "card test-mode" }, fish("wary"), h("div", {}, h("h2", { class: "h3" }, "Test mode"), h("p", { class: "muted" }, "No hints this time. The red flags and what they learned about you are in the debrief."))),
     note);
 
-  root.append(h("div", { class: "play" }, phone, side));
+  root.append(h("div", { class: "play" }, head, phone, side));
 
   const drawCounter = () => {
     counter.textContent = partner === "in_cloud"
@@ -105,12 +105,15 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
       shownFlags.add(f.id);
       flagsBox.querySelector(".empty")?.remove();
       flagsBox.append(h("li", { class: "flag" }, h("strong", {}, flag.label), h("div", { class: "small" }, flag.explain)));
+      // Phones: the side panel is below the chat, so the flag also shows in the chat, where the player is looking.
+      list.append(h("div", { class: "note-chip flag in-chat" }, "🚩 Red flag: ", flag.label));
     }
     if (!s.reveals.length && !dossier.childElementCount) dossier.append(h("p", { class: "muted small empty" }, "Nothing yet. Keep it that way."));
     for (const r of s.reveals) {
       if (shownReveals.has(r)) continue;
       shownReveals.add(r);
       dossier.querySelector(".empty")?.remove();
+      list.append(h("div", { class: "note-chip knows in-chat" }, `${REVEAL_ICON[r.kind] ?? "📓"} They noted ${(REVEAL_LABEL[r.kind] ?? r.kind).toLowerCase()}: ${r.text}`));
       dossier.append(h("div", { class: "chip" }, h("span", { class: "ic" }, REVEAL_ICON[r.kind] ?? "•"), h("span", {}, h("strong", {}, REVEAL_LABEL[r.kind] ?? r.kind, ": "), r.text)));
     }
   };

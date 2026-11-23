@@ -152,7 +152,8 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
 .chooser .opt { margin: .55rem 0; } .chooser .rec { font-size: .72rem; font-weight: 700; color: #fff; background: var(--teal); border-radius: 99px; padding: .1rem .5rem; margin-left: .3rem; vertical-align: .1em; }
 
 /* Play */
-.play { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; gap: 1.75rem; align-items: start; }
+.play { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; grid-template-rows: auto 1fr; grid-template-areas: "phone head" "phone side"; column-gap: 1.75rem; row-gap: 1rem; align-items: start; }
+.play > .phone { grid-area: phone; } .play > .play-head { grid-area: head; } .play > .side { grid-area: side; }
 .phone { background: #fff; border: 11px solid #16202c; border-radius: 42px; height: min(80vh, 790px); display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); position: sticky; top: 84px; }
 .phone-top { display: flex; gap: .7rem; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid #eee8de; background: #faf8f5; }
 .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #c6cbd4, #9aa2b0); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
@@ -290,7 +291,7 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
   .hero { grid-template-columns: 1fr; padding: 1.6rem 1.3rem; } .hero h1 { font-size: 2.4rem; } .demo-phone { transform: none; }
   .play, .grid2 { grid-template-columns: 1fr; } .phone { height: 72vh; position: static; } h1 { font-size: 1.9rem; }
   .verdict { grid-template-columns: 1fr; } .verdict .fish { width: 150px; } .tiles { grid-template-columns: 1fr; } .stat-band { grid-template-columns: 1fr; }
-  .nav, .pill .pw { display: none; } .top { padding: .5rem 1rem; }
+  .pill .pw { display: none; } .top { padding: .5rem 1rem; }
 }
 
 /* Round 3: side panels stay in view beside long results; a shared drill says what it is; a screenshot sits beside its reading. */
@@ -303,3 +304,25 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
 .read-row figure { margin: .4rem 0 0; flex: none; width: 190px; text-align: center; }
 .read-row figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .read-row figcaption { font-size: .86rem; color: var(--muted); margin-top: .35rem; }
+
+/* Phones: a bottom tab bar, the title above the chat, flags and notes inside the chat, a vertical step track. */
+.nav .ni, .nav .short { display: none; }
+.verdict > div { min-width: 0; }
+.in-chat { display: none; align-self: center; max-width: 92%; font-size: .82rem; animation: pop .25s ease-out; }
+@media (max-width: 900px) {
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; justify-content: space-around; gap: 0; background: rgba(251, 247, 241, .97);
+    backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: .3rem .25rem calc(.3rem + env(safe-area-inset-bottom)); }
+  .nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; font-size: .78rem; padding: .3rem .5rem; min-width: 68px; min-height: 52px; border-radius: 14px; }
+  .nav .ni { display: block; font-size: 1.3rem; line-height: 1; } .nav .full { display: none; } .nav .short { display: inline; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .top { backdrop-filter: none; background: var(--paper); } /* a backdrop filter would trap the fixed tab bar inside the header */
+  .play { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "head" "phone" "side"; }
+  .play-head { flex-direction: row; flex-wrap: wrap; } .play-head h1 { font-size: 1.7rem; }
+  .phone { border-width: 7px; border-radius: 30px; height: 68dvh; }
+  .in-chat { display: flex; }
+  .check-band { grid-template-columns: 56px 1fr; } .check-band .tile { width: 56px; height: 56px; } .check-band > .btn { grid-column: 1 / -1; justify-self: start; }
+  .track { flex-direction: column; gap: .55rem; }
+  .track::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 3px; height: auto; }
+  .track li { flex-direction: row; align-items: center; text-align: left; gap: .7rem; padding: 0; }
+  .track li.here .pt { margin: 0 -3px; } .track .d { min-width: 7rem; }
+}
