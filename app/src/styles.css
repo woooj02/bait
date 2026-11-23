@@ -339,3 +339,5 @@ label.inline { display: inline-flex; gap: .4rem; align-items: center; }
 @media (max-width: 600px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: .4rem; } }
 label.inline { flex-wrap: wrap; } .report select { max-width: 100%; }
 .report-text { field-sizing: content; min-height: 5.5rem; }
+.get-nano { margin: .8rem 0; padding: .8rem 1rem; border-radius: 14px; background: #eef4ff; border: 1px solid #c9dcf7; }
+.get-nano p { margin: 0 0 .5rem; }

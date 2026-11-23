@@ -1,6 +1,6 @@
 import { h, clear, marked } from "./dom";
 import { tile } from "./art";
-import { checkMessage, deviceStatus, ledger } from "../ai";
+import { checkMessage, deviceStatus, ledger, prepareDevice } from "../ai";
 import { cleanTranscript, decide, PRACTICE_FOR, SIGNS, type CheckResult } from "../engine/check";
 import { store } from "../store";
 import { CHANNEL_LABEL, draftReport, FTC_SCAMMED, recoverySteps, reportText, type Channel } from "../engine/report";
@@ -83,6 +83,9 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
   clear(root);
   const [st, stImg] = await Promise.all([deviceStatus(), deviceStatus(true)]);
   const nano = st === "available";
+  // Chrome often has Gemini Nano ready to download but not downloaded: say that, and offer the one-time download.
+  const canGet = st === "downloadable" || st === "downloading";
+  const why = canGet ? "Gemini Nano isn't downloaded yet" : "Gemini Nano isn't available in this browser";
   let shot: Shot | null = null;
 
   const area = h("textarea", { rows: 6, class: "alert-text", "aria-label": "The message you received", placeholder: "Paste the text or email here…" }) as HTMLTextAreaElement;
@@ -142,7 +145,7 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
     btn.disabled = true; clear(out);
     const sentBefore = ledger.cloudBytes();
     if (!nano) {
-      show(decide(text, null), h("span", { class: "where script" }, "Checked by code only: Gemini Nano isn't available in this browser"));
+      show(decide(text, null), h("span", { class: "where script" }, `Checked by code only: ${why}`));
       btn.disabled = false; return;
     }
     out.append(h("p", { class: "muted", role: "status" }, shot ? "Gemini Nano is reading your screenshot on this computer…" : "Gemini Nano is reading it on this computer…"));
@@ -168,6 +171,28 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
     } finally { btn.disabled = false; }
   });
 
+  let getNano: HTMLElement | null = null;
+  if (canGet) {
+    const status = h("span", { class: "small muted", role: "status" });
+    const get = h("button", { class: "btn small", disabled: st === "downloading" }, st === "downloading" ? "Downloading Gemini Nano…" : "Download Gemini Nano (one time, about 4 GB)") as HTMLButtonElement;
+    get.addEventListener("click", async () => {
+      get.disabled = true;
+      try {
+        await prepareDevice((p) => { get.textContent = `Downloading Gemini Nano… ${Math.round(p * 100)}%`; });
+        const kept = area.value;
+        await renderCheck(root);
+        const again = root.querySelector<HTMLTextAreaElement>("textarea.alert-text");
+        if (again) again.value = kept;
+      } catch (err) {
+        get.disabled = false; get.textContent = "Try the download again";
+        status.textContent = `The download didn't finish (${(err as Error).message}). Code still checks messages meanwhile.`;
+      }
+    });
+    getNano = h("div", { class: "get-nano" },
+      h("p", { class: "small" }, h("strong", {}, "Gemini Nano isn't downloaded yet. "), "Code checks your message right now. With Nano, Chrome also reads it like a person would, and can read screenshots, still without sending anything."),
+      h("div", { class: "row" }, get, status));
+  }
+
   root.append(
     h("div", { class: "eyebrow" }, nano ? "Gemini Nano · on this computer only" : "On this computer only"),
     h("h1", {}, "Got a strange message? ", h("span", { class: "accent" }, "Check it privately.")),
@@ -180,12 +205,14 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
         h("div", { class: "row" }, pick, file, thumb),
         stImg !== "available" ? h("p", { class: "small muted" }, nano ? "Screenshots need a newer Gemini Nano with image input. Paste the words instead." : "Screenshots need Gemini Nano on this computer. Paste the words instead.") : null,
         h("div", { class: "row" }, btn),
+        getNano,
         out),
       h("aside", { class: "card side-note" }, tile("shield"),
         h("h3", {}, "Your message stays here"),
         nano
           ? h("p", { class: "small" }, "Gemini Nano runs inside Chrome on this computer. It works with the Wi-Fi off, and the receipt in the top bar stays at 0 sent.")
-          : h("p", { class: "small" }, "This browser doesn't have Gemini Nano, so code checks the message against common warning signs. Nothing is sent: the cloud is never used for real messages."),
+          : h("p", { class: "small" }, canGet ? "Until Gemini Nano is downloaded, code checks the message against common warning signs." : "This browser doesn't have Gemini Nano, so code checks the message against common warning signs.",
+              " Nothing is sent: the cloud is never used for real messages."),
         h("p", { class: "small muted" }, "Code keeps only warning signs whose quoted words are really in your message, so the model can't invent one."))),
   );
 }
