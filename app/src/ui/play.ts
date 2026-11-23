@@ -67,9 +67,9 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
         endBtn)),
     coach
       ? h("div", { class: "side-grid" },
-          h("div", { class: "card notebook" }, h("h3", {}, "📓 Their notes on you"), dossier),
-          h("div", { class: "card" }, h("h3", {}, "🚩 Red flags so far"), flagsBox))
-      : h("div", { class: "card test-mode" }, fish("wary"), h("div", {}, h("h3", {}, "Test mode"), h("p", { class: "muted" }, "No hints this time. The red flags and what they learned about you are in the debrief."))),
+          h("div", { class: "card notebook" }, h("h2", { class: "h3" }, "📓 Their notes on you"), dossier),
+          h("div", { class: "card" }, h("h2", { class: "h3" }, "🚩 Red flags so far"), flagsBox))
+      : h("div", { class: "card test-mode" }, fish("wary"), h("div", {}, h("h2", { class: "h3" }, "Test mode"), h("p", { class: "muted" }, "No hints this time. The red flags and what they learned about you are in the debrief."))),
     note);
 
   root.append(h("div", { class: "play" }, phone, side));

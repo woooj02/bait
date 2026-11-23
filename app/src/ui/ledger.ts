@@ -25,7 +25,7 @@ export function renderLedger(root: HTMLElement): void {
               h("summary", {}, h("span", { class: "where cloud" }, "☁️ ", e.feature), h("span", { class: "muted small" }, `${new Date(e.at).toLocaleTimeString()} · ${e.mode} · ${e.model} · ${fmtBytes(e.bytes)}`),
                 e.failed ? h("span", { class: "where script" }, `failed: ${e.failed}`) : null),
               h("pre", {}, e.payload))))
-          : h("div", { class: "card test-mode" }, fish("wary"), h("div", {}, h("h3", {}, "Nothing has left this device yet."), h("p", { class: "muted" }, "Practice with Gemini Nano and nothing ever will. Drills and translated debriefs send only public facts, and they'll be listed here."))))),
+          : h("div", { class: "card test-mode" }, fish("wary"), h("div", {}, h("h2", { class: "h3" }, "Nothing has left this device yet."), h("p", { class: "muted" }, "Practice with Gemini Nano and nothing ever will. Drills and translated debriefs send only public facts, and they'll be listed here."))))),
     h("p", {}, h("a", { class: "btn", href: "javascript:history.back()" }, "← Back")),
   );
 }

@@ -71,6 +71,6 @@ export function renderDrill(root: HTMLElement): void {
         area, preview,
         h("div", { class: "row" }, btn, h("a", { class: "btn", href: "#/" }, "Cancel")),
         out),
-      h("aside", { class: "card" }, h("h3", {}, "How a drill is made"), steps)),
+      h("aside", { class: "card" }, h("h2", { class: "h3" }, "How a drill is made"), steps)),
   );
 }

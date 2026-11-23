@@ -11,7 +11,8 @@
     "test": "vitest run",
     "eval:observer": "node tools/eval.mjs observer test",
     "eval:scammer": "node tools/eval.mjs scammer 3",
-    "e2e": "node tools/e2e.mjs shots"
+    "e2e": "node tools/e2e.mjs shots",
+    "a11y": "node tools/a11y.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
@@ -19,6 +20,7 @@
     "firebase": "^13.4.0"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "puppeteer-core": "^25.18.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
