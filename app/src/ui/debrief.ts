@@ -13,7 +13,7 @@ const GRADE_TEXT: Record<string, string> = {
   Caught: "They got you this time. That's what practice is for.",
 };
 
-const LANGUAGES = ["English", "Spanish", "Chinese (Simplified)", "Vietnamese", "Tagalog", "Korean", "Hindi", "Nepali", "Arabic", "Russian", "Portuguese", "French", "Haitian Creole"];
+const LANGUAGES = ["English", "Spanish", "Chinese (Simplified)", "Vietnamese", "Tagalog", "Korean", "Hindi", "Nepali", "Arabic", "Russian", "Portuguese", "French", "German", "Japanese", "Haitian Creole"];
 
 export function renderDebrief(root: HTMLElement): void {
   clear(root);
@@ -48,10 +48,10 @@ export function renderDebrief(root: HTMLElement): void {
     explainBtn.disabled = true; clear(out); out.append(h("p", { class: "muted" }, "Writing…"));
     const payload = debriefPayload(pb, sum, sel.value);
     try {
-      const r = await debrief(payload, s);
+      const r = await debrief(payload, s, sel.value);
       clear(out);
       out.append(h("div", { class: "explain" }, r.text), h("p", { class: "small muted" },
-        r.source === "in_cloud" ? "Written by Gemini in the cloud. It received only the scenario type, the red flags and your result, never your messages. See “What left this device”." : "Written on this computer (you're offline or the cloud is unavailable)."));
+        r.source === "in_cloud" ? "Written by Gemini in the cloud. It received only the scenario type, the red flags and your result, never your messages. See “What left this device”." : "Written by Gemini Nano on this computer, because the cloud wasn't reachable."));
     } catch (err) {
       clear(out);
       out.append(h("p", { class: "error" }, err instanceof PrivacyError ? `Blocked before sending: ${err.message}.` : `Couldn't write it: ${(err as Error).message}`));

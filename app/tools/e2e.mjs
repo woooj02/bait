@@ -47,7 +47,18 @@ await p.waitForSelector('a[href="#/debrief"]:not([hidden])', { timeout: 10000 })
 await p.click('a[href="#/debrief"]');
 await p.waitForSelector(".verdict");
 await p.screenshot({ path: `${out}/3-debrief.png`, fullPage: true });
-await p.goto("http://localhost:5173/#/ledger", { waitUntil: "networkidle0" });
+if (process.env.EXPLAIN) {
+  await p.select("select", process.env.EXPLAIN);
+  for (const b2 of await p.$$("button")) {
+    if ((await b2.evaluate((e) => e.textContent)).includes("Explain")) { await b2.click(); break; }
+  }
+  await p.waitForSelector(".explain, .explain-out .error", { timeout: 120000 });
+  console.log("explain:", await p.$eval(".explain-out", (e) => e.textContent));
+  await p.screenshot({ path: `${out}/5-explain.png`, fullPage: true });
+}
+if (process.env.OFFLINE === "1") await p.evaluate(() => { location.hash = "#/ledger"; });
+else await p.goto("http://localhost:5173/#/ledger", { waitUntil: "networkidle0" });
+await new Promise((r) => setTimeout(r, 500));
 await p.screenshot({ path: `${out}/4-ledger.png` });
 console.log("errors:", errors.length ? errors : "none");
 await b.close();

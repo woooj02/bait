@@ -32,7 +32,7 @@ Every model call goes through Firebase AI Logic (`firebase/ai`). Each feature ha
 |---|---|---|---|
 | The scammer | Your replies | `ONLY_ON_DEVICE` | A slow con needs many turns, which are free and unlimited on-device. Your replies stay on the laptop |
 | Reply checker: what you revealed and whether you said yes | Your replies | `ONLY_ON_DEVICE` with a JSON schema, then validated in plain code and merged with a regex backstop | Same reason; this produces the "what they know" panel |
-| Debrief in your language | Scenario, red flags, your grade, the language you chose | `PREFER_IN_CLOUD` | Public facts only. A privacy guard throws before sending if anything you typed is in the payload |
+| Debrief in your language | Scenario, red flags, your grade, the language you chose | `PREFER_IN_CLOUD` | Public facts only. A privacy guard throws before sending if anything you typed is in the payload. Offline, Gemini Nano writes it on-device (English, Spanish, Japanese, German or French) |
 | New drill from a real alert | The public alert text you paste | `ONLY_IN_CLOUD` | Scams change monthly. The cloud model turns a fresh alert into a playable scenario, which plain code then validates |
 | No on-device model available | | Scripted partner (private, no AI), or a cloud partner you explicitly opt into | Bait never silently sends your replies |
 
@@ -110,7 +110,8 @@ On first use, click **Download the private practice partner**: Chrome downloads 
 ## Status
 
 - Done and verified in Chrome: all three scenarios end to end with Gemini Nano on-device, the scripted fallback, coach
-  and test modes, the debrief, and the ledger.
+  and test modes, the debrief, and the ledger. With the network cut, a whole game still plays, and the debrief falls
+  back from the cloud to Nano (verified in Spanish).
 - Built, not yet verified against a live Firebase project: the cloud debrief, the drill builder and App Check.
 
 ## Licence

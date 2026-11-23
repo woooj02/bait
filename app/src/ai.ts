@@ -67,11 +67,15 @@ function observerModel() {
   }));
 }
 
-function debriefModel() {
-  return model("debrief", (a) => getGenerativeModel(a, {
+/** Languages Chrome's on-device model can write (developer.chrome.com/docs/ai/get-started, Chrome 149+). */
+export const ON_DEVICE_LANGS: Record<string, string> = { English: "en", Spanish: "es", Japanese: "ja", German: "de", French: "fr" };
+
+function debriefModel(language: string) {
+  const out = ON_DEVICE_LANGS[language] ?? "en";
+  return model(`debrief:${out}`, (a) => getGenerativeModel(a, {
     mode: InferenceMode.PREFER_IN_CLOUD,
     inCloudParams: { model: cloudModelName },
-    onDeviceParams: { createOptions: EN as never },
+    onDeviceParams: { createOptions: { expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: [out] }] } as never },
   }));
 }
 
@@ -111,9 +115,12 @@ export async function observe(prompt: string, where: "on_device" | "in_cloud"): 
   return { intent: j.intent, reveals: Array.isArray(j.reveals) ? j.reveals : [] };
 }
 
-export async function debrief(payload: string, game: GameState): Promise<GenResult> {
+export async function debrief(payload: string, game: GameState, language: string): Promise<GenResult> {
   assertNoPlayerData(payload, game); // refuses to send anything the player typed or revealed
-  return run("Debrief in your language", "PREFER_IN_CLOUD", debriefModel(), payload);
+  if (!navigator.onLine && !(language in ON_DEVICE_LANGS)) {
+    throw new Error(`offline, ${language} needs the cloud. On this computer Bait can write English, Spanish, Japanese, German or French`);
+  }
+  return run("Debrief in your language", "PREFER_IN_CLOUD", debriefModel(language), payload);
 }
 
 export async function makeDrill(payload: string): Promise<GenResult> {
