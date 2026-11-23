@@ -3,6 +3,56 @@ import { tile } from "./art";
 import { checkMessage, deviceStatus, ledger } from "../ai";
 import { cleanTranscript, decide, PRACTICE_FOR, SIGNS, type CheckResult } from "../engine/check";
 import { store } from "../store";
+import { CHANNEL_LABEL, draftReport, FTC_SCAMMED, recoverySteps, reportText, type Channel } from "../engine/report";
+
+const ext = (href: string, text: string) => h("a", { href, target: "_blank", rel: "noopener" }, text);
+
+/** "Report it": the details a report asks for, filled in from the message on this computer, ready to paste. */
+function reportCard(r: CheckResult): HTMLElement {
+  const sure = r.level === "scam";
+  const d = draftReport(r.text, r);
+  let channel: Channel = "text", lost = false;
+  const box = h("textarea", { rows: 4, class: "report-text", "aria-label": "Your report, ready to paste" }) as HTMLTextAreaElement;
+  const status = h("span", { class: "small muted", role: "status" });
+  const forward = h("li", {});
+  const recover = h("div", { class: "recover", hidden: true });
+  const redraw = () => {
+    box.value = reportText(d, channel, lost);
+    clear(forward);
+    forward.append(channel === "email"
+      ? h("span", {}, "Forward the email to ", h("strong", {}, "reportphishing@apwg.org"), " (the Anti-Phishing Working Group).")
+      : channel === "call" ? h("span", {}, "Block the number on your phone.")
+      : h("span", {}, "Forward the message to ", h("strong", {}, "7726"), " (SPAM). It helps your phone company block the next one."));
+    recover.hidden = !lost;
+  };
+  const facts: [string, string | null][] = [
+    ["Their number, email or link", d.contacts.join(", ") || null],
+    ["Who they said they were", d.claimed],
+    ["What they asked for", d.asks.join("; ") || null],
+    ["How they wanted to be paid", [d.amount, d.payment].filter(Boolean).join(" by ") || null],
+  ];
+  const sel = h("select", { "aria-label": "How it reached you", on: { change: (e) => { channel = (e.target as HTMLSelectElement).value as Channel; redraw(); } } },
+    ...(Object.keys(CHANNEL_LABEL) as Channel[]).map((c) => h("option", { value: c }, CHANNEL_LABEL[c].replace(/^an? /, ""))));
+  const lostBox = h("input", { type: "checkbox", on: { change: (e) => { lost = (e.target as HTMLInputElement).checked; redraw(); } } });
+  recover.append(h("h3", {}, "If you already paid or shared something"),
+    h("ul", { class: "tips" }, ...recoverySteps(d).map((s) => h("li", {}, s)), h("li", {}, h("span", {}, "Also report it to the FBI at ", ext("https://www.ic3.gov", "ic3.gov"), "."))),
+    h("p", { class: "small muted" }, "Steps from the FTC: ", ext(FTC_SCAMMED, "What To Do if You Were Scammed"), "."));
+  redraw();
+  return h("section", { class: "card report" },
+    h("div", { class: "report-head" }, h("h2", {}, sure ? "Report it" : "If it turns out to be a scam, report it"), h("span", { class: "chip-time" }, "about 2 minutes")),
+    h("p", { class: "small" }, "The FTC uses reports to build cases against scammers and to warn others. Bait filled in what it found in the message, here on this computer. Check it before you send it."),
+    h("dl", { class: "facts" }, ...facts.filter(([, v]) => v).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v!)])),
+    h("div", { class: "row" }, h("label", { class: "inline" }, "It reached me as ", sel), h("label", { class: "inline" }, lostBox, " I sent money or gave them information")),
+    box,
+    h("div", { class: "row" }, h("button", { class: "btn small", on: { click: async () => {
+      try { await navigator.clipboard.writeText(box.value); status.textContent = "Copied. Paste it into the report form."; }
+      catch { box.select(); status.textContent = "Select the text above and copy it."; }
+    } } }, "📋 Copy the report"), status),
+    h("ol", { class: "report-steps" }, forward,
+      h("li", {}, h("span", {}, "Report it at ", ext("https://reportfraud.ftc.gov", "ReportFraud.ftc.gov"), " and paste the description.")),
+      h("li", {}, "Delete the message.")),
+    recover);
+}
 
 const EXAMPLES = [
   { label: "A toll text", text: "Toll Services: You have an unpaid toll balance of $4.15. Pay within 12 hours to avoid a late fee: ezdrive-tolls.top/pay" },
@@ -78,13 +128,12 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
         h("ul", { class: "tips" },
           h("li", {}, "Don't reply, click links or call numbers in the message."),
           h("li", {}, "Check it yourself: contact the company or person using a number or website you already know."),
-          h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash."),
-          h("li", {}, h("span", {}, "Report it: forward scam texts to 7726 (SPAM) and report at ", h("a", { href: "https://reportfraud.ftc.gov", target: "_blank", rel: "noopener" }, "ReportFraud.ftc.gov"),
-            ". If you lost money, also report at ", h("a", { href: "https://www.ic3.gov", target: "_blank", rel: "noopener" }, "ic3.gov"), " and call your bank."))),
+          h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash.")),
         h("p", { class: "small muted" }, "Sources: ", h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", target: "_blank", rel: "noopener" }, "FTC: spam text messages"), " · ",
-          h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams"))) : null,
+          h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams"))) : null,
       practise ? h("a", { class: "btn", href: `#/play/${practise.id}` }, `Practise this kind of scam: ${practise.title} →`) : null,
       h("div", { class: "explain-meta small muted" }, how, "A second opinion, not a guarantee.")));
+    if (r.level !== "none") out.append(reportCard(r));
   };
 
   btn.addEventListener("click", async () => {

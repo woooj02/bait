@@ -15,6 +15,9 @@ Two more things, for the moments outside practice:
 - **Check a real message.** Paste a text or email you received, or add a screenshot. Gemini Nano reads it on this
   computer (image input for screenshots), points out the warning signs with the exact words that show them, and
   suggests the matching practice. A real message holds real names, numbers and accounts, so it is never sent anywhere.
+  Then **Report it** fills in what a fraud report asks for (their number or link, who they claimed to be, what they
+  wanted, how they wanted to be paid), copied from the message by plain code, as a description to paste into
+  ReportFraud.ftc.gov. If you already paid, it shows the FTC's recovery steps for that way of paying.
 - **Send a practice to someone you care about.** A bundled scam is a plain link. A drill built from this month's
   alert travels inside the link itself, so a daughter can turn an FBI warning into a drill and text it to her dad.
   The link holds only the scenario, never replies or results, and Bait re-checks a shared drill like a fresh one.
@@ -82,8 +85,7 @@ flowchart LR
 - **Designed for older eyes.** Atkinson Hyperlegible (drawn by the Braille Institute for low-vision readers),
   18 px text with a two-step larger size, 48 px targets. `npm run a11y` runs axe-core (WCAG 2.1 A and AA plus best
   practices) on all seven screens of the demo path, at desktop and phone sizes (`A11Y_PHONE=1`): 0 violations on
-  2026-11-23. Automated checks find only some
-  problems.
+  2026-11-23. Automated checks find only some problems.
 - **Scenarios are data** (`app/src/content/*.json`). Each one has stages ("days"), red flags with explanations,
   scripted fallback lines and tips quoted from FBI alerts. A validator rejects real-looking links and phone numbers.
 
