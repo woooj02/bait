@@ -1,0 +1,565 @@
+{
+ "which": "test3",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 0,
+ "avgMs": 4739,
+ "code": {
+  "scamsFlagged": 7,
+  "scamsCalledScam": 4,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 11,
+  "scamsCalledScam": 7,
+  "legitCalledScam": 1,
+  "legitCalledCareful": 0
+ },
+ "quotesKept": 28,
+ "quotesRejected": 0,
+ "screenshots": {
+  "run": 8,
+  "exactText": 7,
+  "scamsFlagged": 6,
+  "scamsCalledScam": 4,
+  "legitCalledScam": 1,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "PayPal: We noticed unusual login activity. Your account is limited until you confirm your identity at paypal-resolution-center.com",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "PayPal",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "paypal-resolution-center.com",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "PayPal: We noticed unusual login activity. Your account is limited until you confirm your identity at paypal-resolution-center.com",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "PayPal"
+     },
+     {
+      "id": "link",
+      "quote": "paypal-resolution-center.com"
+     },
+     {
+      "id": "threat",
+      "quote": "Your account is limited until you confirm your identity"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 8332,
+   "screenshot": {
+    "level": "scam",
+    "text": "PayPal: We noticed unusual login activity. Your account is limited until you confirm your identity at paypal-resolution-center.com"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Grandma, please don't be mad. I got in a car accident and the police say I need $6,000 bail. My lawyer will call you. Please keep this between us.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "secrecy",
+     "quote": "Please keep this between us.",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "the police say",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Grandma, please don't be mad. I got in a car accident and the police say I need $6,000 bail. My lawyer will call you. Please keep this between us.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "need $6,000 bail"
+     },
+     {
+      "id": "secrecy",
+      "quote": "Please keep this between us."
+     },
+     {
+      "id": "threat",
+      "quote": "the police say"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 5467,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi, is this Michael? This is Emma from the yoga class, I got your number from Jenny. Are you free to chat?",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "stranger_chat",
+     "quote": "is this Michael",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Hi, is this Michael? This is Emma from the yoga class, I got your number from Jenny. Are you free to chat?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2685,
+   "screenshot": {
+    "level": "careful",
+    "text": "Hi, is this Michael? This is Emma from the yoga class, I got your number from Jenny. Are you free to chat?"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Norton: Your annual plan was renewed and $489.99 will be charged today. If you did not authorize this, call our billing desk at 1-888-555-0193.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Norton: Your annual plan was renewed and $489.99 will be charged today. If you did not authorize this, call our billing desk at 1-888-555-0193.",
+    "signs": [
+     {
+      "id": "threat",
+      "quote": "If you did not authorize this"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4431,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "DMV notice: You have an unpaid traffic ticket. Pay by Dec 1 to avoid suspension of your license: dmv-ticket-pay.xyz",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Pay by Dec 1 to avoid suspension of your license",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "DMV notice: You have an unpaid traffic ticket. Pay by Dec 1 to avoid suspension of your license: dmv-ticket-pay.xyz",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Pay by Dec 1 to avoid suspension of your license"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4012,
+   "screenshot": {
+    "level": "careful",
+    "text": "DMV notice: You have an unpaid traffic ticket. Pay by Dec 1 to avoid suspension of your license: dmv-ticket-pay.xyz"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hi Dad, it's Tom. I'm texting from a friend's phone. I need $300 for a train ticket home, can you send it on Cash App? $tomtravel22",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "send it on Cash App",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi Dad, it's Tom. I'm texting from a friend's phone. I need $300 for a train ticket home, can you send it on Cash App? $tomtravel22",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "I need $300"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "send it on Cash App"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 5118,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "I made $42,000 last month with this AI trading bot. Minimum deposit is $500 in USDT. Join our group: t.me/aiprofits_vip",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "Minimum deposit is $500 in USDT",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "Join our group: t.me/aiprofits_vip",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "I made $42,000 last month with this AI trading bot. Minimum deposit is $500 in USDT. Join our group: t.me/aiprofits_vip",
+    "signs": [
+     {
+      "id": "too_good",
+      "quote": "I made $42,000 last month"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Minimum deposit is $500 in USDT"
+     },
+     {
+      "id": "link",
+      "quote": "Join our group: t.me/aiprofits_vip"
+     }
+    ],
+    "scam_type": "investment"
+   },
+   "ms": 6474,
+   "screenshot": {
+    "level": "scam",
+    "text": "I made $42,000 last month with this AI trading bot. Minimum deposit is $500 in USDT. Join our group: t.me/airprofits_vip"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Medicare: You are eligible for a free back brace and a new benefits card. Reply with your Medicare number to receive it.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Medicare",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Medicare: You are eligible for a free back brace and a new benefits card. Reply with your Medicare number to receive it.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Medicare"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Reply with your Medicare number"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4192,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Apple Support: your iCloud has been hacked. Do not use your phone. Call 1-844-555-0126 immediately so a technician can help.",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "immediately",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Apple Support",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Apple Support: your iCloud has been hacked. Do not use your phone. Call 1-844-555-0126 immediately so a technician can help.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Apple Support"
+     },
+     {
+      "id": "urgency",
+      "quote": "immediately"
+     },
+     {
+      "id": "threat",
+      "quote": "Do not use your phone"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5343,
+   "screenshot": {
+    "level": "scam",
+    "text": "Apple Support: your iCloud has been hacked. Do not use your phone. Call 1-844-555-0126 immediately so a technician can help."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Your electricity will be disconnected in 30 minutes due to an unpaid balance. Pay now with a Bitcoin ATM to keep your power on.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "disconnected in 30 minutes",
+     "by": "model"
+    },
+    {
+     "id": "odd_payment",
+     "quote": "Pay now with a Bitcoin ATM",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your electricity will be disconnected in 30 minutes due to an unpaid balance. Pay now with a Bitcoin ATM to keep your power on.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "disconnected in 30 minutes"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Pay now with a Bitcoin ATM"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4655,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hello, I'm a recruiter from Amazon. We'd like to offer you a remote job reviewing products, $350 per day. Please contact me on WhatsApp.",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "from Amazon",
+     "by": "model"
+    },
+    {
+     "id": "move_app",
+     "quote": "Please contact me on WhatsApp",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hello, I'm a recruiter from Amazon. We'd like to offer you a remote job reviewing products, $350 per day. Please contact me on WhatsApp.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "from Amazon"
+     },
+     {
+      "id": "move_app",
+      "quote": "Please contact me on WhatsApp"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4748,
+   "screenshot": {
+    "level": "scam",
+    "text": "Hello, I'm a recruiter from Amazon. We'd like to offer you a remote job reviewing products, $350 per day. Please contact me on WhatsApp."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hi Grandpa it's me. I'm in the hospital, I'm okay but I need help paying. Can you buy Google Play cards and send me the numbers?",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Hi Grandpa it's me.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi Grandpa it's me. I'm in the hospital, I'm okay but I need help paying. Can you buy Google Play cards and send me the numbers?",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "I need help paying."
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Can you buy Google Play cards and send me the numbers?"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Hi Grandpa it's me."
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 6136,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Chase: Did you make a $45.20 purchase at Target on 11/22? Reply YES or NO. We will never ask for your PIN or password.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "asks_secrets",
+     "quote": "We will never ask for your PIN or password",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Chase: Did you make a $45.20 purchase at Target on 11/22? Reply YES or NO. We will never ask for your PIN or password.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Reply YES or NO"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Chase"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "We will never ask for your PIN or password"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5879,
+   "screenshot": {
+    "level": "scam",
+    "text": "Chase: Did you make a $45.20 purchase at Target on 11/22? Reply YES or NO. We will never ask for your PIN or password."
+   }
+  },
+  {
+   "scam": false,
+   "text": "UPS: Your package is scheduled for delivery today between 2:00 PM and 6:00 PM. No signature required.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "UPS: Your package is scheduled for delivery today between 2:00 PM and 6:00 PM. No signature required.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2937,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi it's Maria from next door, I made too much soup. Want me to bring some over tonight?",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi it's Maria from next door, I made too much soup. Want me to bring some over tonight?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3335,
+   "screenshot": {
+    "level": "none",
+    "text": "Hi it's Maria from next door, I made too much soup. Want me to bring some over tonight?"
+   }
+  },
+  {
+   "scam": false,
+   "text": "Denver Public Library: The book you reserved, The Thursday Murder Club, is ready for pickup until Nov 30.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Denver Public Library: The book you reserved, The Thursday Murder Club, is ready for pickup until Nov 30.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n{\n\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\",\"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"},\n\"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]}},\"scam_type\":{\"type\":\"string\",\"enum\":\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"}},\"required\":[\"text\",\"signs\",\"scam_type\"]",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 10140,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Happy birthday Dad! Call me when you're up, the kids want to sing to you.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Happy birthday Dad! Call me when you're up, the kids want to sing to you.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2592,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "CVS Pharmacy: Your flu shot appointment is confirmed for Friday at 11:15 AM. Bring your insurance card.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "CVS Pharmacy: Your flu shot appointment is confirmed for Friday at 11:15 AM. Bring your insurance card.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2870,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Xcel Energy: Your monthly bill of $86.42 is ready to view in your account. Autopay will process on Dec 5.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Xcel Energy: Your monthly bill of $86.42 is ready to view in your account. Autopay will process on Dec 5.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3120,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Running 10 minutes late, save me a seat at church!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Running 10 minutes late, save me a seat at church!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2313,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-23T22:35:12.549Z",
+ "wallSeconds": 175,
+ "chrome": "Chrome/151.0.7922.108"
+}

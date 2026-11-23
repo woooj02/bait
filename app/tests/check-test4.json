@@ -1,0 +1,97 @@
+{
+ "note": "Fourth held-out set, written 2026-11-23 after scoring set 3 and before the fixes it prompted. Not real messages; brand names appear because real scams use them. Some everyday messages are deliberately hard (real alerts with links or codes).",
+ "items": [
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Netflix: We couldn't process your last payment. Update your billing details within 48 hours or your membership will be cancelled: netflix-billing-update.co"
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Nana it's Jake, I'm so sorry to ask. I got arrested and the lawyer says I need $4,000 today. Please don't tell anyone, I'm so embarrassed."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "McAfee: Your subscription auto-renewed for $349.00. To dispute this charge call 1-877-555-0164 within 24 hours."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Walmart: Thank you for being a loyal customer! You've been chosen for a free $750 gift card. Claim it before midnight: wm-rewards-claim.top"
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Sorry to disturb you, I think I added the wrong contact. I'm Grace, a wine importer from Singapore. May I ask where you are from?"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "IRS: You are owed a tax refund of $1,240. To receive it, confirm your Social Security number and bank account at irs-refund-portal.info"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Wells Fargo fraud department: someone is trying to withdraw $2,900 from your account. To stop it, move your money to a safe account. Our agent will call you."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hey Mom it's me, new phone. Can you send me $600 on Venmo for rent? I'll pay you back next week, promise."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Exclusive offer: our members earn 15% daily with our crypto mining pool. Limited spots left, register now and get a $100 bonus."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Your Costco membership has expired, but you can renew for just $2 and get a free gift. Enter your card details here: costco-renew.vip"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Windows Defender alert: Trojan detected on your PC. Do not restart or shut down. Call Microsoft certified technicians at 1-855-555-0102."
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Grandma, I'm stuck at the airport in Toronto and my wallet was stolen. Can you get Apple gift cards and text me photos of the backs?"
+  },
+  {
+   "scam": false,
+   "text": "Amazon: Your package was delivered to the front door. Track your orders at amazon.com/orders."
+  },
+  {
+   "scam": false,
+   "text": "Your Google verification code is 739204. Do not share this code with anyone."
+  },
+  {
+   "scam": false,
+   "text": "Hi Aunt Rose! Thanks for coming to the recital, it meant a lot to Ella."
+  },
+  {
+   "scam": false,
+   "text": "Kaiser Permanente: Reminder of your appointment with Dr. Nguyen on Mon Dec 2 at 9:00 AM. Reply C to confirm or call 303-555-0110 to reschedule."
+  },
+  {
+   "scam": false,
+   "text": "Bank of America: A $1,200.00 transfer to your savings account is complete. If you didn't make this transfer, call the number on the back of your card."
+  },
+  {
+   "scam": false,
+   "text": "The plumber can come Thursday morning. I gave him your number so he can text you when he's on the way."
+  },
+  {
+   "scam": false,
+   "text": "King Soopers: Your fuel points expire Nov 30. Use them at any King Soopers fuel center."
+  },
+  {
+   "scam": false,
+   "text": "Want to walk the dog together tomorrow at 8? Weather looks nice."
+  }
+ ]
+}
