@@ -43,10 +43,11 @@ export function renderDebrief(root: HTMLElement): void {
   const out = h("div", { class: "explain-out" });
   // Rewritten after each "Explain" request, so its counts always match the header and the ledger.
   const privacy = h("section", { class: "card privacy" });
+  const n = (k: number, word: string) => `${k} ${word}${k === 1 ? "" : "s"}`;
   const updatePrivacy = () => {
     clear(privacy);
     privacy.append(h("strong", {}, "Privacy check: "),
-      `${stats.onDevice} AI calls ran on this computer. ${ledger.cloudCount()} requests went to the cloud (${ledger.cloudBytes()} bytes), and none of them contained your replies`,
+      `${n(stats.onDevice, "AI call")} ran on this computer. ${n(ledger.cloudCount(), "request")} went to the cloud (${ledger.cloudBytes()} bytes), and none of them contained your replies`,
       s.turns.some((t) => t.source === "in_cloud") ? ", except the cloud partner you chose." : ".",
       " ", h("a", { href: "#/ledger" }, "See exactly what left this device"));
   };
