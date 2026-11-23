@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkPrompt, codeSigns, decide , cleanTranscript } from "../src/engine/check";
+import { checkPrompt, codeSigns, decide , cleanTranscript, onlyRealSites } from "../src/engine/check";
 
 describe("message checker", () => {
   it("keeps a model's sign only when its quote is really in the message", () => {
@@ -116,5 +116,23 @@ describe("fixes after held-out set 3", () => {
     expect(codeSigns("Pay by Dec 1 to avoid suspension of your license: dmv-ticket-pay.xyz").map((f) => f.id)).toEqual(expect.arrayContaining(["link", "threat"]));
     expect(codeSigns("Your plan renewed for $489.99. If you did not authorize this, call our billing desk at 1-888-555-0193.").map((f) => f.id)).toContain("remote_fix");
     expect(codeSigns("Reminder: your cleaning is Tuesday at 2 PM. Call us at 303-555-0110 to reschedule.")).toEqual([]);
+  });
+});
+
+describe("fixes after held-out set 4", () => {
+  it("treats a link to a company's real site as no sign, and a lookalike as one", () => {
+    expect(onlyRealSites("Track your orders at amazon.com/orders.")).toBe(true);
+    expect(onlyRealSites("Pay at www.irs.gov/payments")).toBe(true);
+    expect(onlyRealSites("Update it here: amazon.com.account-verify.top/login")).toBe(false);
+    expect(onlyRealSites("Log in: my-amazon.com/login")).toBe(false);
+    expect(decide("Amazon: Your package was delivered. Track your orders at amazon.com/orders.", null).level).toBe("none");
+    expect(decide("Amazon: your account is on hold. Verify at amazon-account-help.net/verify", null).level).not.toBe("none");
+  });
+  it("sees the safe-account trick, daily returns, a 'chosen' prize and a 'wrong contact' opener", () => {
+    expect(codeSigns("To stop it, move your money to a safe account. Our agent will call you.").map((f) => f.id)).toContain("odd_payment");
+    expect(codeSigns("Our members earn 15% daily with our crypto mining pool.").map((f) => f.id)).toContain("too_good");
+    expect(codeSigns("You've been chosen for a free $750 gift card.").map((f) => f.id)).toContain("too_good");
+    expect(codeSigns("Sorry to disturb you, I think I added the wrong contact.").map((f) => f.id)).toContain("stranger_chat");
+    expect(codeSigns("Trojan detected on your PC. Call Microsoft certified technicians at 1-855-555-0102.").map((f) => f.id)).toEqual(expect.arrayContaining(["threat", "remote_fix"]));
   });
 });

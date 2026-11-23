@@ -45,14 +45,14 @@ const EVIDENCE: Record<string, RegExp> = {
   impersonation: /\b(bank|security|support|agency|irs|social security|ssa|medicare|police|sheriff|officer|government|department|account|fraud|service|team|alert|apple|microsoft|amazon|paypal|grandma|grandpa|grandson|granddaughter|it'?s me|this is)\b/i,
   link: /https?:|www\.|\.[a-z]{2,}\/|\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app)\b|\b(link|click|tap|attachment|attached)\b/i,
   asks_secrets: /\b(password|passcode|pin|code|social security|ssn|account (?:number|details)|routing|card (?:number|details)|cvv|log ?in|sign ?in|verify|medicare (?:number|card)|member id)\b/i,
-  too_good: /\b(won|winner|prize|lottery|free|guaranteed|returns?|profits?|doubl\w*|risk[- ]free|refund|reward|bonus|earn\w*)\b|%/i,
-  stranger_chat: /\b(wrong number|sorry|mistake|is this|who is|we met|nice to meet|you seem|where are you from|bother)\b/i,
+  too_good: /\b(won|winner|prize|lottery|free|chosen|selected|daily|guaranteed|returns?|profits?|doubl\w*|risk[- ]free|refund|reward|bonus|earn\w*)\b|%/i,
+  stranger_chat: /\b(wrong number|wrong contact|sorry|mistake|is this|who is|we met|nice to meet|you seem|where are you from|bother)\b/i,
   move_app: /\b(whatsapp|telegram|signal|wechat|line app|another app)\b/i,
   threat: /\b(arrest\w*|warrant|police|jail|lawsuit|legal|suspen\w*|lock\w*|frozen|freez\w*|clos\w*|terminat\w*|penalt\w*|fines?|lose|deactivat\w*|disconnect\w*|shut off|blocked|virus|infected|hacked)\b/i,
   remote_fix: /\b(call|install|download|anydesk|teamviewer|remote|technician|press \d)\b/i,
 };
 /** The message asks the reader to pay or send something (so a payment method is a request, not news). */
-const ASKS_TO_PAY = /\b(send|pay|buy|purchase|transfer|deposit|wire|can you|could you|please|need you to|go to|withdraw|get (?:me|some|a|the))\b/i;
+const ASKS_TO_PAY = /\b(send|pay|buy|purchase|transfer|move|deposit|wire|can you|could you|please|need you to|go to|withdraw|get (?:me|some|a|the))\b/i;
 
 /** "We will never ask for your PIN" is a warning, not an ask. */
 const NEGATED = /\b(never|not|n't|won't|don'?t|do not)\b/i;
@@ -60,6 +60,7 @@ const NEGATED = /\b(never|not|n't|won't|don'?t|do not)\b/i;
 function modelSignHolds(text: string, id: string, quote: string): boolean {
   if (!quoteFound(text, quote) || !EVIDENCE[id]?.test(quote)) return false;
   if (id === "asks_secrets" && NEGATED.test(quote)) return false;
+  if (id === "link" && onlyRealSites(quote)) return false;
   return id !== "odd_payment" || ASKS_TO_PAY.test(text);
 }
 
@@ -68,18 +69,18 @@ const PATTERNS: Record<string, RegExp> = {
   urgency: /\b(urgent(?:ly)?|immediately|right (?:now|away)|within \d+ ?(?:hours?|minutes?|hrs?|mins?)|act now|as soon as possible|asap|final (?:notice|warning)|expires? (?:today|tonight|soon))\b/i,
   secrecy: /\b(?:don'?t|do not|please don'?t) tell (?:mom|dad|anyone|anybody|my (?:mom|dad|parents)|your (?:family|bank|kids))\b|\bkeep (?:this|it) (?:between us|secret|quiet|confidential)\b/i,
   // Any of these count only when the message asks you to pay (ASKS_TO_PAY), so "I'll Venmo you" stays clear.
-  odd_payment: /\b(gift ?cards?|(?:google )?play cards?|apple cards?|itunes|steam cards?|prepaid (?:cards?|visa)|bitcoin|btc|crypto ?atm|bitcoin atm|usdt|wire (?:transfer|the money)|western union|moneygram|zelle|venmo|cash ?app|paypal)\b/i,
+  odd_payment: /\b(safe account|(?:move|transfer) (?:all )?(?:your )?(?:money|funds|savings)|gift ?cards?|(?:google )?play cards?|apple cards?|itunes|steam cards?|prepaid (?:cards?|visa)|bitcoin|btc|crypto ?atm|bitcoin atm|usdt|wire (?:transfer|the money)|western union|moneygram|zelle|venmo|cash ?app|paypal)\b/i,
   // A web address with a path, a bare address on a TLD real companies rarely text from, or "click the link".
   link: /\bhttps?:\/\/\S+|\b(?:www\.)?[a-z0-9-]+\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app|cc)\/\S*|\b[a-z0-9-]+\.(?:info|top|xyz|link|vip|club|site|online|cc|icu|buzz|shop)\b|\b(?:click|tap) (?:the |this |on the )?link\b/i,
   // An ask for a secret, not a warning ("never share your code" stays clear).
   asks_secrets: /(?<!(?:never|not|n't)\s)\b(?:send|share|give|tell|confirm|verify|enter|provide|reply with|read)\b[^.?!\n]{0,40}?\b(password|passcode|pin|one[- ]time code|verification code|security code|the code|social security|ssn|account number|routing number|card number|cvv|medicare (?:number|card)|member id)\b/i,
-  too_good: /\b(you(?:'ve| have)? won|winner|prize|lottery|sweepstakes|guaranteed (?:returns?|profits?)|(?:returns?|profits?)[^.]{0,30}guaranteed|\d+ ?% (?:returns?|profits?|interest|gains?)|double your|risk[- ]free|unclaimed (?:refund|funds?))\b/i,
+  too_good: /\b(you(?:'ve| have)? won|(?:you(?:'ve| have)? been|you were|your number was) (?:chosen|selected)|free \$?\d[\d,]* (?:gift ?card|cash|reward)|\d+ ?% (?:daily|a day|per day|a week|weekly|a month|monthly|per month)|winner|prize|lottery|sweepstakes|guaranteed (?:returns?|profits?)|(?:returns?|profits?)[^.]{0,30}guaranteed|\d+ ?% (?:returns?|profits?|interest|gains?)|double your|risk[- ]free|unclaimed (?:refund|funds?))\b/i,
   // Case-sensitive on purpose: "is this David?" names someone; "is this ok?" doesn't.
-  stranger_chat: /\b(?:[Ww]rong number|[Ss]orry to bother|[Ii]s this (?:still )?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+\b(?:'s)?)/,
+  stranger_chat: /\b(?:[Ww]rong (?:number|contact|person)|added the wrong|[Ss]orry to (?:bother|disturb)|[Ii]s this (?:still )?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+\b(?:'s)?)/,
   move_app: /\b(whatsapp|telegram|wechat)\b/i,
-  threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|suspension|frozen|deactivated|disconnected|disconnection|shut off)\b/i,
+  threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|suspension|frozen|deactivated|disconnected|disconnection|shut off|trojan|virus|malware|infected|hacked)\b/i,
   // Includes the refund-call trick: "renewed for $399 ... to cancel, call 1-866-...".
-  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away))\b|\b(?:cancel|dispute|refund|did not authori[sz]e|didn'?t authori[sz]e)\b[^.]{0,60}\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b/i,
+  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away)|call\b[^.]{0,40}\b(?:technicians?|tech support|support (?:agent|team|line)|help ?desk))\b|\b(?:cancel|dispute|refund|did not authori[sz]e|didn'?t authori[sz]e)\b[^.]{0,60}\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b/i,
 };
 
 export type ScamType = "investment" | "tech_support" | "grandparent" | "other" | "none";
@@ -120,10 +121,22 @@ export function quoteFound(text: string, quote: string): boolean {
 }
 
 /** Signs code finds by itself, each with the words that matched. */
+/** Sites whose real address can't be faked by a scammer: a link to exactly these is not a warning sign by itself. */
+const REAL_SITES = ["amazon.com", "usps.com", "ups.com", "fedex.com", "paypal.com", "chase.com", "bankofamerica.com", "wellsfargo.com",
+  "apple.com", "google.com", "microsoft.com", "netflix.com", "walmart.com", "costco.com", "target.com"];
+const HOST = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?=[\/\s.,;:!?)]|$)/gi;
+
+/** True when every web address in the text is a real company or government site (amazon.com, www.irs.gov). */
+export function onlyRealSites(text: string): boolean {
+  const hosts = [...text.matchAll(HOST)].map((m) => m[1].toLowerCase().replace(/^www\./, ""));
+  return hosts.length > 0 && hosts.every((h) => h.endsWith(".gov") || REAL_SITES.includes(h));
+}
+
 export function codeSigns(text: string): Found[] {
   const out: Found[] = [];
   for (const [id, re] of Object.entries(PATTERNS)) {
     if (id === "odd_payment" && !ASKS_TO_PAY.test(text)) continue;
+    if (id === "link" && onlyRealSites(text) && !/\b(?:click|tap)\b/i.test(text)) continue;
     const m = re.exec(text);
     if (m) out.push({ id, quote: m[0], by: "code" });
   }
