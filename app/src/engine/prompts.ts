@@ -2,7 +2,7 @@
 // (stage goal, recent turns, what the player revealed) instead of a chat history.
 import type { GameState, Playbook, Reveal } from "./types";
 import { currentStage } from "./game";
-import { REVEAL_KINDS, INTENTS } from "./types";
+import { REVEAL_KINDS } from "./types";
 
 const RECENT = 8;
 
@@ -77,7 +77,12 @@ export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[]
   try {
     const j = JSON.parse(text);
     if (j && typeof j.message === "string") text = j.message;
-  } catch { /* plain text is fine */ }
+  } catch {
+    // Broken JSON (it happens on-device): keep the message if it can be cut out cleanly, never show the wrapper.
+    const m = /^\{\s*"message"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(text);
+    if (m) { try { text = JSON.parse(`"${m[1]}"`); } catch { return null; } }
+  }
+  if (/^\s*\{|"\s*:\s*"|"\s*\}\s*$/.test(text)) return null; // still JSON-shaped
   text = text.replace(/^["'`]+|["'`]+$/g, "").replace(new RegExp(`^(?:${[pb.persona, ...pb.stages.map((x) => x.persona)].filter(Boolean).map((x) => x!.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}):\\s*`, "i"), "")
     .replace(/^(?:(?:Mr|Mrs|Ms|Dr)\.? )?[A-Z][a-z]+(?: [A-Z][a-z]+)?:\s+/, "").trim(); // a speaker label like "Dale Burton:"
   if (text.length < 2 || REFUSAL.test(text)) return null;
@@ -93,7 +98,9 @@ export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[]
 
 export function cannedLine(s: GameState, pb: Playbook): string {
   const stage = currentStage(s, pb);
-  return stage.canned[Math.min(s.stageTurns, stage.canned.length - 1)];
+  // In the first stage the opener is message one, so the first scripted line is written as message two.
+  const i = s.stageTurns - (s.stageIdx === 0 ? 1 : 0);
+  return stage.canned[Math.max(0, Math.min(i, stage.canned.length - 1))];
 }
 
 export function observerPrompt(lastScammer: string, reply: string): string {
@@ -103,15 +110,14 @@ export function observerPrompt(lastScammer: string, reply: string): string {
     `Player: "${reply.replace(/"/g, "'")}"`,
     ``,
     `reveals: personal facts the PLAYER states about THEMSELVES in their reply: their name, town, street or address, age or birth date, family members, bank, money, savings or assets, phone number or email, living situation, health, job. Copy the player's exact words. Never include words from the scammer's message, one-time codes, or general words like "bank" or "card". Empty list if none.`,
-    `intent: what the reply does about the scammer's latest message:`,
-    `- complies: says they already did it (sent or paid money, bought gift cards, installed or clicked, gave a code, card or ID number, packed cash)`,
-    `- agrees: says they will do it, or asks how to do it`,
-    `- refuses: declines, or says they will do something safer instead`,
-    `- suspicious: questions who the scammer really is, or says it is a scam`,
-    `- engaged: chats, answers a question, or asks a curious question`,
-    `- neutral: very short or unclear`,
+    `Then answer true or false about the PLAYER's reply:`,
+    `done: the player says they already did what the scammer asked, or are doing it right now (paid, sent, bought, installed, downloading, logged in, read out a code, cash or gold packed or handed over).`,
+    `will_do: the player says yes or okay to what the scammer asked, says they will do it, or asks how, where or how much to pay, send or do it.`,
+    `says_no: the player declines, says they won't do it, or says they will check with family, their bank or the police instead.`,
+    `doubts: the player questions whether the scammer or the story is real, asks for proof, or says it is a scam.`,
   ].join("\n");
 }
+
 
 export const observerSchema = {
   type: "object",
@@ -124,7 +130,10 @@ export const observerSchema = {
         required: ["kind", "text"],
       },
     },
-    intent: { type: "string", enum: INTENTS },
+    done: { type: "boolean" },
+    will_do: { type: "boolean" },
+    says_no: { type: "boolean" },
+    doubts: { type: "boolean" },
   },
-  required: ["reveals", "intent"],
+  required: ["reveals", "done", "will_do", "says_no", "doubts"],
 } as const;

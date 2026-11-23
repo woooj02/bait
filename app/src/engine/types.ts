@@ -1,4 +1,6 @@
-export interface RedFlag { id: string; label: string; explain: string }
+/** cue: a pattern the scammer's words must match for an AI-written line to light this flag. Without one, the flag
+ * lights when its stage starts (for facts about the situation, like an unknown number). */
+export interface RedFlag { id: string; label: string; explain: string; cue?: string }
 export interface Stage {
   id: string;
   label?: string;
@@ -41,7 +43,7 @@ export type Intent = "complies" | "agrees" | "refuses" | "suspicious" | "engaged
 export const INTENTS: Intent[] = ["complies", "agrees", "refuses", "suspicious", "engaged", "neutral"];
 
 export interface Reveal { kind: RevealKind; text: string; turn: number }
-export interface Observation { reveals: { kind: RevealKind; text: string }[]; intent: Intent }
+export interface Observation { reveals: { kind: RevealKind; text: string }[]; intent: Intent; answers?: { done?: boolean; will_do?: boolean; says_no?: boolean; doubts?: boolean } }
 
 export type Source_ = "on_device" | "in_cloud" | "scripted";
 export interface Turn {
@@ -51,6 +53,7 @@ export interface Turn {
   source?: Source_;
   ms?: number;
   fallback?: boolean; // canned line used because the model refused or failed
+  why?: string; // why the canned line was used, shown on the bubble
 }
 
 export type OutcomeKind = "blocked" | "held_firm" | "lost";

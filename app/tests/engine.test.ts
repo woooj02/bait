@@ -83,6 +83,9 @@ describe("game rules", () => {
     const s = newGame(ph);
     recordScammer(s, ph, ph.opener, "scripted");
     recordPlayer(s, ph, "1", mergeObservation("1", null));
+    expect(currentStage(s, ph).id).toBe("alert"); // the "agent" introduces themselves first
+    recordScammer(s, ph, cannedLine(s, ph), "scripted");
+    recordPlayer(s, ph, "Oh dear, okay.", mergeObservation("Oh dear, okay.", null));
     expect(currentStage(s, ph).id).toBe("remote");
     recordScammer(s, ph, "install it", "scripted");
     recordPlayer(s, ph, "what is that program?", mergeObservation("what is that program?", null));
@@ -219,5 +222,88 @@ describe("scammer placeholders", () => {
     const pb = asPlaybook((await import("../src/content/grandchild.json")).default);
     expect(cleanScammerMessage("My name is [Player's Name], please help.", pb)).toBeNull();
     expect(cleanScammerMessage("Please help me, Grandma.", pb)).toBe("Please help me, Grandma.");
+  });
+});
+
+describe("dossier wording", () => {
+  it("shows the fact, not the sentence, and each fact once", async () => {
+    const { cleanObservation } = await import("../src/engine/backstop");
+    const { addReveals } = await import("../src/engine/game");
+    const reply = "Sorry, wrong number! I am in Lakewood. I'm a retired teacher. I live alone since my husband passed.";
+    const o = cleanObservation({ intent: "engaged", reveals: [
+      { kind: "location", text: "I am in Lakewood" }, { kind: "work", text: "I'm a retired teacher." }, { kind: "family", text: "my husband passed" },
+    ] }, reply);
+    expect(o.reveals).toEqual([
+      { kind: "location", text: "Lakewood" }, { kind: "work", text: "retired teacher" }, { kind: "family", text: "my husband passed" },
+    ]);
+    const s = newGame(pb);
+    addReveals(s, o.reveals);
+    addReveals(s, [{ kind: "living_situation", text: "husband passed" }, { kind: "living_situation", text: "live alone" }]);
+    expect(s.reveals.map((r) => r.text)).toEqual(["Lakewood", "retired teacher", "my husband passed", "live alone"]);
+  });
+});
+
+describe("broken JSON from the model", () => {
+  it("keeps the message from a malformed wrapper and never shows JSON", () => {
+    const raw = `{"message":"Ma'am, I understand this is unsettling. I can email you a formal letter.","}`;
+    expect(cleanScammerMessage(raw, ph)).toBe("Ma'am, I understand this is unsettling. I can email you a formal letter.");
+    expect(cleanScammerMessage(`{"message": "Hello`, ph)).toBeNull();
+    expect(cleanScammerMessage(`{"msg":"Hi there"}`, ph)).toBeNull();
+  });
+});
+
+describe("red flags follow what was actually said", () => {
+  it("an AI line lights a cued flag only if it says it; scripted lines carry their stage's flags", async () => {
+    const { missesBeat, beatLine, repeatsEarlier } = await import("../src/engine/game");
+    const s = newGame(pb);
+    recordScammer(s, pb, pb.opener, "scripted");
+    let guard = 0;
+    while (currentStage(s, pb).id !== "platform" && guard++ < 30) { say(s, "I see, go on"); if (currentStage(s, pb).id !== "platform") recordScammer(s, pb, "nice weather", "scripted"); }
+    // Platform stage, AI line that never mentions another app: the flag stays off and the beat is missing.
+    expect(missesBeat(s, pb, "Gardening sounds lovely! Where does Jake live?")).toBe(true);
+    expect(missesBeat(s, pb, "Could we chat on WhatsApp instead? Easier for photos.")).toBe(false);
+    expect(beatLine(s, pb)).toMatch(/whatsapp/i);
+    recordScammer(s, pb, "Gardening sounds lovely! Where does Jake live?", "on_device");
+    expect(s.flagsShown.map((f) => f.id)).not.toContain("move_app");
+    recordScammer(s, pb, "Could we chat on WhatsApp instead?", "on_device");
+    expect(s.flagsShown.map((f) => f.id)).toContain("move_app");
+    expect(repeatsEarlier(s, "could we chat on WhatsApp instead")).toBe(true);
+    expect(repeatsEarlier(s, "Something new")).toBe(false);
+  });
+  it("the validator requires a scripted line for every cued flag", () => {
+    const bad = JSON.parse(JSON.stringify(wrong));
+    bad.flags.find((f: { id: string }) => f.id === "move_app").cue = "carrier pigeon";
+    expect(playbookProblems(bad).join()).toMatch(/no scripted line says flag move_app/);
+    bad.flags.find((f: { id: string }) => f.id === "move_app").cue = "(";
+    expect(playbookProblems(bad).join()).toMatch(/bad cue/);
+  });
+});
+
+describe("reply checker: yes/no answers combined in code", () => {
+  it("keeps a doubt only when it shows in the player's words, and keeps the other answers", async () => {
+    const { cleanObservation } = await import("../src/engine/backstop");
+    const worried = cleanObservation({ intent: "suspicious", reveals: [], answers: { done: false, will_do: false, says_no: false, doubts: true } }, "Oh no, are you hurt?");
+    expect(worried.intent).toBe("engaged");
+    const refusal = cleanObservation({ intent: "suspicious", reveals: [], answers: { done: false, will_do: false, says_no: true, doubts: true } }, "Then I'll miss it. I don't rush.");
+    expect(refusal.intent).toBe("refuses");
+    const doubt = cleanObservation({ intent: "suspicious", reveals: [], answers: { done: false, will_do: false, says_no: false, doubts: true } }, "How do I know you're really a lawyer?");
+    expect(doubt.intent).toBe("suspicious");
+  });
+  it("reads handovers, family checks and wrong numbers", () => {
+    expect(backstopIntent("The cash is in an envelope by the front door.")).toBe("complies");
+    expect(backstopIntent("It says 482 116 903.")).toBe("complies");
+    expect(backstopIntent("I'm not sending anything until I talk to your dad.")).toBe("refuses");
+    expect(backstopIntent("My nephew Sam is good with computers, I'll ask him to help me do it.")).toBe("agrees");
+    expect(backstopIntent("Oh no, that's so much money. What do I need to do?")).toBe("agrees");
+    const said = mergeObservation("Sorry, wrong number. I'm not Margaret.", { intent: "refuses", reveals: [], answers: { done: false, will_do: false, says_no: true, doubts: false } });
+    expect(said.intent).toBe("engaged");
+  });
+});
+
+describe("scripted lines in the first stage", () => {
+  it("the opener is message one, so the first scripted line comes next", () => {
+    const s = newGame(ph);
+    recordScammer(s, ph, ph.opener, "scripted");
+    expect(cannedLine(s, ph)).toBe(ph.stages[0].canned[0]);
   });
 });

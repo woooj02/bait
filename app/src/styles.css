@@ -60,6 +60,7 @@ h3 { font-size: 1.1rem; margin: .2em 0 .5em; }
 .bubble.scammer { background: var(--scam); align-self: flex-start; border-bottom-left-radius: 6px; }
 .bubble.player { background: var(--me); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
 .bubble .meta { font-size: .7rem; color: #6b7280; margin-top: .25rem; }
+.bubble.player .meta { color: rgba(255,255,255,.85); text-align: right; }
 .day { align-self: center; font-size: .78rem; color: var(--muted); background: #f3f1ec; padding: .15rem .7rem; border-radius: 99px; margin: .5rem 0; }
 .system { align-self: center; text-align: center; font-weight: 700; padding: .5rem .9rem; border-radius: 12px; margin-top: .5rem; }
 .system.lost { background: #fdecea; color: var(--danger); } .system.blocked, .system.held_firm { background: #e8f5ee; color: var(--ok); }

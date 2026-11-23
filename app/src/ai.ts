@@ -7,7 +7,8 @@
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type GenerativeModel, type AI } from "firebase/ai";
 import { cloudConfigured, cloudModelName, getFirebaseApp } from "./firebase";
 import { Ledger, assertNoPlayerData } from "./engine/ledger";
-import { observerSchema, scammerSchema } from "./engine/prompts";
+import { observerPrompt, observerSchema, scammerSchema } from "./engine/prompts";
+import { intentFromAnswers, type ObserverAnswers } from "./engine/backstop";
 import { playbookSchema } from "./engine/ledger";
 import type { GameState, Observation } from "./engine/types";
 
@@ -106,13 +107,15 @@ export async function scammerTurn(where: "on_device" | "in_cloud", system: strin
   return run("Scammer", "ONLY_ON_DEVICE", scammerDevice(system), prompt);
 }
 
-export async function observe(prompt: string, where: "on_device" | "in_cloud"): Promise<Observation> {
+export async function observe(scammer: string, reply: string, where: "on_device" | "in_cloud"): Promise<Observation> {
+  const prompt = observerPrompt(scammer, reply);
   const m = where === "in_cloud"
     ? model("observer-cloud", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(observerSchema) }))
     : observerModel();
   const r = await run(where === "in_cloud" ? "Reply check (cloud, you consented)" : "Reply check", where === "in_cloud" ? "ONLY_IN_CLOUD" : "ONLY_ON_DEVICE", m, prompt);
   const j = JSON.parse(r.text);
-  return { intent: j.intent, reveals: Array.isArray(j.reveals) ? j.reveals : [] };
+  const answers: ObserverAnswers = { done: j.done === true, will_do: j.will_do === true, says_no: j.says_no === true, doubts: j.doubts === true };
+  return { intent: intentFromAnswers(answers, reply), reveals: Array.isArray(j.reveals) ? j.reveals : [], answers };
 }
 
 export async function debrief(payload: string, game: GameState, language: string): Promise<GenResult> {

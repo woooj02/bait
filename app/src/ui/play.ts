@@ -1,9 +1,9 @@
 import { h, clear, sleep } from "./dom";
 import { store } from "../store";
 import { observe, scammerTurn, stats, deviceStatus } from "../ai";
-import { block, currentStage, newGame, recordPlayer, recordScammer } from "../engine/game";
+import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
 import { mergeObservation } from "../engine/backstop";
-import { cannedLine, cleanScammerMessage, observerPrompt, scammerPrompt } from "../engine/prompts";
+import { cannedLine, cleanScammerMessage, scammerPrompt } from "../engine/prompts";
 import type { Observation, Playbook, Reveal, Turn } from "../engine/types";
 
 export const REVEAL_ICON: Record<string, string> = {
@@ -15,8 +15,13 @@ export const REVEAL_LABEL: Record<string, string> = {
   contact: "Your contact details", living_situation: "Your home life", health: "Your health", work: "Your work", other: "Other",
 };
 
+const INTENT_LABEL: Record<Observation["intent"], string> = {
+  complies: "you did what they asked", agrees: "going along with it", refuses: "saying no",
+  suspicious: "doubting them", engaged: "chatting", neutral: "unclear",
+};
+
 function sourceBadge(t: Turn): string {
-  if (t.fallback) return "script (AI declined)";
+  if (t.fallback) return t.why ?? "script (AI declined)";
   if (t.source === "on_device") return `on this device · ${t.ms ?? "?"} ms · 0 bytes sent`;
   if (t.source === "in_cloud") return `cloud · ${t.ms ?? "?"} ms · sent to Gemini`;
   return "script";
@@ -99,11 +104,16 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     }
   };
 
+  let lastPlayerBubble: HTMLElement | null = null;
   const drawTurns = () => {
     // Append only what's new, so earlier bubbles don't re-animate.
     for (const t of s.turns.slice(shownTurns)) {
       if (t.from === "day") list.append(h("div", { class: "day" }, t.text));
-      else list.append(h("div", { class: `bubble ${t.from}` }, h("div", {}, t.text), t.from === "scammer" ? h("div", { class: "meta" }, sourceBadge(t)) : null));
+      else {
+        const el = h("div", { class: `bubble ${t.from}` }, h("div", {}, t.text), t.from === "scammer" ? h("div", { class: "meta" }, sourceBadge(t)) : null);
+        if (t.from === "player") lastPlayerBubble = el;
+        list.append(el);
+      }
     }
     shownTurns = s.turns.length;
     if (s.outcome && !outcomeShown) {
@@ -125,6 +135,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     let source: Turn["source"] = "scripted";
     let ms: number | undefined;
     let fallback = false;
+    let why: string | undefined;
     const first = !s.turns.some((t) => t.from === "scammer");
     if (first) text = pb.opener;
     else if (partner !== "scripted") {
@@ -133,6 +144,9 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
         const r = await scammerTurn(partner, system, prompt);
         text = cleanScammerMessage(r.text, pb, s.reveals);
         source = r.source; ms = r.ms;
+        // Code checks the model's line before it's shown: no repeats, and the stage's key moment must happen.
+        if (text && repeatsEarlier(s, text)) { text = null; why = "script (AI repeated itself)"; }
+        else if (text && missesBeat(s, pb, text)) { text = beatLine(s, pb); fallback = true; source = "scripted"; why = "script (AI skipped this step)"; }
       } catch (err) {
         showNote(`The AI partner had a problem (${(err as Error).message}). This message comes from the script.`);
       }
@@ -140,7 +154,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     } else text = cannedLine(s, pb);
     const wait = Math.max(0, Math.min(2200, 600 + text.length * 18) - (performance.now() - t0));
     await sleep(wait);
-    recordScammer(s, pb, text, source, ms, fallback);
+    recordScammer(s, pb, text, source, ms, fallback, why);
     setBusy(false);
     drawTurns(); drawSide();
   }
@@ -152,11 +166,17 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     setBusy(true);
     let model: Observation | null = null;
     if (partner !== "scripted") {
-      try { model = await observe(observerPrompt(lastScammer, text), partner); } catch { model = null; }
+      try { model = await observe(lastScammer, text, partner); } catch { model = null; }
     }
     s.turns.pop(); // recordPlayer re-adds it with the stage it belonged to
     shownTurns = s.turns.length + 1; // the bubble already on screen stays as it is
-    recordPlayer(s, pb, text, mergeObservation(text, model, lastScammer));
+    const obs = mergeObservation(text, model, lastScammer);
+    recordPlayer(s, pb, text, obs);
+    // Coach mode shows how the reply was read, so a misreading is visible instead of silently ending the game.
+    if (coach && lastPlayerBubble) {
+      const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this device") : "checked by script";
+      lastPlayerBubble.append(h("div", { class: "meta" }, `${where} · read as: ${INTENT_LABEL[obs.intent]}`));
+    }
     drawTurns(); drawSide();
     if (s.outcome) return finish();
     await scammerMove();

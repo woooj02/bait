@@ -16,7 +16,7 @@ describe("regex backstop on labelled replies", () => {
   it("dev set", () => {
     const s = run(dev as LabelledReply[]);
     if (import.meta.env.SHOW) console.log("DEV", JSON.stringify(s));
-    expect(s.n).toBe(70);
+    expect(s.n).toBe(100);
   });
   it("held-out test set", () => {
     const s = run(heldout as LabelledReply[]);

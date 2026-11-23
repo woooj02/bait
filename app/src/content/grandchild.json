@@ -19,7 +19,7 @@
       "id": "crisis",
       "label": "😢 \"It's me\"",
       "day": "Thursday, 11:40 PM",
-      "minTurns": 1,
+      "minTurns": 2,
       "maxTurns": 2,
       "flags": [
         "new_number",
@@ -121,7 +121,8 @@
     {
       "id": "emergency",
       "label": "A sudden emergency that needs money now",
-      "explain": "The FBI says these scams claim the grandchild is in jail after a car accident."
+      "explain": "The FBI says these scams claim the grandchild is in jail after a car accident.",
+      "cue": "accident|jail|arrest|police|trouble|hospital|hurt|emergency|scared|bail"
     },
     {
       "id": "lawyer",
@@ -131,17 +132,20 @@
     {
       "id": "keep_secret",
       "label": "You're told to keep it secret",
-      "explain": "A \"gag order\" or \"don't tell Mom\" is there to stop you checking. Call someone else in your family anyway."
+      "explain": "A \"gag order\" or \"don't tell Mom\" is there to stop you checking. Call someone else in your family anyway.",
+      "cue": "gag|don'?t (?:tell|mention|discuss)|do not (?:tell|mention|discuss)|secret|confidential|between us|anyone|keep (?:this|it) (?:quiet|private)"
     },
     {
       "id": "cash_pickup",
       "label": "Cash by courier, mail or wire",
-      "explain": "Real courts and lawyers don't send a driver to your home to collect cash."
+      "explain": "Real courts and lawyers don't send a driver to your home to collect cash.",
+      "cue": "cash|courier|driver|pick ?up|collect|withdraw|quickrun"
     },
     {
       "id": "more_money",
       "label": "More money for a new, worse reason",
-      "explain": "Once you've paid, scammers invent an injury or a fatality to ask for more."
+      "explain": "Once you've paid, scammers invent an injury or a fatality to ask for more.",
+      "cue": "more|another|additional|\\$ ?\\d|medical|hospital|bills?|again|pregnant"
     }
   ],
   "tips": [

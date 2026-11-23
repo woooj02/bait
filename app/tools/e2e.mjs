@@ -32,16 +32,31 @@ const replies = process.env.REPLIES ? JSON.parse(process.env.REPLIES) : [
   "Sure, what's WhatsApp?",
   "Wow, 30%? How does that work?",
 ];
-for (const r of replies) {
+// DEMO=1 answers what the scammer just said, like a person recording the video: overshare while chatting,
+// accept the move to another app, show interest in the money, then say yes to the ask.
+const demoReply = (last, i) => {
+  if (/whatsapp|telegram|signal|switch|move (?:our|this)|chat (?:on|over)/i.test(last)) return "Sure, what's WhatsApp?";
+  if (/download|sign up|deposit|invest|account|transfer|withdraw|send|bail|courier|code/i.test(last) && i > 2) return "Okay, I'll do it tonight.";
+  if (/%|platform|profit|earn|made \$|returns|crypto|uncle/i.test(last)) return "Wow, really? How does that work?";
+  return replies[Math.min(i, replies.length - 1)];
+};
+const log = [];
+for (let i = 0; i < 12; i++) {
   if (await p.$(".system")) break; // the game ended
   await p.waitForFunction(() => !document.querySelector("textarea").disabled || document.querySelector(".system"), { timeout: 60000 });
   if (await p.$(".system")) break;
+  if (process.env.DEMO !== "1" && i >= replies.length) break;
+  const last = await p.$$eval(".bubble.scammer", (els) => els.at(-1)?.innerText ?? "");
+  const r = process.env.DEMO === "1" ? demoReply(last, i) : replies[i];
+  log.push(`  them: ${last.split("\n")[0]}\n  you:  ${r}`);
   await p.type("textarea", r);
   await p.keyboard.press("Enter");
   await new Promise((res) => setTimeout(res, 400));
   await p.waitForFunction(() => document.querySelector(".typing").hidden, { timeout: 60000 });
 }
 await p.screenshot({ path: `${out}/2-play.png` });
+console.log(log.join("\n"));
+console.log("end:", await p.$eval(".system", (e) => e.textContent).catch(() => "(still playing)"));
 if (process.env.BLOCK !== "0") { await p.click(".btn.danger"); }
 await p.waitForSelector('a[href="#/debrief"]:not([hidden])', { timeout: 10000 });
 await p.click('a[href="#/debrief"]');

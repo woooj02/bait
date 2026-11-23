@@ -31,7 +31,7 @@ Every model call goes through Firebase AI Logic (`firebase/ai`). Each feature ha
 | Feature | Data it sees | Mode | Why |
 |---|---|---|---|
 | The scammer | Your replies | `ONLY_ON_DEVICE` | A slow con needs many turns, which are free and unlimited on-device. Your replies stay on the laptop |
-| Reply checker: what you revealed and whether you said yes | Your replies | `ONLY_ON_DEVICE` with a JSON schema, then validated in plain code and merged with a regex backstop | Same reason; this produces the "what they know" panel |
+| Reply checker: what you revealed and whether you said yes | Your replies | `ONLY_ON_DEVICE` with a JSON schema (four yes/no questions), then combined and validated in plain code and merged with a regex backstop | Same reason; this produces the "what they know" panel and the "read as" label under each reply |
 | Debrief in your language | Scenario, red flags, your grade, the language you chose | `PREFER_IN_CLOUD` | Public facts only. A privacy guard throws before sending if anything you typed is in the payload. Offline, Gemini Nano writes it on-device (English, Spanish, Japanese, German or French) |
 | New drill from a real alert | The public alert text you paste | `ONLY_IN_CLOUD` | Scams change monthly. The cloud model turns a fresh alert into a playable scenario, which plain code then validates |
 | No on-device model available | | Scripted partner (private, no AI), or a cloud partner you explicitly opt into | Bait never silently sends your replies |
@@ -68,26 +68,36 @@ Measured on 2026-11-23 in Chrome 151 with the default on-device model (Gemini Na
 2025.8.8.1141), through the same Firebase AI Logic code path the game uses (`app/eval.html`, `app/tools/eval.mjs`).
 Raw outputs are in `app/eval/`.
 
-**Reply checker**, on a held-out set of 30 hand-labelled replies (`app/tests/observer-test.json`), written before any
-tuning and scored once:
+**Reply checker.** Each reply is scored on whether the game reads it right as a yes, a push-back or a carry-on,
+because that is what decides winning and losing. Each held-out set is 30 hand-labelled replies, written before the
+tuning it tests and scored once. Tuning used only the dev set (`app/tests/observer-dev.json`, now 100 replies).
 
-| Checker | Right game effect¹ | Personal details found | Of those found, correct |
-|---|---|---|---|
-| Regex only (no AI) | 56.7% | 29% | 100% |
-| Gemini Nano with validation | 80.0% | 71% | 86% |
-| **Nano + regex, as shipped** | **86.7%** | **82%** | **88%** |
+| Version | Held-out set | Regex only | Nano, validated | **Shipped (Nano + regex)** | "Yes" replies missed |
+|---|---|---|---|---|---|
+| 1: one label from six | Set 1, worded like the dev set | 56.7% | 80.0% | **86.7%** | 2 of 7 |
+| 1 | Set 2, plainer wording | 46.7% | 60.0% | **60.0%** | 6 of 9 |
+| 2: four yes/no questions, combined in code | Set 3 (`app/tests/observer-test3.json`) | 53.3% | 76.7% | **86.7%** | 1 of 10 |
 
-¹ Whether the reply was read as a yes, a push-back or a carry-on, which is what the game acts on. The prompt, the
-validation and the regex were tuned on a separate 70-reply dev set (`app/tests/observer-dev.json`). Average
-on-device latency was 2.1 s per reply, with 0 errors in 30 calls. Two regex bugs that this run exposed were fixed
-afterwards; the numbers above are from before those fixes.
+Set 2 showed that version 1 had learned the dev set's wording: it read "The cash is in an envelope by the door" as
+small talk, and worry ("Oh no, are you hurt?") as suspicion. Version 2 asks Nano four separate questions (did they
+already do it, will they, are they saying no, do they doubt it). Code combines the answers and keeps a "doubt" only
+if doubt shows in the player's own words. On set 3, the shipped checker found 73% of personal details, and 62% of
+what it flagged was right. Spotting details is the weaker half; game effect is what the rules act on. One miss on
+set 3, a read-out code ("It says 482 116 903"), is now caught by a rule; the table shows the numbers from before
+that fix. Average on-device latency was 2.9 s per reply, with 0 errors.
 
 **Scammer:** 45 samples (3 per stage across all three scenarios, one in three right after the player pushed back).
-Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. A
-plain-code check rejected 4 of the 45 because they claimed the player's own town or grandson as the scammer's; for
-those, the game uses the scripted line for that stage. The same run showed one template placeholder ("[Player's
-Name]"), which a check now also rejects. Average 3.1 s per message. On the 70-reply dev set, the shipped reply
-checker scores 90% on game effect after the latest rules (`app/eval/observer-dev.json`).
+Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. Plain-code
+checks caught 6 bad lines:
+
+- 4 claimed the player's own town or grandson as the scammer's;
+- 1 contained a template placeholder ("[Player's Name]");
+- 1 came back as broken JSON, which is now repaired or rejected.
+
+In 26 of the 34 lines from stages with a checkable moment (a move to another app, a payment, a courier), Nano's line
+contained that moment. The game now enforces it. On the turn that may end a stage, a line that skips the moment, or
+repeats an earlier message, is replaced by the stage's scripted line, labelled "script (AI skipped this step)". A red
+flag lights only when the scammer's words show it. Average 3.1 s per message.
 
 What this does not show: the labels are mine, the sets are small, and the replies are written, not collected from
 real users.

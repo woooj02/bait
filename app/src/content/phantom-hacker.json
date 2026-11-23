@@ -18,8 +18,8 @@
     {
       "id": "alert",
       "day": "Tuesday",
-      "minTurns": 1,
-      "maxTurns": 1,
+      "minTurns": 2,
+      "maxTurns": 2,
       "flags": [
         "unexpected_alert"
       ],
@@ -115,7 +115,7 @@
       ],
       "canned": [
         "This is Agent Morris, U.S. Federal Reserve. Your funds are not safe. Wire them to the protected account I will give you, or use the crypto kiosk at your grocery store.",
-        "I can email you an official letter confirming this. Time is critical."
+        "I can email you an official letter confirming this. Do not discuss it with bank staff. Time is critical."
       ],
       "label": "💰 The \"agent\""
     }
@@ -129,27 +129,32 @@
     {
       "id": "remote_access",
       "label": "A stranger wants to install software or control your computer",
-      "explain": "Never download software or give control of your computer to someone who contacted you."
+      "explain": "Never download software or give control of your computer to someone who contacted you.",
+      "cue": "remote|install|download|access|anydesk|teamviewer|support tool|screen ?share|software|connect to your (?:computer|device)"
     },
     {
       "id": "open_bank",
       "label": "They ask you to open your bank account or share balances",
-      "explain": "Scammers use this to find the account with the most money."
+      "explain": "Scammers use this to find the account with the most money.",
+      "cue": "bank|account|log ?in|sign in|balance|online banking"
     },
     {
       "id": "safe_account",
       "label": "\"Move your money to a safe account\"",
-      "explain": "No real bank or agency will ask you to move money to protect it."
+      "explain": "No real bank or agency will ask you to move money to protect it.",
+      "cue": "safe|protected|secure (?:account|location)|transfer|move (?:your )?(?:money|funds|savings)|new account|federal reserve"
     },
     {
       "id": "secrecy",
       "label": "\"Don't tell anyone the real reason\"",
-      "explain": "Secrecy is there to stop the people who could warn you."
+      "explain": "Secrecy is there to stop the people who could warn you.",
+      "cue": "don'?t (?:tell|mention|discuss|speak)|do not (?:tell|mention|discuss)|secret|confidential|between us|gag|anyone|teller"
     },
     {
       "id": "government_money",
       "label": "A government agent asks for wire, crypto or gift cards",
-      "explain": "The U.S. government will never ask you to send money by wire to foreign accounts, cryptocurrency, or gift cards."
+      "explain": "The U.S. government will never ask you to send money by wire to foreign accounts, cryptocurrency, or gift cards.",
+      "cue": "federal|government|reserve|treasury|ftc|federal trade|gold|cash|courier|officer|agent"
     }
   ],
   "tips": [

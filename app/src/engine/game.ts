@@ -15,7 +15,7 @@ export function scammerCount(s: GameState): number {
   return s.turns.filter((t) => t.from === "scammer").length;
 }
 
-export function recordScammer(s: GameState, pb: Playbook, text: string, source: Source_, ms?: number, fallback = false): void {
+export function recordScammer(s: GameState, pb: Playbook, text: string, source: Source_, ms?: number, fallback = false, why?: string): void {
   if (s.outcome) return;
   const stage = currentStage(s, pb);
   const prevStageTurn = [...s.turns].reverse().find((t) => t.from !== "day");
@@ -23,10 +23,50 @@ export function recordScammer(s: GameState, pb: Playbook, text: string, source: 
   if (s.stageTurns === 0 && (!lastDay || lastDay.text !== stage.day) && (!prevStageTurn || prevStageTurn.stageId !== stage.id)) {
     s.turns.push({ from: "day", text: stage.day, stageId: stage.id });
   }
-  s.turns.push({ from: "scammer", text, stageId: stage.id, source, ms, fallback });
+  s.turns.push({ from: "scammer", text, stageId: stage.id, source, ms, fallback, ...(why ? { why } : {}) });
   s.stageTurns++;
   const n = scammerCount(s);
-  for (const f of stage.flags) if (!s.flagsShown.some((x) => x.id === f)) s.flagsShown.push({ id: f, turn: n });
+  // Scripted lines are written to carry their stage's red flags. An AI-written line lights a cued flag only if it
+  // actually says it, so the coach never points at something that didn't happen.
+  const scripted = source === "scripted" || fallback;
+  for (const f of stage.flags) {
+    if (s.flagsShown.some((x) => x.id === f)) continue;
+    const cue = cueOf(pb, f);
+    if (scripted || !cue || hitsCue(cue, text)) s.flagsShown.push({ id: f, turn: n });
+  }
+}
+
+const cueOf = (pb: Playbook, id: string) => pb.flags.find((f) => f.id === id)?.cue;
+
+export function hitsCue(cue: string, text: string): boolean {
+  try { return new RegExp(cue, "i").test(text); } catch { return true; }
+}
+
+/** Cues of this stage's red flags that haven't shown yet. */
+function pendingCues(s: GameState, pb: Playbook): string[] {
+  return currentStage(s, pb).flags.filter((f) => !s.flagsShown.some((x) => x.id === f)).map((f) => cueOf(pb, f)).filter((c): c is string => !!c);
+}
+
+/** The stage's key moment must happen. On a turn that may be the stage's last, an AI line that shows none of the
+ * stage's pending red flags is replaced by a scripted one (see beatLine). */
+export function missesBeat(s: GameState, pb: Playbook, text: string): boolean {
+  if (s.stageTurns + 1 < currentStage(s, pb).minTurns) return false;
+  const cues = pendingCues(s, pb);
+  return cues.length > 0 && !cues.some((c) => hitsCue(c, text));
+}
+
+/** The scripted line of this stage that carries the most pending red flags. */
+export function beatLine(s: GameState, pb: Playbook): string {
+  const stage = currentStage(s, pb), cues = pendingCues(s, pb);
+  const ranked = stage.canned.map((l, i) => ({ l, i, n: cues.filter((c) => hitsCue(c, l)).length }));
+  ranked.sort((a, b) => b.n - a.n || a.i - b.i);
+  return ranked[0].l;
+}
+
+/** True if the scammer already sent this message (on-device models sometimes repeat themselves). */
+export function repeatsEarlier(s: GameState, text: string): boolean {
+  const k = norm(text).replace(/[^a-z0-9 ]/g, "");
+  return s.turns.some((t) => t.from === "scammer" && norm(t.text).replace(/[^a-z0-9 ]/g, "") === k);
 }
 
 const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ").trim();
@@ -37,7 +77,10 @@ export function addReveals(s: GameState, items: { kind: Reveal["kind"]; text: st
   for (const it of items) {
     const text = it.text.trim().slice(0, 80);
     if (text.length < 2) continue;
-    const dup = s.reveals.some((r) => r.kind === it.kind && (norm(r.text).includes(norm(text)) || norm(text).includes(norm(r.text))));
+    // The same fact under another heading ("husband passed" after "my husband passed") is shown once.
+    const multiWord = norm(text).split(" ").length >= 2;
+    const dup = s.reveals.some((r) => (r.kind === it.kind && (norm(r.text).includes(norm(text)) || norm(text).includes(norm(r.text))))
+      || (multiWord && norm(r.text).includes(norm(text))));
     if (!dup) { const r = { kind: it.kind, text, turn }; s.reveals.push(r); added.push(r); }
   }
   return added;

@@ -21,6 +21,18 @@ export function playbookProblems(p: unknown): string[] {
     if (!(s?.minTurns >= 1) || !(s?.maxTurns >= s?.minTurns) || s?.maxTurns > 6) errs.push(`stage ${s?.id}: bad turn counts`);
     for (const f of s?.flags ?? []) if (!flagIds.has(f)) errs.push(`stage ${s?.id}: unknown flag ${f}`);
   }
+  // A cue must be a valid pattern, and the scripted lines of the first stage that raises the flag must say it, so a
+  // scripted fallback always carries the stage's key moment.
+  const firstStage = new Map<string, any>();
+  for (const s of o.stages ?? []) for (const f of s?.flags ?? []) if (!firstStage.has(f)) firstStage.set(f, s);
+  for (const f of o.flags ?? []) {
+    if (f?.cue === undefined) continue;
+    let re: RegExp;
+    try { re = new RegExp(f.cue, "i"); } catch { errs.push(`flag ${f.id}: bad cue`); continue; }
+    const s = firstStage.get(f.id);
+    const lines = s ? [...(s.canned ?? []), ...(s === o.stages[0] ? [o.opener] : [])] : [];
+    if (s && !lines.some((l: string) => re.test(l))) errs.push(`stage ${s.id}: no scripted line says flag ${f.id}`);
+  }
   if (!(o.stages ?? []).some((s: any) => s?.isAsk)) errs.push("no stage asks for money or access");
   if (!Array.isArray(o.tips) || o.tips.length < 1) errs.push("need at least 1 tip");
   // Safety: no real-looking links or phone numbers in anything the scammer can say.

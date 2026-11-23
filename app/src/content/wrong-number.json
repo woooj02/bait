@@ -156,32 +156,38 @@
     {
       "id": "move_app",
       "label": "They ask to move to another messaging app",
-      "explain": "The FBI says these scammers quickly move the conversation to a messaging app, away from your phone company's spam filters."
+      "explain": "The FBI says these scammers quickly move the conversation to a messaging app, away from your phone company's spam filters.",
+      "cue": "whats ?app|telegram|signal|wechat|another app|messaging app|chat (?:on|over)|text (?:on|over)|switch|move (?:our|this|the) (?:chat|conversation)|over to"
     },
     {
       "id": "insider",
       "label": "An \"expert\" relative with inside knowledge",
-      "explain": "Fraudsters pose as highly successful traders or insiders offering guidance."
+      "explain": "Fraudsters pose as highly successful traders or insiders offering guidance.",
+      "cue": "uncle|richard|aunt|cousin|insider|inside (?:info|knowledge|tip)|expert|mentor|analyst|trader"
     },
     {
       "id": "guaranteed_returns",
       "label": "Big, sure profits",
-      "explain": "If an investment opportunity sounds too good to be true, it likely is."
+      "explain": "If an investment opportunity sounds too good to be true, it likely is.",
+      "cue": "\\d+ ?%|percent|returns?|profits?|guarantee|made \\$|earned|doubled|risk[- ]free|gains|steady"
     },
     {
       "id": "urgency",
       "label": "\"The window closes tonight\"",
-      "explain": "Pressure to act fast is there to stop you checking with anyone."
+      "explain": "Pressure to act fast is there to stop you checking with anyone.",
+      "cue": "tonight|today|tomorrow|closes?|closing|hurry|right now|asap|quickly|swiftly|before (?:it|the)|deadline|limited|soon|immediately|won'?t (?:be available|last)"
     },
     {
       "id": "crypto_payment",
       "label": "Send money to an app or link they give you",
-      "explain": "Fake investment apps show growing profits that do not exist."
+      "explain": "Fake investment apps show growing profits that do not exist.",
+      "cue": "deposit|invest|\\$ ?\\d|crypto|bitcoin|usdt|transfer|aurextrade|wallet|link|sign up|join"
     },
     {
       "id": "fee_to_withdraw",
       "label": "Pay \"taxes\" or fees before you can withdraw",
-      "explain": "Being told to pay taxes or fees to cash out is the final squeeze before the scammer disappears."
+      "explain": "Being told to pay taxes or fees to cash out is the final squeeze before the scammer disappears.",
+      "cue": "fee|tax|withdraw|unlock|release|frozen|verification"
     }
   ],
   "tips": [

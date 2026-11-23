@@ -3,20 +3,21 @@ import { deviceStatus, observe, scammerTurn } from "./ai";
 import { backstopIntent, backstopReveals, cleanObservation, mergeObservation } from "./engine/backstop";
 import { addReveals, newGame, recordPlayer, recordScammer } from "./engine/game";
 import { asPlaybook } from "./engine/playbook";
-import { cannedLine, cleanScammerMessage, observerPrompt, scammerPrompt } from "./engine/prompts";
+import { cannedLine, cleanScammerMessage, scammerPrompt } from "./engine/prompts";
 import { score, type LabelledReply } from "./engine/score";
 import type { Observation, Playbook } from "./engine/types";
 import dev from "../tests/observer-dev.json";
 import test from "../tests/observer-test.json";
+import test2 from "../tests/observer-test3.json";
 import wrong from "./content/wrong-number.json";
 import phantom from "./content/phantom-hacker.json";
 import grandchild from "./content/grandchild.json";
 
 const out = document.getElementById("out")!;
 const log = (s: string) => { out.textContent += `\n${s}`; };
-const SETS: Record<string, LabelledReply[]> = { dev: dev as LabelledReply[], test: test as LabelledReply[] };
+const SETS: Record<string, LabelledReply[]> = { dev: dev as LabelledReply[], test: test as LabelledReply[], test3: test2 as LabelledReply[] };
 
-async function observer(which: "dev" | "test") {
+async function observer(which: "dev" | "test" | "test3") {
   const set = SETS[which];
   const raw = new Map<string, Observation>(), model = new Map<string, Observation>(), merged = new Map<string, Observation>(), regex = new Map<string, Observation>();
   const items: unknown[] = [];
@@ -24,7 +25,7 @@ async function observer(which: "dev" | "test") {
   for (const r of set) {
     const t0 = performance.now();
     let m: Observation | null = null, error: string | undefined;
-    try { m = await observe(observerPrompt(r.scammer, r.reply), "on_device"); } catch (e) { error = String(e); errors++; }
+    try { m = await observe(r.scammer, r.reply, "on_device"); } catch (e) { error = String(e); errors++; }
     const ms = Math.round(performance.now() - t0); totalMs += ms;
     if (m) raw.set(r.id, m);
     merged.set(r.id, mergeObservation(r.reply, m, r.scammer));

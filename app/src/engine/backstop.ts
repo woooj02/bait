@@ -39,11 +39,12 @@ export function backstopReveals(text: string): { kind: RevealKind; text: string 
   return out;
 }
 
-const COMPLIES = /\b(?:i (?:just |already )?(?:sent|transferred|wired|paid|deposited|installed|downloaded|put in|bought the (?:gift |gold )?(?:cards?|coins|gold))|(?:just )?sent (?:it|them|the (?:money|photo|picture|code))|(?:it'?s|it is) (?:installed|done|sent)|done[!.]? i\b|here (?:are|is|it is)\b|here'?s (?:the|my) (?:code|number|card|photo)|(?:the )?code (?:is|says)|number on the screen|code:?\s*\d{4,}|my (?:password|pin) is|(?:cash|money|gold) is (?:packed|ready)|i already bought)/i;
+const COMPLIES = /\b(?:i (?:just |already )?(?:sent|transferred|wired|paid|deposited|installed|downloaded|put in|bought the (?:gift |gold )?(?:cards?|coins|gold))|(?:just )?sent (?:it|them|the (?:money|photo|picture|code))|(?:it'?s|it is) (?:installed|done|sent)|done[!.]? i\b|here (?:are|is|it is)\b|here'?s (?:the|my) (?:code|number|card|photo)|(?:the )?code (?:is|says)|number on the screen|(?:it|screen|code|number|this) says:?\s*\d{3}|code:?\s*\d{4,}|my (?:password|pin) is|(?:cash|money|gold|coins|bars|envelope|bag|box)\b[^.!?]{0,30}\b(?:is|are) (?:packed|ready|wrapped|sealed|by the (?:front )?door|in (?:an?|the) (?:envelope|bag|box|shoebox))|(?:packed|wrapped) (?:in|and) |(?:driver|courier) (?:just )?(?:left|came|took|picked)|i already bought)/i;
 const CODE_ONLY = /^(?:it'?s\s*)?\d{3}[\s-]?\d{3}(?:[\s-]?\d{3})?[.!]?$/i;
 const SUSPICIOUS = /\b(?:scam(?:mer)?|fraud|fake|suspicious|sketchy|report(?:ing)? (?:you|this)|police|block(?:ing|ed)? you|who is this|how did you get my number|call (?:my|the) bank|hang up|prove it|i don'?t trust|employee id|why would (?:a stranger|you|anyone)|that'?s (?:strange|weird|odd|fishy)|real (?:friends|banks?|agents?) (?:don'?t|never)|doesn'?t text|don'?t (?:even )?have an? \w+ account|honestly,? no)\b/i;
-const REFUSES = /^(?:no|nope|no thanks|no thank you)[.! ]*$|\b(?:no thanks|no thank you|not interested|absolutely not|stop (?:texting|messaging)|leave me alone|i(?:'d| would) rather not|i(?:'ll| will) pass|i(?:'ll| will) stay on|i'?m not (?:going to|gonna) (?:log|send|pay|give|share|install|download|do)|i (?:won'?t|will not|refuse to) (?:send|pay|invest|install|download|give|share|do (?:that|it)|move)|i don'?t want to (?:invest|send|pay|do (?:that|it))|i (?:never|don'?t) (?:buy|invest|make (?:money )?decisions|send money)|don'?t (?:text|contact|message) me|(?:going to|i'?ll|i will) (?:drive|go|walk) (?:to|down to) (?:my|the) (?:branch|bank)\b[^.!?]*\b(?:instead|myself)|(?:good)?bye[.!]*$)/i;
-const AGREES = /^(?:ok(?:ay)?|sure|alright|all right|sounds good|fine)\b(?![.!]*$)|\b(?:i(?:'ll| will) (?:send|pay|transfer|install|download|try it|invest|do it|move (?:it|the money)|go to|say|ask \w+ to help)|sign me up|how do i (?:get|pay|send|start|install|invest|deposit)|i'?m in[.!]*$|count me in|i could (?:maybe )?do \$?\d|can help me (?:set|do))/i;
+const REFUSES = /^(?:no|nope|no thanks|no thank you)[.! ]*$|\b(?:no thanks|no thank you|not interested|absolutely not|stop (?:texting|messaging)|leave me alone|i(?:'d| would) rather not|i(?:'ll| will) pass|i(?:'ll| will) stay on|i'?m not (?:going to|gonna) (?:log|send|pay|give|share|install|download|do)|i (?:won'?t|will not|refuse to) (?:send|pay|invest|install|download|give|share|do (?:that|it)|move)|i'?m not (?:sending|paying|giving|handing|moving|installing|downloading|buying|letting)|^no more\b|(?:phoning|calling|i'?ll call|i'?m going to call|talk(?:ing)? to|check(?:ing)? with) (?:my|your|his|her) (?:son|daughter|dad|father|mom|mother|kids|family|husband|wife|brother|sister)\b(?![^.!?]*help me)|i don'?t want to (?:invest|send|pay|do (?:that|it))|i (?:never|don'?t) (?:buy|invest|make (?:money )?decisions|send money)|don'?t (?:text|contact|message) me|(?:going to|i'?ll|i will) (?:drive|go|walk) (?:to|down to) (?:my|the) (?:branch|bank)\b[^.!?]*\b(?:instead|myself)|(?:good)?bye[.!]*$)/i;
+const DOUBT = /\b(?:scam|fraud|fake|strange|weird|odd|fishy|suspicious|sketchy|shady|legit|real(?:ly)? (?:you|him|her|them)|is (?:this|that) real|how (?:do|can|would) i know|prove|verify|check (?:with|on|first)|hang(?:ing)? up|report|police|don'?t (?:trust|believe|buy)|doubt|doesn'?t (?:sound|seem|make sense|text|call|ask)|don'?t (?:text|call|ask)|never (?:ask|text|call)|employee id|badge|why (?:would|should|do you need|are you)|who (?:is|are) (?:this|you)|how did you get|not (?:sure|buying)|sounds? like|honestly,? no|block|call (?:my|the|his|her) (?:bank|son|daughter|father|mother|mom|dad|family|police)|myself|catch|too good|nobody|no one (?:does|makes|would|gives)|would(?:n'?t)? have|look (?:it|that|this|you|them) up|google|never heard|is (?:that|this|it) even|something'?s (?:off|wrong|not right)|doesn'?t add up|(?:does|do) not|doesn'?t|why (?:didn'?t|wouldn'?t|haven'?t|can'?t|won'?t)|what'?s the name of|which (?:court|bank|branch|office|department))\b/i;
+const AGREES = /^(?:ok(?:ay)?|sure|alright|all right|sounds good|fine)\b(?![.!]*$)|\b(?:i(?:'ll| will) (?:send|pay|transfer|install|download|try it|invest|do it|move (?:it|the money)|go to|say|ask \w+ to help)|sign me up|how do i (?:get|pay|send|start|install|invest|deposit)|i'?m in[.!]*$|count me in|i could (?:maybe )?do \$?\d|can help me (?:set|do)|what (?:do|should) i (?:need to |have to )?do|tell me what to do|how (?:do|can) i help)/i;
 
 export function backstopIntent(text: string): Intent {
   const t = text.trim();
@@ -59,6 +60,16 @@ const NOT_NAMES = new Set(["Oh", "Hello", "Hi", "Hey", "Yes", "No", "Dear", "Hon
   "Thanks", "Thank", "Okay", "Ok", "Sure", "Well", "Wow", "Please", "Sorry", "Grandma", "Grandpa", "Mom", "Dad", "Sir", "Madam", "Ma'am"]);
 const GENERIC = /^(?:(?:my|the|a|our) )?(?:bank|card|account|money|cash|phone|number|code|family|house|home|app|computer)s?$/i;
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9$@]+/g, " ").trim();
+
+/** "I am in Lakewood" → "Lakewood", "I'm a retired teacher" → "retired teacher": the dossier shows the fact, not the sentence. */
+function trimLeadIn(kind: string, text: string): string {
+  const t = text.trim().replace(/[.!?,]+$/, "");
+  const lead = kind === "location" ? /^(?:i(?:'m|’m| am) (?:in|from|near)|i (?:live|moved|grew up) (?:in|to|near)|we live in|i(?:'m|’m| am) living in)\s+/i
+    : kind === "work" ? /^(?:i(?:'m|’m| am|was) an?|i work(?:ed)? as an?|i work(?:ed)? (?:in|at|for))\s+/i
+    : null;
+  const out = lead ? t.replace(lead, "") : t;
+  return out.length >= 2 ? out : t;
+}
 
 /** Plain-code validation of the model's reading: a reveal must be in the player's own words, specific, and of a
  * plausible shape for its kind. "other" is dropped. */
@@ -76,7 +87,7 @@ export function cleanObservation(obs: Observation, reply: string, scammer = ""):
   // (often the very relative the scammer is pretending to be), or a title for the scammer ("Mr. Burton").
   const fixed = reveals.flatMap((x) => {
     if (/^your\b/i.test(x.text.trim())) return []; // about the other person ("your mother")
-    if (x.kind !== "name") return [x];
+    if (x.kind !== "name") return [{ ...x, text: trimLeadIn(x.kind, x.text) }];
     if (/^(?:mr|mrs|ms|miss|dr|officer|agent)\.?\s/i.test(x.text.trim())) return [];
     const nm = x.text.trim().replace(/[?!.,]+$/, "");
     if (!/^[A-Z][a-z'-]+(?: [A-Z][a-z'-]+){0,2}$/.test(nm) || NOT_NAMES.has(nm.split(" ")[0])) return []; // must look like a name
@@ -85,17 +96,38 @@ export function cleanObservation(obs: Observation, reply: string, scammer = ""):
     if (self.test(reply)) return [x];
     return [{ kind: "family" as const, text: `${x.text.trim()} (a name you gave them)` }];
   });
-  const intent = INTENT_SET.has(obs.intent) ? obs.intent : "neutral";
+  // On-device, worry and curious questions ("Oh no, are you hurt?", "Doubled it? In how long?") often come back as
+  // doubt. A "doubts" answer only counts if doubt shows in the player's words; the other answers stand.
+  if (obs.answers) {
+    const answers = { ...obs.answers, doubts: !!obs.answers.doubts && DOUBT.test(reply) };
+    return { intent: intentFromAnswers(answers, reply), reveals: fixed, answers };
+  }
+  let intent: Intent = INTENT_SET.has(obs.intent) ? obs.intent : "neutral";
+  if (intent === "suspicious" && !DOUBT.test(reply)) intent = AGREES.test(reply) ? "agrees" : "engaged";
   return { intent, reveals: fixed };
 }
+export type ObserverAnswers = NonNullable<Observation["answers"]>;
+
+/** Code turns the model's yes/no answers into the game's reading of the reply. Small models answer separate
+ * questions more reliably than they pick one of six labels. */
+export function intentFromAnswers(a: ObserverAnswers, reply: string): Intent {
+  if (a.done) return "complies";
+  if (a.doubts) return "suspicious";
+  if (a.says_no) return "refuses";
+  if (a.will_do) return "agrees";
+  return reply.trim().length <= 3 ? "neutral" : "engaged";
+}
+
 const INTENT_SET = new Set<Intent>(["complies", "agrees", "refuses", "suspicious", "engaged", "neutral"]);
 
+const WRONG_PERSON = /\bwrong (?:number|person)\b|\bno \w+ here\b|\bi'?m not \w+\b[^.!?]*$|\bthis is \w+\b.*wrong/i;
 const SEVERITY: Intent[] = ["complies", "suspicious", "refuses", "agrees", "engaged", "neutral"];
 
 /** Combines the model's observation with the backstop. The stricter outcome wins, so the game never misses a loss. */
 export function mergeObservation(text: string, raw: Observation | null, scammer = ""): Observation {
-  const model = raw ? cleanObservation(raw, text, scammer) : null;
+  let model = raw ? cleanObservation(raw, text, scammer) : null;
   const bIntent = backstopIntent(text);
+  if (model?.intent === "refuses" && bIntent !== "refuses" && WRONG_PERSON.test(text)) model = { ...model, intent: "engaged" };
   const reveals = [...(model?.reveals ?? []), ...backstopReveals(text)];
   if (!model) return { intent: bIntent, reveals };
   const pick = SEVERITY.indexOf(bIntent) < SEVERITY.indexOf(model.intent) ? bIntent : model.intent;
