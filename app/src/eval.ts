@@ -1,5 +1,8 @@
 // Developer page: measures the on-device observer and scammer through the real code path.
-import { cloudProbe, deviceStatus, observe, scammerTurn } from "./ai";
+import { checkMessage, cloudProbe, deviceStatus, observe, scammerTurn } from "./ai";
+import { decide, quoteFound, type CheckResult } from "./engine/check";
+import checkDev from "../tests/check-dev.json";
+import checkTest from "../tests/check-test.json";
 import { backstopIntent, backstopReveals, cleanObservation, mergeObservation } from "./engine/backstop";
 import { addReveals, newGame, recordPlayer, recordScammer } from "./engine/game";
 import { asPlaybook } from "./engine/playbook";
@@ -77,8 +80,71 @@ async function scammer(perStage = 3) {
   return { n, ok, rejected, errors, avgMs: Math.round(totalMs / Math.max(1, n - errors)), rows };
 }
 
+/** Draws a message as a phone-style screenshot (PNG, base64), to test reading screenshots. */
+function screenshot(text: string): string {
+  const c = document.createElement("canvas"), g = c.getContext("2d")!;
+  const W = 720, pad = 36, font = "30px system-ui, sans-serif", lineH = 42, maxW = W - pad * 2 - 60;
+  g.font = font;
+  const lines: string[] = [];
+  for (const word of text.split(" ")) {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && g.measureText(`${last} ${word}`).width <= maxW) lines[lines.length - 1] = `${last} ${word}`; else lines.push(word);
+  }
+  c.width = W; c.height = 170 + lines.length * lineH + 60;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, c.height);
+  g.fillStyle = "#f2f2f7"; g.fillRect(0, 0, W, 110);
+  g.fillStyle = "#111"; g.font = "bold 30px system-ui, sans-serif"; g.textAlign = "center"; g.fillText("+1 (555) 010-0199", W / 2, 68);
+  g.textAlign = "left"; g.fillStyle = "#e9e9eb";
+  g.beginPath(); g.roundRect(pad, 140, maxW + 40, lines.length * lineH + 30, 26); g.fill();
+  g.fillStyle = "#111"; g.font = font;
+  lines.forEach((l, i) => g.fillText(l, pad + 20, 140 + 44 + i * lineH));
+  return c.toDataURL("image/png").split(",")[1];
+}
+
+type CheckItem = { scam: boolean; type?: string; text: string };
+const CHECK_SETS: Record<string, CheckItem[]> = { dev: checkDev.items as CheckItem[], test: checkTest.items as CheckItem[] };
+
+/** Checker on a labelled set: Gemini Nano + code against code alone. images: also read N items as screenshots. */
+async function checker(which: "dev" | "test", images = 0) {
+  const set = CHECK_SETS[which];
+  const rows: unknown[] = [];
+  const tally = () => ({ scamsFlagged: 0, scamsCalledScam: 0, legitCalledScam: 0, legitCalledCareful: 0 });
+  const code = tally(), nano = tally(), shot = tally();
+  let errors = 0, totalMs = 0, quotesRejected = 0, quotesKept = 0, shotsRun = 0, shotTextMatch = 0;
+  const count = (t: ReturnType<typeof tally>, it: CheckItem, r: CheckResult) => {
+    if (it.scam) { if (r.level !== "none") t.scamsFlagged++; if (r.level === "scam") t.scamsCalledScam++; }
+    else { if (r.level === "scam") t.legitCalledScam++; if (r.level === "careful") t.legitCalledCareful++; }
+  };
+  for (const [i, it] of set.entries()) {
+    const c = decide(it.text, null); count(code, it, c);
+    let n: CheckResult = c, ms = 0, error: string | undefined, raw: unknown = null;
+    try {
+      const res = await checkMessage(it.text); ms = res.ms; raw = res.answer;
+      n = decide(it.text, res.answer);
+      for (const sg of res.answer.signs ?? []) { if (quoteFound(it.text, sg.quote)) quotesKept++; else quotesRejected++; }
+    } catch (e) { error = String(e); errors++; }
+    totalMs += ms; count(nano, it, n);
+    let s: { level: string; text: string } | null = null;
+    if (i % Math.max(1, Math.floor(set.length / Math.max(1, images))) === 0 && shotsRun < images) {
+      try {
+        const res = await checkMessage(null, { mimeType: "image/png", data: screenshot(it.text) });
+        const read = (res.answer.text ?? "").trim();
+        const r = decide(read || "", res.answer); count(shot, it, r); shotsRun++;
+        const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (norm(read) === norm(it.text)) shotTextMatch++;
+        s = { level: r.level, text: read };
+      } catch (e) { s = { level: "error", text: String(e) }; }
+    }
+    rows.push({ scam: it.scam, text: it.text, code: c.level, nano: n.level, found: n.found, raw, ms, error, screenshot: s });
+    log(`${it.scam ? "SCAM" : "ok  "} code=${c.level} nano=${n.level}${s ? ` shot=${s.level}` : ""} ${ms}ms ${error ?? ""} | ${it.text.slice(0, 50)}`);
+  }
+  const scams = set.filter((x) => x.scam).length, legit = set.length - scams;
+  return { which, n: set.length, scams, legit, errors, avgMs: Math.round(totalMs / Math.max(1, set.length - errors)), code, nanoPlusCode: nano,
+    quotesKept, quotesRejected, screenshots: { run: shotsRun, exactText: shotTextMatch, ...shot }, rows };
+}
+
 const w = window as unknown as { __eval: unknown };
-w.__eval = { observer, scammer, deviceStatus, rawProbe: (m: string, payload: string) => cloudProbe(m, payload) };
+w.__eval = { observer, scammer, checker, deviceStatus, rawProbe: (m: string, payload: string) => cloudProbe(m, payload) };
 const bind = (id: string, fn: () => Promise<unknown>) => document.getElementById(id)!.addEventListener("click", async () => {
   out.textContent = `device: ${await deviceStatus()}`;
   const r = await fn();

@@ -66,6 +66,12 @@ export interface CheckResult { text: string; found: Found[]; scamType: ScamType;
 
 const norm = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 
+/** True when a quoted phrase really appears in the message (ignoring case, curly quotes and spacing). */
+export function quoteFound(text: string, quote: string): boolean {
+  const q = norm(quote ?? "").replace(/^["']|["']$/g, "");
+  return q.length >= 3 && norm(text).includes(q);
+}
+
 /** Signs code finds by itself, each with the words that matched. */
 export function codeSigns(text: string): Found[] {
   const out: Found[] = [];
@@ -80,12 +86,10 @@ const STRONG = new Set(["odd_payment", "asks_secrets", "secrecy", "remote_fix"])
 
 /** Joins the model's answer with code's checks. The model's signs count only if their quote is in the message. */
 export function decide(text: string, model: { signs?: { id: string; quote: string }[]; scam_type?: string } | null): CheckResult {
-  const t = norm(text);
   const found = new Map<string, Found>();
   for (const s of model?.signs ?? []) {
     if (!SIGN_IDS.includes(s.id) || found.has(s.id)) continue;
-    const q = norm(s.quote ?? "").replace(/^["']|["']$/g, "");
-    if (q.length >= 3 && t.includes(q)) found.set(s.id, { id: s.id, quote: s.quote.trim(), by: "model" });
+    if (quoteFound(text, s.quote)) found.set(s.id, { id: s.id, quote: s.quote.trim(), by: "model" });
   }
   for (const f of codeSigns(text)) if (!found.has(f.id)) found.set(f.id, f);
   const list = [...found.values()].sort((a, b) => SIGN_IDS.indexOf(a.id) - SIGN_IDS.indexOf(b.id));
