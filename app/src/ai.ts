@@ -85,7 +85,7 @@ export interface CheckAnswer { text?: string; signs?: { id: string; quote: strin
 /** Reads a message the player received, on this computer only. image: a PNG or JPEG screenshot, base64. */
 export async function checkMessage(text: string | null, image?: { mimeType: "image/png" | "image/jpeg"; data: string }): Promise<{ answer: CheckAnswer; ms: number }> {
   const t0 = performance.now();
-  const res = await checkModel(!!image).generateContent(image ? [checkPrompt(null), { type: "inlineData" as const, inlineData: image }] : checkPrompt(text ?? ""));
+  const res = await deviceDeadline(checkModel(!!image).generateContent(image ? [checkPrompt(null), { type: "inlineData" as const, inlineData: image }] : checkPrompt(text ?? "")));
   if (res.response.inferenceSource === "in_cloud") throw new Error("refused to run in the cloud"); // ONLY_ON_DEVICE can't, but never trust it silently
   stats.onDevice++;
   let answer: CheckAnswer = {};
@@ -119,11 +119,20 @@ export async function prepareDevice(onProgress: (p: number) => void): Promise<vo
 // Google sometimes answers "high demand" (HTTP 500/503) or rate-limits (429) for a moment.
 const TRANSIENT = /high demand|overloaded|try again later|abort|timed? ?out|\[(?:429|500|502|503|504)\b/i;
 
+/** An on-device call that stalls (a hot laptop, a model being reloaded) must not leave the player waiting forever:
+ *  the callers fall back to the script or to code, and say so. */
+export const DEVICE_TIMEOUT_MS = 60_000;
+function deviceDeadline<T>(p: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error(`Gemini Nano took more than ${DEVICE_TIMEOUT_MS / 1000} s`)), DEVICE_TIMEOUT_MS); });
+  return Promise.race([p, late]).finally(() => clearTimeout(timer));
+}
+
 async function run(feature: string, mode: string, m: GenerativeModel, payload: string, ledgerPayload = payload, attempts = 3): Promise<GenResult> {
   const t0 = performance.now();
   let res: Awaited<ReturnType<GenerativeModel["generateContent"]>>;
   for (let attempt = 1; ; attempt++) {
-    try { res = await m.generateContent(payload); break; } catch (err) {
+    try { res = await (mode === "ONLY_ON_DEVICE" ? deviceDeadline(m.generateContent(payload)) : m.generateContent(payload)); break; } catch (err) {
       const msg = (err as Error)?.message ?? String(err);
       const status = /\[(\d{3})\b/.exec(msg)?.[1];
       // A cloud request that failed was still sent, so it belongs on the "What left this device" page too.
