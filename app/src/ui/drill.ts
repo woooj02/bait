@@ -1,8 +1,8 @@
 import { h, clear, fmtBytes } from "./dom";
 import alerts from "../content/alerts.json";
-import { drillPayload } from "../engine/ledger";
+import { drillBytes } from "../engine/drill";
 import { playbookProblems } from "../engine/playbook";
-import { makeDrill } from "../ai";
+import { makeDrill, type DrillProgress } from "../ai";
 import { cloudConfigured } from "../firebase";
 import { store } from "../store";
 import type { Playbook } from "../engine/types";
@@ -13,19 +13,19 @@ export function renderDrill(root: HTMLElement): void {
   const preview = h("div", { class: "small muted" });
   const out = h("div");
   const btn = h("button", { class: "btn primary" }, "Build the drill");
-  const update = () => { preview.textContent = area.value.trim() ? `Only this alert text will be sent: ${fmtBytes(new TextEncoder().encode(drillPayload(area.value)).length)} including instructions. Nothing about you.` : ""; };
+  const update = () => { preview.textContent = area.value.trim() ? `Only this alert text will be sent, in three short requests: about ${fmtBytes(drillBytes(area.value))} including instructions. Nothing about you.` : ""; };
   area.addEventListener("input", update);
 
+  const progress: DrillProgress = { alert: "" };
   btn.addEventListener("click", async () => {
     const text = area.value.trim();
     if (text.length < 200) { clear(out); out.append(h("p", { class: "error" }, "Paste the full alert: at least a paragraph.")); return; }
-    btn.disabled = true; clear(out); out.append(h("p", { class: "muted" }, "Gemini is reading the alert and writing the practice scam…"));
+    btn.disabled = true; clear(out);
+    const status = h("p", { class: "muted" }, "Gemini is reading the alert…");
+    out.append(status);
     try {
-      const r = await makeDrill(drillPayload(text));
-      const raw = JSON.parse(r.text) as Playbook;
-      raw.id = `drill-${Date.now().toString(36)}`;
-      raw.fictional.relative ??= "";
-      raw.sources = [{ name: "The alert you pasted", url: "#" }];
+      const built = await makeDrill(text, (step, label) => { status.textContent = `Step ${step} of 3: ${label}…`; }, progress);
+      const raw = { ...built, id: `drill-${Date.now().toString(36)}`, sources: [{ name: "The alert you pasted", url: "#" }] } as Playbook;
       raw.generated = { fromAlert: text.slice(0, 120), at: new Date().toISOString() };
       const problems = playbookProblems(raw);
       if (problems.length) throw new Error(`the drill didn't pass our safety and structure checks (${problems.slice(0, 3).join("; ")}). Try again.`);
@@ -35,7 +35,9 @@ export function renderDrill(root: HTMLElement): void {
         h("p", { class: "small" }, `${raw.stages.length} steps · ${raw.flags.length} red flags · checked: no real links, phone numbers or companies.`),
         h("a", { class: "btn primary", href: `#/play/${raw.id}` }, "Practise it now →")));
     } catch (err) {
+      const done = [progress.outline, progress.plan, progress.lines].filter(Boolean).length;
       clear(out); out.append(h("p", { class: "error" }, `Couldn't build it: ${(err as Error).message}`));
+      if (done && progress.alert === text) out.append(h("p", { class: "small muted" }, `Steps finished so far are kept: "Build the drill" continues from step ${done + 1}.`));
     } finally { btn.disabled = false; }
   });
 

@@ -12,7 +12,7 @@ export function renderLedger(root: HTMLElement): void {
       h("div", {}, h("div", { class: "big" }, fmtBytes(ledger.cloudBytes())), h("div", { class: "muted small" }, "sent in total"))),
     ledger.entries.length
       ? h("div", { class: "ledger" }, ...ledger.entries.map((e) => h("details", { class: "card" },
-          h("summary", {}, h("strong", {}, e.feature), h("span", { class: "muted small" }, ` · ${new Date(e.at).toLocaleTimeString()} · ${e.mode} · ${e.model} · ${fmtBytes(e.bytes)}`)),
+          h("summary", {}, h("strong", {}, e.feature), h("span", { class: "muted small" }, ` · ${new Date(e.at).toLocaleTimeString()} · ${e.mode} · ${e.model} · ${fmtBytes(e.bytes)}${e.failed ? ` · failed (${e.failed})` : ""}`)),
           h("pre", {}, e.payload))))
       : h("p", { class: "card" }, "Nothing has left this device yet."),
     h("p", {}, h("a", { class: "btn", href: "javascript:history.back()" }, "← Back")),

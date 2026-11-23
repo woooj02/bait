@@ -11,6 +11,7 @@ export interface LedgerEntry {
   source: "in_cloud" | "on_device";
   bytes: number;
   payload: string;
+  failed?: string; // the request reached Google but returned an error; its data still left the device
 }
 
 export class Ledger {
@@ -74,59 +75,3 @@ export function debriefPayload(pb: Playbook, sum: Summary, language: string): st
   ].join("\n");
 }
 
-/** Turns a public scam alert into a playable script. Only the alert text is sent. */
-export function drillPayload(alertText: string): string {
-  return [
-    `You design a scenario for "Bait", a scam-awareness practice game for older adults.`,
-    `Read this public scam alert and turn it into a playbook that a scammer character will follow, stage by stage.`,
-    `Rules:`,
-    `- 4 to 6 stages, in the order the real scam unfolds; at least one stage with "isAsk": true where the money or access request happens.`,
-    `- Each stage: id (short, lowercase), day (like "Monday" or "Two days later"), minTurns 1-2, maxTurns 2-4, the red flag ids it shows, a goal for the actor, 2-3 tactics, and 2 realistic canned text messages.`,
-    `- 4 to 8 red flags, each with id, short label and a one-sentence explanation based on the alert.`,
-    `- 3 or 4 tips taken from the alert's own advice; source = the alert's name.`,
-    `- Use only fictional names. The only link allowed is "${"<name>"}.example" in fictional.link. No phone numbers. No real companies, banks or agencies by name.`,
-    `- opener: the first text message the player receives.`,
-    ``,
-    `ALERT:`,
-    alertText.slice(0, 6000),
-  ].join("\n");
-}
-
-export const playbookSchema = {
-  type: "object",
-  properties: {
-    id: { type: "string" },
-    title: { type: "string" },
-    subtitle: { type: "string" },
-    kind: { type: "string" },
-    persona: { type: "object", properties: { name: { type: "string" }, style: { type: "string" } }, required: ["name", "style"] },
-    opener: { type: "string" },
-    fictional: {
-      type: "object",
-      properties: { app: { type: "string" }, link: { type: "string" }, relative: { type: "string" } },
-      required: ["app", "link", "relative"],
-    },
-    stages: {
-      type: "array",
-      items: {
-        type: "object",
-        properties: {
-          id: { type: "string" }, label: { type: "string" }, day: { type: "string" }, minTurns: { type: "integer" }, maxTurns: { type: "integer" },
-          flags: { type: "array", items: { type: "string" } }, goal: { type: "string" },
-          tactics: { type: "array", items: { type: "string" } }, canned: { type: "array", items: { type: "string" } },
-          isAsk: { type: "boolean" },
-        },
-        required: ["id", "day", "minTurns", "maxTurns", "flags", "goal", "tactics", "canned", "isAsk"],
-      },
-    },
-    flags: {
-      type: "array",
-      items: { type: "object", properties: { id: { type: "string" }, label: { type: "string" }, explain: { type: "string" } }, required: ["id", "label", "explain"] },
-    },
-    tips: {
-      type: "array",
-      items: { type: "object", properties: { text: { type: "string" }, source: { type: "string" } }, required: ["text", "source"] },
-    },
-  },
-  required: ["id", "title", "subtitle", "kind", "persona", "opener", "fictional", "stages", "flags", "tips"],
-} as const;

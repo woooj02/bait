@@ -1,5 +1,5 @@
 // Developer page: measures the on-device observer and scammer through the real code path.
-import { deviceStatus, observe, scammerTurn } from "./ai";
+import { cloudProbe, deviceStatus, observe, scammerTurn } from "./ai";
 import { backstopIntent, backstopReveals, cleanObservation, mergeObservation } from "./engine/backstop";
 import { addReveals, newGame, recordPlayer, recordScammer } from "./engine/game";
 import { asPlaybook } from "./engine/playbook";
@@ -78,7 +78,7 @@ async function scammer(perStage = 3) {
 }
 
 const w = window as unknown as { __eval: unknown };
-w.__eval = { observer, scammer, deviceStatus };
+w.__eval = { observer, scammer, deviceStatus, rawProbe: (m: string, payload: string) => cloudProbe(m, payload) };
 const bind = (id: string, fn: () => Promise<unknown>) => document.getElementById(id)!.addEventListener("click", async () => {
   out.textContent = `device: ${await deviceStatus()}`;
   const r = await fn();

@@ -20,10 +20,14 @@ await p.waitForSelector("textarea.alert-text");
 // Use the bundled public FBI alert (the "Or start from a real FBI alert" button).
 await p.$$eval("button.btn.small", (bs) => bs[0].click());
 const t0 = Date.now();
-await p.$$eval("button.btn.primary", (bs) => bs.find((x) => x.textContent.includes("Build"))?.click());
-await p.waitForSelector('a[href^="#/play/"], .error', { timeout: 180000 });
-const result = await p.$eval("main, #app", (e) => e.innerText);
-console.log(`drill: ${Math.round((Date.now() - t0) / 1000)} s`);
+let result = "";
+for (let attempt = 1; attempt <= Number(process.env.TRIES || 3); attempt++) {
+  await p.$$eval("button.btn.primary", (bs) => bs.find((x) => x.textContent.includes("Build"))?.click());
+  await p.waitForSelector('a[href^="#/play/"], .error', { timeout: 600000 });
+  result = await p.$eval("main, #app", (e) => e.innerText);
+  console.log(`drill attempt ${attempt}: ${Math.round((Date.now() - t0) / 1000)} s · ${result.split("\n").filter((l) => /couldn|continues|steps ·/i.test(l)).join(" | ")}`);
+  if (await p.$('a[href^="#/play/"]')) break;
+}
 await p.screenshot({ path: `${out}/1-drill.png`, fullPage: true });
 const link = await p.$('a[href^="#/play/"]');
 if (!link) { console.log("DRILL FAILED:", result.split("\n").filter((l) => /couldn|error|fail/i.test(l)).join(" | ")); }

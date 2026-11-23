@@ -9,7 +9,7 @@ import { cloudConfigured, cloudModelName, getFirebaseApp } from "./firebase";
 import { Ledger, assertNoPlayerData } from "./engine/ledger";
 import { observerPrompt, observerSchema, scammerSchema } from "./engine/prompts";
 import { intentFromAnswers, type ObserverAnswers } from "./engine/backstop";
-import { playbookSchema } from "./engine/ledger";
+import { assembleDrill, linesPrompt, linesSchema, outlinePrompt, outlineSchema, planPrompt, planSchema, type DrillLines, type DrillOutline, type DrillPlan } from "./engine/drill";
 import type { GameState, Observation } from "./engine/types";
 
 export const ledger = new Ledger();
@@ -80,8 +80,9 @@ function debriefModel(language: string) {
   }));
 }
 
-function drillModel() {
-  return model("drill", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(playbookSchema) }));
+// Each drill step gets 60 s; a stalled request is retried rather than left hanging for minutes.
+function drillModel(step: string, schema: object) {
+  return model(`drill:${step}`, (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(schema) }, { timeout: 60_000 }));
 }
 
 /** Must be called from a click (user activation). Starts or finishes the on-device model download. */
@@ -90,9 +91,23 @@ export async function prepareDevice(onProgress: (p: number) => void): Promise<vo
     .initializeDeviceModel(onProgress);
 }
 
+// Google sometimes answers "high demand" (HTTP 500/503) or rate-limits (429) for a moment.
+const TRANSIENT = /high demand|overloaded|try again later|abort|timed? ?out|\[(?:429|500|502|503|504)\b/i;
+
 async function run(feature: string, mode: string, m: GenerativeModel, payload: string, ledgerPayload = payload): Promise<GenResult> {
   const t0 = performance.now();
-  const res = await m.generateContent(payload);
+  let res: Awaited<ReturnType<GenerativeModel["generateContent"]>>;
+  for (let attempt = 1; ; attempt++) {
+    try { res = await m.generateContent(payload); break; } catch (err) {
+      const msg = (err as Error)?.message ?? String(err);
+      const status = /\[(\d{3})\b/.exec(msg)?.[1];
+      // A cloud request that failed was still sent, so it belongs on the "What left this device" page too.
+      if (mode !== "ONLY_ON_DEVICE" && navigator.onLine) ledger.add({ feature, mode, model: cloudModelName, source: "in_cloud", payload: ledgerPayload, failed: status ? `HTTP ${status}` : "no answer" });
+      if (mode === "ONLY_ON_DEVICE" || !TRANSIENT.test(msg)) throw err;
+      if (attempt < 3) { await new Promise((r) => setTimeout(r, attempt * 2500)); continue; }
+      throw new Error("Gemini in the cloud is busy right now (Google reported high demand). Please try again in a minute.");
+    }
+  }
   const ms = Math.round(performance.now() - t0);
   const source = res.response.inferenceSource === "in_cloud" ? "in_cloud" : "on_device";
   if (source === "in_cloud") {
@@ -126,7 +141,31 @@ export async function debrief(payload: string, game: GameState, language: string
   return run("Debrief in your language", "PREFER_IN_CLOUD", debriefModel(language), payload);
 }
 
-export async function makeDrill(payload: string): Promise<GenResult> {
+/** Three short cloud calls (outline, days, messages) on public text only. onStep reports progress for the UI. */
+export interface DrillProgress { alert: string; outline?: DrillOutline; plan?: DrillPlan; lines?: DrillLines }
+
+/** progress keeps finished steps, so "Try again" after a failure continues from the step that failed. */
+export async function makeDrill(alert: string, onStep: (step: number, label: string) => void = () => {}, progress: DrillProgress = { alert }): Promise<ReturnType<typeof assembleDrill>> {
   if (!cloudConfigured()) throw new Error("Cloud features are not set up on this copy of Bait.");
-  return run("New drill from an alert", "ONLY_IN_CLOUD", drillModel(), payload);
+  const ask = async <T>(step: number, label: string, schema: object, payload: string): Promise<T> => {
+    onStep(step, label);
+    const r = await run(`New drill (${step}/3): ${label.toLowerCase()}`, "ONLY_IN_CLOUD", drillModel(String(step), schema), payload);
+    try { return JSON.parse(r.text) as T; } catch { throw new Error(`step ${step} came back incomplete. Please try again.`); }
+  };
+  if (progress.alert !== alert) { progress.alert = alert; delete progress.outline; delete progress.plan; delete progress.lines; }
+  progress.outline ??= await ask<DrillOutline>(1, "Reading the alert", outlineSchema, outlinePrompt(alert));
+  progress.plan ??= await ask<DrillPlan>(2, "Planning the days", planSchema, planPrompt(alert, progress.outline));
+  progress.lines ??= await ask<DrillLines>(3, "Writing the messages", linesSchema, linesPrompt(progress.outline, progress.plan));
+  return assembleDrill(progress.outline, progress.plan, progress.lines);
 }
+
+/** Developer probe (eval page only): one cloud call with a chosen model and optional schema, outside the ledger. */
+export async function cloudProbe(modelName: string, payload: string, schema?: object): Promise<{ ok: boolean; ms: number; chars?: number; error?: string }> {
+  const t0 = performance.now();
+  const generationConfig = schema ? { responseMimeType: "application/json", responseJsonSchema: schema as Record<string, unknown> } : { responseMimeType: "application/json" };
+  try {
+    const r = await getGenerativeModel(getAi(), { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: { model: modelName, generationConfig } }).generateContent(payload);
+    return { ok: true, ms: Math.round(performance.now() - t0), chars: r.response.text().length };
+  } catch (e) { return { ok: false, ms: Math.round(performance.now() - t0), error: String((e as Error).message).slice(0, 200) }; }
+}
+

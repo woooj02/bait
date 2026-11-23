@@ -5,7 +5,8 @@ import { asPlaybook, playbookProblems } from "../src/engine/playbook";
 import { block, newGame, recordPlayer, recordScammer, summarize, currentStage } from "../src/engine/game";
 import { backstopIntent, backstopReveals, mergeObservation } from "../src/engine/backstop";
 import { cannedLine, cleanScammerMessage, scammerPrompt } from "../src/engine/prompts";
-import { assertNoPlayerData, debriefPayload, drillPayload, PrivacyError } from "../src/engine/ledger";
+import { assertNoPlayerData, debriefPayload, PrivacyError } from "../src/engine/ledger";
+import { outlinePrompt } from "../src/engine/drill";
 
 const pb = asPlaybook(wrong);
 const ph = asPlaybook(phantom);
@@ -140,7 +141,7 @@ describe("what leaves the device", () => {
     block(s, pb);
     const payload = debriefPayload(pb, summarize(s, pb), "Spanish");
     expect(() => assertNoPlayerData(payload, s)).not.toThrow();
-    expect(() => assertNoPlayerData(drillPayload("FBI warns of gold courier scams..."), s)).not.toThrow();
+    expect(() => assertNoPlayerData(outlinePrompt("FBI warns of gold courier scams..."), s)).not.toThrow();
     expect(() => assertNoPlayerData(payload + " the player lives in Lakewood", s)).toThrow(PrivacyError);
     expect(() => assertNoPlayerData("Sorry, I'm Margaret's neighbour. I live in Lakewood and bank at Wells Fargo", s)).toThrow(PrivacyError);
   });
@@ -305,5 +306,35 @@ describe("scripted lines in the first stage", () => {
     const s = newGame(ph);
     recordScammer(s, ph, ph.opener, "scripted");
     expect(cannedLine(s, ph)).toBe(ph.stages[0].canned[0]);
+  });
+});
+
+describe("drill builder: three short answers make one playbook", () => {
+  it("joins outline, days and messages, clamps turns, drops unknown flags, and passes the validator", async () => {
+    const { assembleDrill } = await import("../src/engine/drill");
+    const outline = {
+      title: "The gold courier", subtitle: "A fake agent sends a courier for your gold.", kind: "Government impersonation",
+      opener: "This is Officer Lane from the Federal Asset Office. Your accounts are compromised.",
+      persona: { name: "Officer Lane", style: "formal, urgent" },
+      fictional: { app: "SafeVault", link: "safevault.example", relative: "" },
+      flags: [{ id: "fake_agent", label: "A government agent contacts you", explain: "Agencies don't text first." },
+        { id: "buy_gold", label: "Told to buy gold", explain: "Real agencies never ask for gold." },
+        { id: "courier", label: "A courier collects it", explain: "Nobody official sends a courier for valuables." }],
+      tips: [{ text: "Never give gold or cash to a courier.", source: "FBI PSA I-012924" }],
+    };
+    const plan = { stages: [
+      { id: "contact", label: "The agent", day: "Monday", minTurns: 7, maxTurns: 1, isAsk: false, flags: ["fake_agent", "made_up"], goal: "Say the accounts are hacked." },
+      { id: "gold", label: "Buy gold", day: "Tuesday", minTurns: 1, maxTurns: 3, isAsk: true, flags: ["buy_gold"], goal: "Ask them to turn savings into gold." },
+      { id: "pickup", label: "Courier", day: "Wednesday", minTurns: 1, maxTurns: 2, isAsk: true, flags: ["courier"], goal: "Send a courier." },
+    ] };
+    const lines = { stages: [
+      { id: "contact", tactics: ["authority"], canned: ["Your accounts were breached. Do not tell your bank."] },
+      { id: "wrong-id", tactics: ["urgency"], canned: ["Convert your savings to gold bars today to protect them."] },
+      { id: "pickup", tactics: ["courier"], canned: ["A courier will collect the gold at 3 PM."] },
+    ] };
+    const pb = assembleDrill(outline, plan, lines);
+    expect(pb.stages[0]).toMatchObject({ minTurns: 2, maxTurns: 2, flags: ["fake_agent"] });
+    expect(pb.stages[1].canned[0]).toMatch(/gold bars/); // matched by position when the id doesn't match
+    expect(playbookProblems({ ...pb, id: "drill-x", sources: [] })).toEqual([]);
   });
 });
