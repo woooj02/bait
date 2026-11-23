@@ -6,6 +6,8 @@ const AXE = fs.readFileSync(new URL("../node_modules/axe-core/axe.min.js", impor
 const BASE = process.env.BASE || "http://localhost:5173";
 const b = await puppeteer.launch({ executablePath: "/opt/google/chrome/chrome", headless: "new", defaultViewport: { width: 1536, height: 864 } });
 const p = await b.newPage();
+// A11Y_PHONE=1 audits the phone layout (bottom tab bar, single column).
+if (process.env.A11Y_PHONE) await p.setViewport({ width: 412, height: 915, deviceScaleFactor: 2.6, isMobile: true, hasTouch: true });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let total = 0;
 async function audit(name) {

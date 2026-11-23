@@ -38,7 +38,8 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
   if (partner === "on_device" && (await deviceStatus()) !== "available") partner = "scripted";
   const coach = store.settings.coach;
 
-  const list = h("div", { class: "msgs", "aria-live": "polite" });
+  // A log: read out as messages arrive, and focusable so keyboard users can scroll it.
+  const list = h("div", { class: "msgs", role: "log", "aria-live": "polite", "aria-label": "Conversation", tabindex: 0 });
   const typing = h("div", { class: "typing", hidden: true }, h("span"), h("span"), h("span"));
   const input = h("textarea", { rows: 2, placeholder: "Type a reply…", "aria-label": "Your reply" }) as HTMLTextAreaElement;
   const send = h("button", { class: "btn send", type: "submit" }, "Send");

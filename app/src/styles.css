@@ -326,3 +326,4 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
   .track li { flex-direction: row; align-items: center; text-align: left; gap: .7rem; padding: 0; }
   .track li.here .pt { margin: 0 -3px; } .track .d { min-width: 7rem; }
 }
+.msgs:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }

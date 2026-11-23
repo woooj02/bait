@@ -81,7 +81,8 @@ flowchart LR
   the last eight messages, and the facts the player has revealed.
 - **Designed for older eyes.** Atkinson Hyperlegible (drawn by the Braille Institute for low-vision readers),
   18 px text with a two-step larger size, 48 px targets. `npm run a11y` runs axe-core (WCAG 2.1 A and AA plus best
-  practices) on all seven screens of the demo path: 0 violations on 2026-11-23. Automated checks find only some
+  practices) on all seven screens of the demo path, at desktop and phone sizes (`A11Y_PHONE=1`): 0 violations on
+  2026-11-23. Automated checks find only some
   problems.
 - **Scenarios are data** (`app/src/content/*.json`). Each one has stages ("days"), red flags with explanations,
   scripted fallback lines and tips quoted from FBI alerts. A validator rejects real-looking links and phone numbers.
