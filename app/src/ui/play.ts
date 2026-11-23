@@ -1,4 +1,6 @@
 import { h, clear, sleep } from "./dom";
+import { fish, shortKind } from "./art";
+import { PARTNER_NAME } from "./home";
 import { store } from "../store";
 import { observe, scammerTurn, stats, deviceStatus } from "../ai";
 import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
@@ -20,11 +22,11 @@ const INTENT_LABEL: Record<Observation["intent"], string> = {
   suspicious: "doubting them", engaged: "chatting", neutral: "unclear",
 };
 
-function sourceBadge(t: Turn): string {
-  if (t.fallback) return t.why ?? "script (AI declined)";
-  if (t.source === "on_device") return `on this device · ${t.ms ?? "?"} ms · 0 bytes sent`;
-  if (t.source === "in_cloud") return `cloud · ${t.ms ?? "?"} ms · sent to Gemini`;
-  return "script";
+function sourceBadge(t: Turn): HTMLElement {
+  if (t.fallback) return h("span", { class: "where script" }, t.why ?? "script (AI declined)");
+  if (t.source === "on_device") return h("span", { class: "where dev" }, `on this computer · ${t.ms ?? "?"} ms · 0 bytes sent`);
+  if (t.source === "in_cloud") return h("span", { class: "where cloud" }, `cloud · ${t.ms ?? "?"} ms · sent to Gemini`);
+  return h("span", { class: "where script" }, "script");
 }
 
 export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void> {
@@ -47,35 +49,35 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
   const counter = h("div", { class: "counter" });
   const endBtn = h("a", { class: "btn primary", hidden: true, href: "#/debrief" }, "See your debrief →");
 
-  const partnerLabel = partner === "on_device" ? "Gemini Nano on this computer" : partner === "in_cloud" ? "Gemini in the cloud (you consented)" : "Fixed script (no AI)";
+  const partnerChip = h("span", { class: `where ${partner === "on_device" ? "dev" : partner === "in_cloud" ? "cloud" : "script"}` },
+    partner === "on_device" ? "🔒 " : partner === "in_cloud" ? "☁️ " : "📜 ", `Scammer: ${PARTNER_NAME[partner]}`);
 
   const phone = h("div", { class: "phone" },
-    h("div", { class: "phone-top" }, h("div", { class: "avatar" }, pb.persona.name[0]), h("div", {}, h("strong", {}, pb.fictional.from ?? pb.persona.name), h("div", { class: "muted small" }, "Not in your contacts"))),
+    h("div", { class: "phone-top" }, h("div", { class: "avatar" }, pb.persona.name[0].toUpperCase()), h("div", {}, h("strong", {}, pb.fictional.from ?? pb.persona.name), h("div", { class: "muted small" }, "Not in your contacts"))),
     list, typing, form);
 
   const side = h("aside", { class: "side" },
-    h("div", { class: "card head" },
+    h("div", { class: "play-head" },
       h("div", {},
-        h("div", { class: "kind" }, pb.kind),
-        h("h2", {}, pb.title),
-        h("p", { class: "small muted" }, "Partner: ", partnerLabel),
-        counter),
+        h("div", { class: "kind" }, shortKind(pb)),
+        h("h1", {}, pb.title),
+        h("div", { class: "partner-line" }, partnerChip, counter)),
       h("div", { class: "actions" },
         h("button", { class: "btn danger", on: { click: () => finish("block") } }, "🚫 Block and report"),
         endBtn)),
     coach
       ? h("div", { class: "side-grid" },
-          h("div", { class: "card" }, h("h3", {}, "What they know about you"), dossier),
-          h("div", { class: "card" }, h("h3", {}, "Red flags so far"), flagsBox))
-      : h("div", { class: "card muted small" }, "Test mode: red flags and what they learned are revealed in the debrief."),
+          h("div", { class: "card notebook" }, h("h3", {}, "📓 Their notes on you"), dossier),
+          h("div", { class: "card" }, h("h3", {}, "🚩 Red flags so far"), flagsBox))
+      : h("div", { class: "card test-mode" }, fish("wary"), h("div", {}, h("h3", {}, "Test mode"), h("p", { class: "muted" }, "No hints this time. The red flags and what they learned about you are in the debrief."))),
     note);
 
   root.append(h("div", { class: "play" }, phone, side));
 
   const drawCounter = () => {
     counter.textContent = partner === "in_cloud"
-      ? `${stats.cloud} requests sent to the cloud this session.`
-      : `${stats.onDevice} AI calls on this computer · 0 bytes of your replies sent.`;
+      ? `${stats.cloud} request${stats.cloud === 1 ? "" : "s"} sent to the cloud`
+      : partner === "on_device" ? `${stats.onDevice} AI call${stats.onDevice === 1 ? "" : "s"} on this computer · 0 bytes of your replies sent` : "0 bytes of your replies sent";
   };
 
   const shownFlags = new Set<string>();
@@ -86,21 +88,21 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
   const drawSide = () => {
     drawCounter();
     if (!coach) return;
-    if (!s.flagsShown.length && !flagsBox.childElementCount) flagsBox.append(h("li", { class: "muted small empty" }, "None yet."));
+    if (!s.flagsShown.length && !flagsBox.childElementCount) flagsBox.append(h("li", { class: "muted small empty" }, "None yet. They light up the moment the scammer uses one."));
     for (const f of s.flagsShown) {
       if (shownFlags.has(f.id)) continue;
       const flag = pb.flags.find((x) => x.id === f.id);
       if (!flag) continue;
       shownFlags.add(f.id);
       flagsBox.querySelector(".empty")?.remove();
-      flagsBox.append(h("li", { class: "flag" }, h("strong", {}, "🚩 ", flag.label), h("div", { class: "small" }, flag.explain)));
+      flagsBox.append(h("li", { class: "flag" }, h("strong", {}, flag.label), h("div", { class: "small" }, flag.explain)));
     }
     if (!s.reveals.length && !dossier.childElementCount) dossier.append(h("p", { class: "muted small empty" }, "Nothing yet. Keep it that way."));
     for (const r of s.reveals) {
       if (shownReveals.has(r)) continue;
       shownReveals.add(r);
       dossier.querySelector(".empty")?.remove();
-      dossier.append(h("div", { class: "chip" }, h("span", {}, REVEAL_ICON[r.kind] ?? "•"), h("span", {}, h("strong", {}, REVEAL_LABEL[r.kind] ?? r.kind, ": "), r.text)));
+      dossier.append(h("div", { class: "chip" }, h("span", { class: "ic" }, REVEAL_ICON[r.kind] ?? "•"), h("span", {}, h("strong", {}, REVEAL_LABEL[r.kind] ?? r.kind, ": "), r.text)));
     }
   };
 
@@ -174,7 +176,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     recordPlayer(s, pb, text, obs);
     // Coach mode shows how the reply was read, so a misreading is visible instead of silently ending the game.
     if (coach && lastPlayerBubble) {
-      const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this device") : "checked by script";
+      const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this computer") : "checked by script";
       lastPlayerBubble.append(h("div", { class: "meta" }, `${where} · read as: ${INTENT_LABEL[obs.intent]}`));
     }
     drawTurns(); drawSide();

@@ -1,92 +1,171 @@
 import { h, clear } from "./dom";
-import { store, type Partner } from "../store";
+import { fish, shortKind, tile, tileFor } from "./art";
+import { store, type Partner, type TextSize } from "../store";
 import { deviceStatus, prepareDevice, type DeviceStatus } from "../ai";
 import { cloudConfigured } from "../firebase";
 
-const STATUS_TEXT: Record<DeviceStatus, string> = {
-  available: "Ready on this computer",
-  downloadable: "Not downloaded yet",
+const NANO_TEXT: Record<DeviceStatus, string> = {
+  available: "Ready on this computer.",
+  downloadable: "Not downloaded yet: a one-time download of about 4 GB.",
   downloading: "Downloading…",
-  unavailable: "not available in this browser (needs desktop Chrome with built-in AI turned on)",
-  missing: "not available in this browser (needs desktop Chrome with built-in AI)",
+  unavailable: "Not available in this browser.",
+  missing: "Not available in this browser.",
 };
+
+export const PARTNER_NAME: Record<Partner, string> = {
+  on_device: "Gemini Nano, on this computer",
+  in_cloud: "Gemini in the cloud",
+  scripted: "Fixed script, no AI",
+};
+
+/** The three ways to play the scammer, as radio cards. Used in the settings and the first-game chooser. */
+function partnerOptions(st: DeviceStatus, name: string, onPick: (p: Partner) => void, recommend?: Partner): HTMLElement {
+  const current = store.settings.partner;
+  const opt = (p: Partner, title: string, body: (string | HTMLElement)[], enabled = true) =>
+    h("label", { class: `opt ${current === p ? "on" : ""} ${enabled ? "" : "off"}` },
+      h("input", { type: "radio", name, value: p, checked: current === p, disabled: !enabled, on: { change: () => onPick(p) } }),
+      h("span", {}, h("strong", {}, title, recommend === p ? h("span", { class: "rec" }, "Recommended") : null), h("span", { class: "small" }, ...body)));
+  return h("div", { class: "seg", role: "radiogroup", "aria-label": "Who plays the scammer" },
+    opt("on_device", PARTNER_NAME.on_device, ["Private: your replies never leave this computer. ", h("span", { class: "muted" }, NANO_TEXT[st])], st === "available"),
+    cloudConfigured() ? opt("in_cloud", PARTNER_NAME.in_cloud, ["Works in any browser. Your replies are sent to Google to write the scammer's answers, so use made-up details. Every request is on your receipt."]) : null,
+    opt("scripted", PARTNER_NAME.scripted, ["Private and simple: the scammer follows a written script, and code reads your replies."]));
+}
+
+function nanoHelp(): HTMLElement {
+  return h("details", { class: "help small" },
+    h("summary", {}, "How to get Gemini Nano in Chrome"),
+    h("ul", {},
+      h("li", {}, "Desktop Chrome on Windows 10 or 11, macOS 13+, Linux, or a Chromebook Plus."),
+      h("li", {}, "At least 22 GB free on the drive with your Chrome profile."),
+      h("li", {}, "A graphics card with more than 4 GB of memory, or 16 GB of RAM and 4 CPU cores."),
+      h("li", {}, "An unmetered connection for the one-time download. After that, it works offline."),
+      h("li", {}, "To check, open ", h("code", {}, "chrome://on-device-internals"), ".")),
+    h("a", { href: "https://developer.chrome.com/docs/ai/get-started", target: "_blank", rel: "noopener" }, "Chrome's requirements"));
+}
+
+/** Before the first game on a computer without Gemini Nano: ask who should play the scammer, once. */
+function choosePartner(st: DeviceStatus): Promise<boolean> {
+  return new Promise((resolve) => {
+    const dlg = h("dialog", { class: "chooser", "aria-labelledby": "chooser-title" }) as HTMLDialogElement;
+    const go = h("button", { class: "btn primary", disabled: true }, "Start practising →");
+    const pick = (p: Partner) => { store.settings.partner = p; store.saveSettings(); go.disabled = false; for (const o of dlg.querySelectorAll(".opt")) o.classList.toggle("on", (o.querySelector("input") as HTMLInputElement).checked); };
+    dlg.append(
+      h("h2", { id: "chooser-title" }, "Who should play the scammer?"),
+      h("p", { class: "muted" }, st === "downloadable"
+        ? "Gemini Nano can run on this computer after a one-time download (about 4 GB, in Practice settings). Until then, choose one of these."
+        : "Gemini Nano isn't available in this browser, so the private on-device partner can't run here. Choose one of these:"),
+      partnerOptions(st, "chooser", pick, cloudConfigured() ? "in_cloud" : "scripted"),
+      h("div", { class: "row" }, go, h("button", { class: "btn ghost", on: { click: () => { dlg.close(); resolve(false); } } }, "Cancel")));
+    go.addEventListener("click", () => { dlg.close(); resolve(true); });
+    dlg.addEventListener("cancel", () => resolve(false));
+    dlg.addEventListener("close", () => dlg.remove());
+    document.body.append(dlg);
+    dlg.showModal();
+  });
+}
 
 export async function renderHome(root: HTMLElement): Promise<void> {
   clear(root);
   const status = await deviceStatus();
   if (status === "available" && store.settings.partner === null) { store.settings.partner = "on_device"; store.saveSettings(); }
 
-  const partnerBox = h("section", { class: "card partner" });
+  const partnerChip = h("a", { class: "chip-status", href: "#settings" });
+  const drawChip = () => {
+    const p = store.settings.partner;
+    partnerChip.replaceChildren(h("span", { class: `dot ${p === "on_device" ? "ok" : p === "in_cloud" ? "cloud" : "warn"}` }),
+      p ? `Scammer: ${PARTNER_NAME[p]}` : status === "available" ? "Gemini Nano is ready on this computer" : "You'll choose who plays the scammer");
+  };
+  drawChip();
+  partnerChip.addEventListener("click", (e) => { e.preventDefault(); root.querySelector("#settings")?.scrollIntoView({ behavior: "smooth" }); });
+
+  // Settings: who plays the scammer, coach mode, text size.
+  const partnerBox = h("div");
   const drawPartner = (st: DeviceStatus, progress?: number) => {
     clear(partnerBox);
-    const ready = st === "available";
-    partnerBox.append(
-      h("div", { class: "partner-head" },
-        h("span", { class: `dot ${ready ? "ok" : "warn"}` }),
-        h("strong", {}, "Practice partner: "),
-        h("span", {}, ready ? "Gemini Nano, " : "Gemini Nano: ", STATUS_TEXT[st]),
-        progress !== undefined ? h("span", { class: "muted" }, ` ${Math.round(progress * 100)}%`) : null),
-      h("p", { class: "muted small" }, ready
-        ? "The scammer runs on this computer. Your replies never leave it."
-        : "The scammer normally runs on this computer, so your replies never leave it."),
-    );
+    partnerBox.append(partnerOptions(st, "partner", (p) => { store.settings.partner = p; store.saveSettings(); drawPartner(st); drawChip(); }));
     if (st === "downloadable" || st === "downloading") {
-      partnerBox.append(h("button", { class: "btn", on: { click: async (e) => {
-        (e.currentTarget as HTMLButtonElement).disabled = true;
-        try { await prepareDevice((p) => drawPartner("downloading", p)); drawPartner(await deviceStatus()); store.settings.partner = "on_device"; store.saveSettings(); }
+      partnerBox.append(h("button", { class: "btn small", disabled: st === "downloading", on: { click: async () => {
+        try { await prepareDevice((p) => drawPartner("downloading", p)); const now = await deviceStatus(); if (now === "available") { store.settings.partner = "on_device"; store.saveSettings(); } drawPartner(now); drawChip(); }
         catch (err) { partnerBox.append(h("p", { class: "error" }, `Download failed: ${(err as Error).message}`)); }
-      } } }, "Download the private practice partner (one time)"));
+      } } }, st === "downloading" ? `Downloading Gemini Nano… ${Math.round((progress ?? 0) * 100)}%` : "Download Gemini Nano (one time, about 4 GB)"));
     }
-    if (!ready) {
-      partnerBox.append(h("details", { class: "help small" },
-        h("summary", {}, "How to turn on the private practice partner"),
-        h("ul", {},
-          h("li", {}, "Desktop Chrome on Windows 10 or 11, macOS 13+, Linux, or a Chromebook Plus."),
-          h("li", {}, "At least 22 GB free on the drive with your Chrome profile."),
-          h("li", {}, "A graphics card with more than 4 GB of memory, or 16 GB of RAM and 4 CPU cores."),
-          h("li", {}, "An unmetered connection for the one-time download. After that, it works offline."),
-          h("li", {}, "To check, open ", h("code", {}, "chrome://on-device-internals"), ".")),
-        h("a", { href: "https://developer.chrome.com/docs/ai/get-started", target: "_blank", rel: "noopener" }, "Chrome's requirements")));
-      const pick = (p: Partner) => { store.settings.partner = p; store.saveSettings(); drawPartner(st); };
-      partnerBox.append(h("div", { class: "choices" },
-        h("label", { class: "choice" },
-          h("input", { type: "radio", name: "partner", checked: store.settings.partner === "scripted", on: { change: () => pick("scripted") } }),
-          h("span", {}, h("strong", {}, "Scripted partner. "), "Private, no AI: the scammer follows a fixed script.")),
-        cloudConfigured() ? h("label", { class: "choice" },
-          h("input", { type: "radio", name: "partner", checked: store.settings.partner === "in_cloud", on: { change: () => pick("in_cloud") } }),
-          h("span", {}, h("strong", {}, "Cloud partner. "), "Gemini in the cloud plays the scammer. ",
-            h("em", {}, "Your replies will be sent to Google to do this."), " Every request is listed under “What left this device”.")) : null,
-      ));
-    }
+    if (st !== "available") partnerBox.append(nanoHelp());
   };
   drawPartner(status);
 
-  const coach = h("label", { class: "toggle" },
-    h("input", { type: "checkbox", checked: store.settings.coach, on: { change: (e) => { store.settings.coach = (e.target as HTMLInputElement).checked; store.saveSettings(); } } }),
-    h("span", {}, h("strong", {}, "Coach me. "), "Show red flags and what they've learned about you as it happens. Turn off to test yourself."));
+  const sizes = h("div", { class: "sizes", role: "group", "aria-label": "Text size" }, ...(["normal", "lg", "xl"] as TextSize[]).map((sz, i) =>
+    h("button", { type: "button", "aria-pressed": String(store.settings.textSize === sz), "aria-label": ["Normal text", "Large text", "Larger text"][i], on: { click: (e) => {
+      store.settings.textSize = sz; store.saveSettings();
+      for (const b of sizes.children) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+    } } }, "A")));
 
-  const cards = h("div", { class: "scenarios" }, ...store.playbooks().map((pb) =>
-    h("a", { class: "card scenario", href: `#/play/${encodeURIComponent(pb.id)}` },
-      h("div", { class: "kind" }, pb.generated ? "New drill · from a public alert" : pb.kind),
-      h("h3", {}, pb.title),
-      h("p", {}, pb.subtitle),
-      h("span", { class: "go" }, "Start practice →"))),
+  const coach = h("label", { class: "switch" },
+    h("input", { type: "checkbox", role: "switch", checked: store.settings.coach, on: { change: (e) => { store.settings.coach = (e.target as HTMLInputElement).checked; store.saveSettings(); } } }),
+    h("span", {}, h("strong", {}, "Coach me"), h("span", { class: "small muted", style: "display:block" }, "Show red flags and what they've learned about you as it happens. Turn off to test yourself.")));
+
+  const startGame = async (e: Event, href: string) => {
+    if (store.settings.partner !== null) return;
+    e.preventDefault();
+    if (await choosePartner(status)) location.hash = href.slice(1);
+    drawChip(); drawPartner(status);
+  };
+
+  const cards = h("div", { class: "scenarios", id: "scenarios" }, ...store.playbooks().map((pb) => {
+    const art = tileFor(pb);
+    const href = `#/play/${encodeURIComponent(pb.id)}`;
+    return h("a", { class: "card scenario", href, on: { click: (e) => void startGame(e, href) } },
+      h("div", { class: `art wash-${art.wash}` }, tile(art.kind)),
+      h("div", { class: "body" },
+        h("div", { class: "kind" }, shortKind(pb), h("span", { class: "days" }, ` · ${pb.stages.length} steps`)),
+        h("h3", {}, pb.title),
+        h("p", {}, pb.subtitle),
+        h("span", { class: "go" }, "Start practice →")));
+  }),
     h("a", { class: "card scenario new", href: "#/new" },
-      h("div", { class: "kind" }, "Cloud · public data only"),
-      h("h3", {}, "Make a drill from a real alert"),
-      h("p", {}, "Scams change every month. Paste a public FBI or FTC warning and Gemini turns it into a new practice scam."),
-      h("span", { class: "go" }, "Build a drill →")));
+      h("div", { class: "art wash-mint" }, tile("alert")),
+      h("div", { class: "body" },
+        h("div", { class: "kind" }, "New · uses public alerts only"),
+        h("h3", {}, "Make a drill from a real alert"),
+        h("p", {}, "Scams change every month. Paste a public FBI or FTC warning and Gemini turns it into a new practice scam."),
+        h("span", { class: "go" }, "Build a drill →"))));
+
+  const demo = h("div", { class: "demo-phone", "aria-label": "Example of a practice conversation", role: "img" },
+    h("div", { class: "demo-head" }, h("div", { class: "avatar" }, "L"), h("div", {}, h("strong", { class: "small" }, "+1 (303) 555-0147"), h("div", { class: "muted small" }, "Not in your contacts")), h("span", { class: "demo-label" }, "Example")),
+    h("div", { class: "bubble scammer" }, "Hi Margaret! Are we still on for lunch Thursday? 😊", h("div", { class: "meta" }, h("span", { class: "where dev" }, "on this computer · 0 bytes sent"))),
+    h("div", { class: "bubble player" }, "Sorry, wrong number! I'm Ruth, from Lakewood."),
+    h("div", { class: "note-chip knows" }, "📍", h("span", {}, "They now know your name and your town")),
+    h("div", { class: "bubble scammer" }, "Oh, I'm so sorry Ruth! Lakewood is lovely. Do you live there on your own?", h("div", { class: "meta" }, h("span", { class: "where dev" }, "on this computer · 0 bytes sent"))),
+    h("div", { class: "note-chip flag" }, "🚩", h("span", {}, "Red flag: a stranger texts “by mistake” and keeps chatting")));
 
   root.append(
     h("section", { class: "hero" },
-      h("h1", {}, "Get scammed here, ", h("span", { class: "accent" }, "where it costs nothing.")),
-      h("p", { class: "lede" }, "A patient practice scammer texts you over a few “days”, the way real ones do. Spot the turn, say no, and see what you gave away. It runs on your own computer, so your replies stay private."),
-      h("p", { class: "stat" }, "In 2025, Americans 60 and over reported losing ", h("strong", {}, "$7.7 billion"), " to scams, up 59% in a year. ",
+      h("div", {},
+        h("div", { class: "eyebrow" }, "Scam practice, on your own computer"),
+        h("h1", {}, "Get scammed here, ", h("span", { class: "accent" }, "where it costs nothing.")),
+        h("p", { class: "lede" }, "A patient practice scammer texts you over a few “days”, the way real ones do. Spot the turn, say no, and see what you gave away."),
+        h("div", { class: "row cta" },
+          h("a", { class: "btn primary", href: "#/play/wrong-number", on: { click: (e) => void startGame(e, "#/play/wrong-number") } }, "Start your first practice →"),
+          h("a", { class: "btn", href: "#private", on: { click: (e) => { e.preventDefault(); root.querySelector("#private")?.scrollIntoView({ behavior: "smooth" }); } } }, "How it stays private")),
+        h("div", { class: "row" }, partnerChip)),
+      demo),
+    h("section", { class: "stat-band" },
+      h("div", { class: "num" }, "$7.7B"),
+      h("p", {}, "lost to scams by Americans 60 and over in 2025, as reported to the FBI: up 59% in a year. Investment scams, which start with days of friendly texts, cost them the most. ",
         h("a", { href: "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf", target: "_blank", rel: "noopener" }, "FBI IC3 2025 report"))),
-    partnerBox,
-    coach,
-    h("h2", {}, "Choose a practice scam"),
+    h("div", { class: "section-head" }, h("h2", {}, "Choose a practice scam"), h("span", { class: "muted small" }, "Each one follows a real FBI warning.")),
     cards,
+    h("div", { class: "section-head", id: "private" }, h("h2", {}, "How Bait keeps your replies private")),
+    h("div", { class: "split" },
+      h("div", { class: "card" }, h("span", { class: "where dev" }, "On this computer · Gemini Nano"), h("h3", {}, "Everything you type"),
+        h("ul", {}, h("li", {}, "Plays the scammer"), h("li", {}, "Reads each reply for what you gave away"), h("li", {}, "Keeps working offline"))),
+      h("div", { class: "card" }, h("span", { class: "where cloud" }, "In the cloud · Gemini"), h("h3", {}, "Only public facts"),
+        h("ul", {}, h("li", {}, "Turns a public FBI alert into a new drill"), h("li", {}, "Explains your result in 15 languages"), h("li", {}, "Never gets your replies: code blocks them"))),
+      h("div", { class: "card" }, h("span", { class: "where script" }, "🧾 Your receipt"), h("h3", {}, "Proof, not promises"),
+        h("ul", {}, h("li", {}, "Every cloud request, with its exact contents"), h("li", {}, "Counted live in the top bar"), h("li", {}, h("a", { href: "#/ledger" }, "Open your receipt"))))),
+    h("div", { class: "section-head", id: "settings" }, h("h2", {}, "Practice settings")),
+    h("section", { class: "card settings" },
+      h("div", {}, h("h3", {}, "Who plays the scammer"), partnerBox),
+      h("div", {}, h("h3", {}, "While you practise"), coach, h("h3", {}, "Text size"), sizes)),
     h("p", { class: "fine" }, "Practice only. Every name, app, link and number in these scenarios is made up. Not affiliated with the FBI or any bank. If you think you have been scammed, report it at ",
       h("a", { href: "https://www.ic3.gov", target: "_blank", rel: "noopener" }, "ic3.gov"), " and call your bank using the number on your card."),
   );

@@ -1,20 +1,31 @@
 import { h, clear, fmtBytes } from "./dom";
+import { fish } from "./art";
 import { ledger, stats } from "../ai";
 
 export function renderLedger(root: HTMLElement): void {
   clear(root);
+  const line = (label: string, value: string) => h("div", { class: "rl" }, h("span", {}, label), h("b", {}, value));
+  const failed = ledger.entries.filter((e) => e.failed).length;
   root.append(
+    h("div", { class: "eyebrow" }, "Your receipt"),
     h("h1", {}, "What left this device"),
-    h("p", { class: "lede" }, "Every request this app sent to the cloud in this session, with its exact contents. On-device calls never leave your computer, so they are only counted."),
-    h("div", { class: "card row stats" },
-      h("div", {}, h("div", { class: "big" }, String(stats.onDevice)), h("div", { class: "muted small" }, "AI calls on this computer")),
-      h("div", {}, h("div", { class: "big" }, String(ledger.cloudCount())), h("div", { class: "muted small" }, "requests to the cloud")),
-      h("div", {}, h("div", { class: "big" }, fmtBytes(ledger.cloudBytes())), h("div", { class: "muted small" }, "sent in total"))),
-    ledger.entries.length
-      ? h("div", { class: "ledger" }, ...ledger.entries.map((e) => h("details", { class: "card" },
-          h("summary", {}, h("strong", {}, e.feature), h("span", { class: "muted small" }, ` · ${new Date(e.at).toLocaleTimeString()} · ${e.mode} · ${e.model} · ${fmtBytes(e.bytes)}${e.failed ? ` · failed (${e.failed})` : ""}`)),
-          h("pre", {}, e.payload))))
-      : h("p", { class: "card" }, "Nothing has left this device yet."),
+    h("p", { class: "lede", style: "max-width:46rem" }, "Every request Bait sent to the cloud in this session, with its exact contents. Calls to Gemini Nano never leave your computer, so they are only counted."),
+    h("div", { class: "ledger-page" },
+      h("div", { class: "receipt" },
+        h("div", { class: "rh" }, "🧾 Receipt · this session"),
+        line("AI calls on this computer", String(stats.onDevice)),
+        line("Requests to the cloud", String(ledger.cloudCount())),
+        failed ? line("  of which failed", String(failed)) : null,
+        line("Sent in total", fmtBytes(ledger.cloudBytes())),
+        h("hr"),
+        h("div", { class: "small", style: "font-family:var(--sans)" }, "Before each cloud request, code checks it holds nothing you typed. If it does, the request is blocked and never sent.")),
+      h("div", { class: "ledger-list" },
+        ledger.entries.length
+          ? h("div", {}, ...ledger.entries.map((e) => h("details", { class: "card" },
+              h("summary", {}, h("span", { class: "where cloud" }, "☁️ ", e.feature), h("span", { class: "muted small" }, `${new Date(e.at).toLocaleTimeString()} · ${e.mode} · ${e.model} · ${fmtBytes(e.bytes)}`),
+                e.failed ? h("span", { class: "where script" }, `failed: ${e.failed}`) : null),
+              h("pre", {}, e.payload))))
+          : h("div", { class: "card test-mode" }, fish("wary"), h("div", {}, h("h3", {}, "Nothing has left this device yet."), h("p", { class: "muted" }, "Practice with Gemini Nano and nothing ever will. Drills and translated debriefs send only public facts, and they'll be listed here."))))),
     h("p", {}, h("a", { class: "btn", href: "javascript:history.back()" }, "← Back")),
   );
 }

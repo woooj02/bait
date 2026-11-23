@@ -11,14 +11,15 @@ const BUNDLED: Playbook[] = [asPlaybook(wrong), asPlaybook(phantom), asPlaybook(
 const DRILLS_KEY = "bait.drills.v1";
 const SETTINGS_KEY = "bait.settings.v1";
 
-export interface Settings { coach: boolean; partner: Partner | null; language: string }
+export type TextSize = "normal" | "lg" | "xl";
+export interface Settings { coach: boolean; partner: Partner | null; language: string; textSize: TextSize }
 
 export const store = {
-  settings: { coach: true, partner: null, language: "Spanish", ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") } as Settings,
+  settings: { coach: true, partner: null, language: "Spanish", textSize: "normal", ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}") } as Settings,
   game: null as GameState | null,
   playbook: null as Playbook | null,
 
-  saveSettings(): void { localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings)); },
+  saveSettings(): void { localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings)); applyTextSize(this.settings.textSize); },
 
   drills(): Playbook[] {
     try { return (JSON.parse(localStorage.getItem(DRILLS_KEY) || "[]") as unknown[]).map(asPlaybook); } catch { return []; }
@@ -30,3 +31,8 @@ export const store = {
   playbooks(): Playbook[] { return [...BUNDLED, ...this.drills()]; },
   find(id: string): Playbook | undefined { return this.playbooks().find((p) => p.id === id); },
 };
+
+export function applyTextSize(size: TextSize): void {
+  document.documentElement.classList.toggle("text-lg", size === "lg");
+  document.documentElement.classList.toggle("text-xl", size === "xl");
+}
