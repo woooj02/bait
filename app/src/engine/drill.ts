@@ -95,6 +95,9 @@ export function linesPrompt(o: DrillOutline, p: DrillPlan): string {
   ].join("\n");
 }
 
+// "Agent Vance: To secure your assets…" → the message without its speaker label.
+const unlabel = (t: string) => t.replace(/^\s*(?:(?:Mr|Mrs|Ms|Dr|Agent|Officer)\.? )?[A-Z][\w.'-]*(?: [A-Z][\w.'-]*){0,2}:\s+/, "").trim();
+
 const clamp = (n: unknown, lo: number, hi: number, dflt: number) => (typeof n === "number" && Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n))) : dflt);
 
 /** Joins the three answers into a playbook. The caller runs playbookProblems() on the result before it is playable. */
@@ -108,11 +111,11 @@ export function assembleDrill(o: DrillOutline, p: DrillPlan, l: DrillLines): Omi
       id: s.id, label: s.label, day: s.day, goal: s.goal, isAsk: !!s.isAsk,
       minTurns, maxTurns: Math.max(minTurns, clamp(s.maxTurns, 2, 4, 3)),
       flags: (s.flags ?? []).filter((f) => flagIds.has(f)),
-      tactics: lines?.tactics ?? [], canned: (lines?.canned ?? []).filter((c) => typeof c === "string" && c.trim()),
+      tactics: lines?.tactics ?? [], canned: (lines?.canned ?? []).filter((c) => typeof c === "string" && c.trim()).map(unlabel),
     };
   });
   return {
-    title: o.title, subtitle: o.subtitle, kind: o.kind, opener: o.opener, persona: o.persona,
+    title: o.title, subtitle: o.subtitle, kind: o.kind, opener: unlabel(o.opener), persona: o.persona,
     fictional: { app: o.fictional.app, link: o.fictional.link, relative: o.fictional.relative ?? "" },
     stages, flags: o.flags, tips: o.tips,
   };

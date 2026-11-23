@@ -329,12 +329,12 @@ describe("drill builder: three short answers make one playbook", () => {
     ] };
     const lines = { stages: [
       { id: "contact", tactics: ["authority"], canned: ["Your accounts were breached. Do not tell your bank."] },
-      { id: "wrong-id", tactics: ["urgency"], canned: ["Convert your savings to gold bars today to protect them."] },
+      { id: "wrong-id", tactics: ["urgency"], canned: ["Agent Vance: Convert your savings to gold bars today to protect them."] },
       { id: "pickup", tactics: ["courier"], canned: ["A courier will collect the gold at 3 PM."] },
     ] };
     const pb = assembleDrill(outline, plan, lines);
     expect(pb.stages[0]).toMatchObject({ minTurns: 2, maxTurns: 2, flags: ["fake_agent"] });
-    expect(pb.stages[1].canned[0]).toMatch(/gold bars/); // matched by position when the id doesn't match
+    expect(pb.stages[1].canned[0]).toBe("Convert your savings to gold bars today to protect them."); // by position; label stripped
     expect(playbookProblems({ ...pb, id: "drill-x", sources: [] })).toEqual([]);
   });
 });
