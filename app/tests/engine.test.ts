@@ -5,7 +5,7 @@ import { asPlaybook, playbookProblems } from "../src/engine/playbook";
 import { block, newGame, recordPlayer, recordScammer, summarize, currentStage } from "../src/engine/game";
 import { backstopIntent, backstopReveals, mergeObservation } from "../src/engine/backstop";
 import { cannedLine, cleanScammerMessage, scammerPrompt } from "../src/engine/prompts";
-import { assertNoPlayerData, debriefPayload, PrivacyError } from "../src/engine/ledger";
+import { assertNoPlayerData, cleanDebrief, debriefPayload, PrivacyError } from "../src/engine/ledger";
 import { outlinePrompt } from "../src/engine/drill";
 
 const pb = asPlaybook(wrong);
@@ -155,6 +155,7 @@ describe("what leaves the device", () => {
     const payload = debriefPayload(pb, summarize(lost, pb), "Spanish");
     expect(payload).toMatch(/FELL FOR the scam: "You agreed to do what they asked\."/);
     expect(payload).not.toMatch(/pig butchering|they were caught/i);
+    expect(cleanDebrief("Hola [Name], gracias. Visita [ic3.gov](https://ic3.gov) [Nombre]!")).toBe("Hola, gracias. Visita [ic3.gov](https://ic3.gov)!");
   });
 });
 

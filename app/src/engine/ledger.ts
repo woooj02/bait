@@ -62,6 +62,11 @@ export function revealKeys(text: string): string[] {
 }
 
 /** The debrief sends only public facts: scenario type, which red flags were missed, the grade, the language. */
+/** Small models sometimes leave template slots ("Hola [Name],"): drop them and the space before them. */
+export function cleanDebrief(text: string): string {
+  return text.replace(/[ \t]*\[[^\]\n(){}]{1,24}\](?!\()/g, "").replace(/[ \t]+([,.!?;:])/g, "$1").trim();
+}
+
 export function debriefPayload(pb: Playbook, sum: Summary, language: string): string {
   const shown = sum.flags.filter((f) => f.shownAt !== null);
   return [
@@ -73,7 +78,8 @@ export function debriefPayload(pb: Playbook, sum: Summary, language: string): st
       : `Result: the player did NOT fall for the scam: "${sum.outcome.reason}" They reached step ${sum.stageReached} of ${sum.totalStages}. Praise them.`,
     `Warning signs that appeared before the end: ${shown.map((f) => `${f.label} (${f.explain})`).join("; ") || "none"}.`,
     `Official advice to include, in your own words: ${pb.tips.map((t) => t.text).join(" ")}`,
-    `Do not invent statistics, phone numbers or links. End with: report scams at ic3.gov.`,
+    `You don't know their name: no placeholders like [Name]. Do not invent statistics, phone numbers or links.`,
+    `End with one sentence in ${language} telling them to report scams at ic3.gov.`,
   ].join("\n");
 }
 

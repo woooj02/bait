@@ -6,7 +6,7 @@
 //   drill maker         ONLY_IN_CLOUD    public alert text only
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type GenerativeModel, type AI } from "firebase/ai";
 import { cloudConfigured, cloudModelName, getFirebaseApp } from "./firebase";
-import { Ledger, assertNoPlayerData } from "./engine/ledger";
+import { Ledger, assertNoPlayerData, cleanDebrief } from "./engine/ledger";
 import { observerPrompt, observerSchema, scammerSchema } from "./engine/prompts";
 import { intentFromAnswers, type ObserverAnswers } from "./engine/backstop";
 import { assembleDrill, linesPrompt, linesSchema, outlinePrompt, outlineSchema, planPrompt, planSchema, type DrillLines, type DrillOutline, type DrillPlan } from "./engine/drill";
@@ -138,7 +138,8 @@ export async function debrief(payload: string, game: GameState, language: string
   if (!navigator.onLine && !(language in ON_DEVICE_LANGS)) {
     throw new Error(`offline, ${language} needs the cloud. On this computer Bait can write English, Spanish, Japanese, German or French`);
   }
-  return run("Debrief in your language", "PREFER_IN_CLOUD", debriefModel(language), payload);
+  const r = await run("Debrief in your language", "PREFER_IN_CLOUD", debriefModel(language), payload);
+  return { ...r, text: cleanDebrief(r.text) };
 }
 
 /** Three short cloud calls (outline, days, messages) on public text only. onStep reports progress for the UI. */
