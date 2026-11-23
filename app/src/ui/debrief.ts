@@ -6,6 +6,7 @@ import { debriefPayload, PrivacyError } from "../engine/ledger";
 import { debrief, ledger, stats } from "../ai";
 import { cloudConfigured } from "../firebase";
 import { REVEAL_ICON, REVEAL_LABEL } from "./play";
+import { shareBox } from "./share";
 
 const GRADE_TEXT: Record<string, string> = {
   "Spotted early": "You spotted it early.",
@@ -119,6 +120,7 @@ export function renderDebrief(root: HTMLElement): void {
             h("p", { class: "muted small" }, "Gemini explains your result in plain words for you, or for someone you'd like to share it with."),
             h("div", { class: "row" }, sel, explainBtn), out)
         : h("div")),
+    shareBox(pb),
     h("div", { class: "row" },
       h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise again"),
       h("a", { class: "btn", href: "#/" }, "Try another scam"))));

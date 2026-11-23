@@ -1,5 +1,6 @@
 import { h, clear, fmtBytes } from "./dom";
 import { tile } from "./art";
+import { shareBox } from "./share";
 import alerts from "../content/alerts.json";
 import { drillBytes } from "../engine/drill";
 import { playbookProblems } from "../engine/playbook";
@@ -46,7 +47,8 @@ export function renderDrill(root: HTMLElement): void {
       clear(out);
       out.append(h("div", { class: "card built" }, tile("alert"), h("div", {}, h("div", { class: "kind" }, raw.kind), h("h3", {}, raw.title), h("p", {}, raw.subtitle),
         h("p", { class: "small" }, `${raw.stages.length} steps · ${raw.flags.length} red flags · checked: no real links, phone numbers or companies.`),
-        h("a", { class: "btn primary", href: `#/play/${raw.id}` }, "Practise it now →"))));
+        h("a", { class: "btn primary", href: `#/play/${raw.id}` }, "Practise it now →"))),
+        shareBox(raw, "Send this drill to someone you care about"));
     } catch (err) {
       const done = [progress.outline, progress.plan, progress.lines].filter(Boolean).length;
       mark(0);

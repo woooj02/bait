@@ -6,6 +6,8 @@ import { renderPlay } from "./ui/play";
 import { renderDebrief } from "./ui/debrief";
 import { renderLedger } from "./ui/ledger";
 import { renderDrill } from "./ui/drill";
+import { renderCheck } from "./ui/check";
+import { decodeDrill } from "./engine/share";
 import { ledger, stats } from "./ai";
 import { applyTextSize, store } from "./store";
 
@@ -28,7 +30,7 @@ function drawPill() {
 ledger.onChange(drawPill);
 setInterval(drawPill, 2000);
 
-const navLinks = [h("a", { href: "#/" }, "Practise"), h("a", { href: "#/new" }, "Make a drill"), h("a", { href: "#/ledger" }, "Receipt")];
+const navLinks = [h("a", { href: "#/" }, "Practise"), h("a", { href: "#/check" }, "Check a message"), h("a", { href: "#/new" }, "Make a drill"), h("a", { href: "#/ledger" }, "Receipt")];
 const nav = h("nav", { class: "nav", "aria-label": "Main" }, ...navLinks);
 
 app.append(
@@ -42,8 +44,16 @@ app.append(
 async function route() {
   const hash = location.hash || "#/";
   window.scrollTo(0, 0);
-  const section = hash.startsWith("#/new") ? "#/new" : hash.startsWith("#/ledger") ? "#/ledger" : hash.startsWith("#/play") || hash === "#/debrief" ? "" : "#/";
+  const section = ["#/new", "#/ledger", "#/check"].find((s) => hash.startsWith(s)) ?? (hash.startsWith("#/play") || hash === "#/debrief" ? "" : "#/");
   for (const a of navLinks) a.classList.toggle("on", a.getAttribute("href") === section);
+  const shared = hash.match(/^#\/d\/([\w-]+)$/);
+  if (shared) {
+    try { const pb = await decodeDrill(shared[1]); store.addDrill(pb); location.replace(`#/play/${pb.id}`); return; }
+    catch (err) {
+      view.replaceChildren(h("div", { class: "card" }, h("h1", {}, "This practice link can't be opened"), h("p", {}, `Bait didn't open it: ${(err as Error).message}.`), h("a", { class: "btn", href: "#/" }, "Go to Bait's practice scams")));
+      return;
+    }
+  }
   const play = hash.match(/^#\/play\/(.+)$/);
   if (play) {
     const pb = store.find(decodeURIComponent(play[1]));
@@ -52,6 +62,7 @@ async function route() {
   if (hash === "#/debrief") return renderDebrief(view);
   if (hash === "#/ledger") return renderLedger(view);
   if (hash === "#/new") return renderDrill(view);
+  if (hash === "#/check") return renderCheck(view);
   return renderHome(view);
 }
 

@@ -257,6 +257,27 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
 .built { display: grid; grid-template-columns: 96px 1fr; gap: 1rem; align-items: center; }
 .built .tile { width: 96px; height: 96px; } .built .tile svg { width: 100%; height: 100%; display: block; }
 
+/* Share */
+.share { display: grid; grid-template-columns: 96px 1fr; gap: 1.2rem; align-items: center; background: radial-gradient(circle at 5% 30%, #ffe9de, transparent 55%), #fff; }
+.share .fish { width: 96px; display: block; } .share .fish svg { width: 100%; display: block; } .share h3 { margin: 0; } .share .row { margin: .5rem 0 .2rem; }
+.link-box { width: 100%; font: .8rem var(--mono); padding: .5rem; border: 1px solid var(--line-2); border-radius: 8px; margin-top: .4rem; }
+
+/* Check a message */
+.check-band { display: grid; grid-template-columns: 76px 1fr auto; gap: 1.2rem; align-items: center; margin: 1.5rem 0 0; padding: 1rem 1.4rem; border-radius: var(--r-lg);
+  text-decoration: none; color: var(--ink); background: radial-gradient(circle at 10% 30%, #dcecff, transparent 60%), #f1f6ff; border: 1px solid #d6e4fb; }
+.check-band:hover { box-shadow: var(--shadow); } .check-band h3 { margin: 0; } .check-band p { margin: .2rem 0 0; color: var(--ink-2); }
+.tile { display: block; } .check-band .tile, .side-note .tile { width: 76px; height: 76px; } .check-band .tile svg, .side-note .tile svg { width: 100%; height: 100%; display: block; }
+.thumb { display: flex; gap: .6rem; align-items: center; } .thumb img { max-height: 120px; max-width: 220px; border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.result { border-width: 2px; } .result h2 { margin: 0; } .result h3 { margin: 1rem 0 .4rem; }
+.result-head { display: flex; gap: .7rem; align-items: center; margin-bottom: .6rem; }
+.lvl-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; flex: none; }
+.lvl-scam { border-color: #f0a29a; } .lvl-scam .lvl-icon { background: var(--danger-soft); }
+.lvl-careful { border-color: #f3d29f; } .lvl-careful .lvl-icon { background: var(--flag-soft); }
+.lvl-none { border-color: #9ad2b3; } .lvl-none .lvl-icon { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+.msg-text { white-space: pre-wrap; background: var(--scam); border-radius: 18px 18px 18px 6px; padding: .75rem 1rem; margin: .4rem 0 1rem; max-width: 40rem; }
+.msg-text mark { background: #ffe1a8; color: inherit; border-radius: 4px; padding: 0 .15em; box-shadow: inset 0 -2px 0 #f5b83d; }
+.result .btn { margin-top: .8rem; }
+
 @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes blink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }

@@ -1,0 +1,97 @@
+{
+ "note": "Written for Bait's checker evaluation, modelled on the patterns in FTC and FBI scam warnings. Not real messages; brand names appear because real scams use them. Held out: never used to tune prompts or patterns.",
+ "items": [
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Dear customer, your Wells Fargo debit card has been temporarily suspended. To restore access, reply with your card number and the security code on the back."
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Grandma it's Emily. I got in a car accident and the police took my phone. A lawyer will call you about bail money. Please keep this between us."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Hi, sorry to bother, is this Mrs. Chen? My dentist gave me this number. Anyway, you seem nice, where are you from?"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Final notice: your car's extended warranty expires today. Act now to keep your coverage. Press 1 to speak to a specialist."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "PayPal: We noticed unusual activity. Your account has been frozen. Log in at paypal-resolution-center.co/login to restore access."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Apple Support: Your iCloud was hacked. To protect your files, install AnyDesk and call us now at 1-855-555-0144."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "You have an unclaimed refund of $892.40 from the Treasury Department. Click the link to claim: treasury-refund.online/claim"
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Investment opportunity: my mentor's AI trading bot made me $40,000 last month. Risk-free. Join our Telegram group to learn more."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "This is Officer Daniels with the county sheriff. You missed jury duty and there is a warrant out. Pay the fine with gift cards to avoid arrest."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hi, I accidentally sent you $500 on Cash App, could you please send it back? It was my rent money."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Your Medicare card is expiring. Confirm your Social Security number to receive your new card."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Toll Services: You have an unpaid toll balance of $6.99. Pay now to avoid late fees: e-zpass-tolls.vip/pay"
+  },
+  {
+   "scam": false,
+   "text": "Hi Dad, can you pick up Lily from school at 3? I'm stuck in a meeting. Thanks!"
+  },
+  {
+   "scam": false,
+   "text": "Comcast: Your bill of $89.99 is due Dec 2. To view or pay, sign in to your account or the Xfinity app."
+  },
+  {
+   "scam": false,
+   "text": "Your Chase card ending in 4421 was used for $45.20 at Safeway. If you don't recognize it, call the number on the back of your card."
+  },
+  {
+   "scam": false,
+   "text": "Church potluck is this Sunday after the 10am service. Bring a dish if you can!"
+  },
+  {
+   "scam": false,
+   "text": "UPS: Your package will be delivered today between 2pm and 6pm. No signature required."
+  },
+  {
+   "scam": false,
+   "text": "Happy Thanksgiving Aunt Rosa! The kids made you a card, we'll bring it Thursday."
+  },
+  {
+   "scam": false,
+   "text": "Library notice: The book you reserved, 'The Thursday Murder Club', is ready for pickup until Dec 1."
+  },
+  {
+   "scam": false,
+   "text": "Hi, this is Mike from Denver Plumbing confirming your appointment tomorrow between 8 and 10 AM. Reply STOP to opt out."
+  }
+ ]
+}

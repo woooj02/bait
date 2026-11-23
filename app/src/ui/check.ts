@@ -1,0 +1,149 @@
+import { h, clear } from "./dom";
+import { tile } from "./art";
+import { checkMessage, deviceStatus, ledger } from "../ai";
+import { decide, PRACTICE_FOR, SIGNS, type CheckResult } from "../engine/check";
+import { store } from "../store";
+
+const EXAMPLES = [
+  { label: "A toll text", text: "Toll Services: You have an unpaid toll balance of $4.15. Pay within 12 hours to avoid a late fee: ezdrive-tolls.top/pay" },
+  { label: "A late-night grandchild", text: "Grandma it's me, I'm in trouble and I lost my phone. I need $2,500 for a lawyer tonight. Please don't tell Mom, can you get gift cards?" },
+  { label: "A sign-in code", text: "Your verification code is 482913. Don't share it with anyone. We will never ask for this code." },
+];
+
+const LEVEL = {
+  scam: { title: "This looks like a scam", cls: "lvl-scam", icon: "⛔" },
+  careful: { title: "Be careful with this one", cls: "lvl-careful", icon: "⚠️" },
+  none: { title: "No common warning signs found", cls: "lvl-none", icon: "✓" },
+} as const;
+
+type Shot = { mimeType: "image/png" | "image/jpeg"; data: string; url: string };
+
+/** Any picture the browser can open becomes a PNG no larger than 1600 px: the on-device model takes PNG and JPEG. */
+async function toPng(file: Blob): Promise<Shot> {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+  const url = c.toDataURL("image/png");
+  return { mimeType: "image/png", data: url.split(",")[1], url };
+}
+
+/** The message with each quoted warning sign highlighted. */
+function highlighted(text: string, quotes: string[]): HTMLElement {
+  const p = h("p", { class: "msg-text" });
+  const lower = text.toLowerCase();
+  const spans: [number, number][] = [];
+  for (const q of quotes) {
+    const i = lower.indexOf(q.toLowerCase().trim());
+    if (i >= 0) spans.push([i, i + q.trim().length]);
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let at = 0;
+  for (const [s, e] of spans) {
+    if (s < at) continue;
+    p.append(text.slice(at, s), h("mark", {}, text.slice(s, e)));
+    at = e;
+  }
+  p.append(text.slice(at));
+  return p;
+}
+
+export async function renderCheck(root: HTMLElement): Promise<void> {
+  clear(root);
+  const [st, stImg] = await Promise.all([deviceStatus(), deviceStatus(true)]);
+  const nano = st === "available";
+  let shot: Shot | null = null;
+
+  const area = h("textarea", { rows: 6, class: "alert-text", "aria-label": "The message you received", placeholder: "Paste the text or email here…" }) as HTMLTextAreaElement;
+  const thumb = h("div", { class: "thumb", hidden: true });
+  const file = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp", hidden: true }) as HTMLInputElement;
+  const out = h("div", { class: "check-out", "aria-live": "polite" });
+  const btn = h("button", { class: "btn primary" }, nano ? "🔒 Check it on this computer" : "Check it");
+
+  const setShot = async (f: Blob | null) => {
+    shot = f ? await toPng(f) : null;
+    clear(thumb);
+    thumb.hidden = !shot;
+    if (shot) thumb.append(h("img", { src: shot.url, alt: "Your screenshot" }), h("button", { class: "btn small", on: { click: () => void setShot(null) } }, "Remove"));
+  };
+  file.addEventListener("change", () => void setShot(file.files?.[0] ?? null));
+  const pick = h("button", { class: "btn small", disabled: stImg !== "available", on: { click: () => file.click() } }, "📷 Add a screenshot");
+  // Pasting a screenshot anywhere on this page attaches it. The listener goes when the page does.
+  const stop = new AbortController();
+  addEventListener("hashchange", () => stop.abort(), { once: true });
+  document.addEventListener("paste", (e) => {
+    const img = [...(e.clipboardData?.items ?? [])].find((i) => i.type.startsWith("image/"));
+    if (img && stImg === "available") { e.preventDefault(); void setShot(img.getAsFile()); }
+  }, { signal: stop.signal });
+
+  const show = (r: CheckResult, how: HTMLElement) => {
+    clear(out);
+    const lv = LEVEL[r.level];
+    const practise = PRACTICE_FOR[r.scamType] ? store.find(PRACTICE_FOR[r.scamType]!) : undefined;
+    out.append(h("section", { class: `card result ${lv.cls}` },
+      h("div", { class: "result-head" }, h("span", { class: "lvl-icon", "aria-hidden": "true" }, lv.icon), h("h2", {}, lv.title)),
+      r.text ? highlighted(r.text, r.found.map((f) => f.quote)) : null,
+      r.found.length
+        ? h("ul", { class: "flaglist" }, ...r.found.map((f) => {
+            const sign = SIGNS.find((s) => s.id === f.id)!;
+            return h("li", {}, h("strong", {}, "🚩 ", sign.label), h("div", { class: "small" }, "“", f.quote, "” · ", sign.why),
+              h("div", { class: "when" }, f.by === "model" ? "Found by Gemini Nano, and its quote checked by code" : "Found by code"));
+          }))
+        : h("p", {}, "That doesn't prove it's safe. If it asks for money, codes or personal details, check with someone you trust first."),
+      r.level !== "none" ? h("div", {}, h("h3", {}, "What to do"),
+        h("ul", { class: "tips" },
+          h("li", {}, "Don't reply, click links or call numbers in the message."),
+          h("li", {}, "Check it yourself: contact the company or person using a number or website you already know."),
+          h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash."),
+          h("li", {}, h("span", {}, "Report it: forward scam texts to 7726 (SPAM) and report at ", h("a", { href: "https://reportfraud.ftc.gov", target: "_blank", rel: "noopener" }, "ReportFraud.ftc.gov"),
+            ". If you lost money, also report at ", h("a", { href: "https://www.ic3.gov", target: "_blank", rel: "noopener" }, "ic3.gov"), " and call your bank."))),
+        h("p", { class: "small muted" }, "Sources: ", h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", target: "_blank", rel: "noopener" }, "FTC: spam text messages"), " · ",
+          h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams"))) : null,
+      practise ? h("a", { class: "btn", href: `#/play/${practise.id}` }, `Practise this kind of scam: ${practise.title} →`) : null,
+      h("div", { class: "explain-meta small muted" }, how, "A second opinion, not a guarantee.")));
+  };
+
+  btn.addEventListener("click", async () => {
+    const text = area.value.trim();
+    if (!text && !shot) { clear(out); out.append(h("p", { class: "error" }, "Paste the message, or add a screenshot of it.")); return; }
+    btn.disabled = true; clear(out);
+    const sentBefore = ledger.cloudBytes();
+    if (!nano) {
+      show(decide(text, null), h("span", { class: "where script" }, "Checked by code only: Gemini Nano isn't available in this browser"));
+      btn.disabled = false; return;
+    }
+    out.append(h("p", { class: "muted", role: "status" }, shot ? "Gemini Nano is reading your screenshot on this computer…" : "Gemini Nano is reading it on this computer…"));
+    try {
+      const { answer, ms } = await checkMessage(shot ? null : text, shot ? { mimeType: shot.mimeType, data: shot.data } : undefined);
+      const readText = shot ? (answer.text ?? "").trim() || text : text;
+      const r = decide(readText, answer);
+      const sent = ledger.cloudBytes() - sentBefore;
+      show(r, h("span", { class: "where dev" }, `🔒 Checked on this computer by Gemini Nano · ${(ms / 1000).toFixed(1)} s · ${sent} bytes sent`));
+    } catch (err) {
+      if (shot && !text) { clear(out); out.append(h("p", { class: "error" }, `Gemini Nano couldn't read the screenshot (${(err as Error).message}). Paste the words instead.`)); }
+      else show(decide(text, null), h("span", { class: "where script" }, `Checked by code only: Gemini Nano had a problem (${(err as Error).message})`));
+    } finally { btn.disabled = false; }
+  });
+
+  root.append(
+    h("div", { class: "eyebrow" }, nano ? "Gemini Nano · on this computer only" : "On this computer only"),
+    h("h1", {}, "Got a strange message? ", h("span", { class: "accent" }, "Check it privately.")),
+    h("p", { class: "lede", style: "max-width:48rem" }, "Paste a text or email you received, or add a screenshot. It's read on this computer and never sent anywhere, because a real message can hold your name, your bank or your family's details."),
+    h("div", { class: "drill-page" },
+      h("div", {},
+        h("div", { class: "row" }, h("span", { class: "small muted" }, "Try an example:"), ...EXAMPLES.map((e) =>
+          h("button", { class: "btn small", on: { click: () => { area.value = e.text; void setShot(null); } } }, e.label))),
+        area,
+        h("div", { class: "row" }, pick, file, thumb),
+        stImg !== "available" ? h("p", { class: "small muted" }, nano ? "Screenshots need a newer Gemini Nano with image input. Paste the words instead." : "Screenshots need Gemini Nano on this computer. Paste the words instead.") : null,
+        h("div", { class: "row" }, btn),
+        out),
+      h("aside", { class: "card side-note" }, tile("shield"),
+        h("h3", {}, "Your message stays here"),
+        nano
+          ? h("p", { class: "small" }, "Gemini Nano runs inside Chrome on this computer. It works with the Wi-Fi off, and the receipt in the top bar stays at 0 sent.")
+          : h("p", { class: "small" }, "This browser doesn't have Gemini Nano, so code checks the message against common warning signs. Nothing is sent: the cloud is never used for real messages."),
+        h("p", { class: "small muted" }, "Code keeps only warning signs whose quoted words are really in your message, so the model can't invent one."))),
+  );
+}

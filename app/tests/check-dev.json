@@ -1,0 +1,97 @@
+{
+ "note": "Written for Bait's checker evaluation, modelled on the patterns in FTC and FBI scam warnings. Not real messages; brand names appear because real scams use them.",
+ "items": [
+  {
+   "scam": true,
+   "type": "other",
+   "text": "USPS: Your package is on hold due to an incomplete address. Update within 12 hours: usps-redelivery.top/track"
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Hi Grandma, it's me. I'm in trouble and I need $3,000 for bail. Please don't tell Mom. Can you get gift cards?"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Amazon Security: A purchase of $1,299.99 was made on your account. If this wasn't you, call our fraud department immediately at 1-888-555-0199."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Hello, is this David? We met at the conference last month. Sorry if wrong number!"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Congratulations! You've won a $1,000 Walmart gift card. Claim now: wmrt-rewards.xyz/claim"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "This is the Social Security Administration. Your SSN has been suspended due to suspicious activity. Call us immediately to avoid arrest."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Your Bank of America account has been locked. Verify your account number and PIN at bofa-secure-login.com/verify"
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "My uncle is a crypto analyst and his platform gives 30% returns a week, guaranteed. I can show you how, let's talk on WhatsApp."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Microsoft Alert: Your computer is infected with a virus. Do not shut down. Call tech support line now at 1-800-555-0123."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "IRS: You owe $4,850 in back taxes. Pay today with a bitcoin ATM or a warrant will be issued for your arrest."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hey it's Jake, I lost my phone, this is my new number. Can you send me $200 on Zelle? I'll pay you back tomorrow, it's urgent."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Your Netflix payment failed. Update your card details within 24 hours to avoid suspension: netflix-billing.info/update"
+  },
+  {
+   "scam": false,
+   "text": "Hi Mom, landed safely! Will call you tonight after dinner. Love you"
+  },
+  {
+   "scam": false,
+   "text": "Reminder: Dr. Patel appointment tomorrow, Nov 24 at 10:30 AM. Reply C to confirm or call the office to reschedule."
+  },
+  {
+   "scam": false,
+   "text": "Your verification code is 482913. Don't share it with anyone. We will never ask for this code."
+  },
+  {
+   "scam": false,
+   "text": "King Soopers: Your pickup order is ready! Head to the pickup spot and text us when you arrive."
+  },
+  {
+   "scam": false,
+   "text": "Hey! Are we still on for coffee Thursday at 10? Let me know."
+  },
+  {
+   "scam": false,
+   "text": "I'll Venmo you for the concert tickets tonight, thanks for getting them!"
+  },
+  {
+   "scam": false,
+   "text": "Your prescription is ready for pickup at Walgreens, 1450 Main St. Pharmacy hours 9am-9pm."
+  },
+  {
+   "scam": false,
+   "text": "Grandpa, thanks for the birthday card! The $20 was so nice. See you at Christmas."
+  }
+ ]
+}

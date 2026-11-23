@@ -4,12 +4,14 @@
 //   observer            ONLY_ON_DEVICE   reads the player's reply for personal details and intent
 //   debrief             PREFER_IN_CLOUD  public facts only (scenario, flags, grade, language); on-device when offline
 //   drill maker         ONLY_IN_CLOUD    public alert text only
+//   message checker     ONLY_ON_DEVICE   a real message the player received (text or screenshot): never sent
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type GenerativeModel, type AI } from "firebase/ai";
 import { cloudConfigured, cloudModelName, getFirebaseApp } from "./firebase";
 import { Ledger, assertNoPlayerData, cleanDebrief } from "./engine/ledger";
 import { observerPrompt, observerSchema, scammerSchema } from "./engine/prompts";
 import { intentFromAnswers, type ObserverAnswers } from "./engine/backstop";
 import { assembleDrill, linesPrompt, linesSchema, outlinePrompt, outlineSchema, planPrompt, planSchema, type DrillLines, type DrillOutline, type DrillPlan } from "./engine/drill";
+import { checkPrompt, checkSchema } from "./engine/check";
 import type { GameState, Observation } from "./engine/types";
 
 export const ledger = new Ledger();
@@ -19,9 +21,11 @@ const EN = { expectedInputs: [{ type: "text" as const, languages: ["en"] }], exp
 
 export type DeviceStatus = "available" | "downloadable" | "downloading" | "unavailable" | "missing";
 
-export async function deviceStatus(): Promise<DeviceStatus> {
+const WITH_IMAGE = { expectedInputs: [{ type: "text" as const, languages: ["en"] }, { type: "image" as const }], expectedOutputs: EN.expectedOutputs };
+
+export async function deviceStatus(image = false): Promise<DeviceStatus> {
   if (!("LanguageModel" in self)) return "missing";
-  try { return (await LanguageModel.availability(EN)) as DeviceStatus; } catch { return "unavailable"; }
+  try { return (await LanguageModel.availability(image ? WITH_IMAGE : EN)) as DeviceStatus; } catch { return "unavailable"; }
 }
 
 export interface GenResult { text: string; source: "on_device" | "in_cloud"; ms: number }
@@ -66,6 +70,26 @@ function observerModel() {
     mode: InferenceMode.ONLY_ON_DEVICE,
     onDeviceParams: { createOptions: EN as never, promptOptions: { responseConstraint: observerSchema } },
   }));
+}
+
+function checkModel(image: boolean) {
+  return model(`check:${image}`, (a) => getGenerativeModel(a, {
+    mode: InferenceMode.ONLY_ON_DEVICE,
+    onDeviceParams: { createOptions: (image ? WITH_IMAGE : EN) as never, promptOptions: { responseConstraint: checkSchema } },
+  }));
+}
+
+export interface CheckAnswer { text?: string; signs?: { id: string; quote: string }[]; scam_type?: string }
+
+/** Reads a message the player received, on this computer only. image: a PNG or JPEG screenshot, base64. */
+export async function checkMessage(text: string | null, image?: { mimeType: "image/png" | "image/jpeg"; data: string }): Promise<{ answer: CheckAnswer; ms: number }> {
+  const t0 = performance.now();
+  const res = await checkModel(!!image).generateContent(image ? [checkPrompt(null), { type: "inlineData" as const, inlineData: image }] : checkPrompt(text ?? ""));
+  if (res.response.inferenceSource === "in_cloud") throw new Error("refused to run in the cloud"); // ONLY_ON_DEVICE can't, but never trust it silently
+  stats.onDevice++;
+  let answer: CheckAnswer = {};
+  try { answer = JSON.parse(res.response.text()) as CheckAnswer; } catch { answer = {}; }
+  return { answer, ms: Math.round(performance.now() - t0) };
 }
 
 /** Languages Chrome's on-device model can write (developer.chrome.com/docs/ai/get-started, Chrome 149+). */
