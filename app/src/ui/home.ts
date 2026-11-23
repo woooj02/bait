@@ -131,10 +131,10 @@ export async function renderHome(root: HTMLElement): Promise<void> {
 
   const demo = h("div", { class: "demo-phone", "aria-label": "Example of a practice conversation", role: "img" },
     h("div", { class: "demo-head" }, h("div", { class: "avatar" }, "L"), h("div", {}, h("strong", { class: "small" }, "+1 (303) 555-0147"), h("div", { class: "muted small" }, "Not in your contacts")), h("span", { class: "demo-label" }, "Example")),
-    h("div", { class: "bubble scammer" }, "Hi Margaret! Are we still on for lunch Thursday? 😊", h("div", { class: "meta" }, h("span", { class: "where dev" }, "on this computer · 0 bytes sent"))),
-    h("div", { class: "bubble player" }, "Sorry, wrong number! I'm Ruth, from Lakewood."),
+    h("div", { class: "bubble them" }, "Hi Margaret! Are we still on for lunch Thursday? 😊", h("div", { class: "meta" }, h("span", { class: "where dev" }, "on this computer · 0 bytes sent"))),
+    h("div", { class: "bubble me" }, "Sorry, wrong number! I'm Ruth, from Lakewood."),
     h("div", { class: "note-chip knows" }, "📍", h("span", {}, "They now know your name and your town")),
-    h("div", { class: "bubble scammer" }, "Oh, I'm so sorry Ruth! Lakewood is lovely. Do you live there on your own?", h("div", { class: "meta" }, h("span", { class: "where dev" }, "on this computer · 0 bytes sent"))),
+    h("div", { class: "bubble them" }, "Oh, I'm so sorry Ruth! Lakewood is lovely. Do you live there on your own?", h("div", { class: "meta" }, h("span", { class: "where dev" }, "on this computer · 0 bytes sent"))),
     h("div", { class: "note-chip flag" }, "🚩", h("span", {}, "Red flag: a stranger texts “by mistake” and keeps chatting")));
 
   root.append(

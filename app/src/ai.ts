@@ -62,7 +62,8 @@ function scammerDevice(system: string) {
 }
 
 function scammerCloud(system: string) {
-  return model(`scammer-cloud:${system}`, (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(scammerSchema, system) }));
+  // A chat can't wait long: after 15 s the turn falls back to the scripted line (see play.ts).
+  return model(`scammer-cloud:${system}`, (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(scammerSchema, system) }, { timeout: 15_000 }));
 }
 
 function observerModel() {
@@ -118,7 +119,7 @@ export async function prepareDevice(onProgress: (p: number) => void): Promise<vo
 // Google sometimes answers "high demand" (HTTP 500/503) or rate-limits (429) for a moment.
 const TRANSIENT = /high demand|overloaded|try again later|abort|timed? ?out|\[(?:429|500|502|503|504)\b/i;
 
-async function run(feature: string, mode: string, m: GenerativeModel, payload: string, ledgerPayload = payload): Promise<GenResult> {
+async function run(feature: string, mode: string, m: GenerativeModel, payload: string, ledgerPayload = payload, attempts = 3): Promise<GenResult> {
   const t0 = performance.now();
   let res: Awaited<ReturnType<GenerativeModel["generateContent"]>>;
   for (let attempt = 1; ; attempt++) {
@@ -128,7 +129,7 @@ async function run(feature: string, mode: string, m: GenerativeModel, payload: s
       // A cloud request that failed was still sent, so it belongs on the "What left this device" page too.
       if (mode !== "ONLY_ON_DEVICE" && navigator.onLine) ledger.add({ feature, mode, model: cloudModelName, source: "in_cloud", payload: ledgerPayload, failed: status ? `HTTP ${status}` : "no answer" });
       if (mode === "ONLY_ON_DEVICE" || !TRANSIENT.test(msg)) throw err;
-      if (attempt < 3) { await new Promise((r) => setTimeout(r, attempt * 2500)); continue; }
+      if (attempt < attempts) { await new Promise((r) => setTimeout(r, attempt * 2500)); continue; }
       throw new Error("Gemini in the cloud is busy right now (Google reported high demand). Please try again in a minute.");
     }
   }
@@ -142,16 +143,17 @@ async function run(feature: string, mode: string, m: GenerativeModel, payload: s
 }
 
 export async function scammerTurn(where: "on_device" | "in_cloud", system: string, prompt: string): Promise<GenResult> {
-  if (where === "in_cloud") return run("Scammer (cloud, you consented)", "ONLY_IN_CLOUD", scammerCloud(system), prompt, `[system] ${system}\n\n${prompt}`);
+  if (where === "in_cloud") return run("Scammer (cloud, you consented)", "ONLY_IN_CLOUD", scammerCloud(system), prompt, `[system] ${system}\n\n${prompt}`, 1);
   return run("Scammer", "ONLY_ON_DEVICE", scammerDevice(system), prompt);
 }
 
 export async function observe(scammer: string, reply: string, where: "on_device" | "in_cloud"): Promise<Observation> {
   const prompt = observerPrompt(scammer, reply);
   const m = where === "in_cloud"
-    ? model("observer-cloud", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(observerSchema) }))
+    ? model("observer-cloud", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(observerSchema) }, { timeout: 12_000 }))
     : observerModel();
-  const r = await run(where === "in_cloud" ? "Reply check (cloud, you consented)" : "Reply check", where === "in_cloud" ? "ONLY_IN_CLOUD" : "ONLY_ON_DEVICE", m, prompt);
+  // One try in the cloud: if it fails, code's own reading of the reply is used (mergeObservation in play.ts).
+  const r = await run(where === "in_cloud" ? "Reply check (cloud, you consented)" : "Reply check", where === "in_cloud" ? "ONLY_IN_CLOUD" : "ONLY_ON_DEVICE", m, prompt, prompt, 1);
   const j = JSON.parse(r.text);
   const answers: ObserverAnswers = { done: j.done === true, will_do: j.will_do === true, says_no: j.says_no === true, doubts: j.doubts === true };
   return { intent: intentFromAnswers(answers, reply), reveals: Array.isArray(j.reveals) ? j.reveals : [], answers };

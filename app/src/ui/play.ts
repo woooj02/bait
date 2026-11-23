@@ -1,4 +1,4 @@
-import { h, clear, sleep } from "./dom";
+import { h, clear, marked, sleep } from "./dom";
 import { fish, shortKind } from "./art";
 import { PARTNER_NAME } from "./home";
 import { store } from "../store";
@@ -150,7 +150,10 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
         if (text && repeatsEarlier(s, text)) { text = null; why = "script (AI repeated itself)"; }
         else if (text && missesBeat(s, pb, text)) { text = beatLine(s, pb); fallback = true; source = "scripted"; why = "script (AI skipped this step)"; }
       } catch (err) {
-        showNote(`The AI partner had a problem (${(err as Error).message}). This message comes from the script.`);
+        why = partner === "in_cloud" ? "script (cloud didn't answer)" : "script (AI had a problem)";
+        showNote(partner === "in_cloud"
+          ? `Gemini in the cloud didn't answer in time (${(err as Error).message}). This message comes from the script; the next one tries Gemini again.`
+          : `Gemini Nano had a problem (${(err as Error).message}). This message comes from the script.`);
       }
       if (!text) { text = cannedLine(s, pb); fallback = true; source = "scripted"; }
     } else text = cannedLine(s, pb);
@@ -173,7 +176,13 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     s.turns.pop(); // recordPlayer re-adds it with the stage it belonged to
     shownTurns = s.turns.length + 1; // the bubble already on screen stays as it is
     const obs = mergeObservation(text, model, lastScammer);
+    const before = s.reveals.length;
     recordPlayer(s, pb, text, obs);
+    // Coach mode: the words that gave something away light up in the player's own bubble.
+    const leaked = s.reveals.slice(before);
+    if (coach && leaked.length && lastPlayerBubble?.firstElementChild) {
+      lastPlayerBubble.firstElementChild.replaceWith(marked("div", "", text, leaked.map((r) => r.text), () => "The scammer now knows this"));
+    }
     // Coach mode shows how the reply was read, so a misreading is visible instead of silently ending the game.
     if (coach && lastPlayerBubble) {
       const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this computer") : "checked by script";

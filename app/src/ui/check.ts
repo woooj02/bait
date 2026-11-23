@@ -1,4 +1,4 @@
-import { h, clear } from "./dom";
+import { h, clear, marked } from "./dom";
 import { tile } from "./art";
 import { checkMessage, deviceStatus, ledger } from "../ai";
 import { decide, PRACTICE_FOR, SIGNS, type CheckResult } from "../engine/check";
@@ -27,26 +27,6 @@ async function toPng(file: Blob): Promise<Shot> {
   c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
   const url = c.toDataURL("image/png");
   return { mimeType: "image/png", data: url.split(",")[1], url };
-}
-
-/** The message with each quoted warning sign highlighted. */
-function highlighted(text: string, quotes: string[]): HTMLElement {
-  const p = h("p", { class: "msg-text" });
-  const lower = text.toLowerCase();
-  const spans: [number, number][] = [];
-  for (const q of quotes) {
-    const i = lower.indexOf(q.toLowerCase().trim());
-    if (i >= 0) spans.push([i, i + q.trim().length]);
-  }
-  spans.sort((a, b) => a[0] - b[0]);
-  let at = 0;
-  for (const [s, e] of spans) {
-    if (s < at) continue;
-    p.append(text.slice(at, s), h("mark", {}, text.slice(s, e)));
-    at = e;
-  }
-  p.append(text.slice(at));
-  return p;
 }
 
 export async function renderCheck(root: HTMLElement): Promise<void> {
@@ -83,7 +63,7 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
     const practise = PRACTICE_FOR[r.scamType] ? store.find(PRACTICE_FOR[r.scamType]!) : undefined;
     out.append(h("section", { class: `card result ${lv.cls}` },
       h("div", { class: "result-head" }, h("span", { class: "lvl-icon", "aria-hidden": "true" }, lv.icon), h("h2", {}, lv.title)),
-      r.text ? highlighted(r.text, r.found.map((f) => f.quote)) : null,
+      r.text ? marked("p", "msg-text", r.text, r.found.map((f) => f.quote)) : null,
       r.found.length
         ? h("ul", { class: "flaglist" }, ...r.found.map((f) => {
             const sign = SIGNS.find((s) => s.id === f.id)!;
