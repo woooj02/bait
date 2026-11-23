@@ -51,7 +51,7 @@ flowchart LR
   N --> C[Safety filter<br/>fictional links/numbers only,<br/>no refusals, no stolen facts]
   C --> UI[Chat + red flags + dossier]
   G --> D[Debrief payload<br/>public facts only] --> Guard[Privacy guard] --> Cloud[Gemini · PREFER_IN_CLOUD]
-  A[Public alert text] --> Cloud2[Gemini · ONLY_IN_CLOUD] --> PV[Playbook validator] --> G
+  A[Public alert text] --> Cloud2[Gemini · ONLY_IN_CLOUD<br/>3 short steps] --> PV[Playbook validator] --> G
 ```
 
 - **The model writes words; code makes decisions.** Stage changes, red flags, winning and losing, and grading are
@@ -122,7 +122,10 @@ On first use, click **Download the private practice partner**: Chrome downloads 
 - Done and verified in Chrome: all three scenarios end to end with Gemini Nano on-device, the scripted fallback, coach
   and test modes, the debrief, and the ledger. With the network cut, a whole game still plays, and the debrief falls
   back from the cloud to Nano (verified in Spanish).
-- Built, not yet verified against a live Firebase project: the cloud debrief, the drill builder and App Check.
+- Verified against a live Firebase project (Gemini Developer API, `gemini-3.5-flash-lite`, App Check with reCAPTCHA
+  Enterprise, enforcement on): the cloud debrief and the drill builder. When Google's free tier is busy it rejects
+  long answers, so a drill is built in three short requests (outline, days, messages). Each is retried, and finished
+  steps are kept, so pressing **Build** again continues where it stopped.
 
 ## Licence
 
