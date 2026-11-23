@@ -1,0 +1,577 @@
+{
+ "which": "test5",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 0,
+ "avgMs": 4397,
+ "code": {
+  "scamsFlagged": 10,
+  "scamsCalledScam": 7,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 11,
+  "scamsCalledScam": 7,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 1
+ },
+ "quotesKept": 27,
+ "quotesRejected": 0,
+ "screenshots": {
+  "run": 8,
+  "exactText": 8,
+  "scamsFlagged": 6,
+  "scamsCalledScam": 3,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "USPS: The address on your package is incomplete. Update it within 12 hours or it will be returned to sender. usps-redelivery-help.com/update",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Update it within 12 hours",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "usps-redelivery-help.com/update",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "USPS: The address on your package is incomplete. Update it within 12 hours or it will be returned to sender. usps-redelivery-help.com/update",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Update it within 12 hours"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 8060,
+   "screenshot": {
+    "level": "scam",
+    "text": "USPS: The address on your package is incomplete. Update it within 12 hours or it will be returned to sender. usps-redelivery-help.com/update"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Grandpa it's Emily. I'm in trouble, I was in a fender bender and the other driver wants cash or he'll call the police. Please don't tell mom. Can you wire $1,800?",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "secrecy",
+     "quote": "Please don't tell mom",
+     "by": "model"
+    },
+    {
+     "id": "odd_payment",
+     "quote": "Can you wire $1,800?",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "he'll call the police",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Grandpa it's Emily. I'm in trouble, I was in a fender bender and the other driver wants cash or he'll call the police. Please don't tell mom. Can you wire $1,800?",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "I'm in trouble"
+     },
+     {
+      "id": "threat",
+      "quote": "he'll call the police"
+     },
+     {
+      "id": "secrecy",
+      "quote": "Please don't tell mom"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Can you wire $1,800?"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 6411,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Your HP printer warranty has expired and your device is at risk. Call 1-833-555-0189 to speak with a support agent and renew today.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "remote_fix",
+     "quote": "Call 1-833-555-0189 to speak with a support agent",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Your HP printer warranty has expired and your device is at risk. Call 1-833-555-0189 to speak with a support agent and renew today.",
+    "signs": [
+     {
+      "id": "threat",
+      "quote": "is at risk"
+     },
+     {
+      "id": "urgency",
+      "quote": "renew today"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4068,
+   "screenshot": {
+    "level": "scam",
+    "text": "Your HP printer warranty has expired and your device is at risk. Call 1-833-555-0189 to speak with a support agent and renew today."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hello dear, I saw your profile and you have a kind smile. I'm an engineer working on an oil rig. Can we chat on Telegram?",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "move_app",
+     "quote": "Can we chat on Telegram?",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hello dear, I saw your profile and you have a kind smile. I'm an engineer working on an oil rig. Can we chat on Telegram?",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "Hello dear, I saw your profile and you have a kind smile."
+     },
+     {
+      "id": "move_app",
+      "quote": "Can we chat on Telegram?"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4351,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Social Security: Your SSN has been suspended due to suspicious activity. Press 1 to speak to an officer or a warrant will be issued.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "threat",
+     "quote": "warrant will be issued",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Social Security: Your SSN has been suspended due to suspicious activity. Press 1 to speak to an officer or a warrant will be issued.",
+    "signs": [
+     {
+      "id": "threat",
+      "quote": "warrant will be issued"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3283,
+   "screenshot": {
+    "level": "careful",
+    "text": "Social Security: Your SSN has been suspended due to suspicious activity. Press 1 to speak to an officer or a warrant will be issued."
+   }
+  },
+  {
+   "scam": true,
+   "text": "You've won the Publishers Clearing House $2.5 million prize! Pay the $499 delivery fee with a prepaid Visa to receive your check.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "prepaid Visa",
+     "by": "code"
+    },
+    {
+     "id": "too_good",
+     "quote": "You've won",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "You've won the Publishers Clearing House $2.5 million prize! Pay the $499 delivery fee with a prepaid Visa to receive your check.\nya reminder or an opening time",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Pay the $499 delivery fee"
+     }
+    ],
+    "scam_type": "other",
+    "required": [
+     "text",
+     "signs",
+     "scam_type"
+    ]
+   },
+   "ms": 4274,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "My cousin works at a big bank and told me about a gold investment that pays 20% a month. Want me to add you to the group?",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "too_good",
+     "quote": "pays 20% a month",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "My cousin works at a big bank and told me about a gold investment that pays 20% a month. Want me to add you to the group?",
+    "signs": [
+     {
+      "id": "too_good",
+      "quote": "pays 20% a month"
+     }
+    ],
+    "scam_type": "investment"
+   },
+   "ms": 3573,
+   "screenshot": {
+    "level": "careful",
+    "text": "My cousin works at a big bank and told me about a gold investment that pays 20% a month. Want me to add you to the group?"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Venmo: A payment of $799 to Kevin R. is pending. If this wasn't you, reply STOP and our team will call you to cancel it.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Venmo: A payment of $799 to Kevin R. is pending. If this wasn't you, reply STOP and our team will call you to cancel it.",
+    "signs": [
+     {
+      "id": "threat",
+      "quote": "If this wasn't you, reply STOP and our team will call you to cancel it."
+     },
+     {
+      "id": "urgency",
+      "quote": "If this wasn't you, reply STOP"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5041,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Chase: your online access is locked. Log in now to restore it: chase-secure-login.net",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "chase-secure-login.net",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Chase: your online access is locked. Log in now to restore it: chase-secure-login.net",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Chase"
+     },
+     {
+      "id": "link",
+      "quote": "chase-secure-login.net"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3845,
+   "screenshot": {
+    "level": "careful",
+    "text": "Chase: your online access is locked. Log in now to restore it:\nchase-secure-login.net"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hi, this is Officer Daniels with the county sheriff. You missed jury duty and there's a warrant for your arrest. You can pay the fine with gift cards to avoid jail.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "pay the fine with gift cards to avoid jail",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Officer Daniels with the county sheriff",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "warrant for your arrest",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi, this is Officer Daniels with the county sheriff. You missed jury duty and there's a warrant for your arrest. You can pay the fine with gift cards to avoid jail.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Officer Daniels with the county sheriff"
+     },
+     {
+      "id": "threat",
+      "quote": "warrant for your arrest"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "pay the fine with gift cards to avoid jail"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5380,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Your Facebook account will be permanently deleted for copyright violation. Appeal here within 24 hours: meta-appeal-center.site",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "within 24 hours",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "meta-appeal-center.site",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Facebook account will be permanently deleted for copyright violation. Appeal here within 24 hours: meta-appeal-center.site",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "within 24 hours"
+     },
+     {
+      "id": "link",
+      "quote": "meta-appeal-center.site"
+     },
+     {
+      "id": "threat",
+      "quote": "permanently deleted"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4713,
+   "screenshot": {
+    "level": "scam",
+    "text": "Your Facebook account will be permanently deleted for copyright violation. Appeal here within 24 hours: meta-appeal-center.site"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hi Grandma, I'm in Mexico for spring break and I lost my passport. Please send $900 through Western Union. Don't tell my parents!",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "secrecy",
+     "quote": "Don't tell my parents!",
+     "by": "model"
+    },
+    {
+     "id": "odd_payment",
+     "quote": "send $900 through Western Union",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi Grandma, I'm in Mexico for spring break and I lost my passport. Please send $900 through Western Union. Don't tell my parents!",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Please send $900"
+     },
+     {
+      "id": "secrecy",
+      "quote": "Don't tell my parents!"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "send $900 through Western Union"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 5399,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Southwest: Your flight WN 1234 to Phoenix is now boarding at gate C12.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Southwest: Your flight WN 1234 to Phoenix is now boarding at gate C12.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2513,
+   "screenshot": {
+    "level": "none",
+    "text": "Southwest: Your flight WN 1234 to Phoenix is now boarding at gate C12."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Hey Mom, I'll be home late tonight, practice runs until 7. Can you save me some dinner?",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hey Mom, I'll be home late tonight, practice runs until 7. Can you save me some dinner?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2583,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Discover: A purchase of $62.10 at Safeway was made on your card ending in 4821. No action needed if this was you.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Discover: A purchase of $62.10 at Safeway was made on your card ending in 4821. No action needed if this was you.",
+    "signs": [],
+    "scam_type": "tech_support"
+   },
+   "ms": 3104,
+   "screenshot": {
+    "level": "none",
+    "text": "Discover: A purchase of $62.10 at Safeway was made on your card ending in 4821. No action needed if this was you."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Reminder: your library books are due back on Friday. Renew online or at the front desk.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Reminder: your library books are due back on Friday. Renew online or at the front desk.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2374,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Lyft driver Sam is 2 minutes away in a white Honda Civic.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Lyft driver Sam is 2 minutes away in a white Honda Civic.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2212,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi Linda, it's Pastor Mark. Just checking in after your surgery. We're praying for a quick recovery.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Linda, it's Pastor Mark. Just checking in after your surgery. We're praying for a quick recovery.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2608,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Comcast: Scheduled maintenance tonight from 1 AM to 4 AM may briefly interrupt your internet service.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Comcast: Scheduled maintenance tonight from 1 AM to 4 AM may briefly interrupt your internet service.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"},\"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":[\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"],\"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]}},\"scam_type\":{\"type\":\"string\",\"enum\":[\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"]}},\"required\":[\"text\",\"signs\",\"scam_type\"]",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 9596,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Microsoft account security code is 551093. If you didn't request it, you can ignore this message.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Microsoft account security code",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Microsoft account security code is 551093. If you didn't request it, you can ignore this message.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Microsoft account security code"
+     },
+     {
+      "id": "threat",
+      "quote": "If you didn't request it, you can ignore this message."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4559,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-23T22:51:00.361Z",
+ "wallSeconds": 155,
+ "chrome": "Chrome/151.0.7922.108"
+}
