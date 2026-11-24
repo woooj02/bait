@@ -21,6 +21,8 @@ Two more things, for the moments outside practice:
   Then **Report it** fills in what a fraud report asks for (their number or link, who they claimed to be, what they
   wanted, how they wanted to be paid), copied from the message by plain code, as a description to paste into
   ReportFraud.ftc.gov. If you already paid, it shows the FTC's recovery steps for that way of paying.
+  **Chrome extension:** select a message on any page, right-click **Check with Bait, on this computer**, and a side
+  panel checks it with Nano. Its build holds no Firebase project, so there is no cloud it could send to.
 - **Send a practice to someone you care about.** A bundled scam is a plain link. A drill built from this month's
   alert travels inside the link itself, so a daughter can turn an FBI warning into a drill and text it to her dad.
   The link holds only the scenario, never replies or results, and Bait re-checks a shared drill like a fresh one.
@@ -174,6 +176,7 @@ cp .env.example .env.local   # optional: your Firebase web config, needed only f
 npm run dev                  # http://localhost:5173
 npm test                     # engine, privacy guard, message checker and share-link tests
 npm run a11y                 # accessibility audit of every screen (needs the dev server)
+npm run build:extension      # the Chrome extension, into ../dist-extension (Load unpacked)
 ```
 
 **Try it: https://bait-cfef0.web.app** in desktop Chrome. If Chrome can run Gemini Nano, download it once from

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Bait: check a message privately",
+  "short_name": "Bait",
+  "version": "0.1.0",
+  "description": "Select a strange text or email on any page, right-click, Check with Bait. Gemini Nano reads it on this computer: nothing is sent.",
+  "minimum_chrome_version": "138",
+  "permissions": ["contextMenus", "sidePanel", "storage"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Check a message with Bait", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
