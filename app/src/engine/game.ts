@@ -70,6 +70,8 @@ export function repeatsEarlier(s: GameState, text: string): boolean {
 }
 
 const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ").trim();
+/** The fact itself, without the note cleanObservation adds to a name ("Danny (a name you gave them)" → "danny"). */
+const core = (t: string) => norm(t).replace(/\s*\(a name you gave them\)$/, "");
 
 export function addReveals(s: GameState, items: { kind: Reveal["kind"]; text: string }[]): Reveal[] {
   const added: Reveal[] = [];
@@ -78,9 +80,9 @@ export function addReveals(s: GameState, items: { kind: Reveal["kind"]; text: st
     const text = it.text.trim().slice(0, 80);
     if (text.length < 2) continue;
     // The same fact under another heading ("husband passed" after "my husband passed") is shown once.
-    const multiWord = norm(text).split(" ").length >= 2;
-    const dup = s.reveals.some((r) => (r.kind === it.kind && (norm(r.text).includes(norm(text)) || norm(text).includes(norm(r.text))))
-      || (multiWord && norm(r.text).includes(norm(text))) || norm(r.text) === norm(text));
+    const c = core(text), multiWord = c.split(" ").length >= 2;
+    const dup = s.reveals.some((r) => (r.kind === it.kind && (core(r.text).includes(c) || c.includes(core(r.text))))
+      || (multiWord && core(r.text).includes(c)) || core(r.text) === c);
     if (!dup) { const r = { kind: it.kind, text, turn }; s.reveals.push(r); added.push(r); }
   }
   return added;

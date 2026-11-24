@@ -263,6 +263,8 @@ describe("dossier wording", () => {
     addReveals(s, o.reveals);
     expect(s.reveals.filter((r) => /retired/i.test(r.text)).map((r) => [r.kind, r.text])).toEqual([["work", "retired"]]);
     expect(s.reveals.filter((r) => r.text === "Lakewood")).toHaveLength(1);
+    addReveals(s, [{ kind: "family", text: "My grandson Danny" }, { kind: "family", text: "Danny (a name you gave them)" }]);
+    expect(s.reveals.filter((r) => /Danny/.test(r.text)).map((r) => r.text)).toEqual(["My grandson Danny"]);
   });
 });
 
