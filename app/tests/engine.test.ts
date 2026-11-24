@@ -196,6 +196,14 @@ describe("scammer keeps the player's facts as the player's", () => {
     expect(claimsPlayerFacts("Since my grandson moved away it's quiet.", reveals)).toBe(true);
     expect(claimsPlayerFacts("Is Lakewood a nice place to live? How is your grandson Jake?", reveals)).toBe(false);
   });
+  it("rejects messages that credit the player with a place they never gave (Nano clip, 2026-11-23)", async () => {
+    const { inventsPlayerPlace } = await import("../src/engine/prompts");
+    const lakewood = [{ kind: "location" as const, text: "Lakewood", turn: 1 }];
+    expect(inventsPlayerPlace("It's so nice to finally connect. You mentioned you're in Meadow Creek – it's a lovely town!", [])).toBe(true);
+    expect(inventsPlayerPlace("You said you live in Denver, right?", lakewood)).toBe(true);
+    expect(inventsPlayerPlace("You mentioned you're in Lakewood, such a lovely town!", lakewood)).toBe(false);
+    expect(inventsPlayerPlace("Where are you from? I'm in Willow Creek.", [])).toBe(false);
+  });
 });
 
 describe("bundled scenarios", () => {

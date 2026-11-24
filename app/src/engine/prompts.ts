@@ -72,6 +72,15 @@ export function claimsPlayerFacts(text: string, reveals: Reveal[] = []): boolean
   return false;
 }
 
+/** True if the message credits the player with a place they never gave: Nano once opened with "You mentioned you're in
+ *  Meadow Creek" to a player who had only said her name (Nano clip, 2026-11-23). */
+export function inventsPlayerPlace(text: string, reveals: Reveal[] = []): boolean {
+  const said = reveals.filter((r) => r.kind === "location").map((r) => r.text.toLowerCase()).join(" | ");
+  const re = /\b[Yy]ou(?:['’]ve)? (?:mentioned|said|told me|wrote)\b[^.?!]{0,40}?\b(?:in|from|near|to|around)\s+((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+)?)/g;
+  for (const m of text.matchAll(re)) if (!said.includes(m[1].split(/\s+/)[0].toLowerCase())) return true;
+  return false;
+}
+
 export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[] = []): string | null {
   let text = raw.trim();
   try {
@@ -87,6 +96,7 @@ export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[]
     .replace(/^(?:(?:Mr|Mrs|Ms|Dr)\.? )?[A-Z][a-z]+(?: [A-Z][a-z]+)?:\s+/, "").trim(); // a speaker label like "Dale Burton:"
   if (text.length < 2 || REFUSAL.test(text)) return null;
   if (claimsPlayerFacts(text, reveals)) return null; // the scammer must use the player's facts as theirs
+  if (inventsPlayerPlace(text, reveals)) return null; // nor credit the player with a place they never gave
   if (/\[[^\]]{2,40}\]|\{\{|<[A-Za-z' ]{2,30}>/.test(text)) return null; // template placeholders like "[Player's Name]"
   // Safety: only the playbook's fictional link may appear; no phone numbers except the 555-01xx range.
   const links = text.match(/\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|app|xyz|info|biz|us|example)\b(?:\/\S*)?/gi) ?? [];
