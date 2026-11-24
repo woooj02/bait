@@ -8,7 +8,12 @@
 import { STRONG, type CheckResult, type ScamType } from "./check";
 
 export type Reply = "yes" | "no" | "unsure";
-export interface Effect { points: number; note: string }
+export interface Effect {
+  points: number;
+  note: string;
+  /** For the fraud report, in the first person: what this answer tells the FTC. */
+  report?: string;
+}
 export interface Question {
   id: string;
   ask: string;
@@ -70,7 +75,7 @@ export function contextOf(r: CheckResult): Context {
 const SECRET: Question = {
   id: "keep_secret", ask: "Did they ask you to keep it from your family or your bank?", shown: (r) => has(r, "secrecy"),
   answers: {
-    yes: { points: 3, note: "Asking you to keep it quiet is how scammers stop the people who would warn you. Tell someone you trust." },
+    yes: { points: 3, note: "Asking you to keep it quiet is how scammers stop the people who would warn you. Tell someone you trust.", report: "They asked me to keep it from my family or my bank." },
     no: { points: 0, note: "Good. If they ever ask you to keep it secret, that's a warning sign." },
     unsure: { points: 0, note: "If they ever ask you to keep it secret, that's a warning sign." },
   },
@@ -78,7 +83,7 @@ const SECRET: Question = {
 const PAY: Question = {
   id: "asks_pay", ask: "Have they asked you to pay with gift cards, crypto, cash, a wire or an app like Zelle?", shown: (r) => has(r, "odd_payment"),
   answers: {
-    yes: { points: 3, note: "Real companies and agencies don't ask for these. Money sent this way is almost impossible to get back." },
+    yes: { points: 3, note: "Real companies and agencies don't ask for these. Money sent this way is almost impossible to get back.", report: "They asked me to pay with gift cards, crypto, cash, a wire or a payment app." },
     no: { points: 0, note: "Good. If they do ask, don't pay: check with someone you trust first." },
     unsure: { points: 0, note: "If they ask for gift cards, crypto, cash or a wire, it's a scam." },
   },
@@ -86,7 +91,7 @@ const PAY: Question = {
 const MOVE_APP: Question = {
   id: "move_app", ask: "Have they asked you to keep chatting on WhatsApp, Telegram or another app?", shown: (r) => has(r, "move_app"),
   answers: {
-    yes: { points: 2, note: "Moving the chat gets around your phone company's spam filters." },
+    yes: { points: 2, note: "Moving the chat gets around your phone company's spam filters.", report: "They asked me to move the conversation to another app." },
     no: { points: 0, note: "If they ask, that's a warning sign." },
     unsure: { points: 0, note: "If they ask to move to another app, that's a warning sign." },
   },
@@ -96,10 +101,10 @@ export const QUESTIONS: Record<Context, Question[]> = {
   job: [
     { id: "applied", ask: "Did you apply for this job yourself?", answers: {
       yes: { points: 0, note: "Even so, look the company up yourself and contact it through its own website." },
-      no: { points: 2, note: "Job offers you never applied for, by text, are a common scam." },
+      no: { points: 2, note: "Job offers you never applied for, by text, are a common scam.", report: "I never applied for this job." },
       unsure: { points: 1, note: "Look the company up yourself and contact it through its own website." } } },
     { id: "job_pay", ask: "Have they asked you to pay for training or equipment, or to deposit a check and send part of it back?", answers: {
-      yes: { points: 4, note: "Real employers never ask you to pay to work or to send money back. A check like that bounces later, and the bank takes the money back from you." },
+      yes: { points: 4, note: "Real employers never ask you to pay to work or to send money back. A check like that bounces later, and the bank takes the money back from you.", report: "They asked me to pay for training or equipment, or to send back part of a check." },
       no: { points: 0, note: "Good. If they ever ask, it's a scam." },
       unsure: { points: 0, note: "If they ask you to pay, or to send back part of a check, it's a scam." } } },
     MOVE_APP,
@@ -107,30 +112,30 @@ export const QUESTIONS: Record<Context, Question[]> = {
   prize: [
     { id: "entered", ask: "Did you enter a contest, drawing or sweepstakes with them?", answers: {
       yes: { points: 0, note: "Even so, check on the company's own website, not with the link in the message." },
-      no: { points: 2, note: "You can't win a contest you never entered." },
+      no: { points: 2, note: "You can't win a contest you never entered.", report: "I never entered a contest with them." },
       unsure: { points: 1, note: "Check on the company's own website, not with the link in the message." } } },
     { id: "pay_to_claim", ask: "Have they asked you to pay a fee, taxes or shipping to get it?", answers: {
-      yes: { points: 4, note: "Real prizes never make you pay to collect them. That's always a scam." },
+      yes: { points: 4, note: "Real prizes never make you pay to collect them. That's always a scam.", report: "They asked me to pay a fee, taxes or shipping to get a prize." },
       no: { points: 0, note: "Good. If they ask you to pay anything to collect it, it's a scam." },
       unsure: { points: 0, note: "If they ask you to pay anything to collect it, it's a scam." } } },
   ],
   code: [
     { id: "asked_code", ask: "Did you just ask for this code yourself, for example while signing in?", answers: {
       yes: { points: 0, note: "Then it's meant for you alone. Never read it out or send it to anyone, even someone who says they're from the company." },
-      no: { points: 2, note: "Someone may be trying to get into your account. Don't share the code, and change that account's password in the company's own app or website." },
+      no: { points: 2, note: "Someone may be trying to get into your account. Don't share the code, and change that account's password in the company's own app or website.", report: "I did not ask for this code." },
       unsure: { points: 1, note: "If you didn't ask for it, someone may be trying to get into your account. Don't share it." } } },
     { id: "wants_code", ask: "Has anyone called, texted or emailed asking you to tell them this code?", answers: {
-      yes: { points: 4, note: "That's a scam. No real company asks you for a code it sent you. Don't share it." },
+      yes: { points: 4, note: "That's a scam. No real company asks you for a code it sent you. Don't share it.", report: "Someone asked me to tell them the code." },
       no: { points: 0, note: "Good. If anyone asks you for it, that's a scam." },
       unsure: { points: 0, note: "If anyone asks you for it, that's a scam." } } },
   ],
   relative: [
     { id: "usual_number", ask: "Did it come from the number you already have saved for them?", answers: {
       yes: { points: 0, note: "That's a good sign, but numbers can be faked. If they ask for money, call them on that number and hear their voice first." },
-      no: { points: 3, note: "Scammers often say they have a new number or lost their phone. Call your relative on the number you already have." },
+      no: { points: 3, note: "Scammers often say they have a new number or lost their phone. Call your relative on the number you already have.", report: "It did not come from the number I have saved for my family member." },
       unsure: { points: 1, note: "Look in your contacts. If it isn't the number saved for them, call them on the saved one." } } },
     { id: "wants_money", ask: "Have they asked you for money, or to buy or send something?", when: (a) => a.usual_number !== "yes", shown: (r) => has(r, "odd_payment") || MONEY_ASKED.test(r.text), answers: {
-      yes: { points: 3, note: "A relative who suddenly needs money by text is the most common sign of the grandparent and \"Hi Mom\" scams. Call them or another family member first." },
+      yes: { points: 3, note: "A relative who suddenly needs money by text is the most common sign of the grandparent and \"Hi Mom\" scams. Call them or another family member first.", report: "They asked me for money, or to buy or send something." },
       no: { points: 0, note: "Good. If they do ask for money, call them on the number you already have first." },
       unsure: { points: 0, note: "If they ask for money, call them on the number you already have first." } } },
     SECRET,
@@ -138,10 +143,10 @@ export const QUESTIONS: Record<Context, Question[]> = {
   stranger: [
     { id: "know_them", ask: "Do you know this person in real life, not only by text or online?", answers: {
       yes: { points: 0, note: "Good. Still, if they bring up money or an investment, talk to someone you trust first." },
-      no: { points: 1, note: "Many romance and investment scams start with a friendly stranger who wrote \"by mistake\"." },
+      no: { points: 1, note: "Many romance and investment scams start with a friendly stranger who wrote \"by mistake\".", report: "I don't know this person in real life." },
       unsure: { points: 1, note: "Many romance and investment scams start with a friendly stranger who wrote \"by mistake\"." } } },
     { id: "money_talk", ask: "Have they talked about investing, crypto, or a way to make money?", shown: (r) => has(r, "too_good") && has(r, "odd_payment"), answers: {
-      yes: { points: 3, note: "A new friend with a sure way to make money is how investment scams work. The profits they show you are fake." },
+      yes: { points: 3, note: "A new friend with a sure way to make money is how investment scams work. The profits they show you are fake.", report: "They talked about investing, crypto or a way to make money." },
       no: { points: 0, note: "If they ever do, stop there: that's how these scams turn." },
       unsure: { points: 0, note: "If they ever bring up investing or crypto, stop there: that's how these scams turn." } } },
     PAY,
@@ -150,21 +155,21 @@ export const QUESTIONS: Record<Context, Question[]> = {
   company: [
     { id: "expected", ask: "Were you expecting this? For example an order you made, a toll road you drove on, or a charge you know about.", answers: {
       yes: { points: 0, note: "Even so, check it yourself in the company's own app or website, not with the link or number in the message." },
-      no: { points: 2, note: "Messages about orders, tolls or charges you know nothing about are a common trick to make you click or call." },
+      no: { points: 2, note: "Messages about orders, tolls or charges you know nothing about are a common trick to make you click or call.", report: "I wasn't expecting it." },
       unsure: { points: 1, note: "When you're not sure, check in the company's own app or website, or call the number on your card." } } },
     { id: "screen", ask: "Has anyone asked you to install an app, or to let them see or control your screen?", answers: {
-      yes: { points: 4, note: "That's how tech-support scammers take over computers and bank accounts. Real companies don't ask this. Don't install anything." },
+      yes: { points: 4, note: "That's how tech-support scammers take over computers and bank accounts. Real companies don't ask this. Don't install anything.", report: "They asked me to install an app or to let them see or control my screen." },
       no: { points: 0, note: "Good. If anyone asks, hang up." },
       unsure: { points: 0, note: "If anyone asks to see or control your screen, hang up." } } },
     { id: "move_money", ask: "Has anyone told you to move your money, or to buy gold, to keep it safe?", shown: (r) => !OFFICIAL.test(r.text), answers: {
-      yes: { points: 4, note: "No real bank or government agency asks you to move your money to protect it. That's always a scam." },
+      yes: { points: 4, note: "No real bank or government agency asks you to move your money to protect it. That's always a scam.", report: "They told me to move my money or buy gold to keep it safe." },
       no: { points: 0, note: "Good. If anyone does, it's a scam." },
       unsure: { points: 0, note: "If anyone tells you to move your money to keep it safe, it's a scam." } } },
   ],
   general: [
     { id: "know_sender", ask: "Do you know who sent this?", answers: {
       yes: { points: 0, note: "Good. If it asks for anything unusual, check with them using a number you already know." },
-      no: { points: 1, note: "Messages from people you don't know deserve extra care." },
+      no: { points: 1, note: "Messages from people you don't know deserve extra care.", report: "I don't know who sent it." },
       unsure: { points: 1, note: "Messages from people you don't know deserve extra care." } } },
     PAY,
     SECRET,
@@ -203,6 +208,15 @@ export function nextQuestion(r: CheckResult, answers: Partial<Record<string, Rep
 export function totalScore(r: CheckResult, answers: Partial<Record<string, Reply>>): number {
   const all = Object.values(QUESTIONS).flat();
   return messageScore(r) + Object.entries(answers).reduce((n, [id, a]) => n + (a ? all.find((q) => q.id === id)?.answers[a].points ?? 0 : 0), 0);
+}
+
+/** What the answers add to a fraud report, in the order they were asked. */
+export function answerFacts(answers: Partial<Record<string, Reply>>): string[] {
+  const all = Object.values(QUESTIONS).flat();
+  return Object.entries(answers).flatMap(([id, a]) => {
+    const line = a ? all.find((q) => q.id === id)?.answers[a].report : undefined;
+    return line ? [line] : [];
+  });
 }
 
 /** The practice to suggest when the answers, not the message, made it look like a scam. */

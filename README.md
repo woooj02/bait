@@ -18,11 +18,11 @@ Two more things, for the moments outside practice:
   A meter says **how likely** it is a scam. A clear scam gets its answer at once; otherwise Bait asks up to three
   **yes/no questions only you can answer** ("Did it come from the number you have saved for them?"), picked by code
   from a fixed list. An answer can only add warning signs, never remove one: scammers are good at seeming expected.
+  **What to do** fits the kind of message (a fake grandchild: call them on the number you have), from its FTC page.
   **Practise replying to this message** makes it the first text of the matching practice, so you see where it leads
   before you answer for real. Only Nano or the fixed script plays it, never the cloud, and it is never shared or saved.
-  Then **Report it** fills in what a fraud report asks for (their number or link, who they claimed to be, what they
-  wanted, how they wanted to be paid), copied from the message by plain code, as a description to paste into
-  ReportFraud.ftc.gov. If you already paid, it shows the FTC's recovery steps for that way of paying.
+  **Report it** fills in what a fraud report asks for (their number or link, who they claimed to be, what they wanted,
+  how, and what your answers added), by plain code, to paste into ReportFraud.ftc.gov, plus the FTC's recovery steps.
   **Chrome extension:** select a message on any page, right-click **Check with Bait, on this computer**, and a side
   panel checks it with Nano. Its build holds no Firebase project, so there is no cloud it could send to.
 - **Send a practice to someone you care about.** A bundled scam is a plain link. A drill built from this month's

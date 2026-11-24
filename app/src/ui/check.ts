@@ -5,20 +5,34 @@ import { cleanTranscript, decide, PRACTICE_FOR, SIGNS, type CheckResult } from "
 import { store } from "../store";
 import { keepMessagePractice, MESSAGE_PRACTICE_ID, practiceFromMessage } from "../engine/practice";
 import { CHANNEL_LABEL, draftReport, FTC_SCAMMED, recoverySteps, reportText, type Channel } from "../engine/report";
-import { asksAtOnce, asksQuestions, contextOf, LEVELS, levelOf, MAX_QUESTIONS, messageScore, nextQuestion, QUESTIONS, SURE, totalScore, typeFor, type Reply } from "../engine/followup";
+import { adviceFor } from "../engine/advice";
+import { answerFacts, asksAtOnce, asksQuestions, contextOf, LEVELS, levelOf, MAX_QUESTIONS, messageScore, nextQuestion, QUESTIONS, SURE, totalScore, typeFor, type Reply } from "../engine/followup";
 
 const ext = (href: string, text: string) => h("a", { href, target: "_blank", rel: "noopener" }, text);
 
-/** "Report it": the details a report asks for, filled in from the message on this computer, ready to paste. */
-function reportCard(r: CheckResult, sure: boolean): HTMLElement {
+/** "Report it": the details a report asks for, filled in from the message and the person's answers on this computer,
+ *  ready to paste. `setTold` adds what the answers tell; it leaves a description the person has edited alone. */
+function reportCard(r: CheckResult, sure: boolean): { el: HTMLElement; setTold: (told: string[]) => void } {
   const d = draftReport(r.text, r);
-  let channel: Channel = "text", lost = false;
-  const box = h("textarea", { rows: 4, class: "report-text", "aria-label": "Your report, ready to paste" }) as HTMLTextAreaElement;
+  let channel: Channel = "text", lost = false, told: string[] = [], edited = false;
+  const box = h("textarea", { rows: 4, class: "report-text", "aria-label": "Your report, ready to paste", on: { input: () => { edited = true; } } }) as HTMLTextAreaElement;
   const status = h("span", { class: "small muted", role: "status" });
   const forward = h("li", {});
   const recover = h("div", { class: "recover", hidden: true });
+  const factList = h("dl", { class: "facts" });
+  const drawFacts = () => {
+    const facts: [string, string | null][] = [
+      ["Their number, email or link", d.contacts.join(", ") || null],
+      ["Who they said they were", d.claimed],
+      ["What they asked for", d.asks.join("; ") || null],
+      ["How they wanted to be paid", [d.amount, d.payment].filter(Boolean).join(" by ") || null],
+      ["From your answers", told.join(" ") || null],
+    ];
+    clear(factList);
+    factList.append(...facts.filter(([, v]) => v).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v!)]));
+  };
   const redraw = () => {
-    box.value = reportText(d, channel, lost);
+    box.value = reportText(d, channel, lost, new Date(), told); edited = false;
     clear(forward);
     forward.append(channel === "email"
       ? h("span", {}, "Forward the email to ", h("strong", {}, "reportphishing@apwg.org"), " (the Anti-Phishing Working Group).")
@@ -26,23 +40,17 @@ function reportCard(r: CheckResult, sure: boolean): HTMLElement {
       : h("span", {}, "Forward the message to ", h("strong", {}, "7726"), " (SPAM). It helps your phone company block the next one."));
     recover.hidden = !lost;
   };
-  const facts: [string, string | null][] = [
-    ["Their number, email or link", d.contacts.join(", ") || null],
-    ["Who they said they were", d.claimed],
-    ["What they asked for", d.asks.join("; ") || null],
-    ["How they wanted to be paid", [d.amount, d.payment].filter(Boolean).join(" by ") || null],
-  ];
   const sel = h("select", { "aria-label": "How it reached you", on: { change: (e) => { channel = (e.target as HTMLSelectElement).value as Channel; redraw(); } } },
     ...(Object.keys(CHANNEL_LABEL) as Channel[]).map((c) => h("option", { value: c }, CHANNEL_LABEL[c].replace(/^an? /, ""))));
   const lostBox = h("input", { type: "checkbox", on: { change: (e) => { lost = (e.target as HTMLInputElement).checked; redraw(); } } });
   recover.append(h("h3", {}, "If you already paid or shared something"),
     h("ul", { class: "tips" }, ...recoverySteps(d).map((s) => h("li", {}, s)), h("li", {}, h("span", {}, "Also report it to the FBI at ", ext("https://www.ic3.gov", "ic3.gov"), "."))),
     h("p", { class: "small muted" }, "Steps from the FTC: ", ext(FTC_SCAMMED, "What To Do if You Were Scammed"), "."));
-  redraw();
-  return h("section", { class: "card report" },
+  redraw(); drawFacts();
+  const el = h("section", { class: "card report" },
     h("div", { class: "report-head" }, h("h2", {}, sure ? "Report it" : "If it turns out to be a scam, report it"), h("span", { class: "chip-time" }, "about 2 minutes")),
-    h("p", { class: "small" }, "The FTC uses reports to build cases against scammers and to warn others. Bait filled in what it found in the message, here on this computer. Check it before you send it."),
-    h("dl", { class: "facts" }, ...facts.filter(([, v]) => v).flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v!)])),
+    h("p", { class: "small" }, "The FTC uses reports to build cases against scammers and to warn others. Bait filled in what it found in the message and your answers, here on this computer. Check it before you send it."),
+    factList,
     h("div", { class: "row" }, h("label", { class: "inline" }, "It reached me as ", sel), h("label", { class: "inline" }, lostBox, " I sent money or gave them information")),
     box,
     h("div", { class: "row" }, h("button", { class: "btn small", on: { click: async () => {
@@ -53,6 +61,12 @@ function reportCard(r: CheckResult, sure: boolean): HTMLElement {
       h("li", {}, h("span", {}, "Report it at ", ext("https://reportfraud.ftc.gov", "ReportFraud.ftc.gov"), " and paste the description.")),
       h("li", {}, "Delete the message.")),
     recover);
+  const setTold = (t: string[]) => {
+    if (t.join("\n") === told.join("\n")) return;
+    told = t; drawFacts();
+    if (!edited) { box.value = reportText(d, channel, lost, new Date(), told); }
+  };
+  return { el, setTold };
 }
 
 const EXAMPLES = [
@@ -129,6 +143,7 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
     const ask = h("div", { class: "ask" });
     const todo = h("div", {}), practiseSlot = h("div", {}), reportSlot = h("div", {});
     let reportFor: boolean | null = null;
+    let report: ReturnType<typeof reportCard> | null = null;
 
     const refresh = (focusNext = false) => {
       const score = totalScore(r, answers), lv = levelOf(score), L = LEVELS[lv];
@@ -174,13 +189,12 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
       }
 
       clear(todo);
-      if (lv > 0) todo.append(h("h3", {}, "What to do"),
-        h("ul", { class: "tips" },
-          h("li", {}, "Don't reply, click links or call numbers in the message."),
-          h("li", {}, "Check it yourself: contact the company or person using a number or website you already know."),
-          h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash.")),
-        h("p", { class: "small muted" }, "Sources: ", h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", target: "_blank", rel: "noopener" }, "FTC: spam text messages"), " · ",
-          h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams")));
+      if (lv > 0) {
+        const advice = adviceFor(r);
+        todo.append(h("h3", {}, "What to do"),
+          h("ul", { class: "tips" }, ...advice.steps.map((s) => h("li", {}, s))),
+          h("p", { class: "small muted" }, "Advice from the FTC: ", ...advice.sources.flatMap((s, i) => [i ? " · " : "", ext(s.url, s.label)])));
+      }
       else if (!signs) todo.append(h("p", {}, "That doesn't prove it's safe. If it asks for money, codes or personal details, check with someone you trust first."));
 
       clear(practiseSlot);
@@ -199,7 +213,8 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
       // An unasked-for code means "change your password", not "report a scam", unless someone asked for the code.
       const reportable = lv > 0 && (contextOf(r) !== "code" || answers.wants_code === "yes" || r.level !== "none");
       const want = reportable ? lv >= 2 : null;
-      if (want !== reportFor) { reportFor = want; clear(reportSlot); if (want !== null) reportSlot.append(reportCard(r, want)); }
+      if (want !== reportFor) { reportFor = want; clear(reportSlot); report = want === null ? null : reportCard(r, want); if (report) reportSlot.append(report.el); }
+      report?.setTold(answerFacts(answers));
     };
 
     const parts = [head, meter, ask,

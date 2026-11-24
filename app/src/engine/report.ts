@@ -32,6 +32,8 @@ const CLAIMS: [RegExp, string][] = [
   [/\bmedicare\b/i, "Medicare"],
   [/\b(?:sheriff|police|officer)\b/i, "the police"],
   [/\bDMV\b/i, "the DMV"],
+  // A toll bill, not "our toll-free number".
+  [/\b(?:unpaid|outstanding) tolls?\b|\btoll (?:balance|services?|bill|charges?|road|authority)\b|\be-?z ?pass\b|\bsunpass\b|\bfastrak\b/i, "a toll road company"],
   // Longest names first, so "Bank of America" wins over "America" and "Windows Defender" over "Windows".
   ...[...BRANDS].sort((a, b) => b.length - a.length).map((b): [RegExp, string] => [new RegExp(`\\b${b.replace(/ /g, "\\s+")}\\b`), b]), // case-sensitive: "Chase" the bank, not "chase" the verb
   [/\b(?:bank|fraud (?:team|department)|security team|support)\b/i, "a bank or a company's support team"],
@@ -80,13 +82,15 @@ export function draftReport(text: string, r: CheckResult): ReportDraft {
   return { contacts, claimed, asks, payment: ids.has("odd_payment") ? payment : null, amount: AMOUNT.exec(text)?.[0].replace(/\s/g, "") ?? null };
 }
 
-/** A plain description for the "tell us what happened" box. The person reviews it, and says whether they lost anything. */
-export function reportText(d: ReportDraft, channel: Channel, lost: boolean, when = new Date()): string {
+/** A plain description for the "tell us what happened" box. The person reviews it, and says whether they lost anything.
+ *  `told` holds what their answers to the follow-up questions add ("It did not come from the number I have saved"). */
+export function reportText(d: ReportDraft, channel: Channel, lost: boolean, when = new Date(), told: string[] = []): string {
   const day = when.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   const from = d.claimed ? `someone claiming to be ${d.claimed}` : "someone I don't know";
   const lines = [`On ${day} I received ${CHANNEL_LABEL[channel]} from ${from}${d.contacts.length ? ` (${d.contacts.join(", ")})` : ""}.`];
   if (d.asks.length) lines.push(`They asked me to ${listJoin(d.asks)}.`);
   if (d.payment || d.amount) lines.push(`They wanted${d.amount ? ` ${d.amount}` : " money"}${d.payment ? ` by ${d.payment}` : ""}.`);
+  lines.push(...told);
   lines.push(lost ? "I sent money or gave them information. [Add how much, how, when, and to whom.]" : "I did not send money or give them any information.");
   return lines.join(" ");
 }

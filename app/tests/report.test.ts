@@ -5,6 +5,10 @@ import { draftReport, recoverySteps, reportText } from "../src/engine/report";
 const draft = (text: string) => draftReport(text, decide(text, null));
 
 describe("report draft", () => {
+  it("names a toll company from a toll bill, but not from a toll-free number", () => {
+    expect(draft("Toll Services: You have an unpaid toll balance of $4.15. Pay within 12 hours: ezdrive-tolls.top/pay").claimed).toBe("a toll road company");
+    expect(draft("Your PC is infected. Call our toll-free number 1-888-555-0101 now.").claimed).not.toBe("a toll road company");
+  });
   it("pulls the contact details, the claim, the ask and the payment from the message", () => {
     const d = draft("Hi Dad, it's Tom. I need $300 for a train ticket home, can you send it on Cash App? $tomtravel22");
     expect(d.claimed).toBe("a family member");
