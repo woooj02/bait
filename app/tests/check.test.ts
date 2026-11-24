@@ -188,3 +188,23 @@ describe("code alone, after a judge-style review and held-out set 6 (2026-11-23)
     expect(decide("Medicare: you are eligible for a free back brace. Call 1-800-555-0123 to claim with your Medicare number.", null).scamType).toBe("tech_support");
   });
 });
+
+describe("code alone, after real reported scam texts (IMC'25 dataset, dev half only)", () => {
+  const ids = (t: string) => decide(t, null).found.map((f) => f.id);
+  it("sees blocked cards, 'to avoid a penalty' and parcels that 'cannot be delivered'", () => {
+    expect(ids("Dear Customer your ATM card has been blocked. Call (312) 555-0147")).toContain("threat");
+    expect(ids("Your A/c will be blocked today, update your details")).toContain("threat");
+    expect(ids("Your toll account is overdue. Please pay to avoid penalty.")).toContain("threat");
+    expect(ids("Your package cannot be delivered due to incomplete address information.")).toContain("threat");
+  });
+  it("sees 'clicking here', 'at the link' and misspelled WhatsApp", () => {
+    expect(ids("Kindly redeem your points in cash by clicking here")).toEqual(expect.arrayContaining(["link", "too_good"]));
+    expect(ids("Please confirm your address at the link.")).toContain("link");
+    expect(ids("Dad I lost my phone, message me on WahtsApp")).toContain("move_app");
+  });
+  it("reads 'right now' as pressure only after a demand (real everyday texts use it all the time)", () => {
+    expect(ids("I cant pick the phone right now. Pls send a message")).toEqual([]);
+    expect(ids("Are you at work right now?")).toEqual([]);
+    expect(ids("Call our customer care right now to keep your account")).toContain("urgency");
+  });
+});
