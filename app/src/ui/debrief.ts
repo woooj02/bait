@@ -120,7 +120,7 @@ export function renderDebrief(root: HTMLElement): void {
             h("p", { class: "muted small" }, "Gemini explains your result in plain words for you, or for someone you'd like to share it with."),
             h("div", { class: "row" }, sel, explainBtn), out)
         : h("div")),
-    shareBox(pb),
+    pb.privateMessage ? null : shareBox(pb), // a practice built from a real message is never shared
     h("div", { class: "row" },
       h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise again"),
       h("a", { class: "btn", href: "#/" }, "Try another scam"))));

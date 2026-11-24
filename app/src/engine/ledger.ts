@@ -28,6 +28,19 @@ export class Ledger {
 
 export class PrivacyError extends Error {}
 
+/** Refuses a cloud payload that holds any part of a private text (a real message the person checked):
+ *  any run of six words from it, or the whole of it when it is shorter. */
+export function assertNotPrivate(payload: string, privateText: string | null): void {
+  if (!privateText) return;
+  const p = ` ${squash(payload)} `;
+  const words = squash(privateText).split(" ").filter(Boolean);
+  const n = Math.min(6, words.length);
+  for (let i = 0; i + n <= words.length; i++) {
+    const run = words.slice(i, i + n).join(" ");
+    if (run.length >= 8 && p.includes(` ${run} `)) throw new PrivacyError("payload contains part of the message you checked");
+  }
+}
+
 const squash = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /** Throws if the payload contains anything the player typed or revealed. */

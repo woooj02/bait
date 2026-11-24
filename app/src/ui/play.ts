@@ -2,7 +2,7 @@ import { h, clear, marked, sleep } from "./dom";
 import { fish, shortKind } from "./art";
 import { PARTNER_NAME } from "./home";
 import { store } from "../store";
-import { observe, scammerTurn, stats, deviceStatus } from "../ai";
+import { observe, scammerTurn, stats, deviceStatus, holdPrivate } from "../ai";
 import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
 import { mergeObservation } from "../engine/backstop";
 import { cannedLine, cleanScammerMessage, scammerPrompt } from "../engine/prompts";
@@ -24,6 +24,7 @@ const INTENT_LABEL: Record<Observation["intent"], string> = {
 
 function sourceBadge(t: Turn): HTMLElement {
   if (t.fallback) return h("span", { class: "where script" }, t.why ?? "script (AI declined)");
+  if (t.why) return h("span", { class: "where dev" }, t.why); // the real message a private practice starts with
   if (t.source === "on_device") return h("span", { class: "where dev" }, `on this computer · ${t.ms ?? "?"} ms · 0 bytes sent`);
   if (t.source === "in_cloud") return h("span", { class: "where cloud" }, `cloud · ${t.ms ?? "?"} ms · sent to Gemini`);
   return h("span", { class: "where script" }, "script");
@@ -34,8 +35,10 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
   const s = newGame(pb);
   store.game = s;
   store.playbook = pb;
-  let partner = store.settings.partner ?? "scripted";
+  // A practice that starts with a real message stays on this computer: Gemini Nano, or the script without it.
+  let partner = pb.privateMessage ? (store.settings.partner === "scripted" ? "scripted" : "on_device") : store.settings.partner ?? "scripted";
   if (partner === "on_device" && (await deviceStatus()) !== "available") partner = "scripted";
+  holdPrivate(pb.privateMessage ? pb.opener : null);
   const coach = store.settings.coach;
 
   // A log: read out as messages arrive, and focusable so keyboard users can scroll it.
@@ -54,12 +57,17 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     partner === "on_device" ? "🔒 " : partner === "in_cloud" ? "☁️ " : "📜 ", `Scammer: ${PARTNER_NAME[partner]}`);
 
   const phone = h("div", { class: "phone" },
-    h("div", { class: "phone-top" }, h("div", { class: "avatar" }, pb.persona.name[0].toUpperCase()), h("div", {}, h("strong", {}, pb.fictional.from ?? pb.persona.name), h("div", { class: "muted small" }, "Not in your contacts"))),
+    h("div", { class: "phone-top" }, h("div", { class: "avatar" }, pb.privateMessage ? "?" : pb.persona.name[0].toUpperCase()), h("div", {}, h("strong", {}, pb.fictional.from ?? pb.persona.name), h("div", { class: "muted small" }, "Not in your contacts"))),
     list, typing, form);
 
   // Opened from a link someone sent: say what this is before the first message, once.
   const arrived = sessionStorage.getItem("bait.sharedArrival") === pb.id;
-  const welcome = arrived ? h("section", { class: "card shared-welcome" }, fish("wary"),
+  const welcome = pb.privateMessage ? h("section", { class: "card shared-welcome" }, fish("wary"),
+    h("div", {},
+      h("h2", { class: "h3" }, "This practice starts with the message you checked"),
+      h("p", { class: "small" }, "Reply the way you might have. The scammer goes on the way this kind of scam usually does, so you can see where it leads, safely."),
+      h("p", { class: "small" }, "🔒 Your message and your replies stay on this computer: ", partner === "on_device" ? "Gemini Nano plays the scammer here." : "the fixed script plays the scammer, because Gemini Nano isn't available.",
+        " It isn't saved or shared, and it's gone when you close this tab."))) : arrived ? h("section", { class: "card shared-welcome" }, fish("wary"),
     h("div", {},
       h("h2", { class: "h3" }, "Someone sent you this practice"),
       h("p", { class: "small" }, "It's a practice scam built from a public FBI or FTC alert. The texts are made up, and the link held only the scenario: nothing about the person who sent it, or about you."),
@@ -152,7 +160,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     let fallback = false;
     let why: string | undefined;
     const first = !s.turns.some((t) => t.from === "scammer");
-    if (first) text = pb.opener;
+    if (first) { text = pb.opener; if (pb.privateMessage) why = "🔒 the message you checked · stays on this computer"; }
     else if (partner !== "scripted") {
       try {
         const { system, prompt } = scammerPrompt(s, pb);

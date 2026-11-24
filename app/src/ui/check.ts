@@ -3,6 +3,7 @@ import { tile } from "./art";
 import { checkMessage, deviceStatus, ledger, prepareDevice } from "../ai";
 import { cleanTranscript, decide, PRACTICE_FOR, SIGNS, type CheckResult } from "../engine/check";
 import { store } from "../store";
+import { keepMessagePractice, MESSAGE_PRACTICE_ID, practiceFromMessage } from "../engine/practice";
 import { CHANNEL_LABEL, draftReport, FTC_SCAMMED, recoverySteps, reportText, type Channel } from "../engine/report";
 
 const ext = (href: string, text: string) => h("a", { href, target: "_blank", rel: "noopener" }, text);
@@ -134,10 +135,17 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
           h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash.")),
         h("p", { class: "small muted" }, "Sources: ", h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", target: "_blank", rel: "noopener" }, "FTC: spam text messages"), " · ",
           h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams"))) : null,
-      practise ? h("a", { class: "btn", href: `#/play/${practise.id}` }, `Practise this kind of scam: ${practise.title} →`) : null,
+      practise && r.text ? h("div", { class: "practise-row" },
+        h("button", { class: "btn primary", on: { click: () => { keepMessagePractice(practiceFromMessage(r.text, practise)); location.hash = `#/play/${MESSAGE_PRACTICE_ID}`; } } },
+          "▶ Practise replying to this message"),
+        h("span", { class: "small muted" }, "See where it leads, safely. It stays on this computer. Or try the full practice: ",
+          h("a", { href: `#/play/${practise.id}` }, practise.title), ".")) : null,
       h("div", { class: "explain-meta small muted" }, how, "A second opinion, not a guarantee.")));
     if (r.level !== "none") out.append(reportCard(r));
+    reveal(out.querySelector(".result"));
   };
+  // The answer can land below the fold on a laptop screen: bring it into view, gently unless motion is reduced.
+  const reveal = (el: Element | null) => el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
   btn.addEventListener("click", async () => {
     const text = area.value.trim();
@@ -149,6 +157,7 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
       btn.disabled = false; return;
     }
     out.append(h("p", { class: "muted", role: "status" }, shot ? "Gemini Nano is reading your screenshot on this computer…" : "Gemini Nano is reading it on this computer…"));
+    reveal(out);
     try {
       // A screenshot is read first, then its words get the same check as pasted text (Nano reads images well but
       // names fewer warning signs from them: see the README's evaluation).

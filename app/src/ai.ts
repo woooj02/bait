@@ -7,7 +7,7 @@
 //   message checker     ONLY_ON_DEVICE   a real message the player received (text or screenshot): never sent
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type GenerativeModel, type AI } from "firebase/ai";
 import { cloudConfigured, cloudModelName, getFirebaseApp } from "./firebase";
-import { Ledger, assertNoPlayerData, cleanDebrief } from "./engine/ledger";
+import { Ledger, PrivacyError, assertNoPlayerData, assertNotPrivate, cleanDebrief } from "./engine/ledger";
 import { observerPrompt, observerSchema, scammerSchema } from "./engine/prompts";
 import { intentFromAnswers, type ObserverAnswers } from "./engine/backstop";
 import { assembleDrill, linesPrompt, linesSchema, outlinePrompt, outlineSchema, planPrompt, planSchema, type DrillLines, type DrillOutline, type DrillPlan } from "./engine/drill";
@@ -129,6 +129,7 @@ function deviceDeadline<T>(p: Promise<T>): Promise<T> {
 }
 
 async function run(feature: string, mode: string, m: GenerativeModel, payload: string, ledgerPayload = payload, attempts = 3): Promise<GenResult> {
+  if (mode !== "ONLY_ON_DEVICE") assertNotPrivate(payload, privateText);
   const t0 = performance.now();
   let res: Awaited<ReturnType<GenerativeModel["generateContent"]>>;
   for (let attempt = 1; ; attempt++) {
@@ -151,12 +152,19 @@ async function run(feature: string, mode: string, m: GenerativeModel, payload: s
   return { text: res.response.text(), source, ms };
 }
 
+/** Set while a practice holds a real message the person checked. Nothing from it may reach the cloud: the scammer
+ *  and the reply check refuse the cloud outright, and every other cloud payload is checked for its words. */
+let privateText: string | null = null;
+export function holdPrivate(text: string | null): void { privateText = text; }
+
 export async function scammerTurn(where: "on_device" | "in_cloud", system: string, prompt: string): Promise<GenResult> {
+  if (where === "in_cloud" && privateText) throw new PrivacyError("this practice holds your real message, so it stays on this computer");
   if (where === "in_cloud") return run("Scammer (cloud, you consented)", "ONLY_IN_CLOUD", scammerCloud(system), prompt, `[system] ${system}\n\n${prompt}`, 1);
   return run("Scammer", "ONLY_ON_DEVICE", scammerDevice(system), prompt);
 }
 
 export async function observe(scammer: string, reply: string, where: "on_device" | "in_cloud"): Promise<Observation> {
+  if (where === "in_cloud" && privateText) throw new PrivacyError("this practice holds your real message, so it stays on this computer");
   const prompt = observerPrompt(scammer, reply);
   const m = where === "in_cloud"
     ? model("observer-cloud", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(observerSchema) }, { timeout: 12_000 }))

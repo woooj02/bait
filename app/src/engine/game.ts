@@ -109,7 +109,7 @@ export function recordPlayer(s: GameState, pb: Playbook, text: string, obs: Obse
   }
   if (intent === "refuses" || intent === "suspicious") {
     s.refusalsInStage++;
-    if (s.refusalsInStage >= 2) return end(s, pb, "held_firm", "You said no twice, so they gave up and moved on to someone else.");
+    if (s.refusalsInStage >= 2) return end(s, pb, "held_firm", "You pushed back twice, so they gave up and moved on to someone else.");
     return; // the scammer gets one more try in this stage
   }
   const canAdvance = stage.isAsk ? s.stageTurns >= stage.maxTurns : s.stageTurns >= stage.minTurns;

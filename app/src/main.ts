@@ -8,6 +8,7 @@ import { renderLedger } from "./ui/ledger";
 import { renderDrill } from "./ui/drill";
 import { renderCheck } from "./ui/check";
 import { decodeDrill } from "./engine/share";
+import { MESSAGE_PRACTICE_ID, messagePractice } from "./engine/practice";
 import { ledger, stats } from "./ai";
 import { applyTextSize, store } from "./store";
 
@@ -64,9 +65,11 @@ async function route() {
   }
   const play = hash.match(/^#\/play\/(.+)$/);
   if (play) {
-    const pb = store.find(decodeURIComponent(play[1]));
+    const id = decodeURIComponent(play[1]);
+    const pb = id === MESSAGE_PRACTICE_ID ? messagePractice() : store.find(id);
     if (pb) {
-      if (store.settings.partner === null) {
+      // A practice built from a real message never asks: it is played on this computer (play.ts).
+      if (store.settings.partner === null && !pb.privateMessage) {
         view.replaceChildren(h("div", { class: "card" }, h("div", { class: "kind" }, shortKind(pb)), h("h1", {}, pb.title), h("p", {}, pb.subtitle)));
         if (!(await ensurePartner())) { location.replace("#/"); return; }
       }

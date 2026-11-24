@@ -31,6 +31,8 @@ export interface Playbook {
   stat?: { text: string; source: string };
   sources: Source[];
   generated?: { fromAlert: string; at: string };
+  /** Starts with a real message the person checked: played only on this computer, never sent, shared or saved. */
+  privateMessage?: boolean;
 }
 
 export type RevealKind =

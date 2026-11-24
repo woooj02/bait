@@ -341,3 +341,5 @@ label.inline { flex-wrap: wrap; } .report select { max-width: 100%; }
 .report-text { field-sizing: content; min-height: 5.5rem; }
 .get-nano { margin: .8rem 0; padding: .8rem 1rem; border-radius: 14px; background: #eef4ff; border: 1px solid #c9dcf7; }
 .get-nano p { margin: 0 0 .5rem; }
+.practise-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1rem 0 .4rem; } .practise-row > span { flex: 1 1 16rem; }
+.check-out, .check-out .result { scroll-margin-top: 5.5rem; }
