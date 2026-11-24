@@ -110,11 +110,16 @@ export type ObserverAnswers = NonNullable<Observation["answers"]>;
 
 /** Code turns the model's yes/no answers into the game's reading of the reply. Small models answer separate
  * questions more reliably than they pick one of six labels. */
+/** At a money or access request, "agrees" ends the game. Nano's "will they do it?" sometimes says yes to a pleasantry
+ *  ("That sounds nice", "Really? Tell me more"), so code needs the reply itself to commit: an okay or a yes, an
+ *  "I'll", a "how do I". Without one it's chatting. (Found in the Nano soak test, submission/clips/soak.py.) */
+const COMMITS = /\b(?:ok(?:ay)?|sure|yes|yeah|yep|alright|all right|fine|deal|i'?ll|i will|i can|i could|let me|let'?s|go ahead|will do|sign me up|count me in|i'?m in\b|sounds good|how (?:do|can|should) i|how much (?:do|should|can|would) i|(?:should|can|could|do) i (?:pay|send|move|give|buy|get|transfer|wire|withdraw|take|bring|install|download|log)|what (?:do|should) i|where (?:do|should) i|which (?:bank|card|cards|store|account)|what'?s the (?:link|website|site|app|address|number|code)|tell me (?:how|what to do|where)|i'?m (?:at|getting|going|installing|downloading|sending|doing|logging|heading|driving|on my way)|buying|paying|transferring|withdrawing|wiring)\b/i;
+
 export function intentFromAnswers(a: ObserverAnswers, reply: string): Intent {
   if (a.done) return "complies";
   if (a.doubts) return "suspicious";
   if (a.says_no) return "refuses";
-  if (a.will_do) return "agrees";
+  if (a.will_do) return COMMITS.test(reply) ? "agrees" : "engaged";
   return reply.trim().length <= 3 ? "neutral" : "engaged";
 }
 
