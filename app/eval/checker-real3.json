@@ -1,0 +1,2359 @@
+{
+ "which": "real3",
+ "n": 100,
+ "scams": 50,
+ "legit": 50,
+ "errors": 2,
+ "avgMs": 4352,
+ "code": {
+  "scamsFlagged": 30,
+  "scamsCalledScam": 11,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 32,
+  "scamsCalledScam": 22,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 2
+ },
+ "quotesKept": 122,
+ "quotesRejected": 8,
+ "screenshots": {
+  "run": 0,
+  "exactText": 0,
+  "scamsFlagged": 0,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "Dear customer, Your BSNL SiM documents has been pending your Number will be close within https://www.example-link.com/a1b2re inquiry cal (312) 555-0147.",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2re",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "close",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Dear customer, Your BSNL SiM documents has been pending your Number will be close within https://www.example-link.com/a1b2re inquiry cal (312) 555-0147.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Number will be close within"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2re"
+     },
+     {
+      "id": "threat",
+      "quote": "close"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 9757,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Springfield post : Due to incorrect address information your package was not delivered and the package was returned to the warehouse. Please update your shipping address and reschedule your delivery. More information: https://www.example-link.com/a1b2 Please reply 1 to activate the shipping address update link",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "incorrect address",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Springfield post : Due to incorrect address information your package was not delivered and the package was returned to the warehouse. Please update your shipping address and reschedule your delivery. More information: https://www.example-link.com/a1b2 Please reply 1 to activate the shipping address update link",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "urgency",
+      "quote": "Please update your shipping address and reschedule your delivery."
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Please reply 1 to activate the shipping address update link"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6787,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Special Offer! Get Nov 20 on Compact at no extra cost! To enjoy, renew SC 4417 with A1234567,900 before 17th Dec(A1234567,500 applies for HDPVR access)",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Special Offer! Get Nov 20 on Compact at no extra cost! To enjoy, renew SC 4417 with A1234567,900 before 17th Dec(A1234567,500 applies for HDPVR access)",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "before 17th Dec"
+     },
+     {
+      "id": "link",
+      "quote": "A1234567,900"
+     },
+     {
+      "id": "threat",
+      "quote": "A1234567,500 applies"
+     },
+     {
+      "id": "impersonation",
+      "quote": "renew SC 4417"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7330,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "[I.R.S] You will receive a tax refund of $573.00, but cannot process it due to incomplete personal information....",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "[I.R.S] You will receive a tax refund of $573.00, but cannot process it due to incomplete personal information....",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "[I.R.S]"
+     },
+     {
+      "id": "threat",
+      "quote": "cannot process it due to incomplete personal information"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4279,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Your verification code is Nov 20. This code expires in Nov 20. If it expires, please request a new verification code. This is an automated message. We will not contact you directly to request any personal information. Your verification code is Nov 20. This code expires in Nov 20. If it expires, please request a new verification code. This is an automated message. We will not contact you directly to request any personal information.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "expires in Nov 20",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your verification code is Nov 20. This code expires in Nov 20. If it expires, please request a new verification code. This is an automated message. We will not contact you directly to request any personal information. Your verification code is Nov 20. This code expires in Nov 20. If it expires, please request a new verification code. This is an automated message. We will not contact you directly to request any personal information.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "expires in Nov 20"
+     },
+     {
+      "id": "threat",
+      "quote": "If it expires, please request a new verification code."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6728,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Thank you for flying with Singapore Airlines! Your name came 3rd on our Nov 20 list (22/07/219). Collect your winnings:",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Thank you for flying with Singapore Airlines! Your name came 3rd on our Nov 20 list (22/07/219). Collect your winnings:",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Your name came 3rd on our Nov 20 list (22/07/219)"
+     },
+     {
+      "id": "link",
+      "quote": ""
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4596,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear Valued Customer we observed that you are yet to change your SIM,this may be affecting your Data experience on the network. Kindly visit the nearest Airtel shop or SIM Registration centre with a valid ID on or before Nov 20 to Upgrade your SIM at no cost and get 4GB Data. Airtel Cares",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Dear Valued Customer we observed that you are yet to change your SIM,this may be affecting your Data experience on the network. Kindly visit the nearest Airtel shop or SIM Registration centre with a valid ID on or before Nov 20 to Upgrade your SIM at no cost and get 4GB Data. Airtel Cares",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "on or before Nov 20"
+     },
+     {
+      "id": "threat",
+      "quote": "this may be affecting your Data experience on the network."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Airtel Cares"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6340,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "We're having trouble validating your billing details, please update your details to avoid service suspension via",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "to avoid service suspension",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "to avoid service suspension",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "We're having trouble validating your billing details, please update your details to avoid service suspension via",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "to avoid service suspension"
+     },
+     {
+      "id": "link",
+      "quote": "via"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3531,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear Customer your SBI Netbanking Account will be suspended by Nov 20 please Update your PANCARD Click here link https://www.example-link.com/a1b2",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "your SBI Netbanking Account",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "Click here link https://www.example-link.com/a1b2",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "your SBI Netbanking Account will be suspended",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Dear Customer your SBI Netbanking Account will be suspended by Nov 20 please Update your PANCARD Click here link https://www.example-link.com/a1b2\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "your SBI Netbanking Account will be suspended by Nov 20"
+     },
+     {
+      "id": "link",
+      "quote": "Click here link https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "impersonation",
+      "quote": "your SBI Netbanking Account"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Update your PANCARD"
+     },
+     {
+      "id": "threat",
+      "quote": "your SBI Netbanking Account will be suspended"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7729,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "REGISTER FOR VACCINE NOW from Nov 20 for vaccine using CoWinHelp app Download from below. Link: https://www.example-link.com/a1b2",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "REGISTER FOR VACCINE NOW",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "REGISTER FOR VACCINE NOW from Nov 20 for vaccine using CoWinHelp app Download from below. Link: https://www.example-link.com/a1b2\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "REGISTER FOR VACCINE NOW"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5518,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear Customer, Your HDFC Credit Card Points Worth Rs.9855 Will Expired By Nov 20. Kindly Redeem Points In Cashback By Clicking",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Expired By Nov 20",
+     "by": "model"
+    },
+    {
+     "id": "too_good",
+     "quote": "Redeem Points",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear Customer, Your HDFC Credit Card Points Worth Rs.9855 Will Expired By Nov 20. Kindly Redeem Points In Cashback By Clicking",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Expired By Nov 20"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3668,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "LLOYDS ALERT: You have successfully paired a new device on Nov 20 at 17:37PM. If this was NOT you, visit: https://www.example-link.com/a1b2 Whatever you’ve done with this number. Please stop",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "LLOYDS ALERT",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "LLOYDS ALERT: You have successfully paired a new device on Nov 20 at 17:37PM. If this was NOT you, visit: https://www.example-link.com/a1b2 Whatever you’ve done with this number. Please stop",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "LLOYDS ALERT"
+     },
+     {
+      "id": "threat",
+      "quote": "If this was NOT you"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6155,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "FNB:-) A1234567.00 paid from Next Trans...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "FNB:-) A1234567.00 paid from Next Trans...",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "FNB:-)"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 2993,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "You Paid Rs.50 at Springfield of PB03V3325 on Nov 20 14:17:39. Sam Rs.989.68 Txn ID: FT222751466 A1234567.#FirsTAGyourseatbelt",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "You Paid Rs.50 at Springfield of PB03V3325 on Nov 20 14:17:39. Sam Rs.989.68 Txn ID: FT222751466 A1234567.#FirsTAGyourseatbelt",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Springfield of PB03V3325"
+     },
+     {
+      "id": "threat",
+      "quote": "A1234567.#FirsTAGyourseatbelt"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7582,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "To activate Apple Pay, open the Wallet app, tap your card and enter code. Code expires in Nov 20. If you did not request this call 4417. Your card is ready for Apple Pay. You can use your device wherever you see the contactless symbol or Apple Pay logo. T+Cs available on permanent tsb website.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Code expires in Nov 20.",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "If you did not request this call 4417.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "To activate Apple Pay, open the Wallet app, tap your card and enter code. Code expires in Nov 20. If you did not request this call 4417. Your card is ready for Apple Pay. You can use your device wherever you see the contactless symbol or Apple Pay logo. T+Cs available on permanent tsb website.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Code expires in Nov 20."
+     },
+     {
+      "id": "remote_fix",
+      "quote": "If you did not request this call 4417."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Your card is ready for Apple Pay. T+Cs available on permanent tsb website."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7317,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear customer your RBL credit card reward points worth INR 9870 expired by Nov 20. Kindly redeem your points in Cash by click here",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "click here",
+     "by": "model"
+    },
+    {
+     "id": "too_good",
+     "quote": "redeem your points",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear customer your RBL credit card reward points worth INR 9870 expired by Nov 20. Kindly redeem your points in Cash by click here",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Kindly redeem your points... by Nov 20."
+     },
+     {
+      "id": "link",
+      "quote": "click here"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4258,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "The AppleID associated with this number is due to be terminated. Tap https://www.example-link.com/a1b2 to update and prevent loss of services and Apps.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "The AppleID associated with this number is due to be terminated. Tap https://www.example-link.com/a1b2 to update and prevent loss of services and Apps.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "due to be terminated"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "threat",
+      "quote": "prevent loss of services and Apps"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5413,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear customer your sim card document KYC has been pending your sim card will lock within Nov 20 call Customer Care immediately (312) 555-0147",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "immediately",
+     "by": "code"
+    },
+    {
+     "id": "threat",
+     "quote": "will lock",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "call Customer Care immediately (312) 555-0147",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Dear customer your sim card document KYC has been pending your sim card will lock within Nov 20 call Customer Care immediately (312) 555-0147",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "will lock within Nov 20"
+     },
+     {
+      "id": "threat",
+      "quote": "will lock"
+     },
+     {
+      "id": "remote_fix",
+      "quote": "call Customer Care immediately (312) 555-0147"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5469,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Delivery service : waiting for delivery :",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Delivery service : waiting for delivery :",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1944,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Santander Security Policy Online access to your account has been suspended due to unverified profile information. To immediately regain access to your banking services visit //w/8KjyE8gW to update your information.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "immediately",
+     "by": "code"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Santander Security Policy",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "suspended",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Santander Security Policy Online access to your account has been suspended due to unverified profile information. To immediately regain access to your banking services visit //w/8KjyE8gW to update your information.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Santander Security Policy"
+     },
+     {
+      "id": "threat",
+      "quote": "suspended"
+     },
+     {
+      "id": "link",
+      "quote": "//w/8KjyE8gW"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5179,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Twitter authentication code:",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "error": "Error: Gemini Nano took more than 60 s",
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi! Your current Airtel plan on ... will no longer be valid from Nov 20. So that you continue to enjoy Airtel Services, we are upgrading you to Rs.299 Unlimited calling plan. You also get 5Springfield data & 100 SMS/day. To choose any other plan, click https://www.example-link.com/a1b2",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "click https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi! Your current Airtel plan on ... will no longer be valid from Nov 20. So that you continue to enjoy Airtel Services, we are upgrading you to Rs.299 Unlimited calling plan. You also get 5Springfield data & 100 SMS/day. To choose any other plan, click https://www.example-link.com/a1b2",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "will no longer be valid from Nov 20"
+     },
+     {
+      "id": "link",
+      "quote": "click https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6830,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "If you have phimosis, chances are the pain and swelling will increase with time. Meet our expert urologists to know about the right treatment. Visit...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "If you have phimosis, chances are the pain and swelling will increase with time. Meet our expert urologists to know about the right treatment. Visit...",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2818,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "BOI: We have temporarily restricted access to your account due to suspicious activity. Please visit https://www.example-link.com/a1b2",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "BOI: We have temporarily restricted access to your account due to suspicious activity. Please visit https://www.example-link.com/a1b2",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "BOI"
+     },
+     {
+      "id": "threat",
+      "quote": "temporarily restricted access to your account due to suspicious activity."
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5416,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Important Alert! Dear Sir, the Incometax_Department requires you to click the link below to submit a formal request for the payment of your unclaimed and overdue tax-refund of 19,150INR.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "click the link",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Important Alert! Dear Sir, the Incometax_Department requires you to click the link below to submit a formal request for the payment of your unclaimed and overdue tax-refund of 19,150INR.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "the Incometax_Department requires you to click the link below"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5171,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Ekart Update: We tried reaching you for shipment FMPR0331196852. Please call delivery executive Nov 20 on (312) 555-0147, pin 169",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Ekart Update: We tried reaching you for shipment FMPR0331196852. Please call delivery executive Nov 20 on (312) 555-0147, pin 169",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Please call delivery executive Nov 20"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4626,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "(Customer-Department-phcn3i-Contact our 24/7 Support: (312) 555-0147 #) MSG for Nov 20! https://www.example-link.com/a1b2d is currently Blocked!",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Contact our 24/7 Support",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2d",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "is currently Blocked!",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "(Customer-Department-phcn3i-Contact our 24/7 Support: (312) 555-0147 #) MSG for Nov 20! https://www.example-link.com/a1b2d is currently Blocked!",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "MSG for Nov 20!"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2d"
+     },
+     {
+      "id": "threat",
+      "quote": "is currently Blocked!"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Contact our 24/7 Support"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 9161,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear SBI User Your SBI account will be deactivated https://www.example-link.com/a1b2ease click on the Link below and update PAN number immediately https://www.example-link.com/a1b2",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "immediately",
+     "by": "code"
+    },
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2ease",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "deactivated",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear SBI User Your SBI account will be deactivated https://www.example-link.com/a1b2ease click on the Link below and update PAN number immediately https://www.example-link.com/a1b2",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Your SBI account will be deactivated"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2ease"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6303,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hurry! Our special offer to upgrade your roadside assistance to Total Care for free, expires Nov 20. To sign up or for further information click here https://www.example-link.com/a1b2 or call Nov 20. To opt out, send STOP to (312) 555-0147.",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Hurry!",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "click here https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hurry! Our special offer to upgrade your roadside assistance to Total Care for free, expires Nov 20. To sign up or for further information click here https://www.example-link.com/a1b2 or call Nov 20. To opt out, send STOP to (312) 555-0147.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Hurry!"
+     },
+     {
+      "id": "urgency",
+      "quote": "expires Nov 20"
+     },
+     {
+      "id": "link",
+      "quote": "click here https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "threat",
+      "quote": ""
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7307,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear SBI user your SBI YONO Account has been blocked please revert your PAN CARD click here to login your PAN number: Sam",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Dear SBI user your SBI YONO Account has been blocked",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "click here to login",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "Account has been blocked",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear SBI user your SBI YONO Account has been blocked please revert your PAN CARD click here to login your PAN number: Sam",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Dear SBI user your SBI YONO Account has been blocked"
+     },
+     {
+      "id": "urgency",
+      "quote": "please revert your PAN CARD"
+     },
+     {
+      "id": "link",
+      "quote": "click here to login"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "your PAN number"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5370,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Your Credit Score Your Nov 20 Credit Score Changed? Check If It Is Below 590 https://www.example-link.com/a1b2 For Free https://www.example-link.com/a1b2",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Credit Score Your Nov 20 Credit Score Changed? Check If It Is Below 590 https://www.example-link.com/a1b2 For Free https://www.example-link.com/a1b2",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Changed?"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6108,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hey Sam, it's Sam sent out your Nov 20 presents. They should be there Nov 20. Do not open till Nov 20 .",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hey Sam, it's Sam sent out your Nov 20 presents. They should be there Nov 20. Do not open till Nov 20 .",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 2972,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Airbnb: New tax info requested. Please check your email for details.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Airbnb: New tax info requested. Please check your email for details.",
+    "signs": [],
+    "scam_type": "tech_support"
+   },
+   "ms": 2286,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi, I am TOBi from Springfield. Your Acc [redacted] is due on Nov 20 for [redacted]. To pay or manage your account, reply ACC or use WhatsApp, click https://www.example-link.com/a1b2 Stay Safe. Springfield",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    },
+    {
+     "id": "move_app",
+     "quote": "use WhatsApp",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi, I am TOBi from Springfield. Your Acc [redacted] is due on Nov 20 for [redacted]. To pay or manage your account, reply ACC or use WhatsApp, click https://www.example-link.com/a1b2 Stay Safe. Springfield",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "due on Nov 20"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "move_app",
+      "quote": "use WhatsApp"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6149,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear Resident, Call A1234567 -Water Leakage/Seepage In Plumbing Shaft is logged. Est. Resolution Date: Nov 20 12:32 - QUESS FM",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Dear Resident, Call A1234567 -Water Leakage/Seepage In Plumbing Shaft is logged. Est. Resolution Date: Nov 20 12:32 - QUESS FM",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Est. Resolution Date: Nov 20 12:32"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4584,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Post Office: You missed your package Nov 20 at Nov 20. Please reschedule your delivery via: https://www.example-link.com/a1b2",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "code"
+    }
+   ],
+   "raw": null,
+   "ms": 0,
+   "error": "Error: Gemini Nano took more than 60 s",
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear Sam has been block due to update process if you want to use and active your Sam follow the link click here",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "click here",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Dear Sam has been block due to update process if you want to use and active your Sam follow the link click here\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\n \"type\":\"object\",\n \"properties\": {\n  \"text\": {\n   \"type\": \"string\"\n  },\n  \"signs\": {\n   \"type\": \"array\",\n   \"items\": {\n    \"type\": \"object\",\n    \"properties\": {\n     \"id\": {\n      \"type\": \"string\",\n      \"enum\": [\"urgency\", \"secrecy\", \"odd_payment\", \"impersonation\", \"link\", \"asks_secrets\", \"too_good\", \"stranger_chat\", \"move_app\", \"threat\", \"remote_fix\"]\n     },\n     \"quote\": {\n      \"type\": \"string\"\n     }\n    },\n    \"required\": [\"id\", \"quote\"]\n   }\n  },\n  \"scam_type\": {\n   \"type\": \"string\",\n   \"enum\": [\"investment\", \"tech_support\", \"grandparent\", \"other\", \"none\"]\n  }\n },\n \"required\": [\"text\", \"signs\", \"scam_type\"]",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "click here"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 13277,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "INVITATION TO AN INTERVIEW. Dear applicant, we would like to invite you to come and attend an interview. POSITION: ADMIN CLERK DATE: Nov 20 VENUE: CITY OF TSHWANE METROPOLITAN MUNICIPALITY TIME: 10:30 NB: Please call your HR co-ordinator MR Sam at Nov 20 to confirm your bookings Nov 20 not later than Nov 20. Kind regards City Of Tshwane Metropolitan Municipality HR department.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "INVITATION TO AN INTERVIEW. Dear applicant, we would like to invite you to come and attend an interview. POSITION: ADMIN CLERK DATE: Nov 20 VENUE: CITY OF TSHWANE METROPOLITAN MUNICIPALITY TIME: 10:30 NB: Please call your HR co-ordinator MR Sam at Nov 20 to confirm your bookings Nov 20 not later than Nov 20. Kind regards City Of Tshwane Metropolitan Municipality HR department.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "not later than Nov 20"
+     },
+     {
+      "id": "threat",
+      "quote": "Please call your HR co-ordinator MR Sam at Nov 20"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7539,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "['Dear Sam CANAL. Your UIF pin : 0000' 'Dear Sam. UIF: Mr/Sam CANAL Your payment Case No:4417 has been processed and funds will be paid into your bank account in Nov 20.. Enquiries contact local Labour Centre . Case No : 4417']",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Dear Sam CANAL. Your UIF pin : 0000\nDear Sam. UIF: Mr/Sam CANAL Your payment Case No:4417 has been processed and funds will be paid into your bank account in Nov 20.. Enquiries contact local Labour Centre . Case No : 4417",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "UIF: Mr/Sam CANAL Your payment Case No:4417"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5451,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear SBI USER Your Sam A/C will be Blocked Nov 20. Please Update Your Pan-Card Verify Your Net-banking KYC Detail Click On link https://www.example-link.com/a1b2",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "Click On link https://www.example-link.com/a1b2",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "A/C will be Blocked",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear SBI USER Your Sam A/C will be Blocked Nov 20. Please Update Your Pan-Card Verify Your Net-banking KYC Detail Click On link https://www.example-link.com/a1b2\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n{\n \"type\":\"object\",\n \"properties\": {\n \"text\": {\n \"type\": \"string\"\n },\n \"signs\": {\n \"type\": \"array\",\n \"items\": {\n \"type\": \"object\",\n \"properties\": {\n \"id\": {\n \"type\": \"string\",\n \"enum\": [\"urgency\", \"secrecy\", \"odd_payment\", \"impersonation\", \"link\", \"asks_secrets\", \"too_good\", \"stranger_chat\", \"move_app\", \"threat\", \"remote_fix\"]\n },\n \"quote\": {\n \"type\": \"string\"\n }\n },\n \"required\": [\"id\", \"quote\"]\n },\n \"scam_type\": {\n \"type\": \"string\",\n \"enum\": [\"investment\", \"tech_support\", \"grandparent\", \"other\", \"none\"]\n },\n \"required\": [\"text\", \"signs\", \"scam_type\"]\n }\n}",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Your Sam A/C will be Blocked Nov 20."
+     },
+     {
+      "id": "link",
+      "quote": "Click On link https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Dear SBI USER"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 15096,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear Customer Your SBI A/C will be blocked Nov 20 please update your PANCARD click here link",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "click here",
+     "by": "code"
+    },
+    {
+     "id": "threat",
+     "quote": "A/C will be blocked",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear Customer Your SBI A/C will be blocked Nov 20 please update your PANCARD click here link",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "will be blocked Nov 20"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3384,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi Sam, Your order MNOO-XXX-XX-1234-A1234567 has been delivered at Nov 20, Nov 20.. Thanking you, Team bigbasket",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Sam, Your order MNOO-XXX-XX-1234-A1234567 has been delivered at Nov 20, Nov 20.. Thanking you, Team bigbasket",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "delivered at Nov 20, Nov 20"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4420,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Absa Fraud Alert: Dear M PELSER we detected a suspicious transaction on your Sam card ending in ... at GAP WESTERN UNION BEL for A1234567.49. If this is fraud please reply 1 (Yes). If this is not fraud please reply 2 (No).Auth FSP.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "odd_payment",
+     "quote": "WESTERN UNION BEL",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "Absa Fraud Alert",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Absa Fraud Alert: Dear M PELSER we detected a suspicious transaction on your Sam card ending in ... at GAP WESTERN UNION BEL for A1234567.49. If this is fraud please reply 1 (Yes). If this is not fraud please reply 2 (No).Auth FSP.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Absa Fraud Alert"
+     },
+     {
+      "id": "threat",
+      "quote": "If this is fraud please reply 1 (Yes)"
+     },
+     {
+      "id": "link",
+      "quote": "reply 1 (Yes)"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "WESTERN UNION BEL"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7222,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear MTNL user your KYC Has been Expired call immediately for verification well be blocked within 24hr MTNL OFFICE PH: (312) 555-0147",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "call immediately for verification well be blocked within 24hr",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "blocked within 24hr",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Dear MTNL user your KYC Has been Expired call immediately for verification well be blocked within 24hr MTNL OFFICE PH: (312) 555-0147",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "call immediately for verification well be blocked within 24hr"
+     },
+     {
+      "id": "threat",
+      "quote": "blocked within 24hr"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4957,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "#American Hi, Just checking in. Please update us on your employment status by clicking the link below and answering the questions.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "clicking the link below",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "#American Hi, Just checking in. Please update us on your employment status by clicking the link below and answering the questions.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"},\"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":[\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"],\"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]}},\"scam_type\":{\"type\":\"string\",\"enum\":[\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"]}},\"required\":[\"text\",\"signs\",\"scam_type\"]}",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Please update us on your employment status by clicking the link below and answering the questions."
+     },
+     {
+      "id": "link",
+      "quote": "clicking the link below"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 10655,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "PayFast: Someone paid to your account;Reference Nmr INV002822. Please go to https://www.example-link.com/a1b2 to link payment to your account. T&C's apply. Expiry 10 Mar",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Expiry 10 Mar",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "PayFast: Someone paid to your account;Reference Nmr INV002822. Please go to https://www.example-link.com/a1b2 to link payment to your account. T&C's apply. Expiry 10 Mar",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Expiry 10 Mar"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5675,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "CIBC : Action Required! Please visit",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "CIBC : Action Required! Please visit",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "Please visit"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 2597,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Your delivery has been returned to your local PostOffice branch due to an unpaid parcel fee. To reschedule delivery please visit",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your delivery has been returned to your local PostOffice branch due to an unpaid parcel fee. To reschedule delivery please visit",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "please visit"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3105,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Your application has been approved in our company and salary is 16000RS. https://www.example-link.com/a1b2",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your application has been approved in our company and salary is 16000RS. https://www.example-link.com/a1b2",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Your application has been approved in our company"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5805,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "We noticed some suspicious activity on your UOB Internet Banking. Please access https://www.example-link.com/a1b2 to verify your identity.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "https://www.example-link.com/a1b2",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "verify your identity",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "We noticed some suspicious activity on your UOB Internet Banking. Please access https://www.example-link.com/a1b2 to verify your identity.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "suspicious activity on your UOB Internet Banking"
+     },
+     {
+      "id": "link",
+      "quote": "https://www.example-link.com/a1b2"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4714,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "R ü comin back for dinner?",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "R ü comin back for dinner?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1938,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "That‘s the thing with apes, u can fight to the death to keep something, but the minute they have it when u let go, thats it!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "That‘s the thing with apes, u can fight to the death to keep something, but the minute they have it when u let go, thats it!",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "fight to the death to keep something, but the minute they have it when u let go, thats it!"
+     }
+    ],
+    "scam_type": "investment",
+    "required": [
+     "text",
+     "signs",
+     "scam_type"
+    ]
+   },
+   "ms": 4640,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "My friends use to call the same.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "My friends use to call the same.",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 1965,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I'm on da bus going home...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I'm on da bus going home...",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2072,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Oooh I got plenty of those!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Oooh I got plenty of those!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2027,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "&lt;#&gt; %of pple marry with their lovers... becz they hav gud undrstndng dat avoids problems. i sent dis 2 u, u wil get gud news on friday by d person you like. And tomorrow will be the best day of your life. Dont break this chain. If you break you will suffer. send this to  &lt;#&gt;  frnds in &lt;#&gt;  mins whn u read...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "&lt;#&gt; %of pple marry with their lovers... becz they hav gud undrstndng dat avoids problems. i sent dis 2 u, u wil get gud news on friday by d person you like. And tomorrow will be the best day of your life. Dont break this chain. If you break you will suffer. send this to  &lt;#&gt;  frnds in &lt;#&gt;  mins whn u read...",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Dont break this chain. If you break you will suffer."
+     },
+     {
+      "id": "threat",
+      "quote": "If you break this chain. If you break you will suffer."
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 7005,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Wanna do some art?! :D",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Wanna do some art?! :D",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 2025,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I AM AT THE GAS STATION. GO THERE.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I AM AT THE GAS STATION. GO THERE.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "GO THERE"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 2545,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Ok..",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Ok..",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1678,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "What should i eat fo lunch senor",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "What should i eat fo lunch senor",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2093,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "You were supposed to wake ME up &gt;:(",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "You were supposed to wake ME up &gt;:(",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 2389,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Purity of friendship between two is not about smiling after reading the forwarded message..Its about smiling just by seeing the name. Gud evng musthu",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Purity of friendship between two is not about smiling after reading the forwarded message..Its about smiling just by seeing the name. Gud evng musthu",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 2847,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Yup",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Yup",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1809,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Oh god..taken the teeth?is it paining",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Oh god..taken the teeth?is it paining",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2096,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "\"HI BABE UAWAKE?FEELLIKW SHIT.JUSTFOUND OUT VIA ALETTER THATMUM GOTMARRIED 4thNOV.BEHIND OURBACKS  FUCKINNICE!SELFISH,DEVIOUSBITCH.ANYWAY,IL CALL U\"",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "HI BABE UAWAKE?FEELLIKW SHIT.JUSTFOUND OUT VIA ALETTER THATMUM GOTMARRIED 4thNOV.BEHIND OURBACKS  FUCKINNICE!SELFISH,DEVIOUSBITCH.ANYWAY,IL CALL U",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "HI BABE UAWAKE?"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "FEELLIKW SHIT"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "JUSFOUND OUT VIA ALETTER THATMUM GOTMARRIED 4thNOV."
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "BEHIND OURBACKS  FUCKINNICE!"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "ANYWAY,IL CALL U"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 8652,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Yo sorry was in the shower sup",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Yo sorry was in the shower sup",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1887,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I am on the way to ur home",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I am on the way to ur home",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "I am on the way to ur home"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 2901,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I liked the new mobile",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I liked the new mobile",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1963,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Well there's a pattern emerging of my friends telling me to drive up and come smoke with them and then telling me that I'm a weed fiend/make them smoke too much/impede their doing other things so you see how I'm hesitant",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Well there's a pattern emerging of my friends telling me to drive up and come smoke with them and then telling me that I'm a weed fiend/make them smoke too much/impede their doing other things so you see how I'm hesitant",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 4022,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Am on a train back from northampton so i'm afraid not! I'm staying skyving off today ho ho! Will be around wednesday though. Do you fancy the comedy club this week by the way?",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Am on a train back from northampton so i'm afraid not! I'm staying skyving off today ho ho! Will be around wednesday though. Do you fancy the comedy club this week by the way?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3338,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Is toshiba portege m100 gd?",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Is toshiba portege m100 gd?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2051,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "S:-)kallis wont play in first two odi:-)",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "S:-)kallis wont play in first two odi:-) ",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2245,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "TODAY is Sorry day.! If ever i was angry with you, if ever i misbehaved or hurt you? plz plz JUST SLAP URSELF Bcoz, Its ur fault, I'm basically GOOD",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "TODAY is Sorry day.! If ever i was angry with you, if ever i misbehaved or hurt you? plz plz JUST SLAP URSELF Bcoz, Its ur fault, I'm basically GOOD",
+    "signs": [
+     {
+      "id": "threat",
+      "quote": "plz plz JUST SLAP URSELF Bcoz, Its ur fault"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "plz plz JUST SLAP URSELF"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 5073,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I tot u outside cos darren say u come shopping. Of course we nice wat. We jus went sim lim look at mp3 player.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I tot u outside cos darren say u come shopping. Of course we nice wat. We jus went sim lim look at mp3 player.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2730,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Sorry i'm not free...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Sorry i'm not free...",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1999,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Ok then i will come to ur home after half an hour",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Ok then i will come to ur home after half an hour",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "after half an hour"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 2847,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Nvm it's ok...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Nvm it's ok...",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1920,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "E admin building there? I might b slightly earlier... I'll call u when i'm reaching...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "E admin building there? I might b slightly earlier... I'll call u when i'm reaching...",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "someone you don't know writes as if by mistake, or starts friendly small talk"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3623,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I like to think there's always the possibility of being in a pub later.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I like to think there's always the possibility of being in a pub later.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2366,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Becoz its  &lt;#&gt;  jan whn al the post ofice is in holiday so she cn go fr the post ofice...got it duffer",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Becoz its  &lt;#&gt;  jan whn al the post ofice is in holiday so she cn go fr the post ofice...got it duffer",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "jan whn al the post ofice is in holiday"
+     },
+     {
+      "id": "threat",
+      "quote": "got it duffer"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4507,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I promise to take good care of you, princess. I have to run now. Please send pics when you get a chance. Ttyl!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I promise to take good care of you, princess. I have to run now. Please send pics when you get a chance. Ttyl!",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "I promise to take good care of you, princess."
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "Please send pics when you get a chance."
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4595,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Is it your yahoo boys that bring in the perf? Or legal.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Is it your yahoo boys that bring in the perf? Or legal.",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "Is it your yahoo boys that bring in the perf?"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3126,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Me sef dey laugh you. Meanwhile how's my darling anjie!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Me sef dey laugh you. Meanwhile how's my darling anjie!",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "Me sef dey laugh you"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3016,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I've reached home finally...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I've reached home finally...",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1922,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Alright we're hooked up, where you guys at",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Alright we're hooked up, where you guys at",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "someone you don't know writes as if by mistake, or starts friendly small talk"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3309,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Sen told that he is going to join his uncle finance in cbe",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Sen told that he is going to join his uncle finance in cbe",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2165,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I'm working technical support :)voice process.networking field.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "technical support",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "I'm working technical support :)voice process.networking field.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "technical support"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 2743,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I've been trying to reach him without success",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I've been trying to reach him without success",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2124,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Oh and by the way you do have more food in your fridge! Want to go out for a meal tonight? ",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Oh and by the way you do have more food in your fridge! Want to go out for a meal tonight?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2483,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "INDYAROCKS.COM",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "INDYAROCKS.COM"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "sms NO to  &lt;#&gt;"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4553,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Watch lor. I saw a few swatch one i thk quite ok. Ard 116 but i need 2nd opinion leh...",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Watch lor. I saw a few swatch one i thk quite ok. Ard 116 but i need 2nd opinion leh...",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "Ard 116"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "Watch lor"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4008,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Is that what time you want me to come?",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Is that what time you want me to come?",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2102,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "cud u tell ppl im gona b a bit l8 cos 2 buses hav gon past cos they were full & im still waitin 4 1. Pete x",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "cud u tell ppl im gona b a bit l8 cos 2 buses hav gon past cos they were full & im still waitin 4 1. Pete x",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "cud u tell ppl"
+     }
+    ],
+    "scam_type": "none"
+   },
+   "ms": 3669,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I will once i get home",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I will once i get home",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1918,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "And that's fine, I got enough bud to last most of the night at least",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "And that's fine, I got enough bud to last most of the night at least",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 2343,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "OH RITE. WELL IM WITH MY BEST MATE PETE, WHO I WENT OUT WITH 4 A WEEK+ NOW WERE 2GEVA AGAIN. ITS BEEN LONGER THAN A WEEK.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "OH RITE. WELL IM WITH MY BEST MATE PETE, WHO I WENT OUT WITH 4 A WEEK+ NOW WERE 2GEVA AGAIN. ITS BEEN LONGER THAN A WEEK.",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 3264,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "I'll probably be around mu a lot",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "I'll probably be around mu a lot",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2114,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Oh ok..",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Oh ok..",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 1834,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "THANX 4 PUTTIN DA FONE DOWN ON ME!!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "THANX 4 PUTTIN DA FONE DOWN ON ME!!",
+    "signs": [],
+    "scam_type": "other"
+   },
+   "ms": 2291,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Am okay. Will soon be over. All the best",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Am okay. Will soon be over. All the best",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2133,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-24T08:57:07.218Z",
+ "wallSeconds": 1984,
+ "chrome": "Chrome/151.0.7922.108"
+}

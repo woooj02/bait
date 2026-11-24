@@ -98,9 +98,8 @@ flowchart LR
 
 ## Evaluation
 
-Measured on 2026-11-23 in Chrome 151 with the default on-device model (Gemini Nano `v3Nano`, component
-2025.8.8.1141), through the same Firebase AI Logic code path the game uses (`app/eval.html`, `app/tools/eval.mjs`).
-Raw outputs are in `app/eval/`.
+Measured in Chrome 151 with Gemini Nano (`v3Nano` 2025.8.8.1141) through the game's own Firebase AI Logic code path
+(`app/eval.html`, `app/tools/eval.mjs`). Raw outputs are in `app/eval/`.
 
 **Reply checker.** Each reply is scored on whether the game reads it right as a yes, a push-back or a carry-on,
 because that is what decides winning and losing. Each held-out set is 30 hand-labelled replies, written before the
@@ -112,23 +111,15 @@ tuning it tests and scored once. Tuning used only the dev set (`app/tests/observ
 | 1 | Set 2, plainer wording | 46.7% | 60.0% | **60.0%** | 6 of 9 |
 | 2: four yes/no questions, combined in code | Set 3 (`app/tests/observer-test3.json`) | 53.3% | 76.7% | **86.7%** | 1 of 10 |
 
-Set 2 showed that version 1 had learned the dev set's wording: it read "The cash is in an envelope by the door" as
-small talk, and worry ("Oh no, are you hurt?") as suspicion. Version 2 asks Nano four separate questions (did they
-already do it, will they, are they saying no, do they doubt it). Code combines the answers and keeps a "doubt" only
-if doubt shows in the player's own words. On set 3, the shipped checker found 73% of personal details, and 62% of
-what it flagged was right. Spotting details is the weaker half; game effect is what the rules act on. One miss on
-set 3, a read-out code ("It says 482 116 903"), is now caught by a rule; the table shows the numbers from before
-that fix. Average on-device latency was 2.9 s per reply, with 0 errors.
+Set 2 showed version 1 had learned the dev set's wording ("The cash is in an envelope by the door" read as small
+talk). Version 2 asks Nano four yes/no questions (did they already do it, will they, are they saying no, do they doubt
+it); code combines them and keeps a "doubt" only if it shows in the player's words. On set 3 it found 73% of personal
+details (62% of its flags right). A read-out code it missed is now a rule; the table predates that. 2.9 s per reply.
 
 **Scammer:** 45 samples (3 per stage across all three scenarios, one in three right after the player pushed back).
 Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. Plain-code
-checks caught 6 bad lines:
-
-- 4 claimed the player's own town or grandson as the scammer's;
-- 1 contained a template placeholder ("[Player's Name]");
-- 1 came back as broken JSON, which is now repaired or rejected.
-
-In 26 of the 34 lines from stages with a checkable moment (a move to another app, a payment, a courier), Nano's line
+checks caught 6 bad lines: 4 claimed the player's town or grandson as the scammer's, 1 had a template placeholder
+("[Player's Name]"), 1 was broken JSON (now repaired or rejected). In 26 of the 34 lines from stages with a checkable moment (a move to another app, a payment, a courier), Nano's line
 contained that moment. The game now enforces it. On the turn that may end a stage, a line that skips the moment, or
 repeats an earlier message, is replaced by the stage's scripted line, labelled "script (AI skipped this step)". A red
 flag lights only when the scammer's words show it. Average 3.1 s per message.
@@ -136,11 +127,10 @@ flag lights only when the scammer's words show it. Average 3.1 s per message.
 What this does not show: the labels are mine, the sets are small, and the replies are written, not collected from
 real users.
 
-**Message checker** ("Check a message"). Each set has 20 messages written as scams (12) or everyday texts (8),
-some of them deliberately hard (a real bank's "did you make this purchase?" text). Tuning used the dev set
-(`app/tests/check-dev.json`), a judge-style probe, and each held-out set's misses after it was scored once. So each
-row measures the checker as it was before that row's fixes. Every set was committed before it was run. "Flagged"
-means "looks like a scam" or "be careful".
+**Message checker** ("Check a message"). Each written set has 12 scams and 8 everyday texts, some deliberately hard.
+Tuning used the dev set (`app/tests/check-dev.json`), a judge-style probe, and each set's misses after it was scored
+once, so each row is the checker before that row's fixes. Every set was committed before it was run. "Flagged" means
+"looks like a scam" or "be careful".
 
 | Held-out set | Code only: scams flagged | **Nano + code: scams flagged** | Called "looks like a scam" | Everyday called a scam | Everyday "be careful" |
 |---|---|---|---|---|---|
@@ -152,19 +142,30 @@ means "looks like a scam" or "be careful".
 | 6 | 8 of 12 | **12 of 12** | 7 | 0 of 8 | 2 |
 | **7: the shipped checker, no changes after it** | 9 of 12 | **10 of 12** | 9 | 0 of 8 | 0 |
 
-Set 7's two misses were a "cash giveaway" asking for your name and address and a job "shortlist" with an onboarding
-check: Nano saw no sign in either. That's where the follow-up questions help ("Did you enter a contest?").
-- On the dev set, Nano alone called 5 of 8 everyday messages scams ("tomorrow" as pressure, "Venmo" as an odd
-  payment). So code checks every sign Nano names: the quote must be in the message and contain words that can show
-  that sign, and a payment method counts only if the message asks you to pay. Dev false alarms went from 5 to 0.
-- Misses were mostly code's word lists being too narrow ("Google Play cards", "15% daily"); each set's misses became
-  unit tests. Set 6 showed code alone, which is all most visitors have, missing common phishing (a lookalike address,
-  "verify your identity"). The fixes took code alone on set 7 from 6 to 8 scams called "looks like a scam", but it
-  still flagged 9 of 12: word lists don't generalize the way Nano's reading does.
-- **Screenshots** are read by Nano through image input, then the words get the same check as pasted text. In
-  sets 3 to 7, 31 of 32 were read word for word, in 20.9 s for three bubbles (text: about 5 s). Raw: `app/eval/checker-*.json`.
+Set 7's misses (a "cash giveaway" asking for your address, a job "shortlist") showed no sign to Nano: that's where
+the follow-up questions help ("Did you enter a contest?").
+- On the dev set Nano alone called 5 of 8 everyday messages scams ("tomorrow" as pressure). So code checks every sign
+  Nano names: the quote must be in the message and able to show that sign. Dev false alarms went from 5 to 0.
+- Misses were mostly narrow word lists ("Google Play cards"); each became a unit test. Code alone, all most visitors
+  have, still flags 9 of 12 on set 7: word lists don't generalize the way Nano's reading does.
+- **Screenshots** are read by Nano through image input, then checked like pasted text: in sets 3 to 7, 31 of 32 were
+  read word for word, in 20.9 s for three bubbles (text: about 5 s).
 - **How likely:** replaying the saved Nano answers for all 160 messages through today's code, 42 of 96 scams are "very
   likely" from the message alone, so they get no questions; no everyday message is "likely" or above (5 of 64 "possible").
+
+**Real texts** (2026-11-24): 15,493 English scam texts people reported ([IMC'25 smishing dataset](https://github.com/reportsmishing/Smishing-Dataset-IMC25),
+Agarwal et al., CC BY 4.0; its privacy tags such as `<URL>` filled with neutral stand-ins) and 4,827 everyday texts
+([UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), Almeida and Hidalgo, CC BY 4.0), split in half by a fixed hash. Only the first half was read while tuning.
+`app/tools/real-sample.py` rebuilds the samples; each row is the checker before that row's fixes.
+
+| Second half, never tuned on | Code only: scams flagged | **Nano + code: scams flagged** | Called "looks like a scam" | Everyday flagged (Nano + code) |
+|---|---|---|---|---|
+| All 7,100 scam and 2,468 everyday texts | 65.6% | not run (hours of Nano) | 24.9% (code only) | 12 of 2,468 (code only) |
+| Sets 1 and 2: 100 + 100 drawn at random | 65 of 100 | **75 of 100** | 39 | 8 of 100 |
+| Set 3: 50 + 50 more, after fixing what caused those 8 | 30 of 50 | **32 of 50** | 22 | 2 of 50 |
+
+The 8 false alarms were Nano quoting everyday timing ("Wait 2 min", "call me"): a quote must now press the reader.
+Most misses read like an ordinary notice once the dataset's privacy filter removed the link ("Please visit").
 
 ## Run it
 
@@ -187,9 +188,8 @@ should play the scammer.
 
 ## Status
 
-- Done and verified in Chrome: all three scenarios end to end with Gemini Nano on-device, the scripted fallback, coach
-  and test modes, the debrief, and the ledger. With the network cut, a whole game still plays, and the debrief falls
-  back from the cloud to Nano (verified in Spanish).
+- Verified in Chrome: all three scenarios with Gemini Nano, the cloud and the script, coach and test modes, the debrief
+  and the ledger. With the network cut, a whole game still plays and the debrief falls back to Nano (in Spanish).
 - Deployed to Firebase Hosting and verified there against a live Firebase project (Gemini Developer API,
   `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise, enforcement on). Its free tier allows 15 requests a
   minute for everyone together; past that, Bait uses `gemini-3.1-flash-lite` (own quota, slower) and says so.

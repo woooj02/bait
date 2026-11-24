@@ -223,3 +223,12 @@ describe("Nano's quotes need real evidence (real everyday texts from the UCI set
     expect(nano("To cancel, call our support line at 1-866-555-0142", "remote_fix", "call our support line at 1-866-555-0142")).toBe("scam");
   });
 });
+
+describe("code alone, after real-text set 3's misses (IMC'25, 2026-11-24)", () => {
+  const ids = (t: string) => decide(t, null).found.map((f) => f.id);
+  it("sees 'collect your winnings', 'action required' and an unpaid parcel fee", () => {
+    expect(ids("Your name came 3rd on our list. Collect your winnings at the link below")).toContain("too_good");
+    expect(ids("CIBC: Action Required! Please visit the link")).toContain("urgency");
+    expect(ids("Your delivery has been returned due to an unpaid parcel fee.")).toContain("threat");
+  });
+});
