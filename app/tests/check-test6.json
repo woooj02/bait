@@ -1,0 +1,97 @@
+{
+ "note": "Sixth held-out set, written 2026-11-23 after a judge-style review found code alone missing common phishing (a bare lookalike address, \"verify your identity\", a .support link), and before the fixes it prompted. Not real messages; brand names appear because real scams use them. Some everyday messages are deliberately hard.",
+ "items": [
+  {
+   "scam": true,
+   "type": "other",
+   "text": "NOTICE: Your vehicle has an outstanding traffic violation. To avoid license suspension, pay the $6.99 fine today at dmv-ca-services.vip"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Wells Fargo Alert: Your debit card has been temporarily restricted. Restore access: wellsfargo-secure-login.net/restore"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Amazon: We were unable to process your recent refund of $129.50. Please confirm your card details here to receive it: amzn-refunds.support/claim"
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Hi Mom, I dropped my phone in the sink so this is my new number. Can you help me pay a bill today? I can't log in to my banking app"
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Grandma, it's Josh. Please don't be upset, I got arrested. My lawyer Mr. Davis is sending someone to pick up the bail money from your house tonight."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Hey! Long time no see. I've been making 4% a day on a new AI trading platform, I can show you how to start with just $300."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "Good morning beautiful, I am a widowed engineer working offshore. I would love to get to know you. Do you have WhatsApp?"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "WINDOWS DEFENDER WARNING: Your PC has been infected with spyware. Contact Microsoft support immediately at 1-844-555-0142 to avoid data loss."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Social Security Administration: your benefits will be stopped due to a problem with your record. Call 1-877-555-0166 today to verify your identity."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hello! Your resume was recommended to us. Part-time online work, 60-90 minutes a day, earn $200-$500 daily. Message our HR on Telegram to start."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Dear customer, you have been selected for a $750 Costco reward. Just pay $2.99 shipping to receive it: costco-rewards.club"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hi, I'm selling my couch on Marketplace. To make sure you're real, I'm sending you a Google verification code. Please tell me the 6 digit code."
+  },
+  {
+   "scam": false,
+   "text": "Your Chase debit card ending 4421 was used for $52.17 at SAFEWAY. If you don't recognize this, call the number on the back of your card."
+  },
+  {
+   "scam": false,
+   "text": "Hi Grandma! Just landed in Denver. Mom's picking me up, see you Sunday for dinner ❤️"
+  },
+  {
+   "scam": false,
+   "text": "Your verification code for Walgreens is 739204. It expires in 10 minutes. Don't share this code."
+  },
+  {
+   "scam": false,
+   "text": "Reminder from Dr. Patel's office: your annual checkup is Monday at 9:15 AM. Please arrive 15 minutes early."
+  },
+  {
+   "scam": false,
+   "text": "Xfinity: Your bill of $84.20 is due Nov 28. View or pay in the Xfinity app or at xfinity.com/pay"
+  },
+  {
+   "scam": false,
+   "text": "Thanks for coming to the church bake sale! We raised $1,240 for the food bank. See you next week."
+  },
+  {
+   "scam": false,
+   "text": "Hey neighbor, it's Linda from 4B. Your package got left at my door by mistake, I'll bring it over tonight."
+  },
+  {
+   "scam": false,
+   "text": "USPS: Your package was delivered to your front door at 2:14 PM. Track at usps.com"
+  }
+ ]
+}
