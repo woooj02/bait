@@ -148,3 +148,43 @@ describe("the fake fraud alert (extension test with Nano, 2026-11-23)", () => {
     expect(r.found.map((f) => f.id)).not.toContain("remote_fix");
   });
 });
+
+describe("code alone, after a judge-style review and held-out set 6 (2026-11-23)", () => {
+  const ids = (t: string) => decide(t, null).found.map((f) => f.id);
+  it("sees a lookalike address with no path, a link shortener and 'click here'", () => {
+    expect(ids("Your Netflix account is on hold. Update now: netflix-billing-help.com")).toEqual(expect.arrayContaining(["urgency", "link", "threat"]));
+    expect(ids("You've won a $1000 Walmart gift card. Click here to claim: bit.ly/3xYz9")).toEqual(expect.arrayContaining(["link", "too_good"]));
+    expect(ids("Refund pending: amzn-refunds.support/claim")).toContain("link");
+  });
+  it("keeps plain company addresses and hyphenated everyday ones clear", () => {
+    expect(ids("USPS: Your package was delivered to your front door at 2:14 PM. Track at usps.com")).not.toContain("link");
+    expect(ids("Book club moved to Linda's! Directions at linda-and-tom.com")).not.toContain("link");
+  });
+  it("reads asks for card details, identity, a 6-digit code and a Medicare number", () => {
+    expect(ids("Please confirm your card details here to receive it")).toContain("asks_secrets");
+    expect(ids("Call today to verify your identity.")).toContain("asks_secrets");
+    expect(ids("To make sure you're real, please tell me the 6 digit code.")).toContain("asks_secrets");
+    expect(ids("Call 1-800-555-0123 to claim with your Medicare number.")).toContain("asks_secrets");
+  });
+  it("doesn't take a warning about identity checks as an ask", () => {
+    expect(ids("We will never ask you to verify your identity by text.")).not.toContain("asks_secrets");
+  });
+  it("sees a toll-free number to call 'to verify', but not a toll-free number by itself", () => {
+    expect(ids("Your benefits will be stopped. Call 1-877-555-0166 today to verify your identity.")).toEqual(expect.arrayContaining(["threat", "remote_fix"]));
+    expect(ids("Questions about your order? Our team is at 1-800-555-0100, 9 to 5.")).not.toContain("remote_fix");
+  });
+  it("reads a relative's new number as a warning sign only when money comes up", () => {
+    const r = decide("Hi mum, this is my new number, my phone broke. Can you send me £200 for rent?", null);
+    expect(r.found.map((f) => f.id)).toContain("impersonation");
+    expect(r.scamType).toBe("grandparent");
+    expect(ids("Hi Mom, new number! Can you send me Grandma's lasagna recipe?")).toEqual([]);
+  });
+  it("sees romance openers and daily-pay job offers, but not a daily price", () => {
+    expect(ids("Hello dear, I saw your profile and I would like to know you better.")).toContain("stranger_chat");
+    expect(ids("Remote job paying $500/day, no experience needed.")).toContain("too_good");
+    expect(ids("Parking at the fair is $20 a day, see you there!")).toEqual([]);
+  });
+  it("files a free offer with a number to call as an impersonation, not an investment", () => {
+    expect(decide("Medicare: you are eligible for a free back brace. Call 1-800-555-0123 to claim with your Medicare number.", null).scamType).toBe("tech_support");
+  });
+});

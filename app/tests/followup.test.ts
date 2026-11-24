@@ -83,3 +83,12 @@ describe("code messages", () => {
     expect(ids("Your verification code is 482913. Don't share it with anyone.")).toEqual(["asked_code", "wants_code"]);
   });
 });
+
+describe("a giveaway is a prize (set 7: neither Nano nor code saw a sign in it)", () => {
+  it("asks whether you entered, and 'no' makes it likely", () => {
+    const r = check("Congratulations, your number was drawn in the national cash giveaway! Reply with your full name and address to claim your $5,000.");
+    expect(contextOf(r)).toBe("prize");
+    expect(nextQuestion(r, {})?.id).toBe("entered");
+    expect(levelOf(totalScore(r, { entered: "no" }))).toBe(2);
+  });
+});

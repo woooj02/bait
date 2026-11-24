@@ -138,9 +138,9 @@ real users.
 
 **Message checker** ("Check a message"). Each set has 20 messages written as scams (12) or everyday texts (8),
 some of them deliberately hard (a real bank's "did you make this purchase?" text). Tuning used the dev set
-(`app/tests/check-dev.json`) and, after each held-out set was scored once, that set's misses. So each row measures
-the checker as it was before that row's fixes. Every set was committed before it was run. "Flagged" means "looks like
-a scam" or "be careful".
+(`app/tests/check-dev.json`), a judge-style probe, and each held-out set's misses after it was scored once. So each
+row measures the checker as it was before that row's fixes. Every set was committed before it was run. "Flagged"
+means "looks like a scam" or "be careful".
 
 | Held-out set | Code only: scams flagged | **Nano + code: scams flagged** | Called "looks like a scam" | Everyday called a scam | Everyday "be careful" |
 |---|---|---|---|---|---|
@@ -148,23 +148,23 @@ a scam" or "be careful".
 | 2, plainer wording | 7 of 12 | **12 of 12** | 5 | 0 of 8 | 1 |
 | 3 | 7 of 12 | **11 of 12** | 7 | 1 of 8 | 0 |
 | 4 | 8 of 12 | **11 of 12** | 8 | 0 of 8 | 2 |
-| **5: the shipped checker, no changes after it** | 10 of 12 | **11 of 12** | 7 | 0 of 8 | 1 |
+| 5 | 10 of 12 | **11 of 12** | 7 | 0 of 8 | 1 |
+| 6 | 8 of 12 | **12 of 12** | 7 | 0 of 8 | 2 |
+| **7: the shipped checker, no changes after it** | 9 of 12 | **10 of 12** | 9 | 0 of 8 | 0 |
 
-Set 5's one miss was a refund trick ("If this wasn't you, reply STOP and our team will call you"), and 4 scams got
-"be careful" rather than "looks like a scam". Both levels show the same advice: don't reply, click or call, and
-check with the company yourself.
+Set 7's two misses were a "cash giveaway" asking for your name and address and a job "shortlist" with an onboarding
+check: Nano saw no sign in either. That's where the follow-up questions help ("Did you enter a contest?").
 - On the dev set, Nano alone called 5 of 8 everyday messages scams ("tomorrow" as pressure, "Venmo" as an odd
   payment). So code checks every sign Nano names: the quote must be in the message and contain words that can show
-  that sign, a payment method counts only if the message asks you to pay, and "we will never ask for your PIN" is
-  not an ask. False alarms on the dev set went from 5 to 0.
-- Misses were mostly code's word lists being too narrow ("Google Play cards", "move your money to a safe account",
-  "15% daily"); each set's misses became unit tests. A link to a company's real site (exactly amazon.com, or a .gov
-  address) is no longer a sign, because a real delivery text was getting "be careful".
+  that sign, and a payment method counts only if the message asks you to pay. Dev false alarms went from 5 to 0.
+- Misses were mostly code's word lists being too narrow ("Google Play cards", "15% daily"); each set's misses became
+  unit tests. Set 6 showed code alone, which is all most visitors have, missing common phishing (a lookalike address,
+  "verify your identity"). The fixes took code alone on set 7 from 6 to 8 scams called "looks like a scam", but it
+  still flagged 9 of 12: word lists don't generalize the way Nano's reading does.
 - **Screenshots** are read by Nano through image input, then the words get the same check as pasted text. In
-  sets 3 to 5, 23 of 24 screenshots were read word for word. Reading takes longer: 20.9 s for a three-bubble screenshot in the recorded clip.
-- Without Nano, code checks alone (the "code only" column). About 5 s per message with Nano. Raw: `app/eval/checker-*.json`.
-- **How likely:** replaying the saved Nano answers for all 120 messages through today's code, 33 of 72 scams are "very
-  likely" from the message alone, so they get no questions; no everyday message is "likely" or above (3 of 48 "possible").
+  sets 3 to 7, 31 of 32 were read word for word, in 20.9 s for three bubbles (text: about 5 s). Raw: `app/eval/checker-*.json`.
+- **How likely:** replaying the saved Nano answers for all 160 messages through today's code, 42 of 96 scams are "very
+  likely" from the message alone, so they get no questions; no everyday message is "likely" or above (5 of 64 "possible").
 
 ## Run it
 

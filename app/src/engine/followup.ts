@@ -5,7 +5,7 @@
 //
 // An answer can only add to the score, never take away: scammers are good at seeming expected ("your order",
 // "it's me, Grandma"), so no answer makes a message look safer. A clear scam gets its answer at once, with no questions.
-import { STRONG, type CheckResult, type ScamType } from "./check";
+import { NEW_NUMBER, STRONG, type CheckResult, type ScamType } from "./check";
 
 export type Reply = "yes" | "no" | "unsure";
 export interface Effect {
@@ -52,7 +52,7 @@ const RELATIVE = /\b(grand(?:ma|pa|mother|father|son|daughter|child|kid)|granny|
 const STRANGER = /\b(?:wrong (?:number|person|contact)|we met|nice to meet|by mistake|accidentally sent|your profile)\b/i;
 const INVESTING = /\b(invest\w*|crypto\w*|bitcoin|trading|forex|returns?|profits?|mining pool)\b/i;
 const JOB = /\b(hiring|job|recruit\w*|work from home|remote (?:work|position|role)|part[- ]time|earn \$?\d[\d,]* (?:a|per) (?:day|hour|week))\b/i;
-const PRIZE = /\b(won|winner|prize|lottery|sweepstakes|chosen|selected|grant|free \$?\d[\d,]* gift ?card|reward)\b/i;
+const PRIZE = /\b(won|winner|prize|lottery|sweepstakes|giveaway|drawn|drawing|chosen|selected|grant|free \$?\d[\d,]* gift ?card|reward)\b/i;
 const COMPANY = /\b(bank|account|card ending|debit card|credit card|irs|social security|ssa|medicare|usps|ups|fedex|dhl|amazon|paypal|coinbase|apple|microsoft|netflix|norton|mcafee|geek squad|toll|e-?z ?pass|dmv|court|package|parcel|delivery|order|subscription|membership|warranty|invoice|billing|refund|charge|purchase|payment|police|sheriff|government|federal)\b/i;
 const MONEY_ASKED = /\$\s?\d|\b(money|cash|pay|bail|lawyer|fee|gift ?cards?|wire|send)\b/i;
 const OFFICIAL = /\b(bank|fraud|irs|social security|ssa|medicare|government|federal|police|sheriff|ftc|fbi|account)\b/i;
@@ -188,7 +188,6 @@ export function candidates(r: CheckResult): Question[] {
 /** Questions are offered unless the message alone is already a clear scam. */
 export const asksQuestions = (r: CheckResult) => messageScore(r) < SURE;
 
-const NEW_NUMBER = /\b(new (?:phone|number|cell)|lost my phone|(?:broke|dropped) my phone|my phone (?:broke|died|is broken)|friend'?s phone)\b/i;
 /** Whether to start asking at once. A message with no warning sign gets questions only on request, except an
  *  unasked-for code and a relative's "new number", which is how the "Hi Mom" scam starts. */
 export function asksAtOnce(r: CheckResult): boolean {

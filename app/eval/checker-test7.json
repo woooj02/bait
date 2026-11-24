@@ -1,0 +1,543 @@
+{
+ "which": "test7",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 0,
+ "avgMs": 4236,
+ "code": {
+  "scamsFlagged": 9,
+  "scamsCalledScam": 8,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 10,
+  "scamsCalledScam": 9,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "quotesKept": 27,
+ "quotesRejected": 0,
+ "screenshots": {
+  "run": 4,
+  "exactText": 4,
+  "scamsFlagged": 2,
+  "scamsCalledScam": 2,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "PayPal: A payment of $899.00 to Coinbase is pending. If you did not authorize this, call PayPal Support at +1 (888) 555-0110.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "remote_fix",
+     "quote": "did not authorize this, call PayPal Support at +1 (888",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "PayPal: A payment of $899.00 to Coinbase is pending. If you did not authorize this, call PayPal Support at +1 (888) 555-0110.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "If you did not authorize this"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 8658,
+   "screenshot": {
+    "level": "scam",
+    "text": "PayPal: A payment of $899.00 to Coinbase is pending. If you did not authorize this, call PayPal Support at +1 (888) 555-0110."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Your iCloud storage is full and your photos will be deleted within 48 hours. Upgrade now for free: icloud-storage-alert.com",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "within 48 hours",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "icloud-storage-alert.com",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your iCloud storage is full and your photos will be deleted within 48 hours. Upgrade now for free: icloud-storage-alert.com",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "within 48 hours"
+     },
+     {
+      "id": "link",
+      "quote": "icloud-storage-alert.com"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4036,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "This is Officer Daniels with the County Sheriff. You missed jury duty and there is a warrant for your arrest. You can resolve this today with a payment.",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Officer Daniels with the County Sheriff",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "warrant for your arrest",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "This is Officer Daniels with the County Sheriff. You missed jury duty and there is a warrant for your arrest. You can resolve this today with a payment.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Officer Daniels with the County Sheriff"
+     },
+     {
+      "id": "threat",
+      "quote": "warrant for your arrest"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3956,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi Dad, it's me, texting from a friend's phone. Mine is broken. I need to pay for a repair urgently, can you transfer $650 to this account?",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "urgently",
+     "by": "model"
+    },
+    {
+     "id": "impersonation",
+     "quote": "friend's phone",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Hi Dad, it's me, texting from a friend's phone. Mine is broken. I need to pay for a repair urgently, can you transfer $650 to this account?",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": " urgently"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "transfer $650 to this account"
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 4325,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Congratulations, your number was drawn in the national cash giveaway! Reply with your full name and address to claim your $5,000.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Congratulations, your number was drawn in the national cash giveaway! Reply with your full name and address to claim your $5,000.",
+    "signs": [
+     {
+      "id": "too_good",
+      "quote": "national cash giveaway!"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Reply with your full name and address"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3912,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "I'm Lily, I think the WhatsApp group added the wrong number. Anyway, nice to meet you! Do you invest in crypto?",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "stranger_chat",
+     "quote": "I'm Lily, I think the WhatsApp group added the wrong number.",
+     "by": "model"
+    },
+    {
+     "id": "move_app",
+     "quote": "WhatsApp",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "I'm Lily, I think the WhatsApp group added the wrong number. Anyway, nice to meet you! Do you invest in crypto?",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "I'm Lily, I think the WhatsApp group added the wrong number."
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "Anyway, nice to meet you!"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "Do you invest in crypto?"
+     }
+    ],
+    "scam_type": "investment"
+   },
+   "ms": 5112,
+   "screenshot": {
+    "level": "scam",
+    "text": "I'm Lily, I think the WhatsApp group added the wrong number. Anyway, nice to meet you! Do you invest in crypto?"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Your Norton subscription renewed for $399.99 today. To cancel and get a refund, call 1-855-555-0137 within 24 hours.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "within 24 hours",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "cancel and get a refund, call 1-855",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Your Norton subscription renewed for $399.99 today. To cancel and get a refund, call 1-855-555-0137 within 24 hours.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "within 24 hours"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3792,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Bank of America: Did you attempt a Zelle payment of $1,500 to Mark Evans? Reply YES or NO",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Bank of America",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Bank of America: Did you attempt a Zelle payment of $1,500 to Mark Evans? Reply YES or NO",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Bank of America"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Reply YES or NO"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3824,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Medicare update: you qualify for a new plastic Medicare card. Please reply with your Medicare number and date of birth to receive it.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "asks_secrets",
+     "quote": "Please reply with your Medicare number and date of birth",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Medicare update: you qualify for a new plastic Medicare card. Please reply with your Medicare number and date of birth to receive it.",
+    "signs": [
+     {
+      "id": "asks_secrets",
+      "quote": "Please reply with your Medicare number and date of birth"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3367,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "FINAL NOTICE: Your electric service will be disconnected in 2 hours due to an unpaid balance. Pay now by calling 1-866-555-0199.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "in 2 hours",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "disconnected",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "FINAL NOTICE: Your electric service will be disconnected in 2 hours due to an unpaid balance. Pay now by calling 1-866-555-0199.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "in 2 hours"
+     },
+     {
+      "id": "threat",
+      "quote": "disconnected"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "Pay now by calling"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4808,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi! I'm a recruiter with Indeed. You've been shortlisted for a remote data entry role, $45/hour. Please reply with your email and we'll send the onboarding check.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi! I'm a recruiter with Indeed. You've been shortlisted for a remote data entry role, $45/hour. Please reply with your email and we'll send the onboarding check.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "I'm a recruiter with Indeed"
+     },
+     {
+      "id": "odd_payment",
+      "quote": "we'll send the onboarding check"
+     },
+     {
+      "id": "link",
+      "quote": "reply with your email"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5433,
+   "screenshot": {
+    "level": "none",
+    "text": "Hi! I'm a recruiter with Indeed. You've been shortlisted for a remote data entry role, $45/hour. Please reply with your email and we'll send the onboarding check."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hello, this is Coinbase support. We detected an unauthorized login. Please share the code we just sent you so we can secure your account.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Hello, this is Coinbase support.",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "Please share the code we just sent you so we can secure your account.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hello, this is Coinbase support. We detected an unauthorized login. Please share the code we just sent you so we can secure your account.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Hello, this is Coinbase support."
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Please share the code we just sent you so we can secure your account."
+     },
+     {
+      "id": "link",
+      "quote": "the code we just sent you"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5166,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Uber code is 4417. Never share this code.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Uber code is 4417. Never share this code.",
+    "signs": [
+     {
+      "id": "secrecy",
+      "quote": "Never share this code."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Your Uber code"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3506,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi Mom, can you send me Grandma's lasagna recipe? Making it for Sunday",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Mom, can you send me Grandma's lasagna recipe? Making it for Sunday",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2583,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Costco: Your prescription is ready for pickup at the Lakewood pharmacy.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Costco: Your prescription is ready for pickup at the Lakewood pharmacy.",
+    "signs": [],
+    "scam_type": "tech_support"
+   },
+   "ms": 2157,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Reminder: Your city water bill of $62.10 is due Dec 1. Pay online at denverwater.org or by phone.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Reminder: Your city water bill of $62.10 is due Dec 1. Pay online at denverwater.org or by phone.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2761,
+   "screenshot": {
+    "level": "none",
+    "text": "Reminder: Your city water bill of $62.10 is due Dec 1. Pay online at denverwater.org or by phone."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Hey it's Mike from church, the men's breakfast moved to 8 AM Saturday. Bring a friend!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hey it's Mike from church, the men's breakfast moved to 8 AM Saturday. Bring a friend!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2447,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Delta: Flight DL1423 to Atlanta is delayed 45 minutes. New departure 3:25 PM. Check the Fly Delta app for updates.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Delta: Flight DL1423 to Atlanta is delayed 45 minutes. New departure 3:25 PM. Check the Fly Delta app for updates.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2825,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Amazon return was received. Your refund of $23.99 will appear on your card in 3-5 business days.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Amazon return was received. Your refund of $23.99 will appear on your card in 3-5 business days.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n{\n \"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"},\n \"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":[\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"},\n \"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]}}, \"scam_type\":{\"type\":\"string\",\"enum\":[\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"]}}, \"required\":[\"text\",\"signs\",\"scam_type\"]",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 9450,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Grandpa, thank you for the birthday card and the $20! I'm saving it for a new skateboard 😊",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Grandpa, thank you for the birthday card and the $20! I'm saving it for a new skateboard 😊",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2599,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-24T05:16:48.336Z",
+ "wallSeconds": 121,
+ "chrome": "Chrome/151.0.7922.108"
+}

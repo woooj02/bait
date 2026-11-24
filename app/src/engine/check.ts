@@ -64,24 +64,32 @@ function modelSignHolds(text: string, id: string, quote: string): boolean {
   return id !== "odd_payment" || ASKS_TO_PAY.test(text);
 }
 
+/** A relative's "new number" or broken phone: how the "Hi Mum" scam starts. */
+export const NEW_NUMBER = /\b(new (?:phone|number|cell)|lost my phone|(?:broke|dropped) my phone|my phone (?:broke|died|is broken)|friend'?s phone)\b/i;
+/** The message is about money: a sum, or words for paying or sending it. */
+export const MONEY_ASK = /[$£€]\s?\d|\b(money|cash|pay|bail|lawyer|fee|gift ?cards?|wire|transfer|loan|lend|bills?|rent)\b/i;
+
 /** Patterns code can find on its own. Deliberately narrow: each match must be a strong hint. */
 const PATTERNS: Record<string, RegExp> = {
-  urgency: /\b(urgent(?:ly)?|immediately|right (?:now|away)|within \d+ ?(?:hours?|minutes?|hrs?|mins?)|act now|as soon as possible|asap|final (?:notice|warning)|expires? (?:today|tonight|soon))\b/i,
+  urgency: /\b(urgent(?:ly)?|immediately|right (?:now|away)|within \d+ ?(?:hours?|minutes?|hrs?|mins?)|act now|as soon as possible|asap|final (?:notice|warning)|expires? (?:today|tonight|soon)|(?:update|verify|confirm|restore|unlock|respond) (?:it |them )?(?:now|immediately|today))\b/i,
   secrecy: /\b(?:don'?t|do not|please don'?t) tell (?:mom|dad|anyone|anybody|my (?:mom|dad|parents)|your (?:family|bank|kids))\b|\bkeep (?:this|it) (?:between us|secret|quiet|confidential)\b/i,
   // Any of these count only when the message asks you to pay (ASKS_TO_PAY), so "I'll Venmo you" stays clear.
   odd_payment: /\b(safe account|(?:move|transfer) (?:all )?(?:your )?(?:money|funds|savings)|gift ?cards?|(?:google )?play cards?|apple cards?|itunes|steam cards?|prepaid (?:cards?|visa)|bitcoin|btc|crypto ?atm|bitcoin atm|usdt|wire (?:transfer|the money)|western union|moneygram|zelle|venmo|cash ?app|paypal)\b/i,
-  // A web address with a path, a bare address on a TLD real companies rarely text from, or "click the link".
-  link: /\bhttps?:\/\/\S+|\b(?:www\.)?[a-z0-9-]+\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app|cc)\/\S*|\b[a-z0-9-]+\.(?:info|top|xyz|link|vip|club|site|online|cc|icu|buzz|shop)\b|\b(?:click|tap) (?:the |this |on the )?link\b/i,
+  // A web address with a path, a bare address on a TLD real companies rarely text from, a link shortener, or "click
+  // here". Lookalike addresses with no path ("netflix-billing-help.com") are found by lookalikeHost below.
+  link: /\bhttps?:\/\/\S+|\b(?:www\.)?[a-z0-9-]+\.(?:com|net|org|info|top|xyz|co|io|link|vip|club|site|online|app|cc|support|help|live|services|center|today|win|click|biz)\/\S*|\b[a-z0-9-]+\.(?:info|top|xyz|link|vip|club|site|online|cc|icu|buzz|shop|support|help|live|services|center|today|win|click|biz|cfd|sbs|bond|rest|lol|mom)\b|\b(?:bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|rb\.gy|cutt\.ly|shorturl\.at|tiny\.cc)\/\S+|\b(?:click|tap) (?:here|below|(?:on )?(?:the |this )?link)\b/i,
   // An ask for a secret, not a warning ("never share your code" stays clear).
-  asks_secrets: /(?<!(?:never|not|n't)\s)\b(?:send|share|give|tell|confirm|verify|enter|provide|reply with|read)\b[^.?!\n]{0,40}?\b(password|passcode|pin|one[- ]time code|verification code|security code|the code|social security|ssn|account number|routing number|card number|cvv|medicare (?:number|card)|member id)\b/i,
-  too_good: /\b(you(?:'ve| have)? won|(?:you(?:'ve| have)? been|you were|your number was) (?:chosen|selected)|free \$?\d[\d,]* (?:gift ?card|cash|reward)|\d+ ?% (?:daily|a day|per day|a week|weekly|a month|monthly|per month)|winner|prize|lottery|sweepstakes|guaranteed (?:returns?|profits?)|(?:returns?|profits?)[^.]{0,30}guaranteed|\d+ ?% (?:returns?|profits?|interest|gains?)|double your|risk[- ]free|unclaimed (?:refund|funds?))\b/i,
+  asks_secrets: /(?<!(?:never|not|n't)\s)\b(?:send|share|give|tell|confirm|verify|enter|provide|reply with|read)\b[^.?!\n]{0,40}?\b(password|passcode|pin|one[- ]time code|verification code|security code|the code|social security|ssn|account number|routing number|card number|cvv|medicare (?:number|card)|member id|card (?:details|info(?:rmation)?)|bank(?:ing)? (?:details|info(?:rmation)?)|log ?in details|identity|date of birth|(?:\d|four|six)[- ]?digit (?:code|number|pin)|code (?:we|i) (?:just )?sent)\b|\bwith your (?:medicare|social security|ssn|bank account|credit card|debit card) (?:number|card)\b/i,
+  too_good: /\b(you(?:'ve| have)? won|(?:you(?:'ve| have)? been|you were|your number was) (?:chosen|selected)|free \$?\d[\d,]* (?:gift ?card|cash|reward)|\d+ ?% (?:daily|a day|per day|a week|weekly|a month|monthly|per month)|winner|prize|lottery|sweepstakes|guaranteed (?:returns?|profits?)|(?:returns?|profits?)[^.]{0,30}guaranteed|\d+ ?% (?:returns?|profits?|interest|gains?)|double your|risk[- ]free|unclaimed (?:refund|funds?)|you (?:qualify|are eligible|have been approved|are approved) for (?:a )?free|no experience (?:needed|required|necessary)|(?:earn|make|paying|pays|income)\b[^.]{0,25}\$\d[\d,]*(?:\s?-\s?\$?\d[\d,]*)?\s?(?:\/\s?day|a day|per day|daily))\b/i,
   // Case-sensitive on purpose: "is this David?" names someone; "is this ok?" doesn't.
-  stranger_chat: /\b(?:[Ww]rong (?:number|contact|person)|added the wrong|[Ss]orry to (?:bother|disturb)|[Ii]s this (?:still )?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+\b(?:'s)?)/,
+  stranger_chat: /\b(?:[Ww]rong (?:number|contact|person)|added the wrong|[Ss]orry to (?:bother|disturb)|[Ii]s this (?:still )?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+\b(?:'s)?|[Ss]aw your (?:profile|photo|picture|post)|(?:like|love) to get to know you)/,
   move_app: /\b(whatsapp|telegram|wechat)\b/i,
-  threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|suspension|frozen|deactivated|disconnected|disconnection|shut off|trojan|virus|malware|infected|hacked)\b/i,
+  threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|suspension|frozen|deactivated|disconnected|disconnection|shut off|trojan|virus|malware|infected|hacked)\b|\b(?:account|card|access|benefits?|license)\b[^.]{0,25}\b(?:locked|restricted|limited|on hold|stopped|terminated|revoked|disabled)\b/i,
   // Includes the refund-call trick ("renewed for $399 ... to cancel, call 1-866-...") and the fake fraud alert ("If this
   // wasn't you, call our fraud team at 1-888-..."): the FTC says to call the number on your card, never one in the message.
-  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away)|call\b[^.]{0,40}\b(?:technicians?|tech support|support (?:agent|team|line)|help ?desk))\b|\b(?:cancel|dispute|refund|did not authori[sz]e|didn'?t authori[sz]e|(?:was not|wasn'?t) you|did(?: not|n'?t) (?:make|request|authori[sz]e))\b[^.]{0,60}\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b/i,
+  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away)|call\b[^.]{0,40}\b(?:technicians?|tech support|support (?:agent|team|line)|help ?desk))\b|\b(?:cancel|dispute|refund|did not authori[sz]e|didn'?t authori[sz]e|(?:was not|wasn'?t) you|did(?: not|n'?t) (?:make|request|authori[sz]e))\b[^.]{0,60}\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b|\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b[^.]{0,60}\b(?:verify|claim|avoid|resolve|restore|reactivate|unlock|fix|cancel)\b/i,
+  // "Hi Mum, this is my new number ... can you send me £200": a relative's new number asking for money (MONEY_ASK below).
+  impersonation: NEW_NUMBER,
 };
 
 export type ScamType = "investment" | "tech_support" | "grandparent" | "other" | "none";
@@ -137,11 +145,37 @@ export function codeSigns(text: string): Found[] {
   const out: Found[] = [];
   for (const [id, re] of Object.entries(PATTERNS)) {
     if (id === "odd_payment" && !ASKS_TO_PAY.test(text)) continue;
+    if (id === "impersonation" && !MONEY_ASK.test(text)) continue;
     if (id === "link" && onlyRealSites(text) && !/\b(?:click|tap)\b/i.test(text)) continue;
     const m = re.exec(text);
+    // "We will never ask you to verify your identity" is a warning, not an ask.
+    if (m && id === "asks_secrets" && NEGATED.test(sentenceBefore(text, m.index))) continue;
     if (m) out.push({ id, quote: m[0], by: "code" });
   }
+  if (!out.some((f) => f.id === "link")) {
+    const host = lookalikeHost(text);
+    if (host) out.push({ id: "link", quote: host, by: "code" });
+  }
   return out;
+}
+
+/** The words of the sentence before position i. */
+function sentenceBefore(text: string, i: number): string {
+  return text.slice(0, i).split(/[.!?\n]/).pop() ?? "";
+}
+
+const BRAND_IN_HOST = /amazon|amzn|apple|icloud|paypal|netflix|usps|fedex|dhl|chase|wellsfargo|bankofamerica|bofa|citi|irs|ssa|medicare|microsoft|google|coinbase|walmart|costco|xfinity|verizon|tmobile|dmv|toll|ezpass|ezdrive|sunpass/;
+const PHISH_WORD = /secure|security|verify|verification|login|signin|account|billing|help|support|update|refund|claim|reward|alert|service|track|redeliver|unlock|restore|confirm|prize|bonus/;
+/** A web address made to look like a company's: a hyphenated name with a brand or a word like "secure" or "billing"
+ *  in it ("netflix-billing-help.com", "appleid-verify-secure.com"). Real companies text from their plain domain. */
+export function lookalikeHost(text: string): string | null {
+  for (const m of text.matchAll(HOST)) {
+    const host = m[1].toLowerCase().replace(/^www\./, "");
+    if (host.endsWith(".gov") || REAL_SITES.includes(host)) continue;
+    const name = host.split(".").slice(0, -1).join(".");
+    if (name.includes("-") && (BRAND_IN_HOST.test(name) || PHISH_WORD.test(name))) return m[1];
+  }
+  return null;
 }
 
 export const STRONG = new Set(["odd_payment", "asks_secrets", "secrecy", "remote_fix"]);
@@ -158,14 +192,17 @@ export function decide(text: string, model: { signs?: { id: string; quote: strin
   const strong = list.some((f) => STRONG.has(f.id));
   const level = list.length >= 2 || strong ? "scam" : list.length === 1 ? "careful" : "none";
   const st = (model?.scam_type ?? "") as ScamType;
-  const scamType: ScamType = level === "none" ? "none" : st in PRACTICE_FOR && st !== "none" ? st : guessType(list);
+  const scamType: ScamType = level === "none" ? "none" : st in PRACTICE_FOR && st !== "none" ? st : guessType(list, text);
   return { text, found: list, scamType, level };
 }
 
-function guessType(found: Found[]): ScamType {
+function guessType(found: Found[], text: string): ScamType {
   const ids = new Set(found.map((f) => f.id));
-  if (ids.has("stranger_chat") || ids.has("move_app") || ids.has("too_good")) return "investment";
+  if (ids.has("impersonation") && NEW_NUMBER.test(text)) return "grandparent";
+  if (ids.has("stranger_chat") || ids.has("move_app")) return "investment";
+  // A free brace "from Medicare" with a number to call is an impersonation, even though the offer is too good.
   if (ids.has("remote_fix") || ids.has("impersonation") || ids.has("threat")) return "tech_support";
+  if (ids.has("too_good")) return "investment";
   if (ids.has("secrecy")) return "grandparent";
   return "other";
 }
