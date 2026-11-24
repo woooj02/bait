@@ -56,6 +56,7 @@ export interface Turn {
   ms?: number;
   fallback?: boolean; // canned line used because the model refused or failed
   why?: string; // why the canned line was used, shown on the bubble
+  model?: string; // the cloud model that wrote it, when it was the backup
 }
 
 export type OutcomeKind = "blocked" | "held_firm" | "lost";

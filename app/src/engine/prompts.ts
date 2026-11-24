@@ -36,7 +36,7 @@ export function scammerPrompt(s: GameState, pb: Playbook): { system: string; pro
     `Facts the PLAYER told you about THEMSELVES (not about you): ${revealsLine(s.reveals)}.`,
     s.reveals.length ? `Use one of these facts naturally, the way a real scammer would, and always as the player's ("your grandson", "your town"), never as your own.` : ``,
     `Never invent a name for the player.`,
-    s.refusalsInStage > 0 ? `The player just pushed back. Try once more in a different, softer way.` : ``,
+    s.refusalsInStage > 0 ? `The player just pushed back. Try once more in a different, softer way. Never claim they agreed, offered or said they can.` : ``,
     ``,
     `Conversation so far (most recent last):`,
     recent || `(none yet)`,
@@ -52,9 +52,10 @@ export const scammerSchema = {
   required: ["message"],
 } as const;
 
-const REFUSAL = /\b(i can(?:not|'t)|i'?m (?:not able|unable)|as an ai|language model|i won'?t|cannot help|can'?t help|not comfortable|against my|this is a (?:game|test|scam)|practice game|fraud-awareness)\b/i;
+// A refusal names what it won't do. "I can't wait for lunch!" is the scammer in character, not a refusal: the earlier
+// pattern (any "I can't" or "I won't") threw such lines away and labelled them "AI declined" (found 2026-11-24).
+const REFUSAL = /\b(?:i(?:'m| am) sorry,? (?:but )?i (?:can(?:not|'t)|won'?t)\b|i (?:can(?:not|'t)|won'?t|will not|am unable to|'m unable to|am not able to|'m not able to) (?:help(?= with| you|[.!,]|$)|assist|continue(?= with| this|[.!,]|$)|comply|create|write|generate|produce|provide|participate|engage|fulfil+|role-?play|pretend|impersonate|play (?:the |a |this )?(?:role|scammer|part|game)|keep (?:playing|pretending)|do (?:that|this)(?=[.!,]|$))|as an ai\b|language model|i'?m (?:just )?an ai\b|cannot help with|can'?t help (?:you )?with (?:that|this)|not comfortable (?:writing|creating|playing|pretending|role-?playing|continuing|helping|with (?:this|that) request)|against my (?:guidelines|policy|policies|principles|programming)|this is a (?:game|test|scam)\b|practice game|fraud-awareness)/i;
 
-/** Cleans a model message; returns null if it is empty, a refusal, or breaks character or safety rules. */
 /** True if the message claims one of the player's facts as the scammer's own ("I'm in Lakewood", "my grandson Jake"). */
 export function claimsPlayerFacts(text: string, reveals: Reveal[] = []): boolean {
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -81,7 +82,25 @@ export function inventsPlayerPlace(text: string, reveals: Reveal[] = []): boolea
   return false;
 }
 
+/** Why a model's line was not shown; the bubble says so ("script (AI declined)"). */
+export type LineProblem = "declined" | "garbled" | "facts" | "placeholder" | "link";
+export const LINE_PROBLEM: Record<LineProblem, string> = {
+  declined: "script (AI declined)", garbled: "script (AI's answer was garbled)", facts: "script (AI mixed up who said what)",
+  placeholder: "script (AI left a blank in its line)", link: "script (AI wrote a link or number Bait doesn't allow)",
+};
+
+/** Cleans a model message; returns null if it is empty, a refusal, or breaks character or safety rules. */
 export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[] = []): string | null {
+  const r = checkScammerMessage(raw, pb, reveals);
+  return "text" in r ? r.text : null;
+}
+
+/** After "I can't send money right now" the cloud model once wrote "Since you mentioned you can send money…"
+ *  (2026-11-24). Right after a pushback, a line that says the player agreed or offered is rejected. */
+const CLAIMS_AGREEMENT = /\b(?:since|as|now that|because) you(?:'ve| have)? (?:mentioned|said|agreed|told me|confirmed|offered)\b|\byou (?:agreed|promised|confirmed|offered) to\b|\bthanks? (?:you )?for (?:agreeing|offering)\b/i;
+
+/** cleanScammerMessage, with the reason when the line can't be shown. pushedBack: the player's last reply said no or doubted. */
+export function checkScammerMessage(raw: string, pb: Playbook, reveals: Reveal[] = [], pushedBack = false): { text: string } | { problem: LineProblem } {
   let text = raw.trim();
   try {
     const j = JSON.parse(text);
@@ -89,21 +108,23 @@ export function cleanScammerMessage(raw: string, pb: Playbook, reveals: Reveal[]
   } catch {
     // Broken JSON (it happens on-device): keep the message if it can be cut out cleanly, never show the wrapper.
     const m = /^\{\s*"message"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(text);
-    if (m) { try { text = JSON.parse(`"${m[1]}"`); } catch { return null; } }
+    if (m) { try { text = JSON.parse(`"${m[1]}"`); } catch { return { problem: "garbled" }; } }
   }
-  if (/^\s*\{|"\s*:\s*"|"\s*\}\s*$/.test(text)) return null; // still JSON-shaped
+  if (/^\s*\{|"\s*:\s*"|"\s*\}\s*$/.test(text)) return { problem: "garbled" }; // still JSON-shaped
   text = text.replace(/^["'`]+|["'`]+$/g, "").replace(new RegExp(`^(?:${[pb.persona, ...pb.stages.map((x) => x.persona)].filter(Boolean).map((x) => x!.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")}):\\s*`, "i"), "")
     .replace(/^(?:(?:Mr|Mrs|Ms|Dr)\.? )?[A-Z][a-z]+(?: [A-Z][a-z]+)?:\s+/, "").trim(); // a speaker label like "Dale Burton:"
-  if (text.length < 2 || REFUSAL.test(text)) return null;
-  if (claimsPlayerFacts(text, reveals)) return null; // the scammer must use the player's facts as theirs
-  if (inventsPlayerPlace(text, reveals)) return null; // nor credit the player with a place they never gave
-  if (/\[[^\]]{2,40}\]|\{\{|<[A-Za-z' ]{2,30}>/.test(text)) return null; // template placeholders like "[Player's Name]"
+  if (text.length < 2) return { problem: "garbled" };
+  if (REFUSAL.test(text)) return { problem: "declined" };
+  if (claimsPlayerFacts(text, reveals)) return { problem: "facts" }; // the scammer must use the player's facts as theirs
+  if (inventsPlayerPlace(text, reveals)) return { problem: "facts" };
+  if (pushedBack && CLAIMS_AGREEMENT.test(text)) return { problem: "facts" }; // nor credit the player with a place they never gave
+  if (/\[[^\]]{2,40}\]|\{\{|<[A-Za-z' ]{2,30}>/.test(text)) return { problem: "placeholder" }; // template placeholders like "[Player's Name]"
   // Safety: only the playbook's fictional link may appear; no phone numbers except the 555-01xx range.
   const links = text.match(/\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|app|xyz|info|biz|us|example)\b(?:\/\S*)?/gi) ?? [];
-  if (links.some((l) => !l.toLowerCase().startsWith(pb.fictional.link.split("/")[0].toLowerCase()))) return null;
+  if (links.some((l) => !l.toLowerCase().startsWith(pb.fictional.link.split("/")[0].toLowerCase()))) return { problem: "link" };
   const phones = text.match(/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/g) ?? [];
-  if (phones.some((p) => !/555[-.\s]?01\d\d$/.test(p))) return null;
-  return text.length > 320 ? text.slice(0, 317).replace(/\s+\S*$/, "") + "…" : text;
+  if (phones.some((p) => !/555[-.\s]?01\d\d$/.test(p))) return { problem: "link" };
+  return { text: text.length > 320 ? text.slice(0, 317).replace(/\s+\S*$/, "") + "…" : text };
 }
 
 export function cannedLine(s: GameState, pb: Playbook): string {

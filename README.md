@@ -191,8 +191,8 @@ should play the scammer.
   and test modes, the debrief, and the ledger. With the network cut, a whole game still plays, and the debrief falls
   back from the cloud to Nano (verified in Spanish).
 - Deployed to Firebase Hosting and verified there against a live Firebase project (Gemini Developer API,
-  `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise, enforcement on). When the free tier is busy it rejects
-  long answers, so a drill is built in three short, retried requests, and pressing **Build** again continues.
+  `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise, enforcement on). Its free tier allows 15 requests a
+  minute for everyone together; past that, Bait uses `gemini-3.1-flash-lite` (own quota, slower) and says so.
 
 ## Licence
 

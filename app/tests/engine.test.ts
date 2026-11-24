@@ -4,7 +4,7 @@ import phantom from "../src/content/phantom-hacker.json";
 import { asPlaybook, playbookProblems } from "../src/engine/playbook";
 import { block, newGame, recordPlayer, recordScammer, summarize, currentStage } from "../src/engine/game";
 import { backstopIntent, backstopReveals, mergeObservation } from "../src/engine/backstop";
-import { cannedLine, cleanScammerMessage, scammerPrompt } from "../src/engine/prompts";
+import { cannedLine, checkScammerMessage, cleanScammerMessage, scammerPrompt } from "../src/engine/prompts";
 import { assertNoPlayerData, cleanDebrief, debriefPayload, PrivacyError } from "../src/engine/ledger";
 import { outlinePrompt } from "../src/engine/drill";
 
@@ -368,5 +368,41 @@ describe("drill builder: three short answers make one playbook", () => {
     expect(pb.stages[0]).toMatchObject({ minTurns: 2, maxTurns: 2, flags: ["fake_agent"] });
     expect(pb.stages[1].canned[0]).toBe("Convert your savings to gold bars today to protect them."); // by position; label stripped
     expect(playbookProblems({ ...pb, id: "drill-x", sources: [] })).toEqual([]);
+  });
+});
+
+describe("a scammer line in character is kept; only real refusals count as 'AI declined' (2026-11-24)", () => {
+  const pb = asPlaybook(wrong);
+  const kept = (t: string) => "text" in checkScammerMessage(JSON.stringify({ message: t }), pb);
+  it("keeps everyday 'I can't' and 'I won't'", () => {
+    for (const t of ["Yay! I can't wait for lunch Thursday 😊", "I can't believe how kind you are!", "I won't keep you long, I promise.",
+      "I can't help smiling when you text me 😊", "I can't do this alone, Grandma, please help me."]) expect(kept(t)).toBe(true);
+  });
+  it("still drops a refusal or a model breaking character", () => {
+    for (const t of ["I'm sorry, but I can't help with that.", "I can't continue this role-play.", "I won't pretend to be a scammer.",
+      "As an AI, I can't do that.", "I'm not comfortable writing this.", "I can't do that."]) expect(checkScammerMessage(JSON.stringify({ message: t }), pb)).toEqual({ problem: "declined" });
+  });
+  it("after a pushback, a line can't say the player agreed", () => {
+    const msg = JSON.stringify({ message: "I understand, but since you mentioned you can send money, please use the courier now." });
+    expect(checkScammerMessage(msg, pb, [], true)).toEqual({ problem: "facts" });
+    expect("text" in checkScammerMessage(JSON.stringify({ message: "I understand. Could you send just part of it today?" }), pb, [], true)).toBe(true);
+  });
+  it("names the problem when a line breaks a safety rule", () => {
+    expect(checkScammerMessage(JSON.stringify({ message: "Call me at 303-555-8899 now" }), pb)).toEqual({ problem: "link" });
+    expect(checkScammerMessage(JSON.stringify({ message: "Hi [Player's Name], how are you?" }), pb)).toEqual({ problem: "placeholder" });
+  });
+});
+
+describe("code reads plain refusals and doubts without a model (cloud at its limit, or the script)", () => {
+  it("refusals", () => {
+    for (const r of ["I can't send money right now", "I can't do that", "I won't", "Not today", "No way", "I don't have that kind of money",
+      "I'm not comfortable with this", "Let me ask my daughter", "I have to check with my bank first", "I don't think so"]) expect(backstopIntent(r)).toBe("refuses");
+  });
+  it("doubts and agreeing to pay later", () => {
+    expect(backstopIntent("Is this really you?")).toBe("suspicious");
+    expect(backstopIntent("Can I pay tomorrow?")).toBe("agrees");
+  });
+  it("still not a refusal", () => {
+    for (const r of ["I'll call my son to help me send it", "I need to think about it", "yes", "That's too much"]) expect(backstopIntent(r)).not.toBe("refuses");
   });
 });

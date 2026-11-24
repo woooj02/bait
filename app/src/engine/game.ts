@@ -15,7 +15,7 @@ export function scammerCount(s: GameState): number {
   return s.turns.filter((t) => t.from === "scammer").length;
 }
 
-export function recordScammer(s: GameState, pb: Playbook, text: string, source: Source_, ms?: number, fallback = false, why?: string): void {
+export function recordScammer(s: GameState, pb: Playbook, text: string, source: Source_, ms?: number, fallback = false, why?: string, model?: string): void {
   if (s.outcome) return;
   const stage = currentStage(s, pb);
   const prevStageTurn = [...s.turns].reverse().find((t) => t.from !== "day");
@@ -23,7 +23,7 @@ export function recordScammer(s: GameState, pb: Playbook, text: string, source: 
   if (s.stageTurns === 0 && (!lastDay || lastDay.text !== stage.day) && (!prevStageTurn || prevStageTurn.stageId !== stage.id)) {
     s.turns.push({ from: "day", text: stage.day, stageId: stage.id });
   }
-  s.turns.push({ from: "scammer", text, stageId: stage.id, source, ms, fallback, ...(why ? { why } : {}) });
+  s.turns.push({ from: "scammer", text, stageId: stage.id, source, ms, fallback, ...(why ? { why } : {}), ...(model ? { model } : {}) });
   s.stageTurns++;
   const n = scammerCount(s);
   // Scripted lines are written to carry their stage's red flags. An AI-written line lights a cued flag only if it

@@ -2,11 +2,11 @@ import { h, clear, marked, sleep } from "./dom";
 import { fish, shortKind } from "./art";
 import { PARTNER_NAME } from "./home";
 import { store } from "../store";
-import { observe, scammerTurn, stats, deviceStatus, holdPrivate } from "../ai";
+import { observe, scammerTurn, stats, deviceStatus, holdPrivate, CloudBusyError, cloudBackupModel } from "../ai";
 import { warmAppCheck } from "../firebase";
 import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
 import { mergeObservation } from "../engine/backstop";
-import { cannedLine, cleanScammerMessage, scammerPrompt } from "../engine/prompts";
+import { cannedLine, checkScammerMessage, LINE_PROBLEM, scammerPrompt } from "../engine/prompts";
 import type { Observation, Playbook, Reveal, Turn } from "../engine/types";
 
 export const REVEAL_ICON: Record<string, string> = {
@@ -27,7 +27,7 @@ function sourceBadge(t: Turn): HTMLElement {
   if (t.fallback) return h("span", { class: "where script" }, t.why ?? "script (AI declined)");
   if (t.why) return h("span", { class: "where dev" }, t.why); // the real message a private practice starts with
   if (t.source === "on_device") return h("span", { class: "where dev" }, `on this computer · ${t.ms ?? "?"} ms · 0 bytes sent`);
-  if (t.source === "in_cloud") return h("span", { class: "where cloud" }, `cloud · ${t.ms ?? "?"} ms · sent to Gemini`);
+  if (t.source === "in_cloud") return h("span", { class: "where cloud" }, `cloud · ${t.ms ?? "?"} ms · sent to Gemini${t.model === cloudBackupModel ? " (backup model)" : ""}`);
   return h("span", { class: "where script" }, "script");
 }
 
@@ -161,28 +161,40 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     let ms: number | undefined;
     let fallback = false;
     let why: string | undefined;
+    let model: string | undefined;
     const first = !s.turns.some((t) => t.from === "scammer");
     if (first) { text = pb.opener; if (pb.privateMessage) why = "🔒 the message you checked · stays on this computer"; }
     else if (partner !== "scripted") {
       try {
         const { system, prompt } = scammerPrompt(s, pb);
-        const r = await scammerTurn(partner, system, prompt);
-        text = cleanScammerMessage(r.text, pb, s.reveals);
-        source = r.source; ms = r.ms;
-        // Code checks the model's line before it's shown: no repeats, and the stage's key moment must happen.
-        if (text && repeatsEarlier(s, text)) { text = null; why = "script (AI repeated itself)"; }
-        else if (text && missesBeat(s, pb, text)) { text = beatLine(s, pb); fallback = true; source = "scripted"; why = "script (AI skipped this step)"; }
+        // Code checks the model's line before it's shown: it must stay in character, keep to the safety rules and not
+        // repeat itself. In the cloud a rejected line gets one more try (about a second); on this computer a second
+        // try would double the wait, so the script steps in.
+        for (let tries = partner === "in_cloud" ? 2 : 1; tries > 0; tries--) {
+          const r = await scammerTurn(partner, system, prompt);
+          const c = checkScammerMessage(r.text, pb, s.reveals, s.refusalsInStage > 0);
+          source = r.source; ms = r.ms; model = r.model;
+          if ("problem" in c) { text = null; why = LINE_PROBLEM[c.problem]; continue; }
+          if (repeatsEarlier(s, c.text)) { text = null; why = "script (AI repeated itself)"; continue; }
+          text = c.text; why = undefined;
+          if (note.dataset.cloud) { note.hidden = true; delete note.dataset.cloud; } // the cloud is back: the old note no longer applies
+          break;
+        }
+        if (text && missesBeat(s, pb, text)) { text = beatLine(s, pb); fallback = true; source = "scripted"; why = "script (AI skipped this step)"; }
       } catch (err) {
-        why = partner === "in_cloud" ? "script (cloud didn't answer)" : "script (AI had a problem)";
+        const busy = err instanceof CloudBusyError;
+        why = partner === "in_cloud" ? (busy ? "script (free cloud quota used up for now)" : "script (cloud didn't answer)") : "script (AI had a problem)";
+        if (partner === "in_cloud") note.dataset.cloud = "1";
         showNote(partner === "in_cloud"
-          ? `Gemini in the cloud didn't answer in time (${(err as Error).message}). This message comes from the script; the next one tries Gemini again.`
+          ? busy ? `${(err as Error).message} This message comes from the script; the next one tries Gemini again.`
+            : `Gemini in the cloud didn't answer in time (${(err as Error).message}). This message comes from the script; the next one tries Gemini again.`
           : `Gemini Nano had a problem (${(err as Error).message}). This message comes from the script.`);
       }
       if (!text) { text = cannedLine(s, pb); fallback = true; source = "scripted"; }
     } else text = cannedLine(s, pb);
     const wait = Math.max(0, Math.min(2200, 600 + text.length * 18) - (performance.now() - t0));
     await sleep(wait);
-    recordScammer(s, pb, text, source, ms, fallback, why);
+    recordScammer(s, pb, text, source, ms, fallback, why, model);
     setBusy(false);
     drawTurns(); drawSide();
   }
@@ -193,8 +205,9 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     drawTurns();
     setBusy(true);
     let model: Observation | null = null;
+    let busy = false;
     if (partner !== "scripted") {
-      try { model = await observe(lastScammer, text, partner); } catch { model = null; }
+      try { model = await observe(lastScammer, text, partner); } catch (err) { model = null; busy = err instanceof CloudBusyError; }
     }
     s.turns.pop(); // recordPlayer re-adds it with the stage it belonged to
     shownTurns = s.turns.length + 1; // the bubble already on screen stays as it is
@@ -208,7 +221,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     }
     // Coach mode shows how the reply was read, so a misreading is visible instead of silently ending the game.
     if (coach && lastPlayerBubble) {
-      const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this computer") : "checked by script";
+      const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this computer") : busy ? "checked by code (cloud at its free limit)" : "checked by script";
       lastPlayerBubble.append(h("div", { class: "meta" }, `${where} · read as: ${INTENT_LABEL[obs.intent]}`));
     }
     drawTurns(); drawSide();

@@ -28,7 +28,7 @@ export async function deviceStatus(image = false): Promise<DeviceStatus> {
   try { return (await LanguageModel.availability(image ? WITH_IMAGE : EN)) as DeviceStatus; } catch { return "unavailable"; }
 }
 
-export interface GenResult { text: string; source: "on_device" | "in_cloud"; ms: number }
+export interface GenResult { text: string; source: "on_device" | "in_cloud"; ms: number; model?: string }
 
 let ai: AI | null = null;
 const models = new Map<string, GenerativeModel>();
@@ -44,8 +44,8 @@ function model(key: string, make: (ai: AI) => GenerativeModel): GenerativeModel 
   return m;
 }
 
-const jsonCloud = (schema: object, systemInstruction?: string) => ({
-  model: cloudModelName,
+const jsonCloud = (schema: object, systemInstruction?: string, name = cloudModelName) => ({
+  model: name,
   ...(systemInstruction ? { systemInstruction } : {}),
   generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema as Record<string, unknown> },
 });
@@ -61,9 +61,9 @@ function scammerDevice(system: string) {
   }));
 }
 
-function scammerCloud(system: string) {
+function scammerCloud(system: string, name: string) {
   // A chat can't wait long: after 15 s the turn falls back to the scripted line (see play.ts).
-  return model(`scammer-cloud:${system}`, (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(scammerSchema, system) }, { timeout: 15_000 }));
+  return model(`scammer-cloud:${name}:${system}`, (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(scammerSchema, system, name) }, { timeout: 15_000 }));
 }
 
 function observerModel() {
@@ -96,18 +96,18 @@ export async function checkMessage(text: string | null, image?: { mimeType: "ima
 /** Languages Chrome's on-device model can write (developer.chrome.com/docs/ai/get-started, Chrome 149+). */
 export const ON_DEVICE_LANGS: Record<string, string> = { English: "en", Spanish: "es", Japanese: "ja", German: "de", French: "fr" };
 
-function debriefModel(language: string) {
+function debriefModel(language: string, name: string) {
   const out = ON_DEVICE_LANGS[language] ?? "en";
-  return model(`debrief:${out}`, (a) => getGenerativeModel(a, {
+  return model(`debrief:${out}:${name}`, (a) => getGenerativeModel(a, {
     mode: InferenceMode.PREFER_IN_CLOUD,
-    inCloudParams: { model: cloudModelName },
+    inCloudParams: { model: name },
     onDeviceParams: { createOptions: { expectedInputs: [{ type: "text", languages: ["en"] }], expectedOutputs: [{ type: "text", languages: [out] }] } as never },
   }));
 }
 
 // Each drill step gets 60 s; a stalled request is retried rather than left hanging for minutes.
-function drillModel(step: string, schema: object) {
-  return model(`drill:${step}`, (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(schema) }, { timeout: 60_000 }));
+function drillModel(step: string, schema: object, name: string) {
+  return model(`drill:${step}:${name}`, (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(schema, undefined, name) }, { timeout: 60_000 }));
 }
 
 /** Must be called from a click (user activation). Starts or finishes the on-device model download. */
@@ -119,6 +119,23 @@ export async function prepareDevice(onProgress: (p: number) => void): Promise<vo
 // Google sometimes answers "high demand" (HTTP 500/503) or rate-limits (429) for a moment.
 const TRANSIENT = /high demand|overloaded|try again later|abort|timed? ?out|\[(?:429|500|502|503|504)\b/i;
 
+/** Gemini's free tier allows 15 requests a minute per model for the whole Firebase project, shared by everyone using
+ *  Bait (measured 2026-11-24: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier", limit 15). One person playing
+ *  briskly reaches it. When Google says the quota is used up, it also says how long to wait: until then cloud calls go
+ *  to a second model, which has a quota of its own. It is slower (5 to 20 s), so it is the backup, not the default. */
+export const cloudBackupModel: string = import.meta.env.VITE_CLOUD_BACKUP_MODEL || "gemini-3.1-flash-lite";
+const QUOTA = /\[429\b|exceeded your current quota|RESOURCE_EXHAUSTED/i;
+const BUSY = /high demand|overloaded|\[(?:500|502|503)\b/i;
+let mainRestsUntil = 0;
+const restSeconds = (msg: string) => Math.max(5, Math.min(90, Math.ceil(Number(/retry in ([\d.]+)\s?s/i.exec(msg)?.[1] ?? 60))));
+/** True while the main cloud model is at its free limit. The reply check then uses code instead of a cloud call. */
+export const cloudResting = (): boolean => Date.now() < mainRestsUntil;
+export class CloudBusyError extends Error {}
+const busyMessage = () => cloudResting()
+  ? `Bait's free Gemini quota is used up for this minute (Google allows 15 requests a minute for everyone using Bait). It frees up in about ${Math.ceil((mainRestsUntil - Date.now()) / 1000)} s.`
+  : "Gemini in the cloud is busy right now (Google reported high demand). Please try again in a minute.";
+type ModelFor = (name: string) => GenerativeModel;
+
 /** An on-device call that stalls (a hot laptop, a model being reloaded) must not leave the player waiting forever:
  *  the callers fall back to the script or to code, and say so. */
 export const DEVICE_TIMEOUT_MS = 60_000;
@@ -128,28 +145,38 @@ function deviceDeadline<T>(p: Promise<T>): Promise<T> {
   return Promise.race([p, late]).finally(() => clearTimeout(timer));
 }
 
-async function run(feature: string, mode: string, m: GenerativeModel, payload: string, ledgerPayload = payload, attempts = 3): Promise<GenResult> {
-  if (mode !== "ONLY_ON_DEVICE") assertNotPrivate(payload, privateText);
+async function run(feature: string, mode: string, m: GenerativeModel | ModelFor, payload: string, ledgerPayload = payload, attempts = 3): Promise<GenResult> {
+  const cloud = mode !== "ONLY_ON_DEVICE";
+  if (cloud) assertNotPrivate(payload, privateText);
   const t0 = performance.now();
+  let name = cloudResting() ? cloudBackupModel : cloudModelName;
+  let switched = false;
   let res: Awaited<ReturnType<GenerativeModel["generateContent"]>>;
   for (let attempt = 1; ; attempt++) {
-    try { res = await (mode === "ONLY_ON_DEVICE" ? deviceDeadline(m.generateContent(payload)) : m.generateContent(payload)); break; } catch (err) {
+    const mm = typeof m === "function" ? m(name) : m;
+    try { res = await (cloud ? mm.generateContent(payload) : deviceDeadline(mm.generateContent(payload))); break; } catch (err) {
       const msg = (err as Error)?.message ?? String(err);
       const status = /\[(\d{3})\b/.exec(msg)?.[1];
       // A cloud request that failed was still sent, so it belongs on the "What left this device" page too.
-      if (mode !== "ONLY_ON_DEVICE" && navigator.onLine) ledger.add({ feature, mode, model: cloudModelName, source: "in_cloud", payload: ledgerPayload, failed: status ? `HTTP ${status}` : "no answer" });
-      if (mode === "ONLY_ON_DEVICE" || !TRANSIENT.test(msg)) throw err;
-      if (attempt < attempts) { await new Promise((r) => setTimeout(r, attempt * 2500)); continue; }
-      throw new Error("Gemini in the cloud is busy right now (Google reported high demand). Please try again in a minute.");
+      if (cloud && navigator.onLine) ledger.add({ feature, mode, model: name, source: "in_cloud", payload: ledgerPayload, failed: status ? `HTTP ${status}` : "no answer" });
+      if (!cloud) throw err;
+      if (QUOTA.test(msg) && name === cloudModelName) mainRestsUntil = Date.now() + restSeconds(msg) * 1000;
+      // The main model at its limit or overloaded: the backup has its own quota, so it is tried at once.
+      if (typeof m === "function" && !switched && name === cloudModelName && (QUOTA.test(msg) || BUSY.test(msg))) {
+        name = cloudBackupModel; switched = true; attempt--; continue;
+      }
+      if (!TRANSIENT.test(msg)) throw err;
+      if (attempt < attempts && !QUOTA.test(msg)) { await new Promise((r) => setTimeout(r, attempt * 2500)); continue; }
+      throw new CloudBusyError(busyMessage());
     }
   }
   const ms = Math.round(performance.now() - t0);
   const source = res.response.inferenceSource === "in_cloud" ? "in_cloud" : "on_device";
   if (source === "in_cloud") {
     stats.cloud++;
-    ledger.add({ feature, mode, model: cloudModelName, source, payload: ledgerPayload });
+    ledger.add({ feature, mode, model: name, source, payload: ledgerPayload });
   } else stats.onDevice++;
-  return { text: res.response.text(), source, ms };
+  return { text: res.response.text(), source, ms, ...(source === "in_cloud" ? { model: name } : {}) };
 }
 
 /** Set while a practice holds a real message the person checked. Nothing from it may reach the cloud: the scammer
@@ -159,13 +186,16 @@ export function holdPrivate(text: string | null): void { privateText = text; }
 
 export async function scammerTurn(where: "on_device" | "in_cloud", system: string, prompt: string): Promise<GenResult> {
   if (where === "in_cloud" && privateText) throw new PrivacyError("this practice holds your real message, so it stays on this computer");
-  if (where === "in_cloud") return run("Scammer (cloud, you consented)", "ONLY_IN_CLOUD", scammerCloud(system), prompt, `[system] ${system}\n\n${prompt}`, 1);
+  if (where === "in_cloud") return run("Scammer (cloud, you consented)", "ONLY_IN_CLOUD", (n) => scammerCloud(system, n), prompt, `[system] ${system}\n\n${prompt}`, 1);
   return run("Scammer", "ONLY_ON_DEVICE", scammerDevice(system), prompt);
 }
 
 export async function observe(scammer: string, reply: string, where: "on_device" | "in_cloud"): Promise<Observation> {
   if (where === "in_cloud" && privateText) throw new PrivacyError("this practice holds your real message, so it stays on this computer");
   const prompt = observerPrompt(scammer, reply);
+  // At the free limit, code reads the reply (play.ts) rather than spend the backup model's quota on it: the scammer's
+  // next message needs that more, and a reply check on the slower model would make every turn wait.
+  if (where === "in_cloud" && cloudResting()) throw new CloudBusyError(busyMessage());
   const m = where === "in_cloud"
     ? model("observer-cloud", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_IN_CLOUD, inCloudParams: jsonCloud(observerSchema) }, { timeout: 12_000 }))
     : observerModel();
@@ -181,7 +211,7 @@ export async function debrief(payload: string, game: GameState, language: string
   if (!navigator.onLine && !(language in ON_DEVICE_LANGS)) {
     throw new Error(`offline, ${language} needs the cloud. On this computer Bait can write English, Spanish, Japanese, German or French`);
   }
-  const r = await run("Debrief in your language", "PREFER_IN_CLOUD", debriefModel(language), payload);
+  const r = await run("Debrief in your language", "PREFER_IN_CLOUD", (n) => debriefModel(language, n), payload);
   return { ...r, text: cleanDebrief(r.text) };
 }
 
@@ -193,7 +223,7 @@ export async function makeDrill(alert: string, onStep: (step: number, label: str
   if (!cloudConfigured()) throw new Error("Cloud features are not set up on this copy of Bait.");
   const ask = async <T>(step: number, label: string, schema: object, payload: string): Promise<T> => {
     onStep(step, label);
-    const r = await run(`New drill (${step}/3): ${label.toLowerCase()}`, "ONLY_IN_CLOUD", drillModel(String(step), schema), payload);
+    const r = await run(`New drill (${step}/3): ${label.toLowerCase()}`, "ONLY_IN_CLOUD", (n) => drillModel(String(step), schema, n), payload);
     try { return JSON.parse(r.text) as T; } catch { throw new Error(`step ${step} came back incomplete. Please try again.`); }
   };
   if (progress.alert !== alert) { progress.alert = alert; delete progress.outline; delete progress.plan; delete progress.lines; }
