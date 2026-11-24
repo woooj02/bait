@@ -60,3 +60,9 @@ rnd3 = random.Random(20261124)
 p3 = [{"scam": True, "type": x["type"], "text": x["text"]} for x in rnd3.sample([x for x in scams if x["text"] not in used], 50)] + \
      [{"scam": False, "text": x["text"]} for x in rnd3.sample([x for x in ham if x["half"] == "test" and x["text"] not in used], 50)]
 json.dump({"items": p3}, open(f"{D}/check-real3.json", "w"), indent=1, ensure_ascii=False)
+# Part 4, drawn 2026-11-24 for the final run after the code-only round: 50 + 50 more from the test half, none of parts 1-3.
+used |= {x["text"] for x in p3}
+rnd4 = random.Random(20261125)
+p4 = [{"scam": True, "type": x["type"], "text": x["text"]} for x in rnd4.sample([x for x in scams if x["text"] not in used], 50)] + \
+     [{"scam": False, "text": x["text"]} for x in rnd4.sample([x for x in ham if x["half"] == "test" and x["text"] not in used], 50)]
+json.dump({"items": p4}, open(f"{D}/check-real4.json", "w"), indent=1, ensure_ascii=False)

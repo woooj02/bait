@@ -232,3 +232,21 @@ describe("code alone, after real-text set 3's misses (IMC'25, 2026-11-24)", () =
     expect(ids("Your delivery has been returned due to an unpaid parcel fee.")).toContain("threat");
   });
 });
+
+describe("code alone, round on the dev half of real texts and written business notices (2026-11-24)", () => {
+  const ids = (t: string) => decide(t, null).found.map((f) => f.id);
+  it("a link to the sender's own site, or a real company's subdomain, is not a warning sign", () => {
+    expect(decide("Xcel Energy: Your bill of $87.45 is due on 12/03. Pay at xcelenergy.com/pay", null).level).toBe("none");
+    expect(decide("Amazon: Your order has shipped. Track at https://amzn.to/3xYzA1b", null).level).toBe("none");
+    expect(decide("USPS: Out for delivery. https://tools.usps.com/go/TrackConfirmAction?tLabels=9400", null).level).toBe("none");
+    expect(ids("Xcel Energy: pay now at xcelenergy-billing.com/pay")).toContain("link");
+    expect(ids("Google Docs: see sites.google.com/view/claim-refund")).toContain("link");
+  });
+  it("sees KYC lures, calls to customer care about a blocked account, prize and loan lures, 'Hi Mum' on WhatsApp", () => {
+    expect(ids("Dear customer your KYC has expired. Your account will be blocked, call customer care 4417")).toEqual(expect.arrayContaining(["threat", "remote_fix"]));
+    expect(ids("Congratulations! Your number is selected for Rs 51000 in the lucky draw")).toContain("too_good");
+    expect(ids("Your loan is approved. Pay the processing fee to release it")).toContain("too_good");
+    expect(decide("Hi Mum I've smashed my phone, please message my new number on WhatsApp", null).level).toBe("scam");
+    expect(ids("Your account has been suspended. Please visit this link to verify your account information")).toEqual(expect.arrayContaining(["threat", "link", "asks_secrets"]));
+  });
+});

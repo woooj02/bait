@@ -1,0 +1,455 @@
+{
+ "note": "Real messages, part 4, drawn after the code-only round of 2026-11-24: 50 more English scam texts (seed 20261125) from the test half of the IMC'25 smishing dataset (CC BY 4.0, Agarwal et al. 2025) and 50 everyday texts from the test half of the UCI SMS Spam Collection (CC BY 4.0, Almeida and Hidalgo 2011), none of them in parts 1 to 3. Placeholders filled as in app/tools/real-sample.py.",
+ "items": [
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Dear [name redacted] This is Sam with DHL EXPRESS US Denied Party Team regarding your shipment ID number [number redacted]. Reply END to opt out Your shipment is on hold at DHL for a screening and security process. In order to conclude it, we require a copy of your passport or driver's license. Please email it to: help@example-mail.com. Please, write your tracking number [number redacted] when you do it. \"The information is processed in accordance to GDPR regulations If you have a question, contact us to our phone number (312) 555-0147. Thank you for choosing DHL. Also, you can use this link to upload it: https://www.example-link.com/a1b2.dhl/us/en/forms/https://www.example-link.com/a1b2ml We apologize in advance for any delays or inconvenience this may cause. We appreciate your help with this request."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "'47: It's National Dog Day! 10% of dog hat sales support Sweet Paws Rescue. Now with more breeds. Find your dog Nov 20"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "This is for 16******* Your RBC online access has been blocked. See below to recover: https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear User Your SBI YONO ACCOUNT will be suspended please update your PAN CARD IMMEDIATELY click here link Thank you SBI.."
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Sam: Your package is being held with an unpaid fee of €1.99 please follow the link to pay for delivery to be rescheduled"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Hello Sam. We cannot answer queries via text message. Please use the Your Bank app or login to your online banking."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Your ticket# A1234567 is being served at Window 06. Please take our Customer Experience Survey!"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "you are selected for loan upto 16,99,000/- Under MSME Scheme."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Westpac: We still didn't hear from you. To avoid service restrictions please visit https://www.example-link.com/a1b2 to confirm your mobile device."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Sam For 31dec2022-30jan2023 - Full"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Get CASHBACK of A1234567 on recharge of A1234567 or more on VC https://www.example-link.com/a1b2ter recharge give MissedCall on (312) 555-0147 frm RMN within https://www.example-link.com/a1b2lid for https://www.example-link.com/a1b2C"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear Customer, Your ICICI Credit Card Points Worth Rs.6889 Will Expire By Nov 20. Kindly Redeem Points In Cashback By Clicking https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Google is verifying phone# of this device. tivwVApT Learn more: https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Sam it's Sam! Will you join me in Springfield for my Women for Sam town hall on Nov 20? RSVP Nov 20: https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Your A/C XXXXXXXX6596 can Be credited with Sam. Check Now! https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "Thank You for enrolling in Congress party membership program. Your enroller is K Prabhhu. Your details will be verified. You will get a message once approved."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear ******* ,Your profile has been considered for the role of Relationship Manager,Retail Banking Group. As a part of the pre-interview process, kindly click on the below link to submit the required details and documents (Updated CV, Declaration and Recent Photograph) https://www.example-link.com/a1b2 .Further details shall be shared subsequently. Regards, ICICI Bank."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "The company is excited to offer team member exclusive discounts as another ... https://www.example-link.com/a1b2 or Reply with YES to confirm receipt."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Dear consumer your electricity disconnected Nov 20 at Nov 20. your bill was not update. Please contact Nov 20 Nayara RPMS"
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "The USPS package has arrived at the warehouse and cannot be delivered due to incomplete address information. Please confirm your address in the link within Nov 20. https://www.example-link.com/a1b2 (Please reply to Y, then exit the SMS, open the SMS activation link again, or copy the link to Safari browser and open it) The Springfield Postal team wishes you a wonderful day The USPS package has arrived at the warehouse and cannot be delivered due to incomplete address information. Please confirm your address in the link within Nov 20."
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "Your Sam to register/access CoWIN is Nov 20. It will be valid for Nov 20. - CoWIN Your OTP to register/access CoWIN is Nov 20. It will be valid for Nov 20. - CoWIN"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "System detected unusual login attempts on your account. Please verify account to avoid suspension, visit the secure link."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Notification. Dear Consumer Your Electricity power will be disconnected. Nov 20 at Nov 20 from electricity office. because your Nov 20 bill was not update. Please immediately contact with our electricity officer (312) 555-0147 Thank you"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear client your account's one time password is \"3220\". Kindly be informed that this password is valid for Nov 20 after generating."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "The Apple ID associated with this number is due to expire Nov 20. To prevent this, please confirm your details at https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Sam: NEVER SHARE YOUR OTP. LAZADA will not request Sam from customers. OTP to login: [hidden text]. For more info, visit Sam: NEVER SHARE YOUR OTP. LAZADA will not request Sam from customers. OTP to reset PASSWORD: [hidden text]. For more info, visit Sam"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "You received a b()()ty call from Sam. Read your invite now:"
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "T-Mobile: Eligible CA residents get FREE data+talk+text & a smartphone with Assurance Wireless, part of the T-Mobile family. California LifeLine is a government assistance program. Restrictions apply. Visit https://www.example-link.com/a1b2 Data rates may apply."
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "NHS Alert: You've been in close contact with someone who has tested positive for Omicron. Please order a free test via: https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "WELLSFARGO. FREEMSG ID#avNL Your authentication it is too old! Update your device: https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "You paid $3969.00 against Apple MacBook Pro(13-inch) A1234567 at AMZ. Order id 209-A1234567-77Z0 on Nov 20. Helpline (312) 555-0147 If any dispute."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "PNR-4417 Trn:11302 Dt:07-12-19 Frm PUNE to Springfield Cls:2S A1234567-WL,2 Chart Prepared Helpline No.: Customer Care 138 , Security 182 Your Tickets are not confirmed."
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Hi, We apologize for the delay in delivery of your last order. As a token, we've added Rs.50 to your Flipkart Health+ Wallet. Flipkart Health+ https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear user your S.B.I Netbanking A/C will be Hold Nov 20 please update PAN Card click the link https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "Dear IEC Holder, It is mandatory to update your IEC before Nov 20. To update, apply here https://www.example-link.com/a1b2 Ignore if done"
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Article No:M1234523IN despatched to Nuaon BO on Nov 20 12:30:14. Track @ https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Your order is delivered with invoice no. 5-4417. elnvoice & give feedback https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Your Latitude Financial access has been temporarily disabled for identity check, Please click on https://www.example-link.com/a1b2 to enable your access."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear, Customer Your State Bank of india Account Will be Suspended! Please Re KYC Verification Up-date Click here link https: // https://www.example-link.com/a1b2 Thank you"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "[RM0.00] You are not subscribe to our service. For information, call us at: Nov 20 fr Nov 20."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "IMPORTANT! — To our valued clients, We would like to inform you that we have updated our Mobile Banking System. We require everyone to kindly update their account at https://www.example-link.com/a1b2 — Bank of the Philippine Islands"
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "Your Idea Music Station has been activated. Amount charged is Rs 10.00 /- for Nov 20. Renewal charge is Rs 10.00@1Week . To deactivate sms STOP to A1234567. Your balance is Rs.34.26/-"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Your UnionBank Account was blocked due to 3 unsuccessful login attempts. you may unblock your profile by going to :"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear Customer We bring safe & secured banking to your doorstep under PSB Alliance. For details visit Sam or call (312) 555-0147/(312) 555-0147."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear PYATM customer your Pyatm KYC has been https://www.example-link.com/a1b2atm office PH (312) 555-0147 https://www.example-link.com/a1b2ll your account will block within https://www.example-link.com/a1b2ank you Pyatm team"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Dear Sam, Congratulations. Your Claim ID Nov 20 has been Approved for Rs 3500.0. Payment will be initiated within Nov 20 and the details will be communicated to you via SMS and EMAIL. For any grievances or feedback, please reach out to - (312) 555-0147."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Your RBL credit card worth Rs 4980 expired on Nov 20. Kindly redeem your point into cash or voucher by click here https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Just know that any response you get from your contacts you caused it. If payment is not made before Nov 20 more calls and messages would be sent to at least 20 of your contacts and we will go on and on until you do the needful Naira9ja."
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "ATO Identity verification required https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "A1234567:We were unable to process your latest bill. In order to avoid fees, please update your payment information via: https://www.example-link.com/a1b2 /?A1234567=2"
+  },
+  {
+   "scam": false,
+   "text": "Sorry, got a late start, we're on the way"
+  },
+  {
+   "scam": false,
+   "text": "Turns out my friends are staying for the whole show and won't be back til ~ &lt;#&gt; , so feel free to go ahead and smoke that $ &lt;#&gt;  worth"
+  },
+  {
+   "scam": false,
+   "text": "No worries, hope photo shoot went well. have a spiffing fun at workage. "
+  },
+  {
+   "scam": false,
+   "text": "Die... I accidentally deleted e msg i suppose 2 put in e sim archive. Haiz... I so sad..."
+  },
+  {
+   "scam": false,
+   "text": "Roger that. We‘re probably going to rem in about 20"
+  },
+  {
+   "scam": false,
+   "text": "Lol yes. But it will add some spice to your day."
+  },
+  {
+   "scam": false,
+   "text": "I know she called me"
+  },
+  {
+   "scam": false,
+   "text": "My friend, she's studying at warwick, we've planned to go shopping and to concert tmw, but it may be canceled, havn't seen  for ages, yeah we should get together sometime!"
+  },
+  {
+   "scam": false,
+   "text": "Total video converter free download type this in google search:)"
+  },
+  {
+   "scam": false,
+   "text": "1) Go to write msg 2) Put on Dictionary mode 3)Cover the screen with hand, 4)Press  &lt;#&gt; . 5)Gently remove Ur hand.. Its interesting..:)"
+  },
+  {
+   "scam": false,
+   "text": "No dear i was sleeping :-P"
+  },
+  {
+   "scam": false,
+   "text": "Can u look 4 me in da lib i got stuff havent finish yet."
+  },
+  {
+   "scam": false,
+   "text": "Hi here. have birth at on the  to  at 8lb 7oz. Mother and baby doing brilliantly."
+  },
+  {
+   "scam": false,
+   "text": "Hey they r not watching movie tonight so i'll prob b home early..."
+  },
+  {
+   "scam": false,
+   "text": "When can ü come out?"
+  },
+  {
+   "scam": false,
+   "text": "Better than bb. If he wont use it, his wife will or them doctor"
+  },
+  {
+   "scam": false,
+   "text": "Have a great trip to India. And bring the light to everyone not just with the project but with everyone that is lucky to see you smile. Bye. Abiola"
+  },
+  {
+   "scam": false,
+   "text": "no, i *didn't* mean to post it. I wrote it, and like so many other times i've ritten stuff to you, i let it sit there. it WAS what i was feeling at the time. I was angry. Before i left, i hit send, then stop. It wasn't there. I checked on my phone when i got to my car. It wasn't there. You said you didn't sleep, you were bored. So why wouldn't THAT be the time to clean, fold laundry, etc.? At least make the bed?"
+  },
+  {
+   "scam": false,
+   "text": "Lol you won't feel bad when I use her money to take you out to a steak dinner =D"
+  },
+  {
+   "scam": false,
+   "text": "Hope you are having a great new semester. Do wish you the very best. You are made for greatness."
+  },
+  {
+   "scam": false,
+   "text": "He also knows about lunch menu only da. . I know"
+  },
+  {
+   "scam": false,
+   "text": "Pls give her prometazine syrup. 5mls then  &lt;#&gt; mins later feed."
+  },
+  {
+   "scam": false,
+   "text": "Pls send me your address sir."
+  },
+  {
+   "scam": false,
+   "text": "Yup he msg me: is tat yijue? Then i tot it's my group mate cos we meeting today mah... I'm askin if ü leaving earlier or wat mah cos mayb ü haf to walk v far..."
+  },
+  {
+   "scam": false,
+   "text": "This pen thing is beyond a joke. Wont a Biro do? Don't do a masters as can't do this ever again! "
+  },
+  {
+   "scam": false,
+   "text": "Come to mahal bus stop.. &lt;DECIMAL&gt;"
+  },
+  {
+   "scam": false,
+   "text": "Ranjith cal drpd Deeraj and deepak 5min hold"
+  },
+  {
+   "scam": false,
+   "text": "My life Means a lot to me, Not because I love my life, But because I love the people in my life, The world calls them friends, I call them my World:-).. Ge:-).."
+  },
+  {
+   "scam": false,
+   "text": "Yeah there's quite a bit left, I'll swing by tomorrow when I get up"
+  },
+  {
+   "scam": false,
+   "text": "K, I might come by tonight then if my class lets out early"
+  },
+  {
+   "scam": false,
+   "text": "U still going to the mall?"
+  },
+  {
+   "scam": false,
+   "text": "I dun believe u. I thk u told him."
+  },
+  {
+   "scam": false,
+   "text": "Do well :)all will for little time. Thing of good times ahead:"
+  },
+  {
+   "scam": false,
+   "text": "Okay lor... Wah... like that def they wont let us go... Haha... What did they say in the terms and conditions?"
+  },
+  {
+   "scam": false,
+   "text": "Ok... Help me ask if she's working tmr a not?"
+  },
+  {
+   "scam": false,
+   "text": "You in your room? I need a few"
+  },
+  {
+   "scam": false,
+   "text": "Ü still got lessons?  Ü in sch?"
+  },
+  {
+   "scam": false,
+   "text": "I'm in a movie... Collect car oredi..."
+  },
+  {
+   "scam": false,
+   "text": "Can meh? Thgt some will clash... Really ah, i dun mind... I dun seen to have lost any weight... Gee..."
+  },
+  {
+   "scam": false,
+   "text": "Wylie update: my weed dealer carlos went to freedom and had a class with lunsford"
+  },
+  {
+   "scam": false,
+   "text": "She just broke down a list of reasons why nobody's in town and I can't tell if she's being sarcastic or just faggy"
+  },
+  {
+   "scam": false,
+   "text": "Mum ask ü to buy food home..."
+  },
+  {
+   "scam": false,
+   "text": "The guy (kadeem) hasn't been selling since the break, I know one other guy but he's paranoid as fuck and doesn't like selling without me there and I can't be up there til late tonight"
+  },
+  {
+   "scam": false,
+   "text": "U wake up already? Wat u doing? U picking us up later rite? I'm taking sq825, reaching ard 7 smth 8 like dat. U can check e arrival time. C ya soon..."
+  },
+  {
+   "scam": false,
+   "text": "Why i come in between you people"
+  },
+  {
+   "scam": false,
+   "text": "Ok... But they said i've got wisdom teeth hidden inside n mayb need 2 remove."
+  },
+  {
+   "scam": false,
+   "text": "Never y lei... I v lazy... Got wat? Dat day ü send me da url cant work one..."
+  },
+  {
+   "scam": false,
+   "text": "I hope your pee burns tonite."
+  },
+  {
+   "scam": false,
+   "text": "Meet after lunch la..."
+  },
+  {
+   "scam": false,
+   "text": "Also fuck you and your family for going to rhode island or wherever the fuck and leaving me all alone the week I have a new bong &gt;:("
+  }
+ ]
+}
