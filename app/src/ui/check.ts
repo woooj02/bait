@@ -80,7 +80,11 @@ async function toPng(file: Blob): Promise<Shot> {
   return { mimeType: "image/png", data: url.split(",")[1], url };
 }
 
-export async function renderCheck(root: HTMLElement): Promise<void> {
+/** The web app uses the defaults. The Chrome extension's side panel passes the selected text, checks it at once,
+ *  drops the page heading, and links "practise" to the web app's bundled practice (never with the message). */
+export interface CheckOptions { text?: string; autoCheck?: boolean; compact?: boolean; practiseBase?: string }
+
+export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): Promise<void> {
   clear(root);
   const [st, stImg] = await Promise.all([deviceStatus(), deviceStatus(true)]);
   const nano = st === "available";
@@ -135,6 +139,9 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
           h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash.")),
         h("p", { class: "small muted" }, "Sources: ", h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", target: "_blank", rel: "noopener" }, "FTC: spam text messages"), " · ",
           h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams"))) : null,
+      practise && opts.practiseBase ? h("div", { class: "practise-row" },
+        h("a", { class: "btn", href: `${opts.practiseBase}#/play/${practise.id}`, target: "_blank", rel: "noopener" }, `Practise this kind of scam: ${practise.title} ↗`),
+        h("span", { class: "small muted" }, "Opens Bait in a new tab. Your message isn't sent there.")) :
       practise && r.text ? h("div", { class: "practise-row" },
         h("button", { class: "btn primary", on: { click: () => { keepMessagePractice(practiceFromMessage(r.text, practise)); location.hash = `#/play/${MESSAGE_PRACTICE_ID}`; } } },
           "▶ Practise replying to this message"),
@@ -203,9 +210,10 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
   }
 
   root.append(
-    h("div", { class: "eyebrow" }, nano ? "Gemini Nano · on this computer only" : "On this computer only"),
-    h("h1", {}, "Got a strange message? ", h("span", { class: "accent" }, "Check it privately.")),
-    h("p", { class: "lede", style: "max-width:48rem" }, "Paste a text or email you received, or add a screenshot. It's read on this computer and never sent anywhere, because a real message can hold your name, your bank or your family's details."),
+    ...(opts.compact ? [] : [
+      h("div", { class: "eyebrow" }, nano ? "Gemini Nano · on this computer only" : "On this computer only"),
+      h("h1", {}, "Got a strange message? ", h("span", { class: "accent" }, "Check it privately.")),
+      h("p", { class: "lede", style: "max-width:48rem" }, "Paste a text or email you received, or add a screenshot. It's read on this computer and never sent anywhere, because a real message can hold your name, your bank or your family's details.")]),
     h("div", { class: "drill-page" },
       h("div", {},
         h("div", { class: "row" }, h("span", { class: "small muted" }, "Try an example:"), ...EXAMPLES.map((e) =>
@@ -224,4 +232,6 @@ export async function renderCheck(root: HTMLElement): Promise<void> {
               " Nothing is sent: the cloud is never used for real messages."),
         h("p", { class: "small muted" }, "Code keeps only warning signs whose quoted words are really in your message, so the model can't invent one."))),
   );
+  if (opts.text) area.value = opts.text;
+  if (opts.text && opts.autoCheck) btn.click();
 }
