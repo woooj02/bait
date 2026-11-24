@@ -1,5 +1,5 @@
 {
- "note": "Everyday business texts, written by me (Aryan) in the style of real US notices before any tuning against them: bank alerts, deliveries with real tracking links, codes, bills, appointments. The real everyday data (UCI, personal texts from 2011) has none of these, and they are where a checker's false alarms happen. Dev set: may be looked at while tuning.",
+ "note": "Everyday business texts, written 2026-11-24 in the style of real US notices before any tuning against them. Not real messages: bank alerts, deliveries with real tracking links, codes, bills, appointments. The real everyday data (UCI, personal texts from 2011) has none of these, and they are where a checker's false alarms happen. Dev set: may be looked at while tuning.",
  "items": [
   {
    "scam": false,
