@@ -39,7 +39,8 @@ export function cleanTranscript(s: string | undefined): string {
 
 /** What a model's quote must contain to count as showing each sign. Code checks the model; the model doesn't decide. */
 const EVIDENCE: Record<string, RegExp> = {
-  urgency: /\b(now|immediately|urgent\w*|asap|within|hours?|hrs?|minutes?|mins?|expir\w*|deadline|final|last chance|hurry|right away|act fast|don'?t wait|or else|avoid|too late|(?:pay|call|act|respond|reply|send|click|update|verify|confirm)\b.*\b(?:today|tonight))\b/i,
+  // A time word alone is everyday talk ("Wait 2 min", "come by now": real texts, UCI set): it must press the reader.
+  urgency: /\b(immediately|urgent\w*|asap|expir\w*|deadline|final|last chance|hurry|right away|act fast|don'?t wait|or else|avoid|too late|within \d+|limited (?:time|spots?|offer|places|seats)|(?:pay|call|act|respond|reply|send|click|tap|update|verify|confirm|log ?in|sign ?in|contact|claim|complete|submit|register|apply)\b[^.!?]{0,40}\b(?:now|today|tonight|hours?|hrs?|minutes?|mins?)|(?:closed|suspended|locked|blocked|deleted|cancell?ed|deactivated|terminated|disconnected|lost)\b[^.!?]{0,20}\bin \d+ ?(?:hours?|hrs?|days?|minutes?|mins?))\b/i,
   secrecy: /\b(tell|secret|between us|quiet|confidential|keep (?:it|this)|(?:don'?t|do not) (?:call|contact|text)|parents|mom|dad)\b/i,
   odd_payment: /\b(gift ?cards?|play cards?|apple cards?|itunes|steam|bitcoin|btc|crypto\w*|usdt|wire|western union|moneygram|zelle|venmo|cash ?app|paypal|payment app|prepaid|cash|atm|coins?)\b/i,
   impersonation: /\b(bank|security|support|agency|irs|social security|ssa|medicare|police|sheriff|officer|government|department|account|fraud|service|team|alert|apple|microsoft|amazon|paypal|grandma|grandpa|grandson|granddaughter|it'?s me|this is)\b/i,
@@ -49,7 +50,8 @@ const EVIDENCE: Record<string, RegExp> = {
   stranger_chat: /\b(wrong number|wrong contact|sorry|mistake|is this|who is|we met|nice to meet|you seem|where are you from|bother)\b/i,
   move_app: /\b(whatsapp|telegram|signal|wechat|line app|another app)\b/i,
   threat: /\b(arrest\w*|warrant|police|jail|lawsuit|legal|suspen\w*|lock\w*|frozen|freez\w*|clos\w*|terminat\w*|penalt\w*|fines?|lose|deactivat\w*|disconnect\w*|shut off|blocked|virus|infected|hacked)\b/i,
-  remote_fix: /\b(call|install|download|anydesk|teamviewer|remote|technician|press \d)\b/i,
+  // "Call me" is not tech support (real texts, UCI set): a call counts with a number or a support line.
+  remote_fix: /\b(install|download|anydesk|teamviewer|remote|technician|press \d)\b|\bcall\b[^.!?]{0,40}(?:\d{3}|support|help ?desk|tech|agent|toll[- ]free|(?:this|our|the following) number|us (?:now|immediately|back|at|on))/i,
 };
 /** The message asks the reader to pay or send something (so a payment method is a request, not news). */
 const ASKS_TO_PAY = /\b(send|pay|buy|purchase|transfer|move|deposit|wire|can you|could you|please|need you to|go to|withdraw|get (?:me|some|a|the))\b/i;
@@ -57,8 +59,15 @@ const ASKS_TO_PAY = /\b(send|pay|buy|purchase|transfer|move|deposit|wire|can you
 /** "We will never ask for your PIN" is a warning, not an ask. */
 const NEGATED = /\b(never|not|n't|won't|don'?t|do not)\b/i;
 
+/** Nano sometimes quotes only the time ("10 min") of "complete your KYC 10 min": the words just before it count too. */
+function withLeadIn(text: string, quote: string): string {
+  const i = text.toLowerCase().indexOf(quote.trim().toLowerCase());
+  return i < 0 ? quote : text.slice(Math.max(0, i - 40), i + quote.trim().length);
+}
+
 function modelSignHolds(text: string, id: string, quote: string): boolean {
-  if (!quoteFound(text, quote) || !EVIDENCE[id]?.test(quote)) return false;
+  if (!quoteFound(text, quote)) return false;
+  if (!EVIDENCE[id]?.test(quote) && !(id === "urgency" && EVIDENCE.urgency.test(withLeadIn(text, quote)))) return false;
   if (id === "asks_secrets" && NEGATED.test(quote)) return false;
   if (id === "link" && onlyRealSites(quote)) return false;
   return id !== "odd_payment" || ASKS_TO_PAY.test(text);

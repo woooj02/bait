@@ -208,3 +208,18 @@ describe("code alone, after real reported scam texts (IMC'25 dataset, dev half o
     expect(ids("Call our customer care right now to keep your account")).toContain("urgency");
   });
 });
+
+describe("Nano's quotes need real evidence (real everyday texts from the UCI set, 2026-11-24)", () => {
+  const nano = (text: string, id: string, quote: string) => decide(text, { signs: [{ id, quote }] }).level;
+  it("a time word or a call alone is everyday talk", () => {
+    expect(nano("Wait 2 min..stand at bus stop", "urgency", "Wait 2 min.")).toBe("none");
+    expect(nano("K, want us to come by now?", "urgency", "come by now")).toBe("none");
+    expect(nano("Where are you call me.", "remote_fix", "call me")).toBe("none");
+  });
+  it("pressure on the reader still counts", () => {
+    expect(nano("Your account will be closed in 24 hrs due to a billing problem.", "urgency", "Your account will be closed in 24 hrs")).not.toBe("none");
+    expect(nano("Limited spots left, register now", "urgency", "Limited spots left, register now")).not.toBe("none");
+    expect(nano("Please complete your KYC 10 min or the account stops", "urgency", "10 min")).not.toBe("none");
+    expect(nano("To cancel, call our support line at 1-866-555-0142", "remote_fix", "call our support line at 1-866-555-0142")).toBe("scam");
+  });
+});

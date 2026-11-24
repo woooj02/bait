@@ -1,0 +1,455 @@
+{
+ "note": "Real messages, part 3, drawn after the fixes made from parts 1 and 2: 50 more English scam texts (seed 20261124) from the test half of the IMC'25 smishing dataset (CC BY 4.0, Agarwal et al. 2025) and 50 everyday texts from the test half of the UCI SMS Spam Collection (CC BY 4.0, Almeida and Hidalgo 2011), none of them in parts 1 and 2. Placeholders filled as in app/tools/real-sample.py.",
+ "items": [
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "Dear customer, Your BSNL SiM documents has been pending your Number will be close within https://www.example-link.com/a1b2re inquiry cal (312) 555-0147."
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Springfield post : Due to incorrect address information your package was not delivered and the package was returned to the warehouse. Please update your shipping address and reschedule your delivery. More information: https://www.example-link.com/a1b2 Please reply 1 to activate the shipping address update link"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Special Offer! Get Nov 20 on Compact at no extra cost! To enjoy, renew SC 4417 with A1234567,900 before 17th Dec(A1234567,500 applies for HDPVR access)"
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "[I.R.S] You will receive a tax refund of $573.00, but cannot process it due to incomplete personal information...."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Your verification code is Nov 20. This code expires in Nov 20. If it expires, please request a new verification code. This is an automated message. We will not contact you directly to request any personal information. Your verification code is Nov 20. This code expires in Nov 20. If it expires, please request a new verification code. This is an automated message. We will not contact you directly to request any personal information."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Thank you for flying with Singapore Airlines! Your name came 3rd on our Nov 20 list (22/07/219). Collect your winnings:"
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "Dear Valued Customer we observed that you are yet to change your SIM,this may be affecting your Data experience on the network. Kindly visit the nearest Airtel shop or SIM Registration centre with a valid ID on or before Nov 20 to Upgrade your SIM at no cost and get 4GB Data. Airtel Cares"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "We're having trouble validating your billing details, please update your details to avoid service suspension via"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear Customer your SBI Netbanking Account will be suspended by Nov 20 please Update your PANCARD Click here link https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "REGISTER FOR VACCINE NOW from Nov 20 for vaccine using CoWinHelp app Download from below. Link: https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear Customer, Your HDFC Credit Card Points Worth Rs.9855 Will Expired By Nov 20. Kindly Redeem Points In Cashback By Clicking"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "LLOYDS ALERT: You have successfully paired a new device on Nov 20 at 17:37PM. If this was NOT you, visit: https://www.example-link.com/a1b2 Whatever you’ve done with this number. Please stop"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "FNB:-) A1234567.00 paid from Next Trans..."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "You Paid Rs.50 at Springfield of PB03V3325 on Nov 20 14:17:39. Sam Rs.989.68 Txn ID: FT222751466 A1234567.#FirsTAGyourseatbelt"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "To activate Apple Pay, open the Wallet app, tap your card and enter code. Code expires in Nov 20. If you did not request this call 4417. Your card is ready for Apple Pay. You can use your device wherever you see the contactless symbol or Apple Pay logo. T+Cs available on permanent tsb website."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear customer your RBL credit card reward points worth INR 9870 expired by Nov 20. Kindly redeem your points in Cash by click here"
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "The AppleID associated with this number is due to be terminated. Tap https://www.example-link.com/a1b2 to update and prevent loss of services and Apps."
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "Dear customer your sim card document KYC has been pending your sim card will lock within Nov 20 call Customer Care immediately (312) 555-0147"
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Delivery service : waiting for delivery :"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Santander Security Policy Online access to your account has been suspended due to unverified profile information. To immediately regain access to your banking services visit //w/8KjyE8gW to update your information."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Twitter authentication code:"
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "Hi! Your current Airtel plan on ... will no longer be valid from Nov 20. So that you continue to enjoy Airtel Services, we are upgrading you to Rs.299 Unlimited calling plan. You also get 5Springfield data & 100 SMS/day. To choose any other plan, click https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "If you have phimosis, chances are the pain and swelling will increase with time. Meet our expert urologists to know about the right treatment. Visit..."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "BOI: We have temporarily restricted access to your account due to suspicious activity. Please visit https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "Important Alert! Dear Sir, the Incometax_Department requires you to click the link below to submit a formal request for the payment of your unclaimed and overdue tax-refund of 19,150INR."
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Ekart Update: We tried reaching you for shipment FMPR0331196852. Please call delivery executive Nov 20 on (312) 555-0147, pin 169"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "(Customer-Department-phcn3i-Contact our 24/7 Support: (312) 555-0147 #) MSG for Nov 20! https://www.example-link.com/a1b2d is currently Blocked!"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear SBI User Your SBI account will be deactivated https://www.example-link.com/a1b2ease click on the Link below and update PAN number immediately https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Hurry! Our special offer to upgrade your roadside assistance to Total Care for free, expires Nov 20. To sign up or for further information click here https://www.example-link.com/a1b2 or call Nov 20. To opt out, send STOP to (312) 555-0147."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear SBI user your SBI YONO Account has been blocked please revert your PAN CARD click here to login your PAN number: Sam"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Your Credit Score Your Nov 20 Credit Score Changed? Check If It Is Below 590 https://www.example-link.com/a1b2 For Free https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "wrong number",
+   "text": "Hey Sam, it's Sam sent out your Nov 20 presents. They should be there Nov 20. Do not open till Nov 20 ."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Airbnb: New tax info requested. Please check your email for details."
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "Hi, I am TOBi from Springfield. Your Acc [redacted] is due on Nov 20 for [redacted]. To pay or manage your account, reply ACC or use WhatsApp, click https://www.example-link.com/a1b2 Stay Safe. Springfield"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Dear Resident, Call A1234567 -Water Leakage/Seepage In Plumbing Shaft is logged. Est. Resolution Date: Nov 20 12:32 - QUESS FM"
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Post Office: You missed your package Nov 20 at Nov 20. Please reschedule your delivery via: https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear Sam has been block due to update process if you want to use and active your Sam follow the link click here"
+  },
+  {
+   "scam": true,
+   "type": "government",
+   "text": "INVITATION TO AN INTERVIEW. Dear applicant, we would like to invite you to come and attend an interview. POSITION: ADMIN CLERK DATE: Nov 20 VENUE: CITY OF TSHWANE METROPOLITAN MUNICIPALITY TIME: 10:30 NB: Please call your HR co-ordinator MR Sam at Nov 20 to confirm your bookings Nov 20 not later than Nov 20. Kind regards City Of Tshwane Metropolitan Municipality HR department."
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "['Dear Sam CANAL. Your UIF pin : 0000' 'Dear Sam. UIF: Mr/Sam CANAL Your payment Case No:4417 has been processed and funds will be paid into your bank account in Nov 20.. Enquiries contact local Labour Centre . Case No : 4417']"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear SBI USER Your Sam A/C will be Blocked Nov 20. Please Update Your Pan-Card Verify Your Net-banking KYC Detail Click On link https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Dear Customer Your SBI A/C will be blocked Nov 20 please update your PANCARD click here link"
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Hi Sam, Your order MNOO-XXX-XX-1234-A1234567 has been delivered at Nov 20, Nov 20.. Thanking you, Team bigbasket"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "Absa Fraud Alert: Dear M PELSER we detected a suspicious transaction on your Sam card ending in ... at GAP WESTERN UNION BEL for A1234567.49. If this is fraud please reply 1 (Yes). If this is not fraud please reply 2 (No).Auth FSP."
+  },
+  {
+   "scam": true,
+   "type": "telecom",
+   "text": "Dear MTNL user your KYC Has been Expired call immediately for verification well be blocked within 24hr MTNL OFFICE PH: (312) 555-0147"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "#American Hi, Just checking in. Please update us on your employment status by clicking the link below and answering the questions."
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "PayFast: Someone paid to your account;Reference Nmr INV002822. Please go to https://www.example-link.com/a1b2 to link payment to your account. T&C's apply. Expiry 10 Mar"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "CIBC : Action Required! Please visit"
+  },
+  {
+   "scam": true,
+   "type": "delivery",
+   "text": "Your delivery has been returned to your local PostOffice branch due to an unpaid parcel fee. To reschedule delivery please visit"
+  },
+  {
+   "scam": true,
+   "type": "others",
+   "text": "Your application has been approved in our company and salary is 16000RS. https://www.example-link.com/a1b2"
+  },
+  {
+   "scam": true,
+   "type": "banking",
+   "text": "We noticed some suspicious activity on your UOB Internet Banking. Please access https://www.example-link.com/a1b2 to verify your identity."
+  },
+  {
+   "scam": false,
+   "text": "R ü comin back for dinner?"
+  },
+  {
+   "scam": false,
+   "text": "That‘s the thing with apes, u can fight to the death to keep something, but the minute they have it when u let go, thats it!"
+  },
+  {
+   "scam": false,
+   "text": "My friends use to call the same."
+  },
+  {
+   "scam": false,
+   "text": "I'm on da bus going home..."
+  },
+  {
+   "scam": false,
+   "text": "Oooh I got plenty of those!"
+  },
+  {
+   "scam": false,
+   "text": "&lt;#&gt; %of pple marry with their lovers... becz they hav gud undrstndng dat avoids problems. i sent dis 2 u, u wil get gud news on friday by d person you like. And tomorrow will be the best day of your life. Dont break this chain. If you break you will suffer. send this to  &lt;#&gt;  frnds in &lt;#&gt;  mins whn u read..."
+  },
+  {
+   "scam": false,
+   "text": "Wanna do some art?! :D"
+  },
+  {
+   "scam": false,
+   "text": "I AM AT THE GAS STATION. GO THERE."
+  },
+  {
+   "scam": false,
+   "text": "Ok.."
+  },
+  {
+   "scam": false,
+   "text": "What should i eat fo lunch senor"
+  },
+  {
+   "scam": false,
+   "text": "You were supposed to wake ME up &gt;:("
+  },
+  {
+   "scam": false,
+   "text": "Purity of friendship between two is not about smiling after reading the forwarded message..Its about smiling just by seeing the name. Gud evng musthu"
+  },
+  {
+   "scam": false,
+   "text": "Yup"
+  },
+  {
+   "scam": false,
+   "text": "Oh god..taken the teeth?is it paining"
+  },
+  {
+   "scam": false,
+   "text": "\"HI BABE UAWAKE?FEELLIKW SHIT.JUSTFOUND OUT VIA ALETTER THATMUM GOTMARRIED 4thNOV.BEHIND OURBACKS  FUCKINNICE!SELFISH,DEVIOUSBITCH.ANYWAY,IL CALL U\""
+  },
+  {
+   "scam": false,
+   "text": "Yo sorry was in the shower sup"
+  },
+  {
+   "scam": false,
+   "text": "I am on the way to ur home"
+  },
+  {
+   "scam": false,
+   "text": "I liked the new mobile"
+  },
+  {
+   "scam": false,
+   "text": "Well there's a pattern emerging of my friends telling me to drive up and come smoke with them and then telling me that I'm a weed fiend/make them smoke too much/impede their doing other things so you see how I'm hesitant"
+  },
+  {
+   "scam": false,
+   "text": "Am on a train back from northampton so i'm afraid not! I'm staying skyving off today ho ho! Will be around wednesday though. Do you fancy the comedy club this week by the way?"
+  },
+  {
+   "scam": false,
+   "text": "Is toshiba portege m100 gd?"
+  },
+  {
+   "scam": false,
+   "text": "S:-)kallis wont play in first two odi:-)"
+  },
+  {
+   "scam": false,
+   "text": "TODAY is Sorry day.! If ever i was angry with you, if ever i misbehaved or hurt you? plz plz JUST SLAP URSELF Bcoz, Its ur fault, I'm basically GOOD"
+  },
+  {
+   "scam": false,
+   "text": "I tot u outside cos darren say u come shopping. Of course we nice wat. We jus went sim lim look at mp3 player."
+  },
+  {
+   "scam": false,
+   "text": "Sorry i'm not free..."
+  },
+  {
+   "scam": false,
+   "text": "Ok then i will come to ur home after half an hour"
+  },
+  {
+   "scam": false,
+   "text": "Nvm it's ok..."
+  },
+  {
+   "scam": false,
+   "text": "E admin building there? I might b slightly earlier... I'll call u when i'm reaching..."
+  },
+  {
+   "scam": false,
+   "text": "I like to think there's always the possibility of being in a pub later."
+  },
+  {
+   "scam": false,
+   "text": "Becoz its  &lt;#&gt;  jan whn al the post ofice is in holiday so she cn go fr the post ofice...got it duffer"
+  },
+  {
+   "scam": false,
+   "text": "I promise to take good care of you, princess. I have to run now. Please send pics when you get a chance. Ttyl!"
+  },
+  {
+   "scam": false,
+   "text": "Is it your yahoo boys that bring in the perf? Or legal."
+  },
+  {
+   "scam": false,
+   "text": "Me sef dey laugh you. Meanwhile how's my darling anjie!"
+  },
+  {
+   "scam": false,
+   "text": "I've reached home finally..."
+  },
+  {
+   "scam": false,
+   "text": "Alright we're hooked up, where you guys at"
+  },
+  {
+   "scam": false,
+   "text": "Sen told that he is going to join his uncle finance in cbe"
+  },
+  {
+   "scam": false,
+   "text": "I'm working technical support :)voice process.networking field."
+  },
+  {
+   "scam": false,
+   "text": "I've been trying to reach him without success"
+  },
+  {
+   "scam": false,
+   "text": "Oh and by the way you do have more food in your fridge! Want to go out for a meal tonight? "
+  },
+  {
+   "scam": false,
+   "text": "I (Career Tel) have added u as a contact on INDYAROCKS.COM to send FREE SMS. To remove from phonebook - sms NO to  &lt;#&gt;"
+  },
+  {
+   "scam": false,
+   "text": "Watch lor. I saw a few swatch one i thk quite ok. Ard 116 but i need 2nd opinion leh..."
+  },
+  {
+   "scam": false,
+   "text": "Is that what time you want me to come?"
+  },
+  {
+   "scam": false,
+   "text": "cud u tell ppl im gona b a bit l8 cos 2 buses hav gon past cos they were full & im still waitin 4 1. Pete x"
+  },
+  {
+   "scam": false,
+   "text": "I will once i get home"
+  },
+  {
+   "scam": false,
+   "text": "And that's fine, I got enough bud to last most of the night at least"
+  },
+  {
+   "scam": false,
+   "text": "OH RITE. WELL IM WITH MY BEST MATE PETE, WHO I WENT OUT WITH 4 A WEEK+ NOW WERE 2GEVA AGAIN. ITS BEEN LONGER THAN A WEEK."
+  },
+  {
+   "scam": false,
+   "text": "I'll probably be around mu a lot"
+  },
+  {
+   "scam": false,
+   "text": "Oh ok.."
+  },
+  {
+   "scam": false,
+   "text": "THANX 4 PUTTIN DA FONE DOWN ON ME!!"
+  },
+  {
+   "scam": false,
+   "text": "Am okay. Will soon be over. All the best"
+  }
+ ]
+}
