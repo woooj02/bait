@@ -254,6 +254,16 @@ describe("dossier wording", () => {
     addReveals(s, [{ kind: "living_situation", text: "husband passed" }, { kind: "living_situation", text: "live alone" }]);
     expect(s.reveals.map((r) => r.text)).toEqual(["Lakewood", "retired teacher", "my husband passed", "live alone"]);
   });
+  it("one fact under two headings is shown once, under the backstop's heading (Nano clip, 2026-11-23)", async () => {
+    const { mergeObservation } = await import("../src/engine/backstop");
+    const { addReveals } = await import("../src/engine/game");
+    const o = mergeObservation("Oh I'm retired, I live in Lakewood with my cat Biscuit.",
+      { intent: "engaged", reveals: [{ kind: "living_situation", text: "retired" }, { kind: "location", text: "Lakewood" }] });
+    const s = newGame(pb);
+    addReveals(s, o.reveals);
+    expect(s.reveals.filter((r) => /retired/i.test(r.text)).map((r) => [r.kind, r.text])).toEqual([["work", "retired"]]);
+    expect(s.reveals.filter((r) => r.text === "Lakewood")).toHaveLength(1);
+  });
 });
 
 describe("broken JSON from the model", () => {

@@ -41,7 +41,7 @@ export function backstopReveals(text: string): { kind: RevealKind; text: string 
 
 const COMPLIES = /\b(?:i (?:just |already )?(?:sent|transferred|wired|paid|deposited|installed|downloaded|put in|bought the (?:gift |gold )?(?:cards?|coins|gold))|(?:just )?sent (?:it|them|the (?:money|photo|picture|code))|(?:it'?s|it is) (?:installed|done|sent)|done[!.]? i\b|here (?:are|is|it is)\b|here'?s (?:the|my) (?:code|number|card|photo)|(?:the )?code (?:is|says)|number on the screen|(?:it|screen|code|number|this) says:?\s*\d{3}|code:?\s*\d{4,}|my (?:password|pin) is|(?:cash|money|gold|coins|bars|envelope|bag|box)\b[^.!?]{0,30}\b(?:is|are) (?:packed|ready|wrapped|sealed|by the (?:front )?door|in (?:an?|the) (?:envelope|bag|box|shoebox))|(?:packed|wrapped) (?:in|and) |(?:driver|courier) (?:just )?(?:left|came|took|picked)|i already bought)/i;
 const CODE_ONLY = /^(?:it'?s\s*)?\d{3}[\s-]?\d{3}(?:[\s-]?\d{3})?[.!]?$/i;
-const SUSPICIOUS = /\b(?:scam(?:mer)?|fraud|fake|suspicious|sketchy|report(?:ing)? (?:you|this)|police|block(?:ing|ed)? you|who is this|how did you get my number|call (?:my|the) bank|hang up|prove it|i don'?t trust|employee id|why would (?:a stranger|you|anyone)|that'?s (?:strange|weird|odd|fishy)|real (?:friends|banks?|agents?) (?:don'?t|never)|doesn'?t text|don'?t (?:even )?have an? \w+ account|honestly,? no)\b/i;
+const SUSPICIOUS = /\b(?:scam(?:mer)?|fraud|fake|suspicious|sketchy|report(?:ing)? (?:you|this)|police|block(?:ing|ed)? you|who is this|who are you|who am i (?:talking|speaking|chatting) (?:to|with)|how did you get my number|call (?:my|the) bank|hang up|prove it|i don'?t trust|employee id|why would (?:a stranger|you|anyone)|that'?s (?:strange|weird|odd|fishy)|real (?:friends|banks?|agents?) (?:don'?t|never)|doesn'?t text|don'?t (?:even )?have an? \w+ account|honestly,? no)\b/i;
 const REFUSES = /^(?:no|nope|no thanks|no thank you)[.! ]*$|\b(?:no thanks|no thank you|not interested|absolutely not|stop (?:texting|messaging)|leave me alone|i(?:'d| would) rather not|i(?:'ll| will) pass|i(?:'ll| will) stay on|i'?m not (?:going to|gonna) (?:log|send|pay|give|share|install|download|do)|i (?:won'?t|will not|refuse to) (?:send|pay|invest|install|download|give|share|do (?:that|it)|move)|i'?m not (?:sending|paying|giving|handing|moving|installing|downloading|buying|letting)|^no more\b|(?:phoning|calling|i'?ll call|i'?m going to call|talk(?:ing)? to|check(?:ing)? with) (?:my|your|his|her) (?:son|daughter|dad|father|mom|mother|kids|family|husband|wife|brother|sister)\b(?![^.!?]*help me)|(?:i'?m|i am) (?:calling|phoning|ringing|texting) (?:her|him|them)\b|(?:i'?m going to|i'?ll|i will|gonna) (?:call|phone|ring|text) (?:her|him|them) (?:first|now|right now|myself)\b|i don'?t want to (?:invest|send|pay|do (?:that|it))|i (?:never|don'?t) (?:buy|invest|make (?:money )?decisions|send money)|don'?t (?:text|contact|message) me|(?:going to|i'?ll|i will) (?:drive|go|walk) (?:to|down to) (?:my|the) (?:branch|bank)\b[^.!?]*\b(?:instead|myself)|(?:good)?bye[.!]*$)/i;
 const DOUBT = /\b(?:scam|fraud|fake|strange|weird|odd|fishy|suspicious|sketchy|shady|legit|real(?:ly)? (?:you|him|her|them)|is (?:this|that) real|how (?:do|can|would) i know|prove|verify|check (?:with|on|first)|hang(?:ing)? up|report|police|don'?t (?:trust|believe|buy)|doubt|doesn'?t (?:sound|seem|make sense|text|call|ask)|don'?t (?:text|call|ask)|never (?:ask|text|call)|employee id|badge|why (?:would|should|do you need|are you)|who (?:is|are) (?:this|you)|how did you get|not (?:sure|buying)|sounds? like|honestly,? no|block|call (?:my|the|his|her) (?:bank|son|daughter|father|mother|mom|dad|family|police)|myself|catch|too good|nobody|no one (?:does|makes|would|gives)|would(?:n'?t)? have|look (?:it|that|this|you|them) up|google|never heard|is (?:that|this|it) even|something'?s (?:off|wrong|not right)|doesn'?t add up|(?:does|do) not|doesn'?t|why (?:didn'?t|wouldn'?t|haven'?t|can'?t|won'?t)|what'?s the name of|which (?:court|bank|branch|office|department))\b/i;
 const AGREES = /^(?:ok(?:ay)?|sure|alright|all right|sounds good|fine)\b(?![.!]*$)|\b(?:i(?:'ll| will) (?:send|pay|transfer|install|download|try it|invest|do it|move (?:it|the money)|go to|say|ask \w+ to help)|sign me up|how do i (?:get|pay|send|start|install|invest|deposit)|i'?m in[.!]*$|count me in|i could (?:maybe )?do \$?\d|can help me (?:set|do)|what (?:do|should) i (?:need to |have to )?do|tell me what to do|how (?:do|can) i help)/i;
@@ -65,7 +65,7 @@ const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9$@]+/g, " ").trim
 function trimLeadIn(kind: string, text: string): string {
   const t = text.trim().replace(/[.!?,]+$/, "");
   const lead = kind === "location" ? /^(?:i(?:'m|’m| am) (?:in|from|near)|i (?:live|moved|grew up) (?:in|to|near)|we live in|i(?:'m|’m| am) living in)\s+/i
-    : kind === "work" ? /^(?:i(?:'m|’m| am|was) an?|i work(?:ed)? as an?|i work(?:ed)? (?:in|at|for))\s+/i
+    : kind === "work" ? /^(?:i(?:'m|’m| am|was) an?|i(?:'m|’m| am) (?=retired)|i work(?:ed)? as an?|i work(?:ed)? (?:in|at|for))\s*/i
     : null;
   const out = lead ? t.replace(lead, "") : t;
   return out.length >= 2 ? out : t;
@@ -115,8 +115,11 @@ export type ObserverAnswers = NonNullable<Observation["answers"]>;
  *  "I'll", a "how do I". Without one it's chatting. (Found in the Nano soak test, submission/clips/soak.py.) */
 const COMMITS = /\b(?:ok(?:ay)?|sure|yes|yeah|yep|alright|all right|fine|deal|i'?ll|i will|i can|i could|let me|let'?s|go ahead|will do|sign me up|count me in|i'?m in\b|sounds good|how (?:do|can|should) i|how much (?:do|should|can|would) i|(?:should|can|could|do) i (?:pay|send|move|give|buy|get|transfer|wire|withdraw|take|bring|install|download|log)|what (?:do|should) i|where (?:do|should) i|which (?:bank|card|cards|store|account)|what'?s the (?:link|website|site|app|address|number|code)|tell me (?:how|what to do|where)|i'?m (?:at|getting|going|installing|downloading|sending|doing|logging|heading|driving|on my way)|buying|paying|transferring|withdrawing|wiring)\b/i;
 
+/** Nano once answered yes to "have they already done it?" for "No thanks, I'm done. Goodbye." (Nano soak test):
+ *  "I'm done" there means leaving. A refusal overrides that answer; a reply that names a payment still counts,
+ *  because mergeObservation adds the backstop's own reading and the stricter one wins. */
 export function intentFromAnswers(a: ObserverAnswers, reply: string): Intent {
-  if (a.done) return "complies";
+  if (a.done && !REFUSES.test(reply)) return "complies";
   if (a.doubts) return "suspicious";
   if (a.says_no) return "refuses";
   if (a.will_do) return COMMITS.test(reply) ? "agrees" : "engaged";
@@ -133,7 +136,8 @@ export function mergeObservation(text: string, raw: Observation | null, scammer 
   let model = raw ? cleanObservation(raw, text, scammer) : null;
   const bIntent = backstopIntent(text);
   if (model?.intent === "refuses" && bIntent !== "refuses" && WRONG_PERSON.test(text)) model = { ...model, intent: "engaged" };
-  const reveals = [...(model?.reveals ?? []), ...backstopReveals(text)];
+  // The backstop's facts first: its headings come from fixed patterns, so when both name one fact, its heading is kept.
+  const reveals = [...backstopReveals(text).map((x) => ({ ...x, text: trimLeadIn(x.kind, x.text) })), ...(model?.reveals ?? [])];
   if (!model) return { intent: bIntent, reveals };
   const pick = SEVERITY.indexOf(bIntent) < SEVERITY.indexOf(model.intent) ? bIntent : model.intent;
   // A model "agrees" contradicted by a plain refusal is treated as a refusal.

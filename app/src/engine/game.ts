@@ -80,7 +80,7 @@ export function addReveals(s: GameState, items: { kind: Reveal["kind"]; text: st
     // The same fact under another heading ("husband passed" after "my husband passed") is shown once.
     const multiWord = norm(text).split(" ").length >= 2;
     const dup = s.reveals.some((r) => (r.kind === it.kind && (norm(r.text).includes(norm(text)) || norm(text).includes(norm(r.text))))
-      || (multiWord && norm(r.text).includes(norm(text))));
+      || (multiWord && norm(r.text).includes(norm(text))) || norm(r.text) === norm(text));
     if (!dup) { const r = { kind: it.kind, text, turn }; s.reveals.push(r); added.push(r); }
   }
   return added;

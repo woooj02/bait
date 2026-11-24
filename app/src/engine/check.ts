@@ -79,8 +79,9 @@ const PATTERNS: Record<string, RegExp> = {
   stranger_chat: /\b(?:[Ww]rong (?:number|contact|person)|added the wrong|[Ss]orry to (?:bother|disturb)|[Ii]s this (?:still )?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)[A-Z][a-z]+\b(?:'s)?)/,
   move_app: /\b(whatsapp|telegram|wechat)\b/i,
   threat: /\b(arrest(?:ed)?|warrant|lawsuit|legal action|suspended|suspension|frozen|deactivated|disconnected|disconnection|shut off|trojan|virus|malware|infected|hacked)\b/i,
-  // Includes the refund-call trick: "renewed for $399 ... to cancel, call 1-866-...".
-  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away)|call\b[^.]{0,40}\b(?:technicians?|tech support|support (?:agent|team|line)|help ?desk))\b|\b(?:cancel|dispute|refund|did not authori[sz]e|didn'?t authori[sz]e)\b[^.]{0,60}\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b/i,
+  // Includes the refund-call trick ("renewed for $399 ... to cancel, call 1-866-...") and the fake fraud alert ("If this
+  // wasn't you, call our fraud team at 1-888-..."): the FTC says to call the number on your card, never one in the message.
+  remote_fix: /\b(anydesk|teamviewer|ultraviewer|remote access|remote desktop|tech(?:nical)? support (?:line|number|team)|call (?:this number|us) (?:now|immediately|right away)|call\b[^.]{0,40}\b(?:technicians?|tech support|support (?:agent|team|line)|help ?desk))\b|\b(?:cancel|dispute|refund|did not authori[sz]e|didn'?t authori[sz]e|(?:was not|wasn'?t) you|did(?: not|n'?t) (?:make|request|authori[sz]e))\b[^.]{0,60}\bcall\b[^.]{0,40}\b1?[-. (]*8(?:00|33|44|55|66|77|88)\b/i,
 };
 
 export type ScamType = "investment" | "tech_support" | "grandparent" | "other" | "none";

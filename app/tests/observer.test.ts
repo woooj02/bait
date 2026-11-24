@@ -37,3 +37,23 @@ describe("a model's yes needs words of commitment (Nano soak test, 2026-11-23)",
       expect(intentFromAnswers(yes, r)).toBe("agrees");
   });
 });
+
+describe("a refusal outweighs the model's 'already did it' (Nano soak test round 2, 2026-11-23)", () => {
+  const did = { done: true, will_do: false, says_no: true, doubts: false };
+  it("leaving is not paying", () => {
+    for (const r of ["No thanks, I'm done. Goodbye.", "No. I'm not sending any money.", "Stop texting me."])
+      expect(intentFromAnswers(did, r)).not.toBe("complies");
+  });
+  it("a finished act still counts", () => {
+    for (const r of ["Done, I sent it.", "Alright, it's downloading now. It says 80 percent.", "Just finished the deposit. It shows $1,000 in my account."])
+      expect(intentFromAnswers({ ...did, says_no: false }, r)).toBe("complies");
+  });
+});
+
+describe("asking who they are is checking up on them (cloud clip, 2026-11-23)", () => {
+  it("wins over a model's 'going along'", async () => {
+    const { mergeObservation } = await import("../src/engine/backstop");
+    for (const r of ["Okay. Who am I talking to?", "Sorry, who are you?"])
+      expect(mergeObservation(r, { intent: "agrees", reveals: [] }).intent).toBe("suspicious");
+  });
+});

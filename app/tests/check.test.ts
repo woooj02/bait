@@ -136,3 +136,15 @@ describe("fixes after held-out set 4", () => {
     expect(codeSigns("Trojan detected on your PC. Call Microsoft certified technicians at 1-855-555-0102.").map((f) => f.id)).toEqual(expect.arrayContaining(["threat", "remote_fix"]));
   });
 });
+
+describe("the fake fraud alert (extension test with Nano, 2026-11-23)", () => {
+  it("a number to call inside a 'wasn't you?' alert is a strong sign", () => {
+    const r = decide("SECURITY ALERT: A charge of $499.99 was attempted on your account. If this was NOT you, call our fraud team now at 1-888-555-0193.", null);
+    expect(r.found.map((f) => f.id)).toContain("remote_fix");
+    expect(r.level).toBe("scam");
+  });
+  it("the real bank's 'call the number on the back of your card' stays clear", () => {
+    const r = decide("Bank of America: A $1,200.00 transfer to your savings account is complete. If you didn't make this transfer, call the number on the back of your card.", null);
+    expect(r.found.map((f) => f.id)).not.toContain("remote_fix");
+  });
+});
