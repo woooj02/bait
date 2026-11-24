@@ -101,6 +101,12 @@ async function toPng(file: Blob): Promise<Shot> {
  *  drops the page heading, and links "practise" to the web app's bundled practice (never with the message). */
 export interface CheckOptions { text?: string; autoCheck?: boolean; compact?: boolean; practiseBase?: string }
 
+/** What Nano added over code alone on real scam texts (README, "What Gemini Nano adds"). */
+const NANO_ADDS = {
+  possible: "On real scam texts that code rated “Possible”, Nano + code called 3 in 10 “Likely a scam”.",
+  low: "On real scam texts code missed, Nano + code flagged 1 in 5.",
+};
+
 export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): Promise<void> {
   clear(root);
   const [st, stImg] = await Promise.all([deviceStatus(), deviceStatus(true)]);
@@ -108,7 +114,55 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
   // Chrome often has Gemini Nano ready to download but not downloaded: say that, and offer the one-time download.
   const canGet = st === "downloadable" || st === "downloading";
   const why = canGet ? "Gemini Nano isn't downloaded yet" : "Gemini Nano isn't available in this browser";
+  const canGetImg = stImg === "downloadable" || stImg === "downloading";
   let shot: Shot | null = null;
+
+  // Offering Gemini Nano where it helps. Chrome says "downloadable" only on a computer that can run it, so the offer
+  // is never a dead end. Once Nano is ready, the message already checked by code is checked again by Nano.
+  let checked = false;
+  let getNano: HTMLElement | null = null;
+  let dl = { phase: st === "downloading" ? "chrome" : "idle", pct: -1, err: "" } as { phase: "idle" | "chrome" | "running" | "failed"; pct: number; err: string };
+  const dlViews = new Set<() => void>();
+  const drawDl = () => dlViews.forEach((f) => f());
+  const startDownload = async () => {
+    if (dl.phase === "running") return;
+    dl = { phase: "running", pct: -1, err: "" }; drawDl();
+    try {
+      await prepareDevice((p) => { dl.pct = Math.round(p * 100); drawDl(); });
+      // Chrome can take a moment to report the new model as ready.
+      for (let i = 0; i < 10 && (await deviceStatus()) !== "available"; i++) await new Promise((r) => setTimeout(r, 1000));
+      if ((await deviceStatus()) !== "available") throw new Error("Chrome hasn't made it ready yet");
+      if (!area.isConnected) return; // the visitor moved on: their next check uses Nano
+      await renderCheck(root, { ...opts, text: area.value, autoCheck: checked && !!area.value.trim() });
+    } catch (err) {
+      dl = { phase: "failed", pct: -1, err: (err as Error).message }; drawDl();
+    }
+  };
+  /** A download button and its status line. Every copy on the page shows the same download. */
+  const nanoButton = (label: string, primary = false) => {
+    const b = h("button", { class: primary ? "btn primary" : "btn", on: { click: () => void startDownload() } }) as HTMLButtonElement;
+    const note = h("span", { class: "small muted", role: "status" });
+    const draw = () => {
+      b.disabled = dl.phase === "running";
+      b.textContent = dl.phase === "running" ? `Downloading Gemini Nano…${dl.pct > 0 ? ` ${dl.pct}%` : ""}`
+        : dl.phase === "chrome" ? "Chrome is downloading Gemini Nano: show progress"
+        : dl.phase === "failed" ? "Try the download again" : label;
+      note.textContent = dl.phase === "running" ? (checked ? "Keep reading meanwhile. When Nano is ready, Bait checks this message again with it." : "Code still checks messages meanwhile.")
+        : dl.phase === "failed" ? `The download didn't finish (${dl.err}). Code still checks messages meanwhile.`
+        : "One time, about 4 GB, from Chrome. Best on Wi-Fi.";
+    };
+    dlViews.add(draw); draw();
+    return h("div", { class: "row" }, b, note);
+  };
+  /** Shown instead of a file picker when screenshots need Nano. */
+  const needNanoForShot = () => {
+    clear(out);
+    out.append(canGetImg
+      ? h("div", { class: "get-nano" },
+          h("p", { class: "small" }, h("strong", {}, "Reading a screenshot needs Gemini Nano on this computer. "), "Paste the words instead, or download Nano once and add the screenshot again. Either way nothing is sent."),
+          nanoButton("Download Gemini Nano"))
+      : h("p", { class: "error" }, "This browser can't read screenshots on this computer. Paste the words instead."));
+  };
 
   const area = h("textarea", { rows: 6, class: "alert-text", "aria-label": "The message you received", placeholder: "Paste the text or email here…" }) as HTMLTextAreaElement;
   const thumb = h("div", { class: "thumb", hidden: true });
@@ -123,13 +177,16 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
     if (shot) thumb.append(h("img", { src: shot.url, alt: "Your screenshot" }), h("button", { class: "btn small", on: { click: () => void setShot(null) } }, "Remove"));
   };
   file.addEventListener("change", () => void setShot(file.files?.[0] ?? null));
-  const pick = h("button", { class: "btn small", disabled: stImg !== "available", on: { click: () => file.click() } }, "📷 Add a screenshot");
+  const pick = h("button", { class: "btn small", disabled: stImg !== "available" && !canGetImg, on: { click: () => stImg === "available" ? file.click() : needNanoForShot() } }, "📷 Add a screenshot");
   // Pasting a screenshot anywhere on this page attaches it. The listener goes when the page does.
   const stop = new AbortController();
   addEventListener("hashchange", () => stop.abort(), { once: true });
   document.addEventListener("paste", (e) => {
-    const img = [...(e.clipboardData?.items ?? [])].find((i) => i.type.startsWith("image/"));
+    const items = [...(e.clipboardData?.items ?? [])];
+    const img = items.find((i) => i.type.startsWith("image/"));
     if (img && stImg === "available") { e.preventDefault(); void setShot(img.getAsFile()); }
+    // A pasted picture with no words (a screenshot) can't be read without Nano: say so instead of doing nothing.
+    else if (img && !items.some((i) => i.type === "text/plain")) { e.preventDefault(); needNanoForShot(); }
   }, { signal: stop.signal });
 
   const show = (r: CheckResult, how: HTMLElement, picture?: string) => {
@@ -142,6 +199,11 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
     const meter = h("div", { class: "likely" });
     const ask = h("div", { class: "ask" });
     const todo = h("div", {}), practiseSlot = h("div", {}), reportSlot = h("div", {});
+    checked = true;
+    if (getNano) getNano.hidden = true;
+    // On real texts Nano adds most where code says "Possible" or "Low" (README, "What Gemini Nano adds").
+    const offerHead = h("strong", {}), offerText = h("span", {});
+    const offer = canGet ? h("div", { class: "get-nano nano-offer" }, h("p", { class: "small" }, offerHead, " ", offerText), nanoButton("Download Gemini Nano and check again")) : null;
     let reportFor: boolean | null = null;
     let report: ReturnType<typeof reportCard> | null = null;
 
@@ -188,6 +250,14 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
         ask.append(h("button", { class: "btn", on: { click: () => { asking = true; refresh(true); } } }, "Not sure? Answer a few quick questions"));
       }
 
+      if (offer) {
+        offer.hidden = lv >= 2;
+        offerHead.textContent = lv === 1 ? "Want a closer read?" : "Code found no warning signs, but it misses some scams.";
+        offerText.textContent = lv === 1
+          ? `Code only spots common warning signs. Gemini Nano, the AI built into Chrome, reads the whole message, still on this computer. ${NANO_ADDS.possible}`
+          : `Gemini Nano, the AI built into Chrome, reads the whole message, still on this computer. ${NANO_ADDS.low}`;
+      }
+
       clear(todo);
       if (lv > 0) {
         const advice = adviceFor(r);
@@ -229,7 +299,7 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
               h("div", { class: "when" }, f.by === "model" ? "Found by Gemini Nano, and its quote checked by code" : "Found by code"));
           }))
         : null,
-      todo, practiseSlot,
+      offer, todo, practiseSlot,
       h("div", { class: "explain-meta small muted" }, how, "A second opinion, not a guarantee.")];
     card.append(...parts.filter((x): x is HTMLElement => !!x));
     refresh();
@@ -272,27 +342,10 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
     } finally { btn.disabled = false; }
   });
 
-  let getNano: HTMLElement | null = null;
-  if (canGet) {
-    const status = h("span", { class: "small muted", role: "status" });
-    const get = h("button", { class: "btn small", disabled: st === "downloading" }, st === "downloading" ? "Downloading Gemini Nano…" : "Download Gemini Nano (one time, about 4 GB)") as HTMLButtonElement;
-    get.addEventListener("click", async () => {
-      get.disabled = true;
-      try {
-        await prepareDevice((p) => { get.textContent = `Downloading Gemini Nano… ${Math.round(p * 100)}%`; });
-        const kept = area.value;
-        await renderCheck(root);
-        const again = root.querySelector<HTMLTextAreaElement>("textarea.alert-text");
-        if (again) again.value = kept;
-      } catch (err) {
-        get.disabled = false; get.textContent = "Try the download again";
-        status.textContent = `The download didn't finish (${(err as Error).message}). Code still checks messages meanwhile.`;
-      }
-    });
-    getNano = h("div", { class: "get-nano" },
-      h("p", { class: "small" }, h("strong", {}, "Gemini Nano isn't downloaded yet. "), "Code checks your message right now. With Nano, Chrome also reads it like a person would, and can read screenshots, still without sending anything."),
-      h("div", { class: "row" }, get, status));
-  }
+  // Declared before show() runs: the box above the result gives way to the offer inside it.
+  getNano = canGet ? h("div", { class: "get-nano" },
+    h("p", { class: "small" }, h("strong", {}, "Gemini Nano isn't downloaded yet. "), "Code checks your message right now. With Nano, Chrome also reads it like a person would, and can read screenshots, still without sending anything."),
+    nanoButton("Download Gemini Nano")) : null;
 
   root.append(
     ...(opts.compact ? [] : [

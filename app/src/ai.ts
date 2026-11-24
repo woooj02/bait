@@ -111,9 +111,20 @@ function drillModel(step: string, schema: object, name: string) {
 }
 
 /** Must be called from a click (user activation). Starts or finishes the on-device model download. */
-export async function prepareDevice(onProgress: (p: number) => void): Promise<void> {
-  await model("device-init", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_ON_DEVICE, onDeviceParams: { createOptions: EN as never } }))
-    .initializeDeviceModel(onProgress);
+/** One download at a time, shared by every button that asks for it: a second caller (another page, the side panel
+ *  after new text) sees the same progress. The SDK keeps the first download's promise, so after a failure the model
+ *  object is dropped and the next click really starts again. */
+let devicePrep: Promise<void> | null = null;
+let lastProgress = -1;
+const prepListeners = new Set<(p: number) => void>();
+export const deviceDownloading = (): boolean => devicePrep !== null;
+export function prepareDevice(onProgress: (p: number) => void): Promise<void> {
+  prepListeners.add(onProgress);
+  if (lastProgress >= 0) onProgress(lastProgress);
+  devicePrep ??= model("device-init", (a) => getGenerativeModel(a, { mode: InferenceMode.ONLY_ON_DEVICE, onDeviceParams: { createOptions: EN as never } }))
+    .initializeDeviceModel((p) => { lastProgress = p; prepListeners.forEach((f) => f(p)); })
+    .catch((err: unknown) => { devicePrep = null; lastProgress = -1; models.delete("device-init"); throw err; });
+  return devicePrep.finally(() => prepListeners.delete(onProgress));
 }
 
 // Google sometimes answers "high demand" (HTTP 500/503) or rate-limits (429) for a moment.
