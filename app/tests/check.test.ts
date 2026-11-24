@@ -250,3 +250,17 @@ describe("code alone, round on the dev half of real texts and written business n
     expect(ids("Your account has been suspended. Please visit this link to verify your account information")).toEqual(expect.arrayContaining(["threat", "link", "asks_secrets"]));
   });
 });
+
+describe("Nano's quotes on business notices (written dev set, 2026-11-24)", () => {
+  const nano = (text: string, signs: { id: string; quote: string }[]) => decide(text, { signs }).level;
+  it("a company's name, a delivered code, a bill's phone number or the sender's own site are not warning signs", () => {
+    expect(nano("Bank of America: A new device signed in. If not, call the number on the back of your card.", [{ id: "impersonation", quote: "Bank of America" }, { id: "threat", quote: "If not, call the number on the back of your card." }])).toBe("none");
+    expect(nano("Your Venmo code is 551 302. Venmo will never call you or ask for this code.", [{ id: "asks_secrets", quote: "Your Venmo code is 551 302." }])).toBe("none");
+    expect(nano("Xcel Energy: Your bill of $87.45 is due on 12/03. Pay at xcelenergy.com/pay or call 1-800-895-4999.", [{ id: "link", quote: "xcelenergy.com/pay" }, { id: "remote_fix", quote: "call 1-800-895-4999" }])).toBe("none");
+  });
+  it("the same signs still count in a scam", () => {
+    expect(nano("Your power will be disconnected tonight because your bill was not updated. Call (312) 555-0147", [{ id: "remote_fix", quote: "Call (312) 555-0147" }])).toBe("scam");
+    expect(nano("Your account is blocked. Click here to login your PAN number", [{ id: "asks_secrets", quote: "click here to login your PAN number" }])).toBe("scam");
+    expect(nano("Hi Mum, new number. Can you send me $300?", [{ id: "impersonation", quote: "Hi Mum, new number" }])).not.toBe("none");
+  });
+});

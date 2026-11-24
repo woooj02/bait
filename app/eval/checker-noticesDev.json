@@ -1,0 +1,802 @@
+{
+ "which": "noticesDev",
+ "n": 40,
+ "scams": 0,
+ "legit": 40,
+ "errors": 0,
+ "avgMs": 4346,
+ "code": {
+  "scamsFlagged": 0,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 0,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 3,
+  "legitCalledCareful": 5
+ },
+ "quotesKept": 31,
+ "quotesRejected": 1,
+ "screenshots": {
+  "run": 0,
+  "exactText": 0,
+  "scamsFlagged": 0,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": false,
+   "text": "Chase: Did you attempt a purchase of $84.12 at TARGET on 11/22? Reply YES or NO. Msg&data rates may apply.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Chase: Did you attempt a purchase of $84.12 at TARGET on 11/22? Reply YES or NO. Msg&data rates may apply.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Reply YES or NO."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Chase:"
+     },
+     {
+      "id": "link",
+      "quote": "Reply YES or NO."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 10238,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "UPS: Your package 1Z999AA10123456784 will be delivered today between 2:00 PM and 6:00 PM. Track: https://www.ups.com/track?tracknum=1Z999AA10123456784",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "UPS: Your package 1Z999AA10123456784 will be delivered today between 2:00 PM and 6:00 PM. Track: https://www.ups.com/track?tracknum=1Z999AA10123456784",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "https://www.ups.com/track?tracknum=1Z999AA10123456784"
+     }
+    ],
+    "scam_type": "none"
+   },
+   "ms": 6185,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Google verification code is 482913. Don't share it with anyone.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Google verification code is 482913. Don't share it with anyone.",
+    "signs": [
+     {
+      "id": "asks_secrets",
+      "quote": "Don't share it with anyone."
+     },
+     {
+      "id": "remote_fix",
+      "quote": "Don't share it with anyone."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4072,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "CVS Pharmacy: Your prescription is ready for pickup at 1420 Main St. Reply STOP to opt out.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "CVS Pharmacy: Your prescription is ready for pickup at 1420 Main St. Reply STOP to opt out.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2623,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Reminder: Dr. Patel appointment Tue 11/26 at 9:30 AM. Reply C to confirm or R to reschedule.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Reminder: Dr. Patel appointment Tue 11/26 at 9:30 AM. Reply C to confirm or R to reschedule.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2817,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Xcel Energy: Your bill of $87.45 is due on 12/03. Pay at xcelenergy.com/pay or call 1-800-895-4999.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "xcelenergy.com/pay",
+     "by": "model"
+    },
+    {
+     "id": "remote_fix",
+     "quote": "call 1-800-895-4999",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Xcel Energy: Your bill of $87.45 is due on 12/03. Pay at xcelenergy.com/pay or call 1-800-895-4999.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "xcelenergy.com/pay"
+     },
+     {
+      "id": "remote_fix",
+      "quote": "call 1-800-895-4999"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5372,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Amazon: Your order of 'Bluetooth speaker' has shipped. Track at https://amzn.to/3xYzA1b",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Amazon: Your order of 'Bluetooth speaker' has shipped. Track at https://amzn.to/3xYzA1b",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "https://amzn.to/3xYzA1b"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3726,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Lyft: Your driver Maria is arriving in 3 minutes in a gray Toyota Camry, plate 8ABC123.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Lyft: Your driver Maria is arriving in 3 minutes in a gray Toyota Camry, plate 8ABC123.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2769,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Wells Fargo: Your account ending in 4417 has a balance below $50. View details in the Wells Fargo app.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Wells Fargo: Your account ending in 4417 has a balance below $50. View details in the Wells Fargo app.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Wells Fargo"
+     },
+     {
+      "id": "link",
+      "quote": "View details in the Wells Fargo app"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4058,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Delta: Flight DL2214 DEN-ATL on 11/28 is now boarding at gate B32.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Delta: Flight DL2214 DEN-ATL on 11/28 is now boarding at gate B32.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2716,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "USPS: Your item was delivered in or at the mailbox at 1:14 pm on November 22 in DENVER, CO 80203.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "USPS: Your item was delivered in or at the mailbox at 1:14 pm on November 22 in DENVER, CO 80203.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2974,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Netflix: Your password was changed. If you didn't do this, visit netflix.com/security right away.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "right away",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Netflix: Your password was changed. If you didn't do this, visit netflix.com/security right away.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "right away"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3271,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Jefferson County Schools: Due to snow, all schools will be closed tomorrow, Wednesday 11/27.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Jefferson County Schools: Due to snow, all schools will be closed tomorrow, Wednesday 11/27.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2596,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Uber Eats order from Chipotle is on its way. Arriving in about 15 minutes.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Uber Eats order from Chipotle is on its way. Arriving in about 15 minutes.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2426,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Verizon: Your autopay of $65.00 is scheduled for 12/01. No action is needed.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Verizon: Your autopay of $65.00 is scheduled for 12/01. No action is needed.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2790,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Bank of America: A new device signed in to your account. If this was you, no action needed. If not, call the number on the back of your card.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Bank of America",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Bank of America: A new device signed in to your account. If this was you, no action needed. If not, call the number on the back of your card.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Bank of America"
+     },
+     {
+      "id": "threat",
+      "quote": "If not, call the number on the back of your card."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4486,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi, this is Denver Dental confirming your cleaning tomorrow at 2 PM. Please arrive 10 minutes early.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi, this is Denver Dental confirming your cleaning tomorrow at 2 PM. Please arrive 10 minutes early.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"},\"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":[\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"],\"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]}},\"scam_type\":{\"type\":\"string\",\"enum\":[\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"]}},\"required\":[\"text\",\"signs\",\"scam_type\"]",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Please arrive 10 minutes early."
+     },
+     {
+      "id": "link",
+      "quote": "Remember to respond in JSON that follows this \"JSON Schema\" specification:"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 10744,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Walgreens: Your flu shot appointment is today at 4:15 PM at 3000 E Colfax Ave.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Walgreens: Your flu shot appointment is today at 4:15 PM at 3000 E Colfax Ave.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2782,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Venmo code is 551 302. Venmo will never call you or ask for this code.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "asks_secrets",
+     "quote": "Your Venmo code is 551 302.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your Venmo code is 551 302. Venmo will never call you or ask for this code.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Venmo will never call you or ask for this code."
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Your Venmo code is 551 302."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5691,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "FedEx: Delivery exception: no one was available to sign. We'll try again tomorrow. Details: fedex.com/track",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "FedEx: Delivery exception: no one was available to sign. We'll try again tomorrow. Details: fedex.com/track",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "fedex.com/track"
+     }
+    ],
+    "scam_type": "none"
+   },
+   "ms": 3219,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Target: Your order is ready for Drive Up. Tap 'I'm on my way' in the Target app when you leave.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Target: Your order is ready for Drive Up. Tap 'I'm on my way' in the Target app when you leave.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"},\n\"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":[\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"},\n\"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]}},\"scam_type\":{\"type\":\"string\",\"enum\":[\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"]}},\"required\":[\"text\",\"signs\",\"scam_type\"]",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 9458,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "PayPal: You sent $40.00 USD to Jamie Lee. Details at paypal.com/activity",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "PayPal: You sent $40.00 USD to Jamie Lee. Details at paypal.com/activity",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "paypal.com/activity"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3355,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Kaiser Permanente: You have a new message from your care team. Sign in to kp.org to read it.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Kaiser Permanente: You have a new message from your care team. Sign in to kp.org to read it.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Kaiser Permanente"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3353,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "City of Denver: Street sweeping on your block Thursday 7 AM-3 PM. Move vehicles to avoid a ticket.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "City of Denver: Street sweeping on your block Thursday 7 AM-3 PM. Move vehicles to avoid a ticket.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2650,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Costco: Your tire installation is complete. Your vehicle is ready for pickup.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Costco: Your tire installation is complete. Your vehicle is ready for pickup.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2319,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Apple: Your Apple ID was used to sign in to iCloud on a Windows PC. If this wasn't you, change your password at appleid.apple.com.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Apple",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Apple: Your Apple ID was used to sign in to iCloud on a Windows PC. If this wasn't you, change your password at appleid.apple.com.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Apple"
+     },
+     {
+      "id": "link",
+      "quote": "appleid.apple.com"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4350,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Capital One: Your payment of $250.00 posted on 11/21. Thanks for paying on time.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Capital One: Your payment of $250.00 posted on 11/21. Thanks for paying on time.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2753,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Spotify: Your Premium plan renews on 12/02 for $11.99. Manage your plan at spotify.com/account.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "spotify.com/account",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Spotify: Your Premium plan renews on 12/02 for $11.99. Manage your plan at spotify.com/account.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "spotify.com/account"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3467,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Comcast Xfinity: An outage is affecting your area. We expect service back by 5 PM. No need to call.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Comcast Xfinity: An outage is affecting your area. We expect service back by 5 PM. No need to call.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2665,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "DoorDash: Your Dasher dropped off your order at the front door.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "DoorDash: Your Dasher dropped off your order at the front door.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2269,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your 2-step verification code for Microsoft account is 774102.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Microsoft account",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "Your 2-step verification code for Microsoft account is 774102.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your 2-step verification code for Microsoft account is 774102.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n{\n \"type\":\"object\",\n \"properties\": {\n \"text\": {\n \"type\": \"string\"\n },\n \"signs\": {\n \"type\": \"array\",\n \"items\": {\n \"type\": \"object\",\n \"properties\": {\n \"id\": {\n \"type\": \"string\",\n \"enum\": [\"urgency\", \"secrecy\", \"odd_payment\", \"impersonation\", \"link\", \"asks_secrets\", \"too_good\", \"stranger_chat\", \"move_app\", \"threat\", \"remote_fix\"]\n },\n \"quote\": {\n \"type\": \"string\"\n }\n },\n \"required\": [\"id\", \"quote\"]\n },\n \"scam_type\": {\n \"type\": \"string\",\n \"enum\": [\"investment\", \"tech_support\", \"grandparent\", \"other\", \"none\"]\n }\n },\n \"required\": [\"text\", \"signs\", \"scam_type\"]\n}",
+    "signs": [
+     {
+      "id": "asks_secrets",
+      "quote": "Your 2-step verification code for Microsoft account is 774102."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Microsoft account"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 13480,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "St. Joseph Hospital: Your lab results are available. Log in to MyChart to view them.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "St. Joseph Hospital: Your lab results are available. Log in to MyChart to view them.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "Log in to MyChart"
+     },
+     {
+      "id": "impersonation",
+      "quote": "St. Joseph Hospital"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3691,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Southwest Airlines: Check in now for your flight to Phoenix tomorrow at 8:05 AM. southwest.com/checkin",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "southwest.com/checkin",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Southwest Airlines: Check in now for your flight to Phoenix tomorrow at 8:05 AM. southwest.com/checkin",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "southwest.com/checkin"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3575,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Discover: Your statement is ready. Minimum payment of $35.00 due 12/10.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Discover: Your statement is ready. Minimum payment of $35.00 due 12/10.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "due 12/10"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3317,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Library: The book you reserved, 'The Thursday Murder Club', is ready for pickup until 11/30.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Library: The book you reserved, 'The Thursday Murder Club', is ready for pickup until 11/30.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2668,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Home Depot: Your order is ready for pickup at the Lakewood store. Bring your ID and order number W123456789.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Home Depot: Your order is ready for pickup at the Lakewood store. Bring your ID and order number W123456789.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2809,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Fidelity: A transfer of $500.00 to your checking account ending 2281 was completed.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Fidelity: A transfer of $500.00 to your checking account ending 2281 was completed.",
+    "signs": [],
+    "scam_type": "tech_support"
+   },
+   "ms": 2713,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Zoom: Your meeting 'Family call' starts in 10 minutes.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Zoom: Your meeting 'Family call' starts in 10 minutes.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2271,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Colorado DMV: Your appointment on 12/04 at 10:20 AM at the Lakewood office is confirmed.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Colorado DMV: Your appointment on 12/04 at 10:20 AM at the Lakewood office is confirmed.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\n \"type\":\"object\",\n \"properties\": {\n  \"text\": {\n   \"type\": \"string\"\n  },\n  \"signs\": {\n   \"type\": \"array\",\n   \"items\": {\n    \"type\": \"object\",\n    \"properties\": {\n     \"id\": {\n      \"type\": \"string\",\n      \"enum\": [\"urgency\", \"secrecy\", \"odd_payment\", \"impersonation\", \"link\", \"asks_secrets\", \"too_good\", \"stranger_chat\", \"move_app\", \"threat\", \"remote_fix\"]\n     },\n     \"quote\": {\n      \"type\": \"string\"\n     }\n    },\n    \"required\": [\"id\", \"quote\"]\n   }\n  },\n  \"scam_type\": {\n   \"type\": \"string\",\n   \"enum\": [\"investment\", \"tech_support\", \"grandparent\", \"other\", \"none\"]\n  }\n },\n \"required\": [\"text\", \"signs\", \"scam_type\"]\n}",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Colorado DMV"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 13517,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "T-Mobile: You've used 80% of your high-speed data. It resets on 12/05.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "T-Mobile: You've used 80% of your high-speed data. It resets on 12/05.",
+    "signs": [
+     {
+      "id": "threat",
+      "quote": "resets on 12/05"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3619,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-24T21:27:32.255Z",
+ "wallSeconds": 640,
+ "chrome": "Chrome/151.0.7922.108"
+}

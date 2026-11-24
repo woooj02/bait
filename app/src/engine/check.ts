@@ -65,11 +65,21 @@ function withLeadIn(text: string, quote: string): string {
   return i < 0 ? quote : text.slice(Math.max(0, i - 40), i + quote.trim().length);
 }
 
+/** Rules for Nano's quotes found on 40 written business notices (2026-11-24): it named "Bank of America" as
+ *  impersonation, a delivered code ("Your Venmo code is 551 302") as asking for secrets, and a bill's "or call
+ *  1-800-…" as a call to fix a problem. */
+const ASKS = /\b(?:send|share|give|tell|confirm|verify|enter|provide|reply|read|update|submit|need|requires?|ask(?:s|ing)?|type|input|log ?in|sign ?in|fill|click)\b/i;
+const CODE_DELIVERED = /\bcode\b[^.]{0,40}\bis\b[:\s]*\d|^\s*\d{3}[\s-]?\d{3}\b/i;
+const FIX_PROBLEM = /\b(?:virus|hacked|infected|compromised|lock(?:ed)?|suspend\w*|block\w*|refund|cancel\w*|unauthori[sz]ed|(?:was|were)n'?t you|not you|did(?:n'?t| not) (?:make|authori[sz]e|request)|fraud\w*|error|problem|issue|install|remote|technician|kyc|expire\w*|deactivat\w*|disconnect\w*|cut off|overdue|unpaid|not (?:paid|updated?))\b/i;
+const CARD_BACK = /\bnumber on the back of (?:your|the) card\b/i;
+
 function modelSignHolds(text: string, id: string, quote: string): boolean {
   if (!quoteFound(text, quote)) return false;
   if (!EVIDENCE[id]?.test(quote) && !(id === "urgency" && EVIDENCE.urgency.test(withLeadIn(text, quote)))) return false;
-  if (id === "asks_secrets" && NEGATED.test(quote)) return false;
-  if (id === "link" && onlyRealSites(quote)) return false;
+  if (id === "asks_secrets" && (NEGATED.test(quote) || CODE_DELIVERED.test(quote) || !ASKS.test(withLeadIn(text, quote)))) return false;
+  if (id === "remote_fix" && (CARD_BACK.test(quote) || !FIX_PROBLEM.test(text))) return false;
+  if (id === "threat" && CARD_BACK.test(quote)) return false;
+  if (id === "link" && onlyRealSites(quote, text)) return false;
   return id !== "odd_payment" || ASKS_TO_PAY.test(text);
 }
 
@@ -157,9 +167,9 @@ const realHost = (text: string, host: string) => !USER_PAGES.test(host) &&
 const HOST = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?=[\/\s.,;:!?)]|$)/gi;
 
 /** True when every web address in the text is a real company or government site (amazon.com, www.irs.gov). */
-export function onlyRealSites(text: string): boolean {
+export function onlyRealSites(text: string, whole = text): boolean {
   const hosts = [...text.matchAll(HOST)].map((m) => m[1].toLowerCase().replace(/^www\./, ""));
-  return hosts.length > 0 && hosts.every((h) => realHost(text, h));
+  return hosts.length > 0 && hosts.every((h) => realHost(whole, h));
 }
 
 const CARE_CALL = /\b(?:call|contact|dial)\b[^.]{0,25}\b(?:customer care|customer service|care no|help ?line|support team|(?:electricity|billing|bank) office|us (?:immediately|urgently|now|right away))\b/i;
@@ -216,6 +226,8 @@ export function decide(text: string, model: { signs?: { id: string; quote: strin
     if (modelSignHolds(text, s.id, s.quote)) found.set(s.id, { id: s.id, quote: s.quote.trim(), by: "model" });
   }
   for (const f of codeSigns(text)) if (!found.has(f.id)) found.set(f.id, f);
+  // Every real business text names its company, so Nano's "impersonation" alone is not a warning sign.
+  if (found.size === 1 && found.get("impersonation")?.by === "model") found.clear();
   const list = [...found.values()].sort((a, b) => SIGN_IDS.indexOf(a.id) - SIGN_IDS.indexOf(b.id));
   const strong = list.some((f) => STRONG.has(f.id));
   const level = list.length >= 2 || strong ? "scam" : list.length === 1 ? "careful" : "none";
