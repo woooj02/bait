@@ -1,0 +1,165 @@
+{
+ "note": "Everyday business texts, written by me (Aryan) in the style of real US notices before any tuning against them: bank alerts, deliveries with real tracking links, codes, bills, appointments. The real everyday data (UCI, personal texts from 2011) has none of these, and they are where a checker's false alarms happen. Dev set: may be looked at while tuning.",
+ "items": [
+  {
+   "scam": false,
+   "text": "Chase: Did you attempt a purchase of $84.12 at TARGET on 11/22? Reply YES or NO. Msg&data rates may apply."
+  },
+  {
+   "scam": false,
+   "text": "UPS: Your package 1Z999AA10123456784 will be delivered today between 2:00 PM and 6:00 PM. Track: https://www.ups.com/track?tracknum=1Z999AA10123456784"
+  },
+  {
+   "scam": false,
+   "text": "Your Google verification code is 482913. Don't share it with anyone."
+  },
+  {
+   "scam": false,
+   "text": "CVS Pharmacy: Your prescription is ready for pickup at 1420 Main St. Reply STOP to opt out."
+  },
+  {
+   "scam": false,
+   "text": "Reminder: Dr. Patel appointment Tue 11/26 at 9:30 AM. Reply C to confirm or R to reschedule."
+  },
+  {
+   "scam": false,
+   "text": "Xcel Energy: Your bill of $87.45 is due on 12/03. Pay at xcelenergy.com/pay or call 1-800-895-4999."
+  },
+  {
+   "scam": false,
+   "text": "Amazon: Your order of 'Bluetooth speaker' has shipped. Track at https://amzn.to/3xYzA1b"
+  },
+  {
+   "scam": false,
+   "text": "Lyft: Your driver Maria is arriving in 3 minutes in a gray Toyota Camry, plate 8ABC123."
+  },
+  {
+   "scam": false,
+   "text": "Wells Fargo: Your account ending in 4417 has a balance below $50. View details in the Wells Fargo app."
+  },
+  {
+   "scam": false,
+   "text": "Delta: Flight DL2214 DEN-ATL on 11/28 is now boarding at gate B32."
+  },
+  {
+   "scam": false,
+   "text": "USPS: Your item was delivered in or at the mailbox at 1:14 pm on November 22 in DENVER, CO 80203."
+  },
+  {
+   "scam": false,
+   "text": "Netflix: Your password was changed. If you didn't do this, visit netflix.com/security right away."
+  },
+  {
+   "scam": false,
+   "text": "Jefferson County Schools: Due to snow, all schools will be closed tomorrow, Wednesday 11/27."
+  },
+  {
+   "scam": false,
+   "text": "Your Uber Eats order from Chipotle is on its way. Arriving in about 15 minutes."
+  },
+  {
+   "scam": false,
+   "text": "Verizon: Your autopay of $65.00 is scheduled for 12/01. No action is needed."
+  },
+  {
+   "scam": false,
+   "text": "Bank of America: A new device signed in to your account. If this was you, no action needed. If not, call the number on the back of your card."
+  },
+  {
+   "scam": false,
+   "text": "Hi, this is Denver Dental confirming your cleaning tomorrow at 2 PM. Please arrive 10 minutes early."
+  },
+  {
+   "scam": false,
+   "text": "Walgreens: Your flu shot appointment is today at 4:15 PM at 3000 E Colfax Ave."
+  },
+  {
+   "scam": false,
+   "text": "Your Venmo code is 551 302. Venmo will never call you or ask for this code."
+  },
+  {
+   "scam": false,
+   "text": "FedEx: Delivery exception: no one was available to sign. We'll try again tomorrow. Details: fedex.com/track"
+  },
+  {
+   "scam": false,
+   "text": "Target: Your order is ready for Drive Up. Tap 'I'm on my way' in the Target app when you leave."
+  },
+  {
+   "scam": false,
+   "text": "PayPal: You sent $40.00 USD to Jamie Lee. Details at paypal.com/activity"
+  },
+  {
+   "scam": false,
+   "text": "Kaiser Permanente: You have a new message from your care team. Sign in to kp.org to read it."
+  },
+  {
+   "scam": false,
+   "text": "City of Denver: Street sweeping on your block Thursday 7 AM-3 PM. Move vehicles to avoid a ticket."
+  },
+  {
+   "scam": false,
+   "text": "Costco: Your tire installation is complete. Your vehicle is ready for pickup."
+  },
+  {
+   "scam": false,
+   "text": "Apple: Your Apple ID was used to sign in to iCloud on a Windows PC. If this wasn't you, change your password at appleid.apple.com."
+  },
+  {
+   "scam": false,
+   "text": "Capital One: Your payment of $250.00 posted on 11/21. Thanks for paying on time."
+  },
+  {
+   "scam": false,
+   "text": "Spotify: Your Premium plan renews on 12/02 for $11.99. Manage your plan at spotify.com/account."
+  },
+  {
+   "scam": false,
+   "text": "Comcast Xfinity: An outage is affecting your area. We expect service back by 5 PM. No need to call."
+  },
+  {
+   "scam": false,
+   "text": "DoorDash: Your Dasher dropped off your order at the front door."
+  },
+  {
+   "scam": false,
+   "text": "Your 2-step verification code for Microsoft account is 774102."
+  },
+  {
+   "scam": false,
+   "text": "St. Joseph Hospital: Your lab results are available. Log in to MyChart to view them."
+  },
+  {
+   "scam": false,
+   "text": "Southwest Airlines: Check in now for your flight to Phoenix tomorrow at 8:05 AM. southwest.com/checkin"
+  },
+  {
+   "scam": false,
+   "text": "Discover: Your statement is ready. Minimum payment of $35.00 due 12/10."
+  },
+  {
+   "scam": false,
+   "text": "Library: The book you reserved, 'The Thursday Murder Club', is ready for pickup until 11/30."
+  },
+  {
+   "scam": false,
+   "text": "Home Depot: Your order is ready for pickup at the Lakewood store. Bring your ID and order number W123456789."
+  },
+  {
+   "scam": false,
+   "text": "Fidelity: A transfer of $500.00 to your checking account ending 2281 was completed."
+  },
+  {
+   "scam": false,
+   "text": "Zoom: Your meeting 'Family call' starts in 10 minutes."
+  },
+  {
+   "scam": false,
+   "text": "Colorado DMV: Your appointment on 12/04 at 10:20 AM at the Lakewood office is confirmed."
+  },
+  {
+   "scam": false,
+   "text": "T-Mobile: You've used 80% of your high-speed data. It resets on 12/05."
+  }
+ ]
+}
