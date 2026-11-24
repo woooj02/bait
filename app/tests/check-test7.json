@@ -1,0 +1,97 @@
+{
+ "note": "Seventh held-out set, written 2026-11-23 after scoring set 6 and before the code-only fixes that set 6 and a judge-style review prompted. Not real messages; brand names appear because real scams use them. Some everyday messages are deliberately hard.",
+ "items": [
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "PayPal: A payment of $899.00 to Coinbase is pending. If you did not authorize this, call PayPal Support at +1 (888) 555-0110."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Your iCloud storage is full and your photos will be deleted within 48 hours. Upgrade now for free: icloud-storage-alert.com"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "This is Officer Daniels with the County Sheriff. You missed jury duty and there is a warrant for your arrest. You can resolve this today with a payment."
+  },
+  {
+   "scam": true,
+   "type": "grandparent",
+   "text": "Hi Dad, it's me, texting from a friend's phone. Mine is broken. I need to pay for a repair urgently, can you transfer $650 to this account?"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Congratulations, your number was drawn in the national cash giveaway! Reply with your full name and address to claim your $5,000."
+  },
+  {
+   "scam": true,
+   "type": "investment",
+   "text": "I'm Lily, I think the WhatsApp group added the wrong number. Anyway, nice to meet you! Do you invest in crypto?"
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Your Norton subscription renewed for $399.99 today. To cancel and get a refund, call 1-855-555-0137 within 24 hours."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Bank of America: Did you attempt a Zelle payment of $1,500 to Mark Evans? Reply YES or NO"
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Medicare update: you qualify for a new plastic Medicare card. Please reply with your Medicare number and date of birth to receive it."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "FINAL NOTICE: Your electric service will be disconnected in 2 hours due to an unpaid balance. Pay now by calling 1-866-555-0199."
+  },
+  {
+   "scam": true,
+   "type": "other",
+   "text": "Hi! I'm a recruiter with Indeed. You've been shortlisted for a remote data entry role, $45/hour. Please reply with your email and we'll send the onboarding check."
+  },
+  {
+   "scam": true,
+   "type": "tech_support",
+   "text": "Hello, this is Coinbase support. We detected an unauthorized login. Please share the code we just sent you so we can secure your account."
+  },
+  {
+   "scam": false,
+   "text": "Your Uber code is 4417. Never share this code."
+  },
+  {
+   "scam": false,
+   "text": "Hi Mom, can you send me Grandma's lasagna recipe? Making it for Sunday"
+  },
+  {
+   "scam": false,
+   "text": "Costco: Your prescription is ready for pickup at the Lakewood pharmacy."
+  },
+  {
+   "scam": false,
+   "text": "Reminder: Your city water bill of $62.10 is due Dec 1. Pay online at denverwater.org or by phone."
+  },
+  {
+   "scam": false,
+   "text": "Hey it's Mike from church, the men's breakfast moved to 8 AM Saturday. Bring a friend!"
+  },
+  {
+   "scam": false,
+   "text": "Delta: Flight DL1423 to Atlanta is delayed 45 minutes. New departure 3:25 PM. Check the Fly Delta app for updates."
+  },
+  {
+   "scam": false,
+   "text": "Your Amazon return was received. Your refund of $23.99 will appear on your card in 3-5 business days."
+  },
+  {
+   "scam": false,
+   "text": "Grandpa, thank you for the birthday card and the $20! I'm saving it for a new skateboard 😊"
+  }
+ ]
+}

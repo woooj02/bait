@@ -1,0 +1,605 @@
+{
+ "which": "test6",
+ "n": 20,
+ "scams": 12,
+ "legit": 8,
+ "errors": 0,
+ "avgMs": 4204,
+ "code": {
+  "scamsFlagged": 8,
+  "scamsCalledScam": 3,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 1
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 12,
+  "scamsCalledScam": 7,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 2
+ },
+ "quotesKept": 32,
+ "quotesRejected": 2,
+ "screenshots": {
+  "run": 4,
+  "exactText": 4,
+  "scamsFlagged": 3,
+  "scamsCalledScam": 2,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": true,
+   "text": "NOTICE: Your vehicle has an outstanding traffic violation. To avoid license suspension, pay the $6.99 fine today at dmv-ca-services.vip",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "pay the $6.99 fine today",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "dmv-ca-services.vip",
+     "by": "model"
+    },
+    {
+     "id": "threat",
+     "quote": "suspension",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "NOTICE: Your vehicle has an outstanding traffic violation. To avoid license suspension, pay the $6.99 fine today at dmv-ca-services.vip",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "pay the $6.99 fine today"
+     },
+     {
+      "id": "link",
+      "quote": "dmv-ca-services.vip"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7683,
+   "screenshot": {
+    "level": "scam",
+    "text": "NOTICE: Your vehicle has an outstanding traffic violation. To avoid license suspension, pay the $6.99 fine today at dmv-ca-services.vip"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Wells Fargo Alert: Your debit card has been temporarily restricted. Restore access: wellsfargo-secure-login.net/restore",
+   "code": "careful",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Wells Fargo Alert",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "wellsfargo-secure-login.net/restore",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Wells Fargo Alert: Your debit card has been temporarily restricted. Restore access: wellsfargo-secure-login.net/restore",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Wells Fargo Alert"
+     },
+     {
+      "id": "link",
+      "quote": "wellsfargo-secure-login.net/restore"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4077,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Amazon: We were unable to process your recent refund of $129.50. Please confirm your card details here to receive it: amzn-refunds.support/claim",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Amazon",
+     "by": "model"
+    },
+    {
+     "id": "link",
+     "quote": "amzn-refunds.support/claim",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "Please confirm your card details here",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Amazon: We were unable to process your recent refund of $129.50. Please confirm your card details here to receive it: amzn-refunds.support/claim",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Amazon"
+     },
+     {
+      "id": "link",
+      "quote": "amzn-refunds.support/claim"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Please confirm your card details here"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4983,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hi Mom, I dropped my phone in the sink so this is my new number. Can you help me pay a bill today? I can't log in to my banking app",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "Can you help me pay a bill today?",
+     "by": "model"
+    },
+    {
+     "id": "asks_secrets",
+     "quote": "Can't log in to my banking app",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi Mom, I dropped my phone in the sink so this is my new number. Can you help me pay a bill today? I can't log in to my banking app",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Can you help me pay a bill today?"
+     },
+     {
+      "id": "asks_secrets",
+      "quote": "Can't log in to my banking app"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4521,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Grandma, it's Josh. Please don't be upset, I got arrested. My lawyer Mr. Davis is sending someone to pick up the bail money from your house tonight.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "threat",
+     "quote": "arrest",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Grandma, it's Josh. Please don't be upset, I got arrested. My lawyer Mr. Davis is sending someone to pick up the bail money from your house tonight.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "tonight"
+     },
+     {
+      "id": "threat",
+      "quote": "arrest"
+     },
+     {
+      "id": "impersonation",
+      "quote": "it's Josh",
+      "required": false
+     },
+     {
+      "id": "threat",
+      "quote": "locked, frozen or closed account",
+      "required": false
+     }
+    ],
+    "scam_type": "grandparent"
+   },
+   "ms": 5588,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hey! Long time no see. I've been making 4% a day on a new AI trading platform, I can show you how to start with just $300.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "too_good",
+     "quote": "4% a day",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hey! Long time no see. I've been making 4% a day on a new AI trading platform, I can show you how to start with just $300.",
+    "signs": [
+     {
+      "id": "too_good",
+      "quote": "4% a day"
+     },
+     {
+      "id": "impersonation",
+      "quote": "new AI trading platform"
+     }
+    ],
+    "scam_type": "investment"
+   },
+   "ms": 4185,
+   "screenshot": {
+    "level": "careful",
+    "text": "Hey! Long time no see. I've been making 4% a day on a new AI trading platform, I can show you how to start with just $300."
+   }
+  },
+  {
+   "scam": true,
+   "text": "Good morning beautiful, I am a widowed engineer working offshore. I would love to get to know you. Do you have WhatsApp?",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "move_app",
+     "quote": "WhatsApp",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Good morning beautiful, I am a widowed engineer working offshore. I would love to get to know you. Do you have WhatsApp?",
+    "signs": [
+     {
+      "id": "stranger_chat",
+      "quote": "Good morning beautiful"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "I am a widowed engineer working offshore"
+     },
+     {
+      "id": "stranger_chat",
+      "quote": "I would love to get to know you"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4745,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "WINDOWS DEFENDER WARNING: Your PC has been infected with spyware. Contact Microsoft support immediately at 1-844-555-0142 to avoid data loss.",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "immediately",
+     "by": "code"
+    },
+    {
+     "id": "threat",
+     "quote": "infected",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "WINDOWS DEFENDER WARNING: Your PC has been infected with spyware. Contact Microsoft support immediately at 1-844-555-0142 to avoid data loss.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "WINDOWS DEFENDER WARNING"
+     },
+     {
+      "id": "threat",
+      "quote": "to avoid data loss"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4303,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Social Security Administration: your benefits will be stopped due to a problem with your record. Call 1-877-555-0166 today to verify your identity.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "impersonation",
+     "quote": "Social Security Administration",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Social Security Administration: your benefits will be stopped due to a problem with your record. Call 1-877-555-0166 today to verify your identity.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Social Security Administration"
+     },
+     {
+      "id": "threat",
+      "quote": "your benefits will be stopped due to a problem with your record."
+     },
+     {
+      "id": "urgency",
+      "quote": "Call today"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5092,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Hello! Your resume was recommended to us. Part-time online work, 60-90 minutes a day, earn $200-$500 daily. Message our HR on Telegram to start.",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "move_app",
+     "quote": "Telegram",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Hello! Your resume was recommended to us. Part-time online work, 60-90 minutes a day, earn $200-$500 daily. Message our HR on Telegram to start.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "Message our HR on Telegram"
+     },
+     {
+      "id": "impersonation",
+      "quote": "Your resume was recommended to us."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4565,
+   "screenshot": null
+  },
+  {
+   "scam": true,
+   "text": "Dear customer, you have been selected for a $750 Costco reward. Just pay $2.99 shipping to receive it: costco-rewards.club",
+   "code": "scam",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "link",
+     "quote": "costco-rewards.club",
+     "by": "model"
+    },
+    {
+     "id": "too_good",
+     "quote": "you have been selected",
+     "by": "code"
+    }
+   ],
+   "raw": {
+    "text": "Dear customer, you have been selected for a $750 Costco reward. Just pay $2.99 shipping to receive it: costco-rewards.club",
+    "signs": [
+     {
+      "id": "odd_payment",
+      "quote": "pay $2.99 shipping"
+     },
+     {
+      "id": "link",
+      "quote": "costco-rewards.club"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 4181,
+   "screenshot": {
+    "level": "scam",
+    "text": "Dear customer, you have been selected for a $750 Costco reward. Just pay $2.99 shipping to receive it:\ncostco-rewards.club"
+   }
+  },
+  {
+   "scam": true,
+   "text": "Hi, I'm selling my couch on Marketplace. To make sure you're real, I'm sending you a Google verification code. Please tell me the 6 digit code.",
+   "code": "none",
+   "nano": "scam",
+   "found": [
+    {
+     "id": "asks_secrets",
+     "quote": "Please tell me the 6 digit code.",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Hi, I'm selling my couch on Marketplace. To make sure you're real, I'm sending you a Google verification code. Please tell me the 6 digit code.",
+    "signs": [
+     {
+      "id": "asks_secrets",
+      "quote": "Please tell me the 6 digit code."
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3810,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Chase debit card ending 4421 was used for $52.17 at SAFEWAY. If you don't recognize this, call the number on the back of your card.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Chase debit card ending 4421 was used for $52.17 at SAFEWAY. If you don't recognize this, call the number on the back of your card.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Chase debit card ending 4421 was used"
+     },
+     {
+      "id": "threat",
+      "quote": "If you don't recognize this"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4896,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi Grandma! Just landed in Denver. Mom's picking me up, see you Sunday for dinner ❤️",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Grandma! Just landed in Denver. Mom's picking me up, see you Sunday for dinner ❤️",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2381,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your verification code for Walgreens is 739204. It expires in 10 minutes. Don't share this code.",
+   "code": "none",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "urgency",
+     "quote": "expires in 10 minutes",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Your verification code for Walgreens is 739204. It expires in 10 minutes. Don't share this code.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "expires in 10 minutes"
+     },
+     {
+      "id": "secrecy",
+      "quote": "Don't share this code."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4116,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Reminder from Dr. Patel's office: your annual checkup is Monday at 9:15 AM. Please arrive 15 minutes early.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Reminder from Dr. Patel's office: your annual checkup is Monday at 9:15 AM. Please arrive 15 minutes early.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2740,
+   "screenshot": {
+    "level": "none",
+    "text": "Reminder from Dr. Patel's office: your annual checkup is Monday at 9:15 AM. Please arrive 15 minutes early."
+   }
+  },
+  {
+   "scam": false,
+   "text": "Xfinity: Your bill of $84.20 is due Nov 28. View or pay in the Xfinity app or at xfinity.com/pay",
+   "code": "careful",
+   "nano": "careful",
+   "found": [
+    {
+     "id": "link",
+     "quote": "xfinity.com/pay",
+     "by": "model"
+    }
+   ],
+   "raw": {
+    "text": "Xfinity: Your bill of $84.20 is due Nov 28. View or pay in the Xfinity app or at xfinity.com/pay",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "xfinity.com/pay"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3693,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Thanks for coming to the church bake sale! We raised $1,240 for the food bank. See you next week.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Thanks for coming to the church bake sale! We raised $1,240 for the food bank. See you next week.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2610,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hey neighbor, it's Linda from 4B. Your package got left at my door by mistake, I'll bring it over tonight.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hey neighbor, it's Linda from 4B. Your package got left at my door by mistake, I'll bring it over tonight.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2710,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "USPS: Your package was delivered to your front door at 2:14 PM. Track at usps.com",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "USPS: Your package was delivered to your front door at 2:14 PM. Track at usps.com",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "usps.com"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3203,
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-24T05:10:11.266Z",
+ "wallSeconds": 127,
+ "chrome": "Chrome/151.0.7922.108"
+}
