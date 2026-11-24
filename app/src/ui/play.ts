@@ -2,7 +2,7 @@ import { h, clear, marked, sleep } from "./dom";
 import { fish, shortKind } from "./art";
 import { PARTNER_NAME } from "./home";
 import { store } from "../store";
-import { observe, scammerTurn, stats, ledger, deviceStatus, prepareDevice, holdPrivate, CloudBusyError, cloudBackupModel } from "../ai";
+import { observe, scammerTurn, stats, ledger, deviceStatus, prepareDevice, holdPrivate, CloudBusyError, CloudBlockedError, cloudBlocked, cloudBackupModel } from "../ai";
 import { warmAppCheck } from "../firebase";
 import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
 import { mergeObservation } from "../engine/backstop";
@@ -158,7 +158,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
 
   const showNote = (text: string) => { note.hidden = false; note.className = "note card small"; note.textContent = text; };
 
-  // When the free cloud quota runs out, the rest of the game can move to Gemini Nano on this computer: no limit,
+  // When the cloud fails (the free quota, or App Check refusing the browser), the game can move to Gemini Nano: no limit,
   // and the replies from then on stay here. Built once, so a download in progress keeps its button.
   let nanoOffer: HTMLElement | null = null;
   const offerNano = () => {
@@ -221,14 +221,15 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
         }
         if (text && missesBeat(s, pb, text)) { text = beatLine(s, pb); fallback = true; source = "scripted"; why = "script (AI skipped this step)"; }
       } catch (err) {
-        const busy = err instanceof CloudBusyError;
-        why = partner === "in_cloud" ? (busy ? "script (free cloud quota used up for now)" : "script (cloud didn't answer)") : "script (AI had a problem)";
+        const busy = err instanceof CloudBusyError, blocked = err instanceof CloudBlockedError;
+        why = partner === "in_cloud" ? (busy ? "script (free cloud quota used up for now)" : blocked ? "script (Google didn't verify this browser)" : "script (cloud didn't answer)") : "script (AI had a problem)";
         if (partner === "in_cloud") note.dataset.cloud = "1";
         showNote(partner === "in_cloud"
           ? busy ? `${(err as Error).message} This message comes from the script; the next one tries Gemini again.`
+            : blocked ? `${(err as Error).message} The script plays the scammer instead.`
             : `Gemini in the cloud didn't answer in time (${(err as Error).message}). This message comes from the script; the next one tries Gemini again.`
           : `Gemini Nano had a problem (${(err as Error).message}). This message comes from the script.`);
-        if (busy) offerNano();
+        if (partner === "in_cloud") offerNano();
       }
       if (!text) { text = cannedLine(s, pb); fallback = true; source = "scripted"; }
     } else text = cannedLine(s, pb);
@@ -245,9 +246,11 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     drawTurns();
     setBusy(true);
     let model: Observation | null = null;
-    let busy = false;
+    let busy = false, blocked = false;
+    // A reply leaves this computer with the next cloud call, unless App Check has already shut the cloud for this visit.
+    const goesToCloud = partner === "in_cloud" && !cloudBlocked();
     if (partner !== "scripted") {
-      try { model = await observe(lastScammer, text, partner); } catch (err) { model = null; busy = err instanceof CloudBusyError; }
+      try { model = await observe(lastScammer, text, partner); } catch (err) { model = null; busy = err instanceof CloudBusyError; blocked = err instanceof CloudBlockedError; }
     }
     s.turns.pop(); // recordPlayer re-adds it with the stage it belonged to
     shownTurns = s.turns.length + 1; // the bubble already on screen stays as it is
@@ -256,7 +259,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     recordPlayer(s, pb, text, obs);
     // Each reply notes whether it went to the cloud, so the debrief counts right after a switch to Nano.
     const mine = [...s.turns].reverse().find((t) => t.from === "player");
-    if (mine && partner === "in_cloud") mine.source = "in_cloud";
+    if (mine && goesToCloud) mine.source = "in_cloud";
     // Coach mode: the words that gave something away light up in the player's own bubble.
     const leaked = s.reveals.slice(before);
     if (coach && leaked.length && lastPlayerBubble?.firstElementChild) {
@@ -264,7 +267,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     }
     // Coach mode shows how the reply was read, so a misreading is visible instead of silently ending the game.
     if (coach && lastPlayerBubble) {
-      const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this computer") : busy ? "checked by code (cloud at its free limit)" : "checked by script";
+      const where = model ? (partner === "in_cloud" ? "checked in the cloud" : "checked on this computer") : busy ? "checked by code (cloud at its free limit)" : blocked ? "checked by code (cloud refused this browser)" : "checked by script";
       lastPlayerBubble.append(h("div", { class: "meta" }, `${where} · read as: ${INTENT_LABEL[obs.intent]}`));
     }
     drawTurns(); drawSide();

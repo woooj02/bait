@@ -142,6 +142,14 @@ const restSeconds = (msg: string) => Math.max(5, Math.min(90, Math.ceil(Number(/
 /** True while the main cloud model is at its free limit. The reply check then uses code instead of a cloud call. */
 export const cloudResting = (): boolean => Date.now() < mainRestsUntil;
 export class CloudBusyError extends Error {}
+/** Firebase App Check (reCAPTCHA Enterprise) can refuse a browser it scores as a bot ("App attestation failed", seen
+ *  2026-11-24 on automated test browsers). The SDK then stops asking for a day, so every cloud call is refused: stop
+ *  sending them on this visit, and say why instead of "didn't answer". */
+const APP_CHECK = /App Check token is invalid|App attestation failed|appCheck\//i;
+let cloudRefused = false;
+export const cloudBlocked = (): boolean => cloudRefused;
+export class CloudBlockedError extends Error {}
+const BLOCKED = "Google's bot check (Firebase App Check) didn't accept this browser, so Gemini in the cloud won't answer here for now.";
 const busyMessage = () => cloudResting()
   ? `Bait's free Gemini quota is used up for this minute (Google allows 15 requests a minute for everyone using Bait). It frees up in about ${Math.ceil((mainRestsUntil - Date.now()) / 1000)} s.`
   : "Gemini in the cloud is busy right now (Google reported high demand). Please try again in a minute.";
@@ -159,6 +167,7 @@ function deviceDeadline<T>(p: Promise<T>): Promise<T> {
 async function run(feature: string, mode: string, m: GenerativeModel | ModelFor, payload: string, ledgerPayload = payload, attempts = 3): Promise<GenResult> {
   const cloud = mode !== "ONLY_ON_DEVICE";
   if (cloud) assertNotPrivate(payload, privateText);
+  if (mode === "ONLY_IN_CLOUD" && cloudRefused) throw new CloudBlockedError(BLOCKED);
   const t0 = performance.now();
   let name = cloudResting() ? cloudBackupModel : cloudModelName;
   let switched = false;
@@ -171,6 +180,7 @@ async function run(feature: string, mode: string, m: GenerativeModel | ModelFor,
       // A cloud request that failed was still sent, so it belongs on the "What left this device" page too.
       if (cloud && navigator.onLine) ledger.add({ feature, mode, model: name, source: "in_cloud", payload: ledgerPayload, failed: status ? `HTTP ${status}` : "no answer" });
       if (!cloud) throw err;
+      if (APP_CHECK.test(msg)) { cloudRefused = true; throw new CloudBlockedError(BLOCKED); }
       if (QUOTA.test(msg) && name === cloudModelName) mainRestsUntil = Date.now() + restSeconds(msg) * 1000;
       // The main model at its limit or overloaded: the backup has its own quota, so it is tried at once.
       if (typeof m === "function" && !switched && name === cloudModelName && (QUOTA.test(msg) || BUSY.test(msg))) {
