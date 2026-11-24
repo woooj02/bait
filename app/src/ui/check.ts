@@ -101,10 +101,11 @@ async function toPng(file: Blob): Promise<Shot> {
  *  drops the page heading, and links "practise" to the web app's bundled practice (never with the message). */
 export interface CheckOptions { text?: string; autoCheck?: boolean; compact?: boolean; practiseBase?: string }
 
-/** What Nano added over code alone on real scam texts (README, "What Gemini Nano adds"). */
+/** Measured on real texts (README, "What Gemini Nano adds"). On held-out set 4, of 23 scams code rated "Possible",
+ *  Nano + code called 5 a scam; of 17 that code missed, it flagged only 1, so the "Low" offer claims no number. */
 const NANO_ADDS = {
-  possible: "On real scam texts that code rated “Possible”, Nano + code called 3 in 10 “Likely a scam”.",
-  low: "On real scam texts code missed, Nano + code flagged 1 in 5.",
+  possible: "On real scam texts that code rated “Possible”, Nano + code called about 1 in 5 “Likely a scam”.",
+  codeMisses: "Code alone misses about 1 in 3 real scam texts.",
 };
 
 export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): Promise<void> {
@@ -201,7 +202,7 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
     const todo = h("div", {}), practiseSlot = h("div", {}), reportSlot = h("div", {});
     checked = true;
     if (getNano) getNano.hidden = true;
-    // On real texts Nano adds most where code says "Possible" or "Low" (README, "What Gemini Nano adds").
+    // Offered where code isn't sure: "Possible" (where Nano adds most on real texts) and "Low".
     const offerHead = h("strong", {}), offerText = h("span", {});
     const offer = canGet ? h("div", { class: "get-nano nano-offer" }, h("p", { class: "small" }, offerHead, " ", offerText), nanoButton("Download Gemini Nano and check again")) : null;
     let reportFor: boolean | null = null;
@@ -252,10 +253,10 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
 
       if (offer) {
         offer.hidden = lv >= 2;
-        offerHead.textContent = lv === 1 ? "Want a closer read?" : "Code found no warning signs, but it misses some scams.";
+        offerHead.textContent = lv === 1 ? "Want a closer read?" : "Want a second opinion?";
         offerText.textContent = lv === 1
           ? `Code only spots common warning signs. Gemini Nano, the AI built into Chrome, reads the whole message, still on this computer. ${NANO_ADDS.possible}`
-          : `Gemini Nano, the AI built into Chrome, reads the whole message, still on this computer. ${NANO_ADDS.low}`;
+          : `${NANO_ADDS.codeMisses} Gemini Nano, the AI built into Chrome, can read the whole message too, still on this computer.`;
       }
 
       clear(todo);

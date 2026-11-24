@@ -63,9 +63,9 @@ Every model call goes through Firebase AI Logic (`firebase/ai`). Each feature ha
 | Reply checker: what you revealed and whether you said yes | Your replies | `ONLY_ON_DEVICE` with a JSON schema (four yes/no questions), then combined and validated in plain code and merged with a regex backstop | Same reason; this produces the "what they know" panel and the "read as" label under each reply |
 | Debrief in your language | Scenario, red flags, your grade, the language you chose | `PREFER_IN_CLOUD` | Public facts only. A privacy guard throws before sending if anything you typed is in the payload. Offline, Gemini Nano writes it on-device (English, Spanish, Japanese, German or French) |
 | New drill from a real alert | The public alert text you paste | `ONLY_IN_CLOUD` | Scams change monthly. The cloud model turns a fresh alert into a playable scenario, which plain code then validates |
-| Check a real message | A message you received, typed or as a screenshot | `ONLY_ON_DEVICE`, JSON schema, image input for screenshots | Real messages hold private details. Nano names warning signs from a fixed list with a quote for each; code keeps a sign only if its quote is really in the message, adds its own pattern matches and decides the verdict, then asks the follow-up questions. Without Nano, code checks it alone: never the cloud |
+| Check a real message | A message you received, typed or as a screenshot | `ONLY_ON_DEVICE`, JSON schema, image input for screenshots | Real messages hold private details. Nano names warning signs from a fixed list with a quote for each; code keeps a sign only if its quote is really in the message, adds its own pattern matches and decides the verdict, then asks the follow-up questions. Without Nano, code checks it alone, never the cloud, and where code isn't sure it offers Chrome's one-time Nano download, then checks the message again |
 | Practice that starts with a message you checked | Your real message and your replies | `ONLY_ON_DEVICE`, or the fixed script without Nano | It holds a real message. Play refuses the cloud partner, `ai.ts` refuses any cloud call for the scammer or reply check, and every other cloud payload is scanned for six words in a row from the message. Kept only in this tab's `sessionStorage`: no share link, not saved |
-| No on-device model available | | Before the first game, Bait asks: Gemini in the cloud plays the scammer (your replies are sent, and listed on your receipt), or the fixed script (private, no AI) | Bait never silently sends your replies. A cloud message gets one 15-second try, then the scripted line |
+| No on-device model available | | Before the first game, Bait asks: Gemini in the cloud plays the scammer (your replies are sent, and listed on your receipt), or the fixed script (private, no AI) | Bait never silently sends your replies. A cloud message gets one 15-second try, then the scripted line. When the free quota (15 requests a minute) runs out, Bait offers to finish the game on Gemini Nano, on this computer |
 
 Every cloud request is recorded with its exact payload on the **"What left this device"** page, and every scammer
 message is labelled with where it ran ("on this device · 3,100 ms · 0 bytes sent").
@@ -124,8 +124,7 @@ contained that moment. The game now enforces it. On the turn that may end a stag
 repeats an earlier message, is replaced by the stage's scripted line, labelled "script (AI skipped this step)". A red
 flag lights only when the scammer's words show it. Average 3.1 s per message.
 
-What this does not show: the labels are mine, the sets are small, and the replies are written, not collected from
-real users.
+Limits: the labels are mine, the sets are small, and the replies are written, not collected from real users.
 
 **Message checker** ("Check a message"). Each written set has 12 scams and 8 everyday texts, some deliberately hard.
 Tuning used the dev set (`app/tests/check-dev.json`), a judge-style probe, and each set's misses after it was scored
@@ -160,17 +159,19 @@ Agarwal et al., CC BY 4.0; its privacy tags such as `<URL>` filled with neutral 
 
 | Second half, never tuned on | Code only: scams flagged | **Nano + code: scams flagged** | Called "looks like a scam" | Everyday flagged (Nano + code) |
 |---|---|---|---|---|
-| All 7,100 scam and 2,468 everyday texts | 65.6% | not run (hours of Nano) | 24.9% (code only) | 12 of 2,468 (code only) |
+| All 7,100 scam and 2,468 everyday texts | 65.6%, then 68.0% after a code-only round | not run (hours of Nano) | 24.9%, then 30.7% (code only) | 12 of 2,468 (code only) |
 | Sets 1 and 2: 100 + 100 drawn at random | 65 of 100 | **75 of 100** | 39 | 8 of 100 |
 | Set 3: 50 + 50 more, after fixing what caused those 8 | 30 of 50 | **32 of 50** | 22 | 2 of 50 |
+| Set 4: 50 + 50 more, after the code-only round | 33 of 50 | **34 of 50** | 16 (code only: 10) | 1 of 50 |
 
 The 8 false alarms were Nano quoting everyday timing ("Wait 2 min", "call me"): a quote must now press the reader.
 Most misses read like an ordinary notice once the dataset's privacy filter removed the link ("Please visit").
+Of 40 held-out written business notices (bills, sign-in codes, deliveries), neither flagged any. **What Gemini Nano
+adds** (set 4): of 23 scams code alone rated "possible", Nano + code called 5 a scam; of 17 code missed, it flagged 1.
 
 ## Run it
 
-Requirements: Node 20+, and desktop Chrome 139 or later with built-in AI available (`chrome://on-device-internals`).
-Without it, Bait still runs with the scripted partner.
+Requirements: Node 20+, desktop Chrome 139+ with built-in AI (`chrome://on-device-internals`); without it, the script plays.
 
 ```bash
 cd app
@@ -182,9 +183,8 @@ npm run a11y                 # accessibility audit of every screen (needs the de
 npm run build:extension      # the Chrome extension, into ../dist-extension (Load unpacked)
 ```
 
-**Try it: https://bait-cfef0.web.app** in desktop Chrome. If Chrome can run Gemini Nano, download it once from
-**Practice settings** (about 4 GB). Without Nano, the first game asks whether Gemini in the cloud or a fixed script
-should play the scammer.
+**Try it: https://bait-cfef0.web.app** in desktop Chrome. If Chrome can run Gemini Nano, Bait offers its one-time
+download (about 4 GB); without it, the first game asks whether Gemini in the cloud or a fixed script plays the scammer.
 
 ## Status
 
