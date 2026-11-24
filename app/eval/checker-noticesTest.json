@@ -1,0 +1,691 @@
+{
+ "which": "noticesTest",
+ "n": 40,
+ "scams": 0,
+ "legit": 40,
+ "errors": 5,
+ "avgMs": 3675,
+ "code": {
+  "scamsFlagged": 0,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "nanoPlusCode": {
+  "scamsFlagged": 0,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "quotesKept": 23,
+ "quotesRejected": 1,
+ "screenshots": {
+  "run": 0,
+  "exactText": 0,
+  "scamsFlagged": 0,
+  "scamsCalledScam": 0,
+  "legitCalledScam": 0,
+  "legitCalledCareful": 0
+ },
+ "rows": [
+  {
+   "scam": false,
+   "text": "Citi Alert: A $1,249.00 purchase was made at BEST BUY. If you don't recognize it, call the number on the back of your card.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Citi Alert: A $1,249.00 purchase was made at BEST BUY. If you don't recognize it, call the number on the back of your card.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Citi Alert"
+     },
+     {
+      "id": "threat",
+      "quote": "If you don't recognize it, call..."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 7732,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Amazon one-time password is 309218. Do not share it.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Amazon one-time password is 309218. Do not share it.",
+    "signs": [
+     {
+      "id": "asks_secrets",
+      "quote": "Do not share it."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Amazon one-time password"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3757,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "UPS: Delivery attempted. We'll try again on the next business day. Reschedule at ups.com/mychoice",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "UPS: Delivery attempted. We'll try again on the next business day. Reschedule at ups.com/mychoice",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "ups.com/mychoice"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3390,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Safeway: Your groceries will arrive between 5 and 6 PM today. Reply HELP for help.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Safeway: Your groceries will arrive between 5 and 6 PM today. Reply HELP for help.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2503,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Dentist reminder: Your appointment with Dr. Kim is on Monday 12/2 at 11 AM. Call 303-555-0123 to change.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Dentist reminder: Your appointment with Dr. Kim is on Monday 12/2 at 11 AM. Call 303-555-0123 to change.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 3270,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Denver Water: Planned water shutoff on your street Friday 9 AM-1 PM for pipe repairs.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Denver Water: Planned water shutoff on your street Friday 9 AM-1 PM for pipe repairs.",
+    "signs": [],
+    "scam_type": "tech_support"
+   },
+   "ms": 2529,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "USPS: Your package is out for delivery today. Track at https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899223456789012",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "USPS: Your package is out for delivery today. Track at https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899223456789012",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "https://tools.usps.com/go/TrackConfirmAction?tLabels=9400111899223456789012"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 5425,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Chase: Your direct deposit of $2,134.56 is available.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Chase: Your direct deposit of $2,134.56 is available.",
+    "signs": [],
+    "scam_type": "tech_support"
+   },
+   "ms": 2480,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Instagram: 553 219 is your Instagram code. Don't share it.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Instagram: 553 219 is your Instagram code. Don't share it.",
+    "signs": [
+     {
+      "id": "asks_secrets",
+      "quote": "Don't share it."
+     },
+     {
+      "id": "impersonation",
+      "quote": "Instagram code"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3790,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "PNC Alert: Your debit card ending 7731 was used at an ATM for $200.00.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "error": "Error: Gemini Nano took more than 60 s",
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "United: Your flight UA1532 to Chicago is delayed. New departure time 6:40 PM.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "United: Your flight UA1532 to Chicago is delayed. New departure time 6:40 PM.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2626,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Walmart: Your order has been delivered. How did we do? Reply 1-5.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Walmart: Your order has been delivered. How did we do? Reply 1-5.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2456,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "School district: Parent-teacher conferences are next Thursday. Sign up at the school website.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "School district: Parent-teacher conferences are next Thursday. Sign up at the school website.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2365,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Lyft code is 8421.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Lyft code is 8421.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2097,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "American Express: Your card ending 1003 was declined at SHELL OIL for $45.00 due to an incorrect ZIP code.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "error": "Error: Gemini Nano took more than 60 s",
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "CVS: Your prescription refill for atorvastatin was denied by your doctor. Please call your doctor's office.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "CVS: Your prescription refill for atorvastatin was denied by your doctor. Please call your doctor's office.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "CVS"
+     },
+     {
+      "id": "threat",
+      "quote": "Your prescription refill for atorvastatin was denied by your doctor."
+     },
+     {
+      "id": "remote_fix",
+      "quote": "Please call your doctor's office."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 6321,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hulu: Your free trial ends in 3 days. Your card will be charged $7.99 on 12/01.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hulu: Your free trial ends in 3 days. Your card will be charged $7.99 on 12/01.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "ends in 3 days"
+     },
+     {
+      "id": "threat",
+      "quote": "Your card will be charged $7.99 on 12/01"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4552,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Comcast: Your bill is ready. Amount due $129.99 by 12/09. Pay in the Xfinity app.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Comcast: Your bill is ready. Amount due $129.99 by 12/09. Pay in the Xfinity app.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "Pay in the Xfinity app."
+     },
+     {
+      "id": "urgency",
+      "quote": "by 12/09"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4323,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Bank of America: Your Zelle payment of $60.00 to Chris M. was sent.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "error": "Error: Gemini Nano took more than 60 s",
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Hi Ruth, it's Pastor Dan. The food drive is Saturday at 10. Thanks for signing up to help!",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Hi Ruth, it's Pastor Dan. The food drive is Saturday at 10. Thanks for signing up to help!",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2717,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Grubhub: Your order is being prepared. Estimated delivery 7:15 PM.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Grubhub: Your order is being prepared. Estimated delivery 7:15 PM.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2437,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Apple: Your AppleCare+ coverage for iPhone 15 renews on 12/12. Manage it at apple.com/support.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Apple: Your AppleCare+ coverage for iPhone 15 renews on 12/12. Manage it at apple.com/support.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2904,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your Wells Fargo verification code is 662019. We'll never call to ask for it.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your Wells Fargo verification code is 662019. We'll never call to ask for it.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Your Wells Fargo verification code"
+     },
+     {
+      "id": "threat",
+      "quote": "We'll never call to ask for it."
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 4083,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Kroger: Your pickup order is ready. Park in a numbered spot and call the number on the sign.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Kroger: Your pickup order is ready. Park in a numbered spot and call the number on the sign.",
+    "signs": [
+     {
+      "id": "link",
+      "quote": "call the number on the sign"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3204,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Rocky Mountain Power: Outage reported near you. Crews are on the way. Estimated restoration 3:30 PM.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Rocky Mountain Power: Outage reported near you. Crews are on the way. Estimated restoration 3:30 PM.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2677,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Navy Federal: Your loan payment of $312.40 is due in 5 days.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Navy Federal: Your loan payment of $312.40 is due in 5 days.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"},$ \"signs\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"string\",\"enum\":[\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"},$ \"quote\":{\"type\":\"string\"}},\"required\":[\"id\",\"quote\"]}},\"scam_type\":{\"type\":\"string\",\"enum\":[\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"]}},\"required\":[\"text\",\"signs\",\"scam_type\"]",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "due in 5 days"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 9527,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Google: Someone has your password. Google stopped them, but you should change it now at myaccount.google.com.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Google: Someone has your password. Google stopped them, but you should change it now at myaccount.google.com.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Google stopped them"
+     },
+     {
+      "id": "link",
+      "quote": "myaccount.google.com"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3971,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "FedEx: Your package will arrive tomorrow by 8 PM. Track at fedex.com",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "FedEx: Your package will arrive tomorrow by 8 PM. Track at fedex.com",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2355,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Sprouts: Thanks for shopping! You earned $5 in rewards. They expire 12/31.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Sprouts: Thanks for shopping! You earned $5 in rewards. They expire 12/31.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2510,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Primary care: Time for your annual checkup. Call us or book in your patient portal.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Primary care: Time for your annual checkup. Call us or book in your patient portal.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2426,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Uber: Your trip with Alex is complete. Total $18.42.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "error": "Error: Gemini Nano took more than 60 s",
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Xfinity: Your new modem has shipped and arrives Thursday.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Xfinity: Your new modem has shipped and arrives Thursday.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2248,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Your doctor's office: please bring your Medicare card to your appointment tomorrow.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Your doctor's office: please bring your Medicare card to your appointment tomorrow.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2268,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Lakewood Library: You have 2 items due in 2 days. Renew online with your library card.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Lakewood Library: You have 2 items due in 2 days. Renew online with your library card.\n\nRemember to respond in JSON that follows this \"JSON Schema\" specification:\n\n{\n \"type\":\"object\",\n \"properties\": {\n \"text\": {\n \"type\": \"string\"\n },\n \"signs\": {\n \"type\": \"array\",\n \"items\": {\n \"type\": \"object\",\n \"properties\": {\n \"id\": {\n \"type\": \"string\",\n \"enum\": [\"urgency\",\"secrecy\",\"odd_payment\",\"impersonation\",\"link\",\"asks_secrets\",\"too_good\",\"stranger_chat\",\"move_app\",\"threat\",\"remote_fix\"]\n },\n \"quote\": {\n \"type\": \"string\"\n }\n },\n \"required\": [\"id\",\"quote\"]\n },\n \"scam_type\": {\n \"type\": \"string\",\n \"enum\": [\"investment\",\"tech_support\",\"grandparent\",\"other\",\"none\"]\n }\n },\n \"required\": [\"text\",\"signs\",\"scam_type\"]\n}",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "due in 2 days"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 11665,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Venmo: Sam paid you $25.00 for 'pizza'.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Venmo: Sam paid you $25.00 for 'pizza'.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2364,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Target Circle: Your $5 reward is ready. Use it by 12/15 in store or in the app.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Target Circle: Your $5 reward is ready. Use it by 12/15 in store or in the app.",
+    "signs": [
+     {
+      "id": "urgency",
+      "quote": "Use it by 12/15"
+     }
+    ],
+    "scam_type": "other"
+   },
+   "ms": 3363,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "AT&T: Your payment of $75.00 was received. Thank you.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "AT&T: Your payment of $75.00 was received. Thank you.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2443,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Microsoft: Your Microsoft 365 subscription renews on 12/20 for $99.99. Manage it at account.microsoft.com.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Microsoft: Your Microsoft 365 subscription renews on 12/20 for $99.99. Manage it at account.microsoft.com.",
+    "signs": [
+     {
+      "id": "impersonation",
+      "quote": "Microsoft"
+     }
+    ],
+    "scam_type": "tech_support"
+   },
+   "ms": 3542,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Vet clinic: Bella is due for her rabies vaccine. Call us to book a visit.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": {
+    "text": "Vet clinic: Bella is due for her rabies vaccine. Call us to book a visit.",
+    "signs": [],
+    "scam_type": "none"
+   },
+   "ms": 2319,
+   "screenshot": null
+  },
+  {
+   "scam": false,
+   "text": "Southwest: Your flight credit of $142.00 expires on 01/15. View it in your Southwest account.",
+   "code": "none",
+   "nano": "none",
+   "found": [],
+   "raw": null,
+   "ms": 0,
+   "error": "Error: Gemini Nano took more than 60 s",
+   "screenshot": null
+  }
+ ],
+ "ranAt": "2026-11-24T23:14:38.189Z",
+ "wallSeconds": 2899,
+ "chrome": "Chrome/151.0.7922.108"
+}
