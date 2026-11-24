@@ -124,6 +124,8 @@ async function checker(which: "dev" | "test" | "test2" | "test3" | "test4" | "te
     else { if (r.level === "scam") t.legitCalledScam++; if (r.level === "careful") t.legitCalledCareful++; }
   };
   for (const [i, it] of set.entries()) {
+    // tools/eval.mjs can pace a long run by the laptop's temperature (COOL=65): wait before each message.
+    await (window as unknown as { __cool?: () => Promise<void> }).__cool?.();
     const c = decide(it.text, null); count(code, it, c);
     let n: CheckResult = c, ms = 0, error: string | undefined, raw: unknown = null;
     if (!shotsOnly) try {
