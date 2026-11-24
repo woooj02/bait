@@ -30,8 +30,9 @@ await p.evaluate(() => { location.hash = "#/new"; }); await wait(600); await aud
 await p.evaluate(() => { location.hash = "#/check"; }); await wait(600);
 await p.$$eval("button", (bs) => bs.find((x) => x.textContent === "A toll text").click());
 await p.$$eval("main button.btn.primary", (bs) => bs[0].click()); await p.waitForSelector(".result"); await audit("check a message");
+await p.click(".q-buttons .btn:nth-child(2)"); await p.waitForSelector(".answered"); await audit("check: a follow-up question answered");
 await p.evaluate(() => localStorage.clear()); await p.goto(BASE + "/"); await p.waitForSelector(".scenario");
 await p.$$eval("a", (as) => as.find((x) => x.textContent.startsWith("Start your first practice")).click()); await p.waitForSelector("dialog[open]"); await audit("partner chooser");
-console.log(total ? `${total} violations` : "0 violations on all 7 screens");
+console.log(total ? `${total} violations` : "0 violations on all 8 screens");
 await b.close();
 process.exit(total ? 1 : 0);

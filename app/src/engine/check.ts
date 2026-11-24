@@ -144,7 +144,7 @@ export function codeSigns(text: string): Found[] {
   return out;
 }
 
-const STRONG = new Set(["odd_payment", "asks_secrets", "secrecy", "remote_fix"]);
+export const STRONG = new Set(["odd_payment", "asks_secrets", "secrecy", "remote_fix"]);
 
 /** Joins the model's answer with code's checks. The model's signs count only if their quote is in the message. */
 export function decide(text: string, model: { signs?: { id: string; quote: string }[]; scam_type?: string } | null): CheckResult {

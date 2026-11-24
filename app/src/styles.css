@@ -280,6 +280,23 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
 .msg-text { white-space: pre-wrap; background: var(--scam); border-radius: 18px 18px 18px 6px; padding: .75rem 1rem; margin: .4rem 0 1rem; max-width: 40rem; }
 .msg-text mark { background: #ffe1a8; color: inherit; border-radius: 4px; padding: 0 .15em; box-shadow: inset 0 -2px 0 #f5b83d; }
 .result .btn { margin-top: .8rem; }
+/* How likely: four steps, filled up to the current one in its colour. Words carry the meaning; colour only helps. */
+.likely { max-width: 34rem; margin: .2rem 0 .8rem; } .likely p { margin: .35rem 0 0; }
+.meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.meter .seg { height: 14px; border-radius: 99px; background: var(--paper-2); border: 1px solid var(--line); transition: background .3s; }
+.meter .seg.on.lv-0 { background: var(--teal); border-color: var(--teal); } .meter .seg.on.lv-1 { background: var(--gold); border-color: #e0a52f; }
+.meter .seg.on.lv-2 { background: #e0663f; border-color: #c95530; } .meter .seg.on.lv-3 { background: var(--danger); border-color: var(--danger); }
+.meter-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+.meter-scale .now { color: var(--ink); font-weight: 700; }
+/* Follow-up questions: one at a time, big buttons, the answers so far above. */
+.ask { margin: 0 0 1rem; } .ask:empty { display: none; } .ask h3 { margin: .6rem 0 .1rem; } .ask > p { margin: 0 0 .6rem; }
+.question { background: var(--sky-soft); border: 1px solid #c9dbf7; border-radius: var(--r-sm); padding: .8rem 1rem; max-width: 40rem; animation: pop .25s ease-out; }
+.q-text { font-size: 1.15rem; font-weight: 700; margin: .15rem 0 .2rem; } .q-text:focus, .q-done:focus { outline: none; }
+.q-buttons { display: flex; flex-wrap: wrap; gap: .6rem; } .q-buttons .btn { min-width: 7.5rem; min-height: 56px; font-size: 1.1rem; }
+.result .q-buttons .btn { margin-top: .5rem; }
+.answered { border-left: 4px solid var(--line-2); padding: .3rem .8rem; margin: 0 0 .5rem; max-width: 40rem; }
+.answered.raised { border-left-color: var(--danger); background: var(--danger-soft); border-radius: 0 10px 10px 0; }
+.q-done { font-weight: 700; margin: .3rem 0 0; }
 
 @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }

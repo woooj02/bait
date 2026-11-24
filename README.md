@@ -15,9 +15,11 @@ Two more things, for the moments outside practice:
 - **Check a real message.** Paste a text or email you received, or add a screenshot. Gemini Nano reads it on this
   computer (image input for screenshots), points out the warning signs with the exact words that show them, and
   suggests the matching practice. A real message holds real names, numbers and accounts, so it is never sent anywhere.
-  **Practise replying to this message** makes your message the first text of the matching practice, and the scammer
-  goes on from there, so you see where it leads before you answer for real. That practice is played only by Gemini
-  Nano or the fixed script, never the cloud, and is never shared or saved.
+  A meter says **how likely** it is a scam. A clear scam gets its answer at once; otherwise Bait asks up to three
+  **yes/no questions only you can answer** ("Did it come from the number you have saved for them?"), picked by code
+  from a fixed list. An answer can only add warning signs, never remove one: scammers are good at seeming expected.
+  **Practise replying to this message** makes it the first text of the matching practice, so you see where it leads
+  before you answer for real. Only Nano or the fixed script plays it, never the cloud, and it is never shared or saved.
   Then **Report it** fills in what a fraud report asks for (their number or link, who they claimed to be, what they
   wanted, how they wanted to be paid), copied from the message by plain code, as a description to paste into
   ReportFraud.ftc.gov. If you already paid, it shows the FTC's recovery steps for that way of paying.
@@ -61,7 +63,7 @@ Every model call goes through Firebase AI Logic (`firebase/ai`). Each feature ha
 | Reply checker: what you revealed and whether you said yes | Your replies | `ONLY_ON_DEVICE` with a JSON schema (four yes/no questions), then combined and validated in plain code and merged with a regex backstop | Same reason; this produces the "what they know" panel and the "read as" label under each reply |
 | Debrief in your language | Scenario, red flags, your grade, the language you chose | `PREFER_IN_CLOUD` | Public facts only. A privacy guard throws before sending if anything you typed is in the payload. Offline, Gemini Nano writes it on-device (English, Spanish, Japanese, German or French) |
 | New drill from a real alert | The public alert text you paste | `ONLY_IN_CLOUD` | Scams change monthly. The cloud model turns a fresh alert into a playable scenario, which plain code then validates |
-| Check a real message | A message you received, typed or as a screenshot | `ONLY_ON_DEVICE`, JSON schema, image input for screenshots | Real messages hold private details. Nano names warning signs from a fixed list with a quote for each; code keeps a sign only if its quote is really in the message, adds its own pattern matches and decides the verdict. Without Nano, code checks it alone: never the cloud |
+| Check a real message | A message you received, typed or as a screenshot | `ONLY_ON_DEVICE`, JSON schema, image input for screenshots | Real messages hold private details. Nano names warning signs from a fixed list with a quote for each; code keeps a sign only if its quote is really in the message, adds its own pattern matches and decides the verdict, then asks the follow-up questions. Without Nano, code checks it alone: never the cloud |
 | Practice that starts with a message you checked | Your real message and your replies | `ONLY_ON_DEVICE`, or the fixed script without Nano | It holds a real message. Play refuses the cloud partner, `ai.ts` refuses any cloud call for the scammer or reply check, and every other cloud payload is scanned for six words in a row from the message. Kept only in this tab's `sessionStorage`: no share link, not saved |
 | No on-device model available | | Before the first game, Bait asks: Gemini in the cloud plays the scammer (your replies are sent, and listed on your receipt), or the fixed script (private, no AI) | Bait never silently sends your replies. A cloud message gets one 15-second try, then the scripted line |
 
@@ -88,10 +90,9 @@ flowchart LR
   reply.
 - **On-device inference is single-turn**, so each scammer call carries a compact state: the stage goal, its tactics,
   the last eight messages, and the facts the player has revealed.
-- **Designed for older eyes.** Atkinson Hyperlegible (drawn by the Braille Institute for low-vision readers),
-  18 px text with a two-step larger size, 48 px targets. `npm run a11y` runs axe-core (WCAG 2.1 A and AA plus best
-  practices) on all seven screens of the demo path, at desktop and phone sizes (`A11Y_PHONE=1`): 0 violations on
-  2026-11-23. Automated checks find only some problems.
+- **Designed for older eyes.** Atkinson Hyperlegible (drawn by the Braille Institute for low-vision readers), 18 px
+  text with two larger sizes, 48 px targets. `npm run a11y` runs axe-core (WCAG 2.1 A, AA, best practices) on all eight
+  demo screens, desktop and phone (`A11Y_PHONE=1`): 0 violations on 2026-11-23. Automated checks find only some problems.
 - **Scenarios are data** (`app/src/content/*.json`). Each one has stages ("days"), red flags with explanations,
   scripted fallback lines and tips quoted from FBI alerts. A validator rejects real-looking links and phone numbers.
 
@@ -161,8 +162,9 @@ check with the company yourself.
   address) is no longer a sign, because a real delivery text was getting "be careful".
 - **Screenshots** are read by Nano through image input, then the words get the same check as pasted text. In
   sets 3 to 5, 23 of 24 screenshots were read word for word. Reading takes longer: 20.9 s for a three-bubble screenshot in the recorded clip.
-- Without Nano, code checks alone, and the page says so. That flags fewer scams (the "code only" column).
-- About 5 s per pasted message on this laptop. Raw outputs: `app/eval/checker-*.json`.
+- Without Nano, code checks alone (the "code only" column). About 5 s per message with Nano. Raw: `app/eval/checker-*.json`.
+- **How likely:** replaying the saved Nano answers for all 120 messages through today's code, 33 of 72 scams are "very
+  likely" from the message alone, so they get no questions; no everyday message is "likely" or above (3 of 48 "possible").
 
 ## Run it
 
@@ -188,11 +190,9 @@ should play the scammer.
 - Done and verified in Chrome: all three scenarios end to end with Gemini Nano on-device, the scripted fallback, coach
   and test modes, the debrief, and the ledger. With the network cut, a whole game still plays, and the debrief falls
   back from the cloud to Nano (verified in Spanish).
-- Deployed to Firebase Hosting and verified there, and on localhost, against a live Firebase project (Gemini
-  Developer API, `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise, enforcement on): the cloud debrief
-  and the drill builder. When Google's free tier is busy it rejects
-  long answers, so a drill is built in three short requests (outline, days, messages). Each is retried, and finished
-  steps are kept, so pressing **Build** again continues where it stopped.
+- Deployed to Firebase Hosting and verified there against a live Firebase project (Gemini Developer API,
+  `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise, enforcement on). When the free tier is busy it rejects
+  long answers, so a drill is built in three short, retried requests, and pressing **Build** again continues.
 
 ## Licence
 

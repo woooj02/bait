@@ -5,12 +5,12 @@ import { cleanTranscript, decide, PRACTICE_FOR, SIGNS, type CheckResult } from "
 import { store } from "../store";
 import { keepMessagePractice, MESSAGE_PRACTICE_ID, practiceFromMessage } from "../engine/practice";
 import { CHANNEL_LABEL, draftReport, FTC_SCAMMED, recoverySteps, reportText, type Channel } from "../engine/report";
+import { asksAtOnce, asksQuestions, contextOf, LEVELS, levelOf, MAX_QUESTIONS, messageScore, nextQuestion, QUESTIONS, SURE, totalScore, typeFor, type Reply } from "../engine/followup";
 
 const ext = (href: string, text: string) => h("a", { href, target: "_blank", rel: "noopener" }, text);
 
 /** "Report it": the details a report asks for, filled in from the message on this computer, ready to paste. */
-function reportCard(r: CheckResult): HTMLElement {
-  const sure = r.level === "scam";
+function reportCard(r: CheckResult, sure: boolean): HTMLElement {
   const d = draftReport(r.text, r);
   let channel: Channel = "text", lost = false;
   const box = h("textarea", { rows: 4, class: "report-text", "aria-label": "Your report, ready to paste" }) as HTMLTextAreaElement;
@@ -59,13 +59,16 @@ const EXAMPLES = [
   { label: "A toll text", text: "Toll Services: You have an unpaid toll balance of $4.15. Pay within 12 hours to avoid a late fee: ezdrive-tolls.top/pay" },
   { label: "A late-night grandchild", text: "Grandma it's me, I'm in trouble and I lost my phone. I need $2,500 for a lawyer tonight. Please don't tell Mom, can you get gift cards?" },
   { label: "A sign-in code", text: "Your verification code is 482913. Don't share it with anyone. We will never ask for this code." },
+  { label: "A new number", text: "Hi Grandpa, it's me! I got a new number, so save this one. I'll text you later ❤️" },
 ];
 
-const LEVEL = {
-  scam: { title: "This looks like a scam", cls: "lvl-scam", icon: "⛔" },
-  careful: { title: "Be careful with this one", cls: "lvl-careful", icon: "⚠️" },
-  none: { title: "No common warning signs found", cls: "lvl-none", icon: "✓" },
-} as const;
+/** What the meter is based on, in words: "From 2 warning signs in the message and one of your answers." */
+function basis(signs: number, told: number): string {
+  const n = (k: number, one: string, many: string) => (k === 1 ? `one ${one}` : `${k} ${many}`);
+  if (signs && told) return `From ${n(signs, "warning sign", "warning signs")} in the message and ${n(told, "of your answers", "of your answers")}.`;
+  if (told) return `From ${n(told, "of your answers", "of your answers")}. The message's own words showed no warning sign.`;
+  return signs ? `From ${n(signs, "warning sign", "warning signs")} in the message.` : "No warning signs in the message.";
+}
 
 type Shot = { mimeType: "image/png" | "image/jpeg"; data: string; url: string };
 
@@ -117,10 +120,89 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
 
   const show = (r: CheckResult, how: HTMLElement, picture?: string) => {
     clear(out);
-    const lv = LEVEL[r.level];
-    const practise = PRACTICE_FOR[r.scamType] ? store.find(PRACTICE_FOR[r.scamType]!) : undefined;
-    out.append(h("section", { class: `card result ${lv.cls}` },
-      h("div", { class: "result-head" }, h("span", { class: "lvl-icon", "aria-hidden": "true" }, lv.icon), h("h2", {}, lv.title)),
+    const answers: Partial<Record<string, Reply>> = {};
+    const all = Object.values(QUESTIONS).flat();
+    let asking = asksAtOnce(r);
+    const card = h("section", { class: "card result" });
+    const head = h("div", { class: "result-head" });
+    const meter = h("div", { class: "likely" });
+    const ask = h("div", { class: "ask" });
+    const todo = h("div", {}), practiseSlot = h("div", {}), reportSlot = h("div", {});
+    let reportFor: boolean | null = null;
+
+    const refresh = (focusNext = false) => {
+      const score = totalScore(r, answers), lv = levelOf(score), L = LEVELS[lv];
+      const told = Object.entries(answers).filter(([id, a]) => (all.find((q) => q.id === id)?.answers[a!].points ?? 0) > 0).length;
+      card.className = `card result ${L.cls}`;
+      clear(head); head.append(h("span", { class: "lvl-icon", "aria-hidden": "true" }, L.icon), h("h2", {}, L.title));
+      clear(meter);
+      const signs = r.found.length;
+      meter.append(
+        h("div", { class: "meter", role: "meter", "aria-label": "How likely it is a scam", "aria-valuemin": 0, "aria-valuemax": 3, "aria-valuenow": lv, "aria-valuetext": L.title },
+          ...LEVELS.map((x, i) => h("span", { class: `seg${i <= lv ? ` on lv-${lv}` : ""}` }))),
+        h("div", { class: "meter-scale", "aria-hidden": "true" }, ...LEVELS.map((x, i) => h("span", { class: i === lv ? "now" : "" }, x.short))),
+        h("p", { class: "small muted" }, basis(signs, told), !asksQuestions(r) ? " That's clear enough without questions." : " A rough guide, not a measured chance."));
+
+      clear(ask);
+      const q = asking ? nextQuestion(r, answers) : null;
+      const asked = Object.keys(answers);
+      if ((asking && q) || asked.length) {
+        ask.append(h("h3", {}, "Questions only you can answer"),
+          h("p", { class: "small muted" }, "Bait can't see who sent this or what happened before. Your answers stay on this computer, and they can only add warning signs, never remove one."));
+        for (const id of asked) {
+          const qq = all.find((x) => x.id === id)!, e = qq.answers[answers[id]!];
+          ask.append(h("div", { class: `answered${e.points > 0 ? " raised" : ""}` },
+            h("div", { class: "small muted" }, qq.ask, " ", h("strong", {}, answers[id] === "yes" ? "Yes" : answers[id] === "no" ? "No" : "Not sure")),
+            h("div", {}, e.points > 0 ? "🚩 " : "", e.note)));
+        }
+        if (q) {
+          const text = h("p", { class: "q-text", tabindex: -1 }, q.ask);
+          const pick = (a: Reply) => { answers[q.id] = a; refresh(true); };
+          ask.append(h("div", { class: "question" },
+            h("div", { class: "small muted" }, `Question ${asked.length + 1} of up to ${MAX_QUESTIONS}`), text,
+            h("div", { class: "q-buttons" },
+              h("button", { class: "btn", on: { click: () => pick("yes") } }, "Yes"),
+              h("button", { class: "btn", on: { click: () => pick("no") } }, "No"),
+              h("button", { class: "btn", on: { click: () => pick("unsure") } }, "Not sure"))));
+          if (focusNext) text.focus({ preventScroll: true });
+        } else if (asked.length) {
+          ask.append(h("p", { class: "q-done", tabindex: -1 }, score >= SURE && messageScore(r) < SURE ? "That's enough to be sure. See what to do below." : "Thanks. That's all the questions for this message."));
+          if (focusNext) (ask.querySelector(".q-done") as HTMLElement).focus({ preventScroll: true });
+        }
+      } else if (asksQuestions(r)) {
+        ask.append(h("button", { class: "btn", on: { click: () => { asking = true; refresh(true); } } }, "Not sure? Answer a few quick questions"));
+      }
+
+      clear(todo);
+      if (lv > 0) todo.append(h("h3", {}, "What to do"),
+        h("ul", { class: "tips" },
+          h("li", {}, "Don't reply, click links or call numbers in the message."),
+          h("li", {}, "Check it yourself: contact the company or person using a number or website you already know."),
+          h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash.")),
+        h("p", { class: "small muted" }, "Sources: ", h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", target: "_blank", rel: "noopener" }, "FTC: spam text messages"), " · ",
+          h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams")));
+      else if (!signs) todo.append(h("p", {}, "That doesn't prove it's safe. If it asks for money, codes or personal details, check with someone you trust first."));
+
+      clear(practiseSlot);
+      const type = lv > 0 ? typeFor(r) : "none";
+      const practise = PRACTICE_FOR[type] ? store.find(PRACTICE_FOR[type]!) : undefined;
+      if (practise && opts.practiseBase) practiseSlot.append(h("div", { class: "practise-row" },
+        h("a", { class: "btn", href: `${opts.practiseBase}#/play/${practise.id}`, target: "_blank", rel: "noopener" }, `Practise this kind of scam: ${practise.title} ↗`),
+        h("span", { class: "small muted" }, "Opens Bait in a new tab. Your message isn't sent there.")));
+      else if (practise && r.text) practiseSlot.append(h("div", { class: "practise-row" },
+        h("button", { class: "btn primary", on: { click: () => { keepMessagePractice(practiceFromMessage(r.text, practise)); location.hash = `#/play/${MESSAGE_PRACTICE_ID}`; } } },
+          "▶ Practise replying to this message"),
+        h("span", { class: "small muted" }, "See where it leads, safely. It stays on this computer. Or try the full practice: ",
+          h("a", { href: `#/play/${practise.id}` }, practise.title), ".")));
+
+      // The report keeps what was typed in it; it's rebuilt only when it appears or its heading changes.
+      // An unasked-for code means "change your password", not "report a scam", unless someone asked for the code.
+      const reportable = lv > 0 && (contextOf(r) !== "code" || answers.wants_code === "yes" || r.level !== "none");
+      const want = reportable ? lv >= 2 : null;
+      if (want !== reportFor) { reportFor = want; clear(reportSlot); if (want !== null) reportSlot.append(reportCard(r, want)); }
+    };
+
+    const parts = [head, meter, ask,
       r.text && picture
         ? h("div", { class: "read-row" }, marked("p", "msg-text", r.text, r.found.map((f) => f.quote)),
             h("figure", {}, h("img", { src: picture, alt: "The screenshot you added" }), h("figcaption", {}, "Your screenshot, read by Gemini Nano on this computer")))
@@ -131,25 +213,13 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
             return h("li", {}, h("strong", {}, "🚩 ", sign.label), h("div", { class: "small" }, "“", f.quote, "” · ", sign.why),
               h("div", { class: "when" }, f.by === "model" ? "Found by Gemini Nano, and its quote checked by code" : "Found by code"));
           }))
-        : h("p", {}, "That doesn't prove it's safe. If it asks for money, codes or personal details, check with someone you trust first."),
-      r.level !== "none" ? h("div", {}, h("h3", {}, "What to do"),
-        h("ul", { class: "tips" },
-          h("li", {}, "Don't reply, click links or call numbers in the message."),
-          h("li", {}, "Check it yourself: contact the company or person using a number or website you already know."),
-          h("li", {}, "Never pay someone who contacted you with gift cards, crypto, a wire or cash.")),
-        h("p", { class: "small muted" }, "Sources: ", h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", target: "_blank", rel: "noopener" }, "FTC: spam text messages"), " · ",
-          h("a", { href: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", target: "_blank", rel: "noopener" }, "FTC: phishing scams"))) : null,
-      practise && opts.practiseBase ? h("div", { class: "practise-row" },
-        h("a", { class: "btn", href: `${opts.practiseBase}#/play/${practise.id}`, target: "_blank", rel: "noopener" }, `Practise this kind of scam: ${practise.title} ↗`),
-        h("span", { class: "small muted" }, "Opens Bait in a new tab. Your message isn't sent there.")) :
-      practise && r.text ? h("div", { class: "practise-row" },
-        h("button", { class: "btn primary", on: { click: () => { keepMessagePractice(practiceFromMessage(r.text, practise)); location.hash = `#/play/${MESSAGE_PRACTICE_ID}`; } } },
-          "▶ Practise replying to this message"),
-        h("span", { class: "small muted" }, "See where it leads, safely. It stays on this computer. Or try the full practice: ",
-          h("a", { href: `#/play/${practise.id}` }, practise.title), ".")) : null,
-      h("div", { class: "explain-meta small muted" }, how, "A second opinion, not a guarantee.")));
-    if (r.level !== "none") out.append(reportCard(r));
-    reveal(out.querySelector(".result"));
+        : null,
+      todo, practiseSlot,
+      h("div", { class: "explain-meta small muted" }, how, "A second opinion, not a guarantee.")];
+    card.append(...parts.filter((x): x is HTMLElement => !!x));
+    refresh();
+    out.append(card, reportSlot);
+    reveal(card);
   };
   // The answer can land below the fold on a laptop screen: bring it into view, gently unless motion is reduced.
   const reveal = (el: Element | null) => el?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
