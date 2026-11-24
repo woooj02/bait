@@ -1,5 +1,5 @@
 import { initializeApp, type FirebaseApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+import { getToken, initializeAppCheck, ReCaptchaEnterpriseProvider, type AppCheck } from "firebase/app-check";
 
 // Each value is read by its full name, never through `const env = import.meta.env`: that form makes Vite copy every
 // VITE_ variable into the public bundle, including the App Check debug token. `npm run build` checks for it.
@@ -27,6 +27,7 @@ export function cloudConfigured(): boolean {
 }
 
 let app: FirebaseApp | null = null;
+let appCheck: AppCheck | null = null;
 
 export function getFirebaseApp(): FirebaseApp {
   if (app) return app;
@@ -39,7 +40,14 @@ export function getFirebaseApp(): FirebaseApp {
       const token = import.meta.env.VITE_APPCHECK_DEBUG_TOKEN;
       if (token) (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string }).FIREBASE_APPCHECK_DEBUG_TOKEN = token;
     }
-    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(import.meta.env.VITE_APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    appCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(import.meta.env.VITE_APPCHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
   }
   return app;
+}
+
+/** Gets the App Check token before the first cloud call, which otherwise waits about 2.5 s for reCAPTCHA. Called
+ *  only once the person has chosen a cloud feature, so a Gemini Nano player makes no request at all. */
+export function warmAppCheck(): void {
+  getFirebaseApp();
+  if (appCheck) void getToken(appCheck).catch(() => {});
 }

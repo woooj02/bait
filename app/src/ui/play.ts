@@ -3,6 +3,7 @@ import { fish, shortKind } from "./art";
 import { PARTNER_NAME } from "./home";
 import { store } from "../store";
 import { observe, scammerTurn, stats, deviceStatus, holdPrivate } from "../ai";
+import { warmAppCheck } from "../firebase";
 import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
 import { mergeObservation } from "../engine/backstop";
 import { cannedLine, cleanScammerMessage, scammerPrompt } from "../engine/prompts";
@@ -39,6 +40,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
   let partner = pb.privateMessage ? (store.settings.partner === "scripted" ? "scripted" : "on_device") : store.settings.partner ?? "scripted";
   if (partner === "on_device" && (await deviceStatus()) !== "available") partner = "scripted";
   holdPrivate(pb.privateMessage ? pb.opener : null);
+  if (partner === "in_cloud") warmAppCheck();
   const coach = store.settings.coach;
 
   // A log: read out as messages arrive, and focusable so keyboard users can scroll it.
