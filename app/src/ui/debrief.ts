@@ -28,7 +28,9 @@ export function renderDebrief(root: HTMLElement): void {
   const seen = sum.flags.filter((f) => f.shownAt !== null);
   const unseen = sum.flags.filter((f) => f.shownAt === null);
   const cloudPartner = s.turns.some((t) => t.source === "in_cloud");
-  const repliesSent = cloudPartner ? s.turns.filter((t) => t.from === "player").length : 0;
+  // Replies note whether they went to the cloud (a game can move to Nano midway). Older saved games don't: count them all.
+  const replies = s.turns.filter((t) => t.from === "player");
+  const repliesSent = replies.some((t) => t.source) ? replies.filter((t) => t.source === "in_cloud").length : cloudPartner ? replies.length : 0;
 
   const track = h("ol", { class: "track", "aria-label": "The steps of this scam" }, ...pb.stages.map((st, i) => {
     const here = i + 1 === sum.stageReached;

@@ -2,7 +2,7 @@ import { h, clear, marked, sleep } from "./dom";
 import { fish, shortKind } from "./art";
 import { PARTNER_NAME } from "./home";
 import { store } from "../store";
-import { observe, scammerTurn, stats, deviceStatus, holdPrivate, CloudBusyError, cloudBackupModel } from "../ai";
+import { observe, scammerTurn, stats, ledger, deviceStatus, prepareDevice, holdPrivate, CloudBusyError, cloudBackupModel } from "../ai";
 import { warmAppCheck } from "../firebase";
 import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
 import { mergeObservation } from "../engine/backstop";
@@ -41,6 +41,9 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
   if (partner === "on_device" && (await deviceStatus()) !== "available") partner = "scripted";
   holdPrivate(pb.privateMessage ? pb.opener : null);
   if (partner === "in_cloud") warmAppCheck();
+  // In the cloud, Gemini Nano is the way out of the free quota: asked once here, offered when the quota runs out.
+  const nanoSt = partner === "in_cloud" ? await deviceStatus() : "unavailable";
+  const cloudBefore = ledger.cloudCount();
   const coach = store.settings.coach;
 
   // A log: read out as messages arrive, and focusable so keyboard users can scroll it.
@@ -95,8 +98,10 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
   root.append(h("div", { class: "play" }, head, phone, side));
 
   const drawCounter = () => {
-    counter.textContent = partner === "in_cloud"
-      ? `${stats.cloud} request${stats.cloud === 1 ? "" : "s"} sent to the cloud`
+    // Counted like the top bar's receipt: a request that failed (the free limit) still left this computer.
+    const sent = ledger.cloudCount() - cloudBefore;
+    counter.textContent = partner === "in_cloud" || sent > 0
+      ? `${sent} request${sent === 1 ? "" : "s"} sent to the cloud${partner === "on_device" ? " before the switch · the rest stays on this computer" : ""}`
       : partner === "on_device" ? `${stats.onDevice} AI call${stats.onDevice === 1 ? "" : "s"} on this computer · 0 bytes of your replies sent` : "0 bytes of your replies sent";
   };
 
@@ -153,6 +158,40 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
 
   const showNote = (text: string) => { note.hidden = false; note.className = "note card small"; note.textContent = text; };
 
+  // When the free cloud quota runs out, the rest of the game can move to Gemini Nano on this computer: no limit,
+  // and the replies from then on stay here. Built once, so a download in progress keeps its button.
+  let nanoOffer: HTMLElement | null = null;
+  const offerNano = () => {
+    if (partner !== "in_cloud" || !["available", "downloadable", "downloading"].includes(nanoSt)) return;
+    if (!nanoOffer) {
+      const ready = nanoSt === "available";
+      const b = h("button", { class: "btn small" }, ready ? "Continue with Gemini Nano on this computer" : "Download Gemini Nano and continue on this computer") as HTMLButtonElement;
+      const status = h("span", { class: "small muted", role: "status" }, ready ? "" : "One time, about 4 GB, from Chrome.");
+      b.addEventListener("click", async () => {
+        b.disabled = true;
+        try {
+          if ((await deviceStatus()) !== "available") {
+            status.textContent = "Keep playing meanwhile: the script answers until Nano is ready.";
+            await prepareDevice((p) => { b.textContent = `Downloading Gemini Nano…${p > 0 ? ` ${Math.round(p * 100)}%` : ""}`; });
+            for (let i = 0; i < 10 && (await deviceStatus()) !== "available"; i++) await sleep(1000);
+            if ((await deviceStatus()) !== "available") throw new Error("Chrome hasn't made it ready yet");
+          }
+          partner = "on_device";
+          store.settings.partner = "on_device"; store.saveSettings();
+          partnerChip.className = "where dev"; partnerChip.textContent = `🔒 Scammer: ${PARTNER_NAME.on_device}`;
+          note.hidden = true; delete note.dataset.cloud;
+          list.append(h("div", { class: "note-chip in-chat" }, "🔒 From here on Gemini Nano plays the scammer on this computer. Your replies stay here."));
+          drawCounter();
+        } catch (err) {
+          b.disabled = false; b.textContent = "Try the download again";
+          status.textContent = `The download didn't finish (${(err as Error).message}). The game goes on meanwhile.`;
+        }
+      });
+      nanoOffer = h("div", { class: "row nano-switch" }, h("span", {}, "Gemini Nano can play the scammer on this computer instead, with no limit."), b, status);
+    }
+    note.append(nanoOffer);
+  };
+
   async function scammerMove() {
     setBusy(true);
     const t0 = performance.now();
@@ -189,6 +228,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
           ? busy ? `${(err as Error).message} This message comes from the script; the next one tries Gemini again.`
             : `Gemini in the cloud didn't answer in time (${(err as Error).message}). This message comes from the script; the next one tries Gemini again.`
           : `Gemini Nano had a problem (${(err as Error).message}). This message comes from the script.`);
+        if (busy) offerNano();
       }
       if (!text) { text = cannedLine(s, pb); fallback = true; source = "scripted"; }
     } else text = cannedLine(s, pb);
@@ -214,6 +254,9 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     const obs = mergeObservation(text, model, lastScammer);
     const before = s.reveals.length;
     recordPlayer(s, pb, text, obs);
+    // Each reply notes whether it went to the cloud, so the debrief counts right after a switch to Nano.
+    const mine = [...s.turns].reverse().find((t) => t.from === "player");
+    if (mine && partner === "in_cloud") mine.source = "in_cloud";
     // Coach mode: the words that gave something away light up in the player's own bubble.
     const leaked = s.reveals.slice(before);
     if (coach && leaked.length && lastPlayerBubble?.firstElementChild) {
