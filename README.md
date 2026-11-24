@@ -29,7 +29,7 @@ Two more things, for the moments outside practice:
   alert travels inside the link itself, so a daughter can turn an FBI warning into a drill and text it to her dad.
   The link holds only the scenario, never replies or results, and Bait re-checks a shared drill like a fresh one.
 
-![Checking a screenshot of a made-up "new number" text: Gemini Nano read it on this computer and highlighted three warning signs](docs/check-screenshot.jpg)
+![Checking a screenshot of a made-up "new number" text: Gemini Nano read it on this computer in 19 s with 0 bytes sent, found four warning signs, and the meter says "very likely"](docs/check-screenshot.jpg)
 
 *A real run: a made-up "Hi Mom, new number" screenshot, read and checked by Gemini Nano in 19.7 s with 0 bytes sent.
 Each warning sign quotes the message, and code checked that the quote is really there.*
