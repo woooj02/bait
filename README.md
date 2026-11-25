@@ -6,9 +6,9 @@ reply as yourself. Bait shows the red flags as they appear and builds a live lis
 about you**. At the end, a debrief shows where you stopped, what you gave away, and what the FBI says to do.
 
 The scammer and the reply checker run **on your own computer** (Gemini Nano in Chrome, through Firebase AI Logic).
-People overshare in practice, just as they do for real, so your replies never leave the device. The cloud model is
-used only for public data: turning a published scam alert into a new drill, and explaining your result in your
-language.
+People overshare in practice, just as they do for real, so with Nano your replies never leave the device. Otherwise
+the cloud gets public data only (a scam alert turned into a drill, your result explained in your language), plus
+your replies only if you choose it to play the scammer: Bait asks first and lists every request on your receipt.
 
 Two more things, for the moments outside practice:
 
