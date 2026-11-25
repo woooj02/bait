@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkPrompt, codeSigns, decide , cleanTranscript, onlyRealSites } from "../src/engine/check";
+import { draftReport } from "../src/engine/report";
 
 describe("message checker", () => {
   it("keeps a model's sign only when its quote is really in the message", () => {
@@ -262,5 +263,29 @@ describe("Nano's quotes on business notices (written dev set, 2026-11-24)", () =
     expect(nano("Your power will be disconnected tonight because your bill was not updated. Call (312) 555-0147", [{ id: "remote_fix", quote: "Call (312) 555-0147" }])).toBe("scam");
     expect(nano("Your account is blocked. Click here to login your PAN number", [{ id: "asks_secrets", quote: "click here to login your PAN number" }])).toBe("scam");
     expect(nano("Hi Mum, new number. Can you send me $300?", [{ id: "impersonation", quote: "Hi Mum, new number" }])).not.toBe("none");
+  });
+});
+
+describe("payment apps between people (a judge's case, 2026-11-24)", () => {
+  const level = (t: string) => decide(t, null).level;
+  it("a payment app alone is a weak sign, none when settling up, strong with a payment-app trick", () => {
+    expect(level("Hey, the couch is yours for $150. Can you send it through Zelle to 303-555-0147? I'll have it ready Saturday.")).toBe("careful");
+    expect(level("Thanks for picking up the couch! Please Zelle me the $150 when you get a chance.")).toBe("none");
+    expect(level("Can you Venmo me $22 for dinner last night?")).toBe("none");
+    expect(level("Bank of America: To stop this payment, send the funds to yourself through Zelle now.")).toBe("scam");
+    expect(level("I accidentally sent you $500 on Cash App, please send it back")).toBe("scam");
+    expect(level("Grandma it's me. Please buy Google Play cards and don't tell mom")).toBe("scam");
+  });
+  it("a deposit to hold something, or insisting on one payment app, is the payment-app trick of pet and ticket scams", () => {
+    expect(level("The puppy is ready! $400 deposit by Cash App holds him, the rest when he arrives.")).toBe("scam");
+    expect(level("Concert tickets, two left, $180 each. Zelle only, I'll send them after payment.")).toBe("scam");
+    expect(level("The plumber said $120. I'll pay him and you can send me half on Zelle.")).toBe("none");
+  });
+  it("the report names who they claimed to be, not the app they want paid through", () => {
+    const claimed = (t: string) => draftReport(t, decide(t, null)).claimed;
+    expect(claimed("Hey, the couch is yours for $150. Can you send it through Zelle to 303-555-0147?")).toBeNull();
+    expect(claimed("Grandma it's me. Please buy Google Play cards and don't tell mom")).toBe("a family member");
+    expect(claimed("Please buy Google Play cards to pay the fee")).not.toBe("Google");
+    expect(claimed("Your Zelle account is on hold. Verify your identity here: zelle-verify-help.com")).toBe("Zelle");
   });
 });

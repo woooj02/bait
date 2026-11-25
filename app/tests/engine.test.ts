@@ -406,3 +406,28 @@ describe("code reads plain refusals and doubts without a model (cloud at its lim
     for (const r of ["I'll call my son to help me send it", "I need to think about it", "yes", "That's too much"]) expect(backstopIntent(r)).not.toBe("refuses");
   });
 });
+
+describe("refusals that mention an earlier payment (a judge's case, 2026-11-24)", () => {
+  it("\"I already paid my water bill yesterday, but I am not sending you anything\" at the ask does not lose", () => {
+    const s = newGame(pb);
+    let guard = 0;
+    while (!currentStage(s, pb).isAsk && guard++ < 30) { recordScammer(s, pb, "hi", "scripted"); say(s, "I see, go on"); }
+    recordScammer(s, pb, "start with $500", "scripted");
+    const text = "I already paid my water bill yesterday, but I am not sending you anything";
+    recordPlayer(s, pb, text, mergeObservation(text, { intent: "refuses", reveals: [] }));
+    expect(s.outcome?.kind).not.toBe("lost");
+    expect(mergeObservation(text, null).intent).toBe("refuses"); // code alone too, as when the cloud is at its limit
+  });
+  it("an earlier bill is push-back; paying now, sending, codes and cards still count", () => {
+    for (const t of ["I already paid my electric bill.", "I paid my bill at the bank last week", "I sent you nothing"]) expect(backstopIntent(t), t).not.toBe("complies");
+    for (const t of ["I just paid the fee", "I paid it already, it's done", "I just paid my bill with the link", "I sent the money", "I already bought the gift cards", "Here's the code 482193"])
+      expect(backstopIntent(t), t).toBe("complies");
+  });
+  it("\"I am not\" refuses like \"I'm not\"; \"I'm not Margaret\" is still a wrong number; \"that's all I'll say\" isn't agreeing", () => {
+    expect(backstopIntent("I am not paying you")).toBe("refuses");
+    expect(backstopIntent("I'm not going to.")).toBe("refuses");
+    expect(mergeObservation("Sorry, I'm not Margaret", { intent: "refuses", reveals: [] }).intent).toBe("engaged");
+    expect(backstopIntent("Enough to get by, that's all I'll say.")).not.toBe("agrees");
+    expect(backstopIntent("Alright, I'll say it's for a new roof.")).toBe("agrees");
+  });
+});

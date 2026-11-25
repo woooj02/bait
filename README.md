@@ -115,6 +115,8 @@ Set 2 showed version 1 had learned the dev set's wording ("The cash is in an env
 talk). Version 2 asks Nano four yes/no questions (did they already do it, will they, are they saying no, do they doubt
 it); code combines them and keeps a "doubt" only if it shows in the player's words. On set 3 it found 73% of personal
 details (62% of its flags right). A read-out code it missed is now a rule; the table predates that. 2.9 s per reply.
+A judge found "I already paid my water bill yesterday, but I am not sending you anything" lost the game (code's
+"paid" beat Nano's "refuses"). Paying your own bill earlier is now push-back; "I just paid the fee" still loses.
 
 **Scammer:** 45 samples (3 per stage across all three scenarios, one in three right after the player pushed back).
 Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. Plain-code
@@ -123,7 +125,6 @@ checks caught 6 bad lines: 4 claimed the player's town or grandson as the scamme
 contained that moment. The game now enforces it. On the turn that may end a stage, a line that skips the moment, or
 repeats an earlier message, is replaced by the stage's scripted line, labelled "script (AI skipped this step)". A red
 flag lights only when the scammer's words show it. Average 3.1 s per message.
-
 Limits: the labels are mine, the sets are small, and the replies are written, not collected from real users.
 
 **Message checker** ("Check a message"). Each written set has 12 scams and 8 everyday texts, some deliberately hard.
@@ -141,16 +142,13 @@ once, so each row is the checker before that row's fixes. Every set was committe
 | 6 | 8 of 12 | **12 of 12** | 7 | 0 of 8 | 2 |
 | **7: the shipped checker, no changes after it** | 9 of 12 | **10 of 12** | 9 | 0 of 8 | 0 |
 
-Set 7's misses (a "cash giveaway" asking for your address, a job "shortlist") showed no sign to Nano: that's where
-the follow-up questions help ("Did you enter a contest?").
+Set 7's misses (a "cash giveaway", a job "shortlist") showed no sign even to Nano: the follow-up questions cover those.
 - On the dev set Nano alone called 5 of 8 everyday messages scams ("tomorrow" as pressure). So code checks every sign
   Nano names: the quote must be in the message and able to show that sign. Dev false alarms went from 5 to 0.
-- Misses were mostly narrow word lists ("Google Play cards"); each became a unit test. Code alone, all most visitors
-  have, still flags 9 of 12 on set 7: word lists don't generalize the way Nano's reading does.
 - **Screenshots** are read by Nano through image input, then checked like pasted text: in sets 3 to 7, 31 of 32 were
   read word for word, in 20.9 s for three bubbles (text: about 5 s).
-- **How likely:** replaying the saved Nano answers for all 160 messages through today's code, 42 of 96 scams are "very
-  likely" from the message alone, so they get no questions; no everyday message is "likely" or above (5 of 64 "possible").
+- **How likely:** replaying the saved Nano answers for all 160 messages through today's code, 45 of 96 scams are "very
+  likely" from the message alone, so they get no questions; no everyday message is "likely" or above (1 of 64 "possible").
 
 **Real texts** (2026-11-24): 15,493 English scam texts people reported ([IMC'25 smishing dataset](https://github.com/reportsmishing/Smishing-Dataset-IMC25),
 Agarwal et al., CC BY 4.0; its privacy tags such as `<URL>` filled with neutral stand-ins) and 4,827 everyday texts
@@ -164,10 +162,13 @@ Agarwal et al., CC BY 4.0; its privacy tags such as `<URL>` filled with neutral 
 | Set 3: 50 + 50 more, after fixing what caused those 8 | 30 of 50 | **32 of 50** | 22 | 2 of 50 |
 | Set 4: 50 + 50 more, after the code-only round | 33 of 50 | **34 of 50** | 16 (code only: 10) | 1 of 50 |
 
-The 8 false alarms were Nano quoting everyday timing ("Wait 2 min", "call me"): a quote must now press the reader.
-Most misses read like an ordinary notice once the dataset's privacy filter removed the link ("Please visit").
-Of 40 held-out written business notices (bills, sign-in codes, deliveries), neither flagged any. **What Gemini Nano
-adds** (set 4): of 23 scams code alone rated "possible", Nano + code called 5 a scam; of 17 code missed, it flagged 1.
+The 8 false alarms were Nano quoting everyday timing ("Wait 2 min"): a quote must now press the reader. Of 40
+held-out written business notices (bills, sign-in codes, deliveries), neither flagged any. **What Gemini Nano adds**
+(set 4): of 23 scams code alone rated "possible", Nano + code called 5 a scam; of 17 code missed, it flagged 1.
+A judge found a couch sale paid by Zelle called "likely a scam": payment apps are now a weak sign unless the message
+uses a payment-app trick (send it to yourself, a refund, a deposit to hold); gift cards, crypto and wires stay strong.
+On 30 payment-app texts written after that fix and scored once (`app/tests/check-payapps.json`), everyday ones called
+a scam went 6 of 20 → 0; scams flagged 9 of 10 either way. No saved real or written set changed.
 
 ## Run it
 
@@ -190,9 +191,8 @@ download (about 4 GB); without it, the first game asks whether Gemini in the clo
 
 - Verified in Chrome: all three scenarios with Gemini Nano, the cloud and the script, coach and test modes, the debrief
   and the ledger. With the network cut, a whole game still plays and the debrief falls back to Nano (in Spanish).
-- Deployed to Firebase Hosting and verified there against a live Firebase project (Gemini Developer API,
-  `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise, enforcement on). Its free tier allows 15 requests a
-  minute for everyone together; past that, Bait uses `gemini-3.1-flash-lite` (own quota, slower) and says so.
+- Live on Firebase Hosting (Gemini Developer API, `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise
+  enforced). The free tier's 15 requests a minute are shared; past that, `gemini-3.1-flash-lite` (slower) takes over.
 
 ## Licence
 

@@ -218,6 +218,20 @@ export function lookalikeHost(text: string): string | null {
 
 export const STRONG = new Set(["odd_payment", "asks_secrets", "secrecy", "remote_fix"]);
 
+/** Zelle, Venmo, Cash App and PayPal are normal between people who know each other ("Zelle me for dinner"); gift
+ *  cards, crypto, wires and cash by courier never are (FTC). A payment app alone is a weak sign ("be careful", then
+ *  the questions), strong with a classic payment-app trick (send it to yourself, a refund, an overpayment), and no
+ *  sign when settling up. Found by a judge (2026-11-24): a couch sale paid by Zelle was "likely a scam". */
+const HARD_PAY = /\b(?:gift ?cards?|(?:google )?play cards?|apple cards?|itunes|steam cards?|bitcoin|btc|crypto\w*|usdt|wire|western union|moneygram|prepaid|safe account|atm|gold|coins?|(?:move|transfer) (?:all )?(?:your )?(?:money|funds|savings)|cash\b[^.!?]{0,25}\b(?:courier|driver|mail|envelope|box|pick ?up from you))\b/i;
+const P2P_TRICK = /\b(?:to yourself|your own (?:account|number|name)|secure (?:your )?(?:funds|money|account)|revers\w*|refund\w*|overpa\w*|(?:send|pay|return) (?:it |the (?:rest|difference|extra) |(?:the )?\$?\d[\d,]* )?back|business account|upgrade (?:your|to (?:a|the)) (?:account|plan)|(?:limit|hold|block)\w* on your|(?:zelle|venmo|cash ?app) only|only (?:take|accept|do|use) (?:zelle|venmo|cash ?app)|(?:can'?t|cannot|won'?t|don'?t) (?:do|take|accept|use) paypal|no paypal|deposit\b[^.!?]{0,30}\b(?:holds?|reserves?|secures?))\b/i;
+const SETTLE_UP = /\b(?:for|from) (?:the |last night'?s |our |my |your )?(?:dinner|lunch|breakfast|brunch|drinks?|groceries|pizza|coffee|tab|split|share|half)\b|\bsplit (?:it|the|this)\b|\b(?:my|your) (?:half|share)\b|\b(?:me|you) half\b|when you get a (?:chance|sec|minute)|\bpay(?:ing)? you back\b|\bi owe you\b|\bthanks? (?:you )?for (?:picking|getting|grabbing|covering|buying|dinner|lunch)\b/i;
+export type PaymentWeight = "strong" | "weak" | "none";
+export const paymentWeight = (text: string): PaymentWeight =>
+  // A payment app from a relative's "new number" is the FTC's family-emergency scam: strong.
+  HARD_PAY.test(text) || P2P_TRICK.test(text) || NEW_NUMBER.test(text) ? "strong" : SETTLE_UP.test(text) ? "none" : "weak";
+/** A sign's weight in the verdict and the meter: 3 for a strong sign, 1 otherwise. */
+export const isStrong = (f: Found, text: string): boolean => STRONG.has(f.id) && (f.id !== "odd_payment" || paymentWeight(text) === "strong");
+
 /** Joins the model's answer with code's checks. The model's signs count only if their quote is in the message. */
 export function decide(text: string, model: { signs?: { id: string; quote: string }[]; scam_type?: string } | null): CheckResult {
   const found = new Map<string, Found>();
@@ -228,8 +242,9 @@ export function decide(text: string, model: { signs?: { id: string; quote: strin
   for (const f of codeSigns(text)) if (!found.has(f.id)) found.set(f.id, f);
   // Every real business text names its company, so Nano's "impersonation" alone is not a warning sign.
   if (found.size === 1 && found.get("impersonation")?.by === "model") found.clear();
+  if (found.has("odd_payment") && paymentWeight(text) === "none") found.delete("odd_payment");
   const list = [...found.values()].sort((a, b) => SIGN_IDS.indexOf(a.id) - SIGN_IDS.indexOf(b.id));
-  const strong = list.some((f) => STRONG.has(f.id));
+  const strong = list.some((f) => isStrong(f, text));
   const level = list.length >= 2 || strong ? "scam" : list.length === 1 ? "careful" : "none";
   const st = (model?.scam_type ?? "") as ScamType;
   const scamType: ScamType = level === "none" ? "none" : st in PRACTICE_FOR && st !== "none" ? st : guessType(list, text);

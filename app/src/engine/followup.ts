@@ -5,7 +5,7 @@
 //
 // An answer can only add to the score, never take away: scammers are good at seeming expected ("your order",
 // "it's me, Grandma"), so no answer makes a message look safer. A clear scam gets its answer at once, with no questions.
-import { NEW_NUMBER, STRONG, type CheckResult, type ScamType } from "./check";
+import { NEW_NUMBER, isStrong, type CheckResult, type ScamType } from "./check";
 
 export type Reply = "yes" | "no" | "unsure";
 export interface Effect {
@@ -40,7 +40,7 @@ export const MAX_QUESTIONS = 3;
 /** A strong sign (paying by gift card or crypto, asking for a code, secrecy, a number to call) counts 3, others 1.
  *  So the steps match the checker's verdicts: 0 = no sign, 1 = "be careful", 2 or more = "looks like a scam". */
 export function messageScore(r: CheckResult): number {
-  return r.found.reduce((n, f) => n + (STRONG.has(f.id) ? 3 : 1), 0);
+  return r.found.reduce((n, f) => n + (isStrong(f, r.text) ? 3 : 1), 0);
 }
 export function levelOf(score: number): Level {
   return score >= SURE ? 3 : score >= 2 ? 2 : score >= 1 ? 1 : 0;

@@ -21,6 +21,16 @@ const WEB_ONE = new RegExp(`^${WEB.source}$`, "i");
 const EMAIL_ONE = /@/;
 const AMOUNT = /\$\s?\d[\d,]*(?:\.\d{2})?/;
 
+/** A brand named only as the way to pay is not who they claimed to be: "send it through Zelle", "buy Google Play
+ *  cards". A payment app counts when the message speaks for it: "Zelle: …", "Zelle support", "your Zelle account is…". */
+const PAY_BRANDS = new Set(["PayPal", "Venmo", "Cash App", "Zelle", "Coinbase"]);
+function claimsToBe(text: string, m: RegExpExecArray, name: string): boolean {
+  if (/^\s*(?:gift ?cards?|play (?:store )?cards?|(?:gift |play )?cards?\b|gift\b)/i.test(text.slice(m.index + m[0].length, m.index + m[0].length + 20))) return false;
+  if (!PAY_BRANDS.has(name)) return true;
+  const n = name.replace(/ /g, "\\s+");
+  return new RegExp(String.raw`^\W*${n}\s*:|\b(?:from|this is|contact|call)\s+${n}\b|\b${n}\s+(?:support|team|security|account|alert|notice|department|fraud|customer|services?|help|payment (?:review|team))\b`, "i").test(text);
+}
+
 // Ordered: the first match names who they claimed to be. Family words mean "a relative".
 const BRANDS = ["Bank of America", "Wells Fargo", "Chase", "Citibank", "Capital One", "Bank of the West", "Discover", "Amazon", "Apple",
   "iCloud", "Microsoft", "Windows Defender", "Google", "PayPal", "Venmo", "Cash App", "Zelle", "Coinbase", "Netflix", "USPS", "FedEx", "UPS",
@@ -72,7 +82,7 @@ export function draftReport(text: string, r: CheckResult): ReportDraft {
   let claimed: string | null = null;
   for (const [re, name] of CLAIMS) {
     const m = re.exec(text);
-    if (m) { claimed = name; break; }
+    if (m && claimsToBe(text, m, name)) { claimed = name; break; }
   }
   const payment = PAYMENTS.find(([re]) => re.test(text))?.[1] ?? null;
   const ids = new Set(r.found.map((f) => f.id));
