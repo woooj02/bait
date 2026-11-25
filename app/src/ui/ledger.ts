@@ -18,7 +18,7 @@ export function renderLedger(root: HTMLElement): void {
         failed ? line("  of which failed", String(failed)) : null,
         line("Sent in total", fmtBytes(ledger.cloudBytes())),
         h("hr"),
-        h("div", { class: "small", style: "font-family:var(--sans)" }, "Before each cloud request, code checks it holds nothing you typed. If it does, the request is blocked and never sent.")),
+        h("div", { class: "small", style: "font-family:var(--sans)" }, "Code checks each cloud request before it goes: none may hold a real message you checked, and the explanation of your result may hold nothing you typed in practice. If one does, it is blocked and never sent. Your practice replies go to the cloud only if you chose Gemini in the cloud to play the scammer, and each of those requests is listed here.")),
       h("div", { class: "ledger-list" },
         ledger.entries.length
           ? h("div", {}, ...ledger.entries.map((e) => h("details", { class: "card" },

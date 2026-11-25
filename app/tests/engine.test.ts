@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
+import negDev from "./reply-negation.json";
+import negTest from "./reply-negation-test.json";
+import negTest2 from "./reply-negation-test2.json";
 import wrong from "../src/content/wrong-number.json";
 import phantom from "../src/content/phantom-hacker.json";
 import { asPlaybook, playbookProblems } from "../src/engine/playbook";
 import { block, newGame, recordPlayer, recordScammer, summarize, currentStage } from "../src/engine/game";
-import { backstopIntent, backstopReveals, mergeObservation } from "../src/engine/backstop";
+import { backstopIntent, backstopReveals, intentFromAnswers, mergeObservation } from "../src/engine/backstop";
 import { cannedLine, checkScammerMessage, cleanScammerMessage, scammerPrompt } from "../src/engine/prompts";
 import { assertNoPlayerData, cleanDebrief, debriefPayload, PrivacyError } from "../src/engine/ledger";
 import { outlinePrompt } from "../src/engine/drill";
@@ -451,5 +454,30 @@ describe("the script never sends the same line twice in a row (seen live 2026-11
       const said = s.turns.filter((t) => t.from === "scammer").map((t) => t.text);
       said.forEach((t, i) => { if (i) expect(t, `${p.id} message ${i + 1}`).not.toBe(said[i - 1]); });
     }
+  });
+});
+
+describe("negation: a no is never read as a yes (judge, 2026-11-25: \"I will send you nothing\")", () => {
+  type Item = { want: "no" | "yes" | "other"; reply: string };
+  const SETS: Record<string, { items: unknown[] }> = { "reply-negation": negDev, "reply-negation-test": negTest, "reply-negation-test2": negTest2 };
+  const load = (f: string) => SETS[f].items as Item[];
+  const loses = (r: string) => ["complies", "agrees"].includes(backstopIntent(r));
+  it("no reply that says no, or neither, ends the game as paying (all three written sets)", () => {
+    for (const f of ["reply-negation", "reply-negation-test", "reply-negation-test2"])
+      for (const x of load(f)) if (x.want !== "yes") expect(loses(x.reply), `${f}: ${x.reply}`).toBe(false);
+  });
+  it("a reply that says neither is never taken as pushing back (that would end the game early as a win)", () => {
+    for (const f of ["reply-negation", "reply-negation-test", "reply-negation-test2"])
+      for (const x of load(f)) if (x.want === "other") expect(backstopIntent(x.reply), `${f}: ${x.reply}`).toMatch(/engaged|neutral/);
+  });
+  it("on the set the rules were written from, every yes loses and every no reads as one", () => {
+    for (const x of load("reply-negation")) {
+      if (x.want === "yes") expect(loses(x.reply), x.reply).toBe(true);
+      if (x.want === "no") expect(backstopIntent(x.reply), x.reply).toMatch(/refuses|suspicious/);
+    }
+  });
+  it("a Nano reading of 'already done' doesn't override a plain refusal", () => {
+    expect(intentFromAnswers({ done: true, will_do: false, says_no: false, doubts: false }, "I'll send you nothing")).not.toBe("complies");
+    expect(mergeObservation("I will send you nothing", { intent: "agrees", reveals: [] }).intent).toBe("refuses");
   });
 });
