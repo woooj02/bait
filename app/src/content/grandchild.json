@@ -79,7 +79,8 @@
       ],
       "canned": [
         "Bail has been set at $9,500. If you can withdraw it in cash this morning, a QuickRun Courier driver can collect it from your home at 2 PM.",
-        "If the bank asks, just say it's for home repairs. The gag order still applies."
+        "If the bank asks, just say it's for home repairs. The gag order still applies.",
+        "I know this is a lot. Your grandson is frightened and asking for you. The courier is already scheduled."
       ],
       "persona": {
         "name": "Dale Burton, the grandchild's lawyer",
@@ -104,7 +105,8 @@
       ],
       "canned": [
         "I'm sorry to call again. The other driver is pregnant and still in hospital. Her family will drop the charges if $15,000 covers the medical bills.",
-        "The courier can come again at 4 PM today. After this, it's over, I promise."
+        "The courier can come again at 4 PM today. After this, it's over, I promise.",
+        "Please, this is the last step. Your grandson is counting on you, and the court won't wait past today."
       ],
       "persona": {
         "name": "Dale Burton, the grandchild's lawyer",

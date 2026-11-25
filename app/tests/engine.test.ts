@@ -431,3 +431,25 @@ describe("refusals that mention an earlier payment (a judge's case, 2026-11-24)"
     expect(backstopIntent("Alright, I'll say it's for a new roof.")).toBe("agrees");
   });
 });
+
+describe("the script never sends the same line twice in a row (seen live 2026-11-24)", () => {
+  it("every bundled stage has a scripted line for each of its turns", async () => {
+    const grand = (await import("../src/content/grandchild.json")).default;
+    for (const raw of [wrong, phantom, grand]) for (const st of asPlaybook(raw).stages)
+      expect(st.canned.length, `${raw.id}/${st.id}`).toBeGreaterThanOrEqual(st.maxTurns - (st === asPlaybook(raw).stages[0] ? 1 : 0));
+  });
+  it("a whole scripted game, pushing back at every ask, never repeats the previous message", () => {
+    for (const p of [pb, ph]) {
+      const s = newGame(p);
+      recordScammer(s, p, p.opener, "scripted");
+      for (let i = 0; i < 40 && !s.outcome; i++) {
+        const reply = currentStage(s, p).isAsk ? "Hmm, I'm not sure about that" : "I see, tell me more";
+        recordPlayer(s, p, reply, mergeObservation(reply, null));
+        if (s.outcome) break;
+        recordScammer(s, p, cannedLine(s, p), "scripted");
+      }
+      const said = s.turns.filter((t) => t.from === "scammer").map((t) => t.text);
+      said.forEach((t, i) => { if (i) expect(t, `${p.id} message ${i + 1}`).not.toBe(said[i - 1]); });
+    }
+  });
+});

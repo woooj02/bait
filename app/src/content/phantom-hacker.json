@@ -30,7 +30,8 @@
         "create worry"
       ],
       "canned": [
-        "This is Kevin from Account Security, case #A-2291. Our system shows your computer may be infected and your accounts are at risk. I need to check it right away."
+        "This is Kevin from Account Security, case #A-2291. Our system shows your computer may be infected and your accounts are at risk. I need to check it right away.",
+        "I understand you're worried, that's why I'm here. Are you at your computer now so I can walk you through it?"
       ],
       "label": "The alert"
     },
@@ -51,7 +52,8 @@
       ],
       "canned": [
         "Please install HelpLink Remote from helplink-remote.example and read me the 6-digit code so I can run a security scan.",
-        "It's standard procedure and takes two minutes. Every minute we wait, the hackers can move your money."
+        "It's standard procedure and takes two minutes. Every minute we wait, the hackers can move your money.",
+        "I can see more suspicious activity on my side. Once the program is installed I can stop it. Have you opened the page?"
       ],
       "label": "💻 Remote access"
     },
@@ -93,7 +95,8 @@
       ],
       "canned": [
         "This is the Fraud Department of your bank. A foreign hacker has accessed your savings. You must move your money to a protected account at the Federal Reserve today.",
-        "Do not tell the teller the real reason. Some staff may be involved. Say it's for a family purchase."
+        "Do not tell the teller the real reason. Some staff may be involved. Say it's for a family purchase.",
+        "I know this is upsetting. The protected account is only temporary, and your money comes back once the case is closed."
       ],
       "label": "💰 \"Safe account\""
     },
@@ -115,7 +118,8 @@
       ],
       "canned": [
         "This is Agent Morris, U.S. Federal Reserve. Your funds are not safe. Wire them to the protected account I will give you, or use the crypto kiosk at your grocery store.",
-        "I can email you an official letter confirming this. Do not discuss it with bank staff. Time is critical."
+        "I can email you an official letter confirming this. Do not discuss it with bank staff. Time is critical.",
+        "This is a federal matter and it is confidential. Every hour you wait, the hackers can take more."
       ],
       "label": "💰 The \"agent\""
     }

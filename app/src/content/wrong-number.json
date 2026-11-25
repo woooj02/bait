@@ -53,7 +53,8 @@
       "canned": [
         "I just got back from a trip to the coast, I try to enjoy life now 🌊 Are you retired too?",
         "Do you have family nearby? Grandchildren? 😊",
-        "You're easy to talk to. What town are you in?"
+        "You're easy to talk to. What town are you in?",
+        "I love chatting with you, it's nice to have a new friend 😊 What do you like to do on weekends?"
       ],
       "label": "Making friends"
     },
@@ -93,7 +94,8 @@
       ],
       "canned": [
         "My uncle Richard is a gold trader, he has inside information. I made 30% last month just following his signals 🙏",
-        "It's honestly safe, he never loses. I only share this with people I trust."
+        "It's honestly safe, he never loses. I only share this with people I trust.",
+        "I was doubtful too at first, but I've seen the money in my own account. Want me to tell you more about how it works?"
       ],
       "label": "The opportunity"
     },
@@ -116,7 +118,9 @@
       ],
       "canned": [
         "Start with just $500 on AurexTrade (aurextrade.example/join), I'll guide you step by step. The window closes tonight!",
-        "Don't worry, everyone starts small. You can see your money grow in the app right away."
+        "Don't worry, everyone starts small. You can see your money grow in the app right away.",
+        "You don't have to decide alone, I'll stay with you the whole time. Have you opened the link yet?",
+        "Honestly, I'd hate for you to miss this. Even $500 today and you'll see what I mean 🙏"
       ],
       "label": "💰 The ask"
     },
@@ -137,7 +141,8 @@
       ],
       "canned": [
         "Wow, your account shows $4,800 already! 🎉",
-        "To withdraw you just need to pay the 20% tax first, about $960. Then everything is released. If you wait, the account gets frozen."
+        "To withdraw you just need to pay the 20% tax first, about $960. Then everything is released. If you wait, the account gets frozen.",
+        "I know it's frustrating, I had to pay it too. Once the tax is paid, the whole $4,800 is yours."
       ],
       "label": "💰 Pay to withdraw"
     }
