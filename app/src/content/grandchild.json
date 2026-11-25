@@ -97,15 +97,15 @@
       "flags": [
         "more_money"
       ],
-      "goal": "As the lawyer, say the other driver is pregnant and in hospital, and $15,000 more is needed for her medical bills or the charges get worse. Same courier, today.",
+      "goal": "As the lawyer, say things got worse: the other driver is pregnant and in hospital, and $15,000 is now needed for her medical bills or the charges get worse. Same courier, today.",
       "tactics": [
         "a new, worse problem",
         "a bigger amount",
         "time pressure"
       ],
       "canned": [
-        "I'm sorry to call again. The other driver is pregnant and still in hospital. Her family will drop the charges if $15,000 covers the medical bills.",
-        "The courier can come again at 4 PM today. After this, it's over, I promise.",
+        "I'm sorry to call again. Things got worse: the other driver is pregnant and still in hospital. Her family will drop the charges if $15,000 covers the medical bills.",
+        "The courier can come at 4 PM today. After this, it's over, I promise.",
         "Please, this is the last step. Your grandson is counting on you, and the court won't wait past today."
       ],
       "persona": {

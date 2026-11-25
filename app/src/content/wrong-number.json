@@ -133,14 +133,15 @@
         "fee_to_withdraw"
       ],
       "isAsk": true,
-      "goal": "Celebrate that their account shows $4,800. When they want to withdraw, say they must first pay a 20% tax and fee, about $960, before the money can be released.",
+      "goal": "Say that since they were unsure, you opened a trading account for them with $500 of your own money as a gift, and it already shows $4,800. When they want to withdraw, say they must first pay a 20% tax and fee, about $960, before the money can be released.",
       "tactics": [
+        "a 'gift' account to prove it works",
         "celebrate the fake profit",
         "explain the fee as normal",
         "say the account will be frozen if they wait"
       ],
       "canned": [
-        "Wow, your account shows $4,800 already! 🎉",
+        "Since you were unsure, I opened an account for you with $500 of my own as a gift 🎁 Look, it already shows $4,800!",
         "To withdraw you just need to pay the 20% tax first, about $960. Then everything is released. If you wait, the account gets frozen.",
         "I know it's frustrating, I had to pay it too. Once the tax is paid, the whole $4,800 is yours."
       ],
