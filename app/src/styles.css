@@ -407,3 +407,8 @@ body.panel .check-out, body.panel .check-out .result { scroll-margin-top: 4.5rem
 .family-band { margin: 1.5rem 0; }
 .family-band > p { max-width: 46rem; }
 .family-band label.row { align-items: center; gap: .6rem; font-weight: 700; margin: .4rem 0 .8rem; }
+
+/* "That's not what I meant": correcting how a reply was read */
+.correct-read { margin: .6rem 0; padding: .8rem 1rem; border: 2px solid var(--line-2); background: var(--paper-2); }
+.correct-read .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.corrected-note { margin-top: .3rem; }

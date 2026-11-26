@@ -7,7 +7,7 @@ import { warmAppCheck } from "../firebase";
 import { beatLine, block, currentStage, missesBeat, newGame, recordPlayer, recordScammer, repeatsEarlier } from "../engine/game";
 import { mergeObservation } from "../engine/backstop";
 import { cannedLine, checkScammerMessage, LINE_PROBLEM, scammerPrompt } from "../engine/prompts";
-import type { Observation, Playbook, Reveal, Turn } from "../engine/types";
+import type { GameState, Observation, Playbook, Reveal, Turn } from "../engine/types";
 
 export const REVEAL_ICON: Record<string, string> = {
   name: "🪪", location: "📍", age: "🎂", family: "👪", bank: "🏦", money: "💵", contact: "☎️",
@@ -256,6 +256,7 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     shownTurns = s.turns.length + 1; // the bubble already on screen stays as it is
     const obs = mergeObservation(text, model, lastScammer);
     const before = s.reveals.length;
+    const snapshot = structuredClone(s); // for "That's not what I meant"
     recordPlayer(s, pb, text, obs);
     // Each reply notes whether it went to the cloud, so the debrief counts right after a switch to Nano.
     const mine = [...s.turns].reverse().find((t) => t.from === "player");
@@ -271,7 +272,39 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
       lastPlayerBubble.append(h("div", { class: "meta" }, `${where} · read as: ${INTENT_LABEL[obs.intent]}`));
     }
     drawTurns(); drawSide();
+    if (s.outcome?.kind === "lost") offerCorrection(text, obs, snapshot, mine);
     if (s.outcome) return finish();
+    await afterReply(obs);
+  }
+
+  /** Code and AI can misread a reply. When a reading ends the game, the player can say so and choose what they meant;
+   *  the game goes back to just before the reply and carries on, and the debrief says the reading was changed. */
+  function offerCorrection(text: string, obs: Observation, snapshot: GameState, mine: Turn | undefined) {
+    const lostMsg = list.lastElementChild as HTMLElement | null;
+    const choose = async (to: "refuses" | "engaged") => {
+      box.remove();
+      lostMsg?.remove();
+      for (const k of Object.keys(s) as (keyof GameState)[]) delete (s as Partial<GameState>)[k];
+      Object.assign(s, structuredClone(snapshot));
+      recordPlayer(s, pb, text, { intent: to, reveals: obs.reveals });
+      const turn = [...s.turns].reverse().find((t) => t.from === "player");
+      if (turn) { turn.corrected = { from: obs.intent, to }; if (mine?.source) turn.source = mine.source; }
+      shownTurns = s.turns.length; outcomeShown = false; endBtn.hidden = true;
+      lastPlayerBubble?.querySelector(".meta")?.replaceWith(h("div", { class: "meta" }, `read as: ${INTENT_LABEL[to]} (you corrected it)`));
+      drawTurns(); drawSide();
+      if (s.outcome) return finish();
+      setBusy(false);
+      await afterReply({ intent: to, reveals: obs.reveals });
+    };
+    const box = h("div", { class: "card correct-read", role: "group", "aria-label": "Correct how your reply was read" },
+      h("p", { class: "small" }, h("strong", {}, "That's not what I meant."), ` Bait read your reply as “${INTENT_LABEL[obs.intent]}”. If that's wrong, say what you meant and the practice carries on:`),
+      h("div", { class: "row" },
+        h("button", { class: "btn small", on: { click: () => void choose("refuses") } }, "I was saying no"),
+        h("button", { class: "btn small", on: { click: () => void choose("engaged") } }, "I didn't agree to anything")));
+    list.append(box);
+  }
+
+  async function afterReply(obs: Observation) {
     // Coach mode, after a first no: say it was right, and that they may stop here.
     if (coach && s.refusalsInStage === 1 && (obs.intent === "refuses" || obs.intent === "suspicious")) {
       list.append(h("div", { class: "note-chip good coach-nudge" }, "✋", h("span", {}, "Good. Scammers try once more, nicer. You don't owe them a reply: you can ", h("strong", {}, "Block and report"), " now.")));

@@ -8,6 +8,7 @@ import { cloudConfigured } from "../firebase";
 import { REVEAL_ICON, REVEAL_LABEL } from "./play";
 import { shareBox } from "./share";
 import { findReuse, MISUSE } from "../engine/reuse";
+import type { Turn } from "../engine/types";
 import { nextPractice } from "../engine/next";
 
 const GRADE_TEXT: Record<string, string> = {
@@ -151,6 +152,7 @@ export function renderDebrief(root: HTMLElement): void {
         h("span", { class: "grade" }, sum.grade), h("span", { class: "kind", style: "margin-left:.6rem" }, `${shortKind(pb)} · ${pb.title}`),
         h("h1", {}, GRADE_TEXT[sum.grade]),
         h("p", {}, sum.outcome.reason),
+        corrections(s.turns),
         h("div", { class: "tiles" },
           h("div", {}, h("div", { class: "n" }, `Step ${sum.stageReached} of ${sum.totalStages}`), h("div", { class: "l" }, caught ? "where they got you" : "where you stopped them", sum.firstAskStage > 0 ? ` · the money request starts at step ${sum.firstAskStage}` : "")),
           h("div", {}, h("div", { class: "n" }, String(sum.reveals.length)), h("div", { class: "l" }, sum.reveals.length === 1 ? "detail about you they wrote down" : "details about you they wrote down")),
@@ -194,4 +196,13 @@ function nextBox(pb: Parameters<typeof nextPractice>[0], caught: boolean, reveal
       : h("div", { class: "row" },
           h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise again"),
           h("a", { class: "btn", href: "#/" }, "Try another scam")));
+}
+
+/** Readings the player corrected during the game ("That's not what I meant"), shown so the result stays honest. */
+function corrections(turns: Turn[]): HTMLElement | null {
+  const fixed = turns.filter((t) => t.from === "player" && t.corrected);
+  if (!fixed.length) return null;
+  const said = (i: string) => (i === "refuses" ? "saying no" : i === "engaged" ? "not agreeing to anything" : i === "agrees" ? "going along with it" : "doing what they asked");
+  return h("p", { class: "small muted corrected-note" }, `You corrected how ${fixed.length === 1 ? "one reply was" : `${fixed.length} replies were`} read: `,
+    ...fixed.flatMap((t, i) => [i ? "; " : "", h("q", {}, t.text), ` was read as ${said(t.corrected!.from)}, you meant ${said(t.corrected!.to)}`]), ".");
 }

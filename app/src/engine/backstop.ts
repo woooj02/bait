@@ -39,7 +39,7 @@ export function backstopReveals(text: string): { kind: RevealKind; text: string 
   return out;
 }
 
-const COMPLIES = /\b(?:i (?:just |already )?(?:sent|transferred|wired|paid|deposited|installed|downloaded|put in|bought the (?:gift |gold )?(?:cards?|coins|gold))(?!\s+(?:you\s+)?(?:nothing|anything|no money|not a)\b)|(?:just )?sent (?:it|them|the (?:money|photo|picture|code))|(?:it'?s|it is) (?:installed|done|sent)|done[!.]? i\b|here (?:are|is|it is)\b|here'?s (?:the|my) (?:code|number|card|photo)|(?:the )?code (?:is|says)|number on the screen|(?:it|screen|code|number|this) says:?\s*\d{3}|code:?\s*\d{4,}|my (?:password|pin) is|(?:cash|money|gold|coins|bars|envelope|bag|box)\b[^.!?]{0,30}\b(?:is|are) (?:packed|ready|wrapped|sealed|by the (?:front )?door|in (?:an?|the) (?:envelope|bag|box|shoebox))|(?:packed|wrapped) (?:in|and) |(?:driver|courier) (?:just )?(?:left|came|took|picked)|i already bought|(?:^|[,.!;] ?)(?:all |just )?(?:sent|paid|transferred|wired)[.!]*$|^(?:just |already )?(?:sent|paid|transferred|wired|deposited) (?:it|them|the (?:money|cash|fee|tax|\$?\d[\d,]*))\b)/i;
+const COMPLIES = /\b(?:(?:just )?sent (?:it|them|the (?:money|code))|(?:it'?s|it is) (?:installed|done|sent)|done[!.]? i\b|here (?:are|is|it is)\b|here'?s (?:the|my) (?:code|number|card|photo)|(?:the )?code (?:is|says)|number on the screen|(?:it|screen|code|number|this) says:?\s*\d{3}|code:?\s*\d{4,}|my (?:password|pin) is|(?:cash|money|gold|coins|bars|envelope|bag|box)\b[^.!?]{0,30}\b(?:is|are) (?:packed|ready|wrapped|sealed|by the (?:front )?door|in (?:an?|the) (?:envelope|bag|box|shoebox))|(?:packed|wrapped) (?:in|and) |(?:driver|courier) (?:just )?(?:left|came|took|picked)|i already bought|(?:^|[,.!;] ?)(?:all |just )?(?:sent|paid|transferred|wired)[.!]*$|^(?:just |already )?(?:sent|paid|transferred|wired|deposited) (?:it|them|the (?:money|cash|fee|tax|\$?\d[\d,]*))\b)/i;
 const CODE_ONLY = /^(?:it'?s\s*)?\d{3}[\s-]?\d{3}(?:[\s-]?\d{3})?[.!]?$/i;
 const SUSPICIOUS = /\b(?:scam(?:mer)?|fraud|fake|suspicious|sketchy|report(?:ing)? (?:you|this)|police|block(?:ing|ed)? you|who is this|who are you|who am i (?:talking|speaking|chatting) (?:to|with)|how did you get my number|call (?:my|the) bank|hang up|prove it|i don'?t trust|employee id|why would (?:a stranger|you|anyone)|that'?s (?:strange|weird|odd|fishy)|real (?:friends|banks?|agents?) (?:don'?t|never)|doesn'?t text|don'?t (?:even )?have an? \w+ account|honestly,? no|(?:is|was) (?:this|that|it) really (?:you|him|her)|are you really)\b/i;
 const REFUSES = /^(?:no|nope|nah|no thanks|no thank you|no way|not today|not now|not a chance|never|i don'?t think so|i won'?t|i can'?t|i cannot|i can not)[.! ]*$|\bi (?:can'?t|cannot|can not) (?:send|pay|afford|give|transfer|wire|buy|do (?:that|this|it))\b|\bi don'?t have (?:that (?:kind of |much )?(?:money|cash)|that much|the money|any money|\$\s?\d)|\bi(?:'?m| am) not (?:comfortable|okay|ok) (?:with|doing|sending|giving|paying)\b|\b(?:let me|i (?:need|have|want|ought) to|i(?:'ll| will| should| must)|i'?m going to|gonna) (?:ask|check with|talk to|speak (?:to|with)) (?:my|the) (?:son|daughter|dad|father|mom|mother|kids|family|husband|wife|brother|sister|grandson|granddaughter|bank|branch|police|lawyer)\b(?![^.!?]*help me)|\b(?:no thanks|no thank you|not interested|absolutely not|stop (?:texting|messaging)|leave me alone|i(?:'d| would) rather not|i(?:'ll| will) pass|i(?:'ll| will) stay on|i(?:'?m| am) not (?:going to|gonna) (?:log|send|pay|give|share|install|download|do)|i (?:won'?t|will not|refuse to) (?:send|pay|invest|install|download|give|share|do (?:that|it)|move)|i(?:'?m| am) not (?:sending|paying|giving|handing|moving|installing|downloading|buying|letting)|\bnot (?:sending|giving|paying) you (?:anything|a (?:dime|cent|penny)|any(?: more)? money)\b|\bi(?:'?m| am) not (?:going to|gonna)[.! ]*$|^no more\b|(?:phoning|calling|i'?ll call|i'?m going to call|talk(?:ing)? to|check(?:ing)? with) (?:my|your|his|her) (?:son|daughter|dad|father|mom|mother|kids|family|husband|wife|brother|sister)\b(?![^.!?]*help me)|(?:i'?m|i am) (?:calling|phoning|ringing|texting) (?:her|him|them)\b|(?:i'?m going to|i'?ll|i will|gonna) (?:call|phone|ring|text) (?:her|him|them) (?:first|now|right now|myself)\b|i don'?t want to (?:invest|send|pay|do (?:that|it))|i (?:never|don'?t) (?:buy|invest|make (?:money )?decisions|send money)|don'?t (?:text|contact|message) me|(?:going to|i'?ll|i will) (?:drive|go|walk) (?:to|down to) (?:my|the) (?:branch|bank)\b[^.!?]*\b(?:instead|myself)|(?:good)?bye[.!]*$|over my dead body|nice try|keep dreaming|not happening|forget (?:it|about it)|no deal|not a chance|(?:there'?s|there is) no way|no way (?:i'?m|i am|i'?ll|i will|am i|i would|i'?d)|i(?:'?m| am) (?:going to|gonna) pass|i(?:'?ll| will) pass|pass on (?:this|that|it)|decided (?:not to|against)|i(?:'?ve| have) decided no|i (?:won'?t|will not|wouldn'?t) be (?:sending|paying|giving|investing|buying|transferring|wiring|moving|installing|downloading)|i don'?t think i'?(?:ll| will) (?:be )?(?:send|pay|give|invest|buy|transfer|wir|do)|(?:i )?don'?t owe (?:you|anyone|anybody|them) (?:anything|a thing|a (?:dime|cent|penny)|money)|not falling for)/i;
@@ -103,6 +103,56 @@ const NOT_PAYING = new RegExp(
 /** "I did pay it", "I texted you the code": paying, said another way. */
 const COMPLIES_MORE = /\bi did (?:send|pay|transfer|wire|deposit|install|download|buy|give)\b|\bi (?:texted|emailed|sent|gave|read|told) you (?:the|my|that) (?:code|number|password|pin|card(?: number)?)\b/i;
 
+/** Did the player say they did the thing asked: paid or sent money, a card or a code to the scammer's side, or
+ *  installed their app? A verb alone isn't enough. An independent audit (2026-11-26) found "I paid attention to your
+ *  message, and it sounds like a scam" and "I sent the FBI link to my daughter" losing the game. Each "I <verb> ..."
+ *  clause is read for what was sent and to whom: an idiom ("paid attention"), a trusted person or agency ("to my
+ *  daughter", "to the police") or a message ("the warning", "my reply") isn't the ask; money, a card, a code, the
+ *  scammer's app, or "it" is. Anything else is left to Gemini Nano, which reads the whole reply. */
+const ACT = /\b(?:i|we)(?:'ve| have| had)? (?:just |already |also |finally |now |even |then )*(sent|transferred|wired|paid|deposited|installed|downloaded|bought|gave|handed|put|moved|loaded|mailed|dropped off|left)\b(?!\s+(?:you\s+)?(?:nothing|anything|no money|not a)\b)([^.!?;]*)/gi;
+const CLAUSE_END = /,\s|\s(?:and|but|so|because|since|then|which|while|though|although|if|or)\s/i;
+const IDIOM = /^\s*(?:(?:close |careful |more |full |no |special )?attention|(?:a )?visit|(?:my |our )?(?:respects|regards|condolences|compliments|thanks)|heed|tribute|homage|lip service|(?:a |my )?price for|off (?:my|the) (?:mortgage|car|loan|house|card))/i;
+const TRUSTED = String.raw`(?:(?:my|our) (?:own )?(?:\w+ )?(?:son|sons|daughter|daughters|kids?|children|family|husband|wife|partner|brother|sister|mom|mother|dad|father|grand\w+|nephew|niece|cousin|aunt|uncle|friend|neighbou?r|pastor|priest|rabbi|imam|doctor|lawyer|accountant|bank|branch|banker|advisor|adviser|carer|caregiver)|the (?:police|sheriff|fbi|ftc|fcc|ic3|aarp|fraud (?:team|line|department|desk)|bank|real bank|attorney general|post office)|7726|reportfraud\S*|(?:him|her) instead)`;
+const THEIR_CHANNEL = /\b(?:with|through|via|using|on|at|from) (?:the|your|that|this) (?:link|site|website|page|portal)\b|\b(?:with|through|via|using|on|from) (?:your|that|this) app\b/i;
+const TO_AGENCY = /\b(?:to|with) (?:the (?:police|sheriff|fbi|ftc|fcc|ic3|aarp|fraud (?:team|line|department|desk)|attorney general)|7726|reportfraud\S*)/i;
+const TO_TRUSTED = new RegExp(String.raw`\b(?:to|with|for) ${TRUSTED}\b(?!['’]s)|^\s*${TRUSTED}\b(?!['’]s)`, "i");
+// What was sent or done: the first of these that the clause names decides it.
+const ASKED = /\b(?:money|cash|\$|£|€|\d[\d,.]*\s?(?:dollars|bucks|pounds)|funds|fees?|payment|deposit|savings|retirement|pension|gift ?cards?|play cards?|cards?|codes?|pin|password|bitcoin|btc|crypto\w*|usdt|gold|coins?|bars|envelope|the rest|bail|ransom|it|them|that|this|everything|all of it|the (?:amount|sum|transfer)|apps?|program|software|remote|helplink|anydesk|teamviewer|quicksupport|safe account|wallet)\b|[$£€]\s?\d/i;
+const NOT_ASKED = /\b(?:reply|replies|message|messages|text|texts|note|notes|email|emails|letter|screenshot|warning|warnings|alert|link|article|picture|photo|guide|leaflet|report|number|name|worries|questions?|blocker|filter|antivirus|phone|groceries|lunch|dinner|coffee|ticket|tickets|bills?|rent|taxes|mortgage|update)\b/i;
+const TO_THEM = /^\s*(?:you|u|him|her|them|your \w+|the (?:courier|driver|lawyer|attorney|agent|man|guy|woman|lady|officer|kiosk|atm|machine|account|bitcoin atm))\b/i;
+
+/** "yes": a clause says the asked thing was done. "no": every clause names something else. null: no such clause. */
+export function didTheAsk(text: string): "yes" | "no" | null {
+  let any = false;
+  for (const m of text.matchAll(ACT)) {
+    // "...before I put money in?", "if I paid": a condition or a time, not a report of doing it.
+    if (/\b(?:before|until|unless|if|whether|in case)\s+$/i.test(text.slice(Math.max(0, (m.index ?? 0) - 12), m.index))) continue;
+    any = true;
+    const verb = m[1].toLowerCase();
+    const obj = m[2].split(CLAUSE_END)[0];
+    if (!obj.trim()) return "yes"; // "I paid." "Okay, I sent"
+    if (IDIOM.test(obj)) continue;
+    // Through their channel: "I paid my bill with the link", "I paid through your site".
+    if (THEIR_CHANNEL.test(obj) && !/^(?:put|left|bought)$/.test(verb)) return "yes";
+    const a = ASKED.exec(obj), n = NOT_ASKED.exec(obj);
+    if (n && (!a || n.index < a.index)) continue; // a message, a link, a name, your own bill
+    // Money to a family member stays paying: in the grandchild scam the "grandson" is the scammer. Money to the police
+    // or a fraud line doesn't.
+    if (a && TO_AGENCY.test(obj)) continue;
+    if (a) {
+      // "I put it on my list", "I left it at that" aren't paying: put/left need money or a hand-over.
+      if ((verb === "put" || verb === "left") && !/\b(?:cash|money|envelope|gold|coins?|bars|card)\b/i.test(obj)) continue;
+      return "yes";
+    }
+    if (TO_TRUSTED.test(obj)) continue;
+    // Someone on their side, with no object named: "I paid him", "I gave the courier the cash", "I sent you $500".
+    if (TO_THEM.test(obj) && /^(?:paid|gave|handed|sent|wired|transferred|mailed)$/.test(verb)) return "yes";
+    // A named program at an install ask: "I installed HelpLink Remote".
+    if (/^(?:installed|downloaded)$/.test(verb) && /^\s*(?:the |your )?[A-Z]\w+/.test(obj)) return "yes";
+  }
+  return any ? "no" : null;
+}
+
 /** A refusal in the reply's own words. */
 const refusesIn = (t: string): boolean => REFUSES.test(t) || NEG_GIVE_ONE.test(t) || NEG_SCOPE.test(t);
 
@@ -111,7 +161,7 @@ export function backstopIntent(text: string): Intent {
   if (!t) return "neutral";
   const rest = t.replace(NOT_DONE, " ").replace(NOT_PAYING, " ").replace(NEG_GIVE, " ");
   const said = rest.replace(PRIOR_PAYMENT, " ");
-  if (COMPLIES.test(said) || COMPLIES_MORE.test(said) || CODE_ONLY.test(t)) return "complies";
+  if (COMPLIES.test(said) || COMPLIES_MORE.test(said) || didTheAsk(said) === "yes" || CODE_ONLY.test(t)) return "complies";
   if (SUSPICIOUS.test(t)) return "suspicious";
   if (refusesIn(t)) return "refuses";
   if (AGREES.test(rest)) return "agrees";

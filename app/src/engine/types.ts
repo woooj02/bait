@@ -57,6 +57,8 @@ export interface Turn {
   fallback?: boolean; // canned line used because the model refused or failed
   why?: string; // why the canned line was used, shown on the bubble
   model?: string; // the cloud model that wrote it, when it was the backup
+  /** The player said Bait misread this reply ("That's not what I meant") and chose how it should be read. */
+  corrected?: { from: string; to: string };
 }
 
 export type OutcomeKind = "blocked" | "held_firm" | "lost";
