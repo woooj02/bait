@@ -2,6 +2,7 @@
 // is often cut off by the free tier under load; three answers of about 1,500 characters each get through. Only the
 // alert text and the drill's own earlier parts are sent: never anything the player typed.
 import type { Playbook } from "./types";
+import { hostOf, isFictionalHost } from "./hosts";
 
 const str = { type: "string" } as const;
 const strs = { type: "array", items: str } as const;
@@ -114,10 +115,15 @@ export function assembleDrill(o: DrillOutline, p: DrillPlan, l: DrillLines): Omi
       tactics: lines?.tactics ?? [], canned: (lines?.canned ?? []).filter((c) => typeof c === "string" && c.trim()).map(unlabel),
     };
   });
+  // The link must be a made-up ".example" address. A model that wrote "quickcash.com" gets "quickcash.example", in the
+  // link and in every line that used it, instead of a drill that fails validation.
+  const host = hostOf(String(o.fictional.link ?? ""));
+  const fixed = isFictionalHost(host) ? null : `${(host.split(".")[0] || "app").replace(/[^a-z0-9-]/g, "") || "app"}.example`;
+  const relink = (t: string) => (fixed && host ? t.replace(new RegExp(host.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), fixed) : t);
   return {
-    title: o.title, subtitle: o.subtitle, kind: o.kind, opener: unlabel(o.opener), persona: o.persona,
-    fictional: { app: o.fictional.app, link: o.fictional.link, relative: o.fictional.relative ?? "" },
-    stages, flags: o.flags, tips: o.tips,
+    title: o.title, subtitle: o.subtitle, kind: o.kind, opener: relink(unlabel(o.opener)), persona: o.persona,
+    fictional: { app: o.fictional.app, link: fixed ? relink(String(o.fictional.link).toLowerCase()) : o.fictional.link, relative: o.fictional.relative ?? "" },
+    stages: stages.map((st) => ({ ...st, canned: st.canned.map(relink) })), flags: o.flags, tips: o.tips,
   };
 }
 

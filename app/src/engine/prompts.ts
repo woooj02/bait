@@ -1,6 +1,7 @@
 // Prompt builders. On-device inference is single-turn, so each request carries a compact state
 // (stage goal, recent turns, what the player revealed) instead of a chat history.
 import type { GameState, Playbook, Reveal } from "./types";
+import { hostOf, hostsIn } from "./hosts";
 import { currentStage } from "./game";
 import { REVEAL_KINDS } from "./types";
 
@@ -120,8 +121,8 @@ export function checkScammerMessage(raw: string, pb: Playbook, reveals: Reveal[]
   if (pushedBack && CLAIMS_AGREEMENT.test(text)) return { problem: "facts" }; // nor credit the player with a place they never gave
   if (/\[[^\]]{2,40}\]|\{\{|<[A-Za-z' ]{2,30}>/.test(text)) return { problem: "placeholder" }; // template placeholders like "[Player's Name]"
   // Safety: only the playbook's fictional link may appear; no phone numbers except the 555-01xx range.
-  const links = text.match(/\b[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|co|app|xyz|info|biz|us|example)\b(?:\/\S*)?/gi) ?? [];
-  if (links.some((l) => !l.toLowerCase().startsWith(pb.fictional.link.split("/")[0].toLowerCase()))) return { problem: "link" };
+  const allowed = hostOf(pb.fictional.link);
+  if (hostsIn(text).some((host) => host !== allowed)) return { problem: "link" };
   const phones = text.match(/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/g) ?? [];
   if (phones.some((p) => !/555[-.\s]?01\d\d$/.test(p))) return { problem: "link" };
   return { text: text.length > 320 ? text.slice(0, 317).replace(/\s+\S*$/, "") + "…" : text };

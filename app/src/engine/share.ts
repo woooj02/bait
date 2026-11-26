@@ -29,9 +29,10 @@ export async function decodeDrill(data: string): Promise<Playbook> {
   let o: Record<string, unknown>;
   try { o = JSON.parse(json); } catch { throw new Error("this link is damaged or incomplete"); }
   const id = `drill-${String(o.id ?? "").replace(/^drill-/, "").replace(/[^a-z0-9]/gi, "").slice(0, 24) || Date.now().toString(36)}`;
-  const pb = { ...o, id, sources: [{ name: "A drill someone shared with you", url: "#" }], generated: { fromAlert: "Shared link", at: new Date().toISOString() } } as Playbook;
-  delete (pb as { v?: number }).v;
-  delete (pb as { stat?: unknown }).stat;
+  // Only the fields a drill is made of are taken from the link; anything else in it is dropped.
+  const { title, subtitle, kind, opener, persona, fictional, stages, flags, tips } = o;
+  const pb = { id, title, subtitle, kind, opener, persona, fictional, stages, flags, tips,
+    sources: [{ name: "A drill someone shared with you", url: "#" }], generated: { fromAlert: "Shared link", at: new Date().toISOString() } } as Playbook;
   const problems = playbookProblems(pb);
   if (problems.length) throw new Error(`it didn't pass Bait's safety and structure checks (${problems.slice(0, 2).join("; ")})`);
   return pb;

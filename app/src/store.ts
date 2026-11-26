@@ -2,7 +2,7 @@
 import wrong from "./content/wrong-number.json";
 import phantom from "./content/phantom-hacker.json";
 import grandchild from "./content/grandchild.json";
-import { asPlaybook } from "./engine/playbook";
+import { asPlaybook, playbookProblems } from "./engine/playbook";
 import type { GameState, Playbook } from "./engine/types";
 
 export type Partner = "on_device" | "in_cloud" | "scripted";
@@ -22,7 +22,8 @@ export const store = {
   saveSettings(): void { localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings)); applyTextSize(this.settings.textSize); },
 
   drills(): Playbook[] {
-    try { return (JSON.parse(localStorage.getItem(DRILLS_KEY) || "[]") as unknown[]).map(asPlaybook); } catch { return []; }
+    // Each saved drill is checked on load; one that fails today's checks is skipped, not the whole list.
+    try { const list = JSON.parse(localStorage.getItem(DRILLS_KEY) || "[]"); return Array.isArray(list) ? list.filter((d) => !playbookProblems(d).length) as Playbook[] : []; } catch { return []; }
   },
   addDrill(p: Playbook): void {
     const list = this.drills().filter((d) => d.id !== p.id);
