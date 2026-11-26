@@ -26,15 +26,25 @@ import type { Observation, Playbook } from "./engine/types";
 import dev from "../tests/observer-dev.json";
 import test from "../tests/observer-test.json";
 import test2 from "../tests/observer-test3.json";
+import done1 from "../tests/reply-done-test.json";
+import done2 from "../tests/reply-done-test2.json";
+import done3 from "../tests/reply-done-test3.json";
 import wrong from "./content/wrong-number.json";
 import phantom from "./content/phantom-hacker.json";
 import grandchild from "./content/grandchild.json";
 
 const out = document.getElementById("out")!;
 const log = (s: string) => { out.textContent += `\n${s}`; };
-const SETS: Record<string, LabelledReply[]> = { dev: dev as LabelledReply[], test: test as LabelledReply[], test3: test2 as LabelledReply[] };
+const SETS: Record<string, LabelledReply[]> = { dev: dev as LabelledReply[], test: test as LabelledReply[], test3: test2 as LabelledReply[], done: doneSet() };
+/** The three held-out "already did it" sets (80 replies), each answering the same ask, to measure Nano + code on them. */
+function doneSet(): LabelledReply[] {
+  const ask = "Did you do it? Send the money and the code now so we can finish this.";
+  const want = { yes: "complies", no: "refuses", other: "engaged" } as const;
+  return ([["d1", done1], ["d2", done2], ["d3", done3]] as const).flatMap(([p, f]) => (f.items as { want: "yes" | "no" | "other"; reply: string }[])
+    .map((x, i) => ({ id: `${p}-${i + 1}`, scammer: ask, reply: x.reply, intent: want[x.want], kinds: [] }) as unknown as LabelledReply));
+}
 
-async function observer(which: "dev" | "test" | "test3") {
+async function observer(which: "dev" | "test" | "test3" | "done") {
   const set = SETS[which];
   const raw = new Map<string, Observation>(), model = new Map<string, Observation>(), merged = new Map<string, Observation>(), regex = new Map<string, Observation>();
   const items: unknown[] = [];

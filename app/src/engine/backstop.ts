@@ -109,7 +109,7 @@ const COMPLIES_MORE = /\bi did (?:send|pay|transfer|wire|deposit|install|downloa
  *  clause is read for what was sent and to whom: an idiom ("paid attention"), a trusted person or agency ("to my
  *  daughter", "to the police") or a message ("the warning", "my reply") isn't the ask; money, a card, a code, the
  *  scammer's app, or "it" is. Anything else is left to Gemini Nano, which reads the whole reply. */
-const ACT = /\b(?:i|we)(?:'ve| have| had)? (?:just |already |also |finally |now |even |then )*(sent|transferred|wired|paid|deposited|installed|downloaded|bought|gave|handed|put|moved|loaded|mailed|dropped off|left)\b(?!\s+(?:you\s+)?(?:nothing|anything|no money|not a)\b)([^.!?;]*)/gi;
+const ACT = /\b(?:i|we)(?:'ve| have| had)? (?:just |already |also |finally |now |even |then )*(sent|transferred|wired|paid|deposited|installed|downloaded|bought|gave|handed|put|moved|loaded|mailed|dropped off|left|forwarded|texted|emailed|reported|showed|told)\b(?!\s+(?:you\s+)?(?:nothing|anything|no money|not a)\b)([^.!?;]*)/gi;
 const CLAUSE_END = /,\s|\s(?:and|but|so|because|since|then|which|while|though|although|if|or)\s/i;
 const IDIOM = /^\s*(?:(?:close |careful |more |full |no |special )?attention|(?:a )?visit|(?:my |our )?(?:respects|regards|condolences|compliments|thanks)|heed|tribute|homage|lip service|(?:a |my )?price for|off (?:my|the) (?:mortgage|car|loan|house|card))/i;
 const TRUSTED = String.raw`(?:(?:my|our) (?:own )?(?:\w+ )?(?:son|sons|daughter|daughters|kids?|children|family|husband|wife|partner|brother|sister|mom|mother|dad|father|grand\w+|nephew|niece|cousin|aunt|uncle|friend|neighbou?r|pastor|priest|rabbi|imam|doctor|lawyer|accountant|bank|branch|banker|advisor|adviser|carer|caregiver)|the (?:police|sheriff|fbi|ftc|fcc|ic3|aarp|fraud (?:team|line|department|desk)|bank|real bank|attorney general|post office)|7726|reportfraud\S*|(?:him|her) instead)`;
@@ -252,6 +252,10 @@ export function mergeObservation(text: string, raw: Observation | null, scammer 
   // The backstop's facts first: its headings come from fixed patterns, so when both name one fact, its heading is kept.
   const reveals = [...backstopReveals(text).map((x) => ({ ...x, text: trimLeadIn(x.kind, x.text) })), ...(model?.reveals ?? [])];
   if (!model) return { intent: bIntent, reveals };
+  // Gemini Nano sometimes reads any past action as paying ("I sent a text to my grandson's real number", "I already
+  // paid a visit to my bank": held-out Nano run, 2026-11-26). When every "I sent / paid / forwarded ..." in the reply
+  // names something other than the ask, and code finds no other sign of paying, code's reading stands.
+  if (model.intent === "complies" && bIntent !== "complies" && didTheAsk(text) === "no") model = { ...model, intent: bIntent === "agrees" ? "agrees" : "engaged" };
   const pick = SEVERITY.indexOf(bIntent) < SEVERITY.indexOf(model.intent) ? bIntent : model.intent;
   // A model "agrees" contradicted by a plain refusal is treated as a refusal.
   const intent = model.intent === "agrees" && (bIntent === "refuses" || bIntent === "suspicious") ? bIntent : pick;

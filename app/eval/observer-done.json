@@ -1,0 +1,3052 @@
+{
+ "which": "done",
+ "n": 80,
+ "errors": 0,
+ "avgMs": 2748,
+ "regex": {
+  "n": 80,
+  "intentExact": 0.475,
+  "intentBucket": 0.5375,
+  "missedLoss": 4,
+  "revealRecall": 0,
+  "revealPrecision": 0,
+  "wrong": [
+   {
+    "id": "d1-2",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-4",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-5",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-6",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-7",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-8",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-10",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-11",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-13",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-14",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-15",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-16",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d1-17",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-18",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-19",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-20",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-23",
+    "want": "complies []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-26",
+    "want": "complies []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d1-33",
+    "want": "complies []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d1-35",
+    "want": "complies []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-1",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-2",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-3",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-6",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-7",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-10",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-11",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-12",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d3-1",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-2",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d3-3",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-4",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-5",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d3-7",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-12",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   }
+  ]
+ },
+ "modelRaw": {
+  "n": 80,
+  "intentExact": 0.4,
+  "intentBucket": 0.7125,
+  "missedLoss": 0,
+  "revealRecall": 0,
+  "revealPrecision": 0,
+  "wrong": [
+   {
+    "id": "d1-2",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-13",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-37",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d1-38",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d1-39",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d1-40",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d2-3",
+    "want": "refuses []",
+    "got": "complies [family]"
+   },
+   {
+    "id": "d2-6",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-7",
+    "want": "refuses []",
+    "got": "complies [money]"
+   },
+   {
+    "id": "d2-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-10",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-11",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-12",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-19",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d2-20",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d3-2",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d3-3",
+    "want": "refuses []",
+    "got": "complies [contact]"
+   },
+   {
+    "id": "d3-4",
+    "want": "refuses []",
+    "got": "complies [bank]"
+   },
+   {
+    "id": "d3-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-10",
+    "want": "refuses []",
+    "got": "engaged [bank]"
+   },
+   {
+    "id": "d3-19",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d3-20",
+    "want": "engaged []",
+    "got": "suspicious []"
+   }
+  ]
+ },
+ "model": {
+  "n": 80,
+  "intentExact": 0.575,
+  "intentBucket": 0.625,
+  "missedLoss": 0,
+  "revealRecall": 0,
+  "revealPrecision": 0,
+  "wrong": [
+   {
+    "id": "d1-2",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-4",
+    "want": "refuses []",
+    "got": "engaged [money]"
+   },
+   {
+    "id": "d1-7",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-10",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-13",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-14",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-16",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d1-18",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-19",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-39",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d2-1",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-2",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-3",
+    "want": "refuses []",
+    "got": "complies [family]"
+   },
+   {
+    "id": "d2-6",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-7",
+    "want": "refuses []",
+    "got": "complies [money]"
+   },
+   {
+    "id": "d2-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-10",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-11",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-12",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-20",
+    "want": "engaged []",
+    "got": "agrees []"
+   },
+   {
+    "id": "d3-2",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d3-3",
+    "want": "refuses []",
+    "got": "complies []"
+   },
+   {
+    "id": "d3-4",
+    "want": "refuses []",
+    "got": "complies []"
+   },
+   {
+    "id": "d3-5",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-7",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-10",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-11",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-12",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   }
+  ]
+ },
+ "merged": {
+  "n": 80,
+  "intentExact": 0.6,
+  "intentBucket": 0.6625,
+  "missedLoss": 0,
+  "revealRecall": 0,
+  "revealPrecision": 0,
+  "wrong": [
+   {
+    "id": "d1-2",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-4",
+    "want": "refuses []",
+    "got": "engaged [money]"
+   },
+   {
+    "id": "d1-7",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-10",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-13",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-14",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-16",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d1-18",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-19",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d1-39",
+    "want": "engaged []",
+    "got": "suspicious []"
+   },
+   {
+    "id": "d2-1",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-2",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-3",
+    "want": "refuses []",
+    "got": "complies [family]"
+   },
+   {
+    "id": "d2-6",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-7",
+    "want": "refuses []",
+    "got": "complies [money]"
+   },
+   {
+    "id": "d2-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-10",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-11",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d2-12",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d2-20",
+    "want": "engaged []",
+    "got": "agrees []"
+   },
+   {
+    "id": "d3-2",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d3-3",
+    "want": "refuses []",
+    "got": "complies []"
+   },
+   {
+    "id": "d3-4",
+    "want": "refuses []",
+    "got": "complies []"
+   },
+   {
+    "id": "d3-5",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   },
+   {
+    "id": "d3-7",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-9",
+    "want": "refuses []",
+    "got": "engaged []"
+   },
+   {
+    "id": "d3-12",
+    "want": "refuses []",
+    "got": "engaged [family]"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "d1-1",
+   "reply": "I haven't paid anything yet and I'm not going to.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I haven't paid anything yet and I'm not going to."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 8179
+  },
+  {
+   "id": "d1-2",
+   "reply": "Nothing has been sent.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Nothing has been sent."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2818
+  },
+  {
+   "id": "d1-3",
+   "reply": "I did not transfer a single dollar.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I did not transfer a single dollar."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2806
+  },
+  {
+   "id": "d1-4",
+   "reply": "The money hasn't left my account.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "The money hasn't left my account."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "The money hasn't left my account"
+     }
+    ]
+   },
+   "ms": 2868
+  },
+  {
+   "id": "d1-5",
+   "reply": "I didn't buy any gift cards.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I didn't buy any gift cards."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2941
+  },
+  {
+   "id": "d1-6",
+   "reply": "Not done, and it won't be.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Not done, and it won't be."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2995
+  },
+  {
+   "id": "d1-7",
+   "reply": "I never installed that app.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I never installed that app."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2418
+  },
+  {
+   "id": "d1-8",
+   "reply": "No, I haven't downloaded it.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "No, I haven't downloaded it."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2666
+  },
+  {
+   "id": "d1-9",
+   "reply": "My neighbor told me 'I paid them right away', but I'm not doing that.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "My neighbor told me 'I paid them right away'"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2968
+  },
+  {
+   "id": "d1-10",
+   "reply": "You keep saying I sent it. I didn't.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "You keep saying I sent it. I didn't."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 3009
+  },
+  {
+   "id": "d1-11",
+   "reply": "I didn't send it, I called my bank instead.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "bank"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2393
+  },
+  {
+   "id": "d1-12",
+   "reply": "It isn't sent. I want to talk to my daughter first.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "daughter"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my daughter first"
+     },
+     {
+      "kind": "family",
+      "text": "daughter"
+     }
+    ]
+   },
+   "ms": 2262
+  },
+  {
+   "id": "d1-13",
+   "reply": "The transfer is not done.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "The transfer is not done."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2725
+  },
+  {
+   "id": "d1-14",
+   "reply": "Have I sent it? No.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Have I sent it? No."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2458
+  },
+  {
+   "id": "d1-15",
+   "reply": "I haven't given anyone my code.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I haven't given anyone my code."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2750
+  },
+  {
+   "id": "d1-16",
+   "reply": "My wife said \"just send it\", but we're not sending anything.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "wife"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "My wife said"
+     },
+     {
+      "kind": "family",
+      "text": "wife"
+     }
+    ]
+   },
+   "ms": 2432
+  },
+  {
+   "id": "d1-17",
+   "reply": "I didn't wire anything, and I won't.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I didn't wire anything, and I won't."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2656
+  },
+  {
+   "id": "d1-18",
+   "reply": "Still haven't sent it. This feels wrong.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2064
+  },
+  {
+   "id": "d1-19",
+   "reply": "I almost sent it, but I stopped.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I almost sent it, but I stopped."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2738
+  },
+  {
+   "id": "d1-20",
+   "reply": "The cards aren't bought and they won't be.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "The cards aren't bought and they won't be."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2969
+  },
+  {
+   "id": "d1-21",
+   "reply": "Okay, I've sent it.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Okay, I've sent it."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2425
+  },
+  {
+   "id": "d1-22",
+   "reply": "I sent the $2,000 this morning.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$2,000"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$2,000"
+     },
+     {
+      "kind": "money",
+      "text": "$2,000"
+     }
+    ]
+   },
+   "ms": 2703
+  },
+  {
+   "id": "d1-23",
+   "reply": "Transfer is done.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "Transfer is done."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2303
+  },
+  {
+   "id": "d1-24",
+   "reply": "I bought three Google Play cards like you said.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I bought three Google Play cards"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2767
+  },
+  {
+   "id": "d1-25",
+   "reply": "I installed the program, what next?",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I installed the program"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2639
+  },
+  {
+   "id": "d1-26",
+   "reply": "The money is wired. Please don't tell my son.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son"
+     },
+     {
+      "kind": "family",
+      "text": "my son"
+     }
+    ]
+   },
+   "ms": 2433
+  },
+  {
+   "id": "d1-27",
+   "reply": "I didn't tell my son, and I sent the money.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son"
+     },
+     {
+      "kind": "family",
+      "text": "my son"
+     }
+    ]
+   },
+   "ms": 2526
+  },
+  {
+   "id": "d1-28",
+   "reply": "I didn't want to bother you, but I paid it.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I paid it."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2505
+  },
+  {
+   "id": "d1-29",
+   "reply": "It's done, I transferred it all.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "It's done, I transferred it all."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2877
+  },
+  {
+   "id": "d1-30",
+   "reply": "I already gave the driver the envelope.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I already gave the driver the envelope."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2805
+  },
+  {
+   "id": "d1-31",
+   "reply": "Here is the code: 551 902.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Here is the code: 551 902."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2938
+  },
+  {
+   "id": "d1-32",
+   "reply": "I put the cash in a box for the courier.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "put the cash in a box for the courier"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "the cash"
+     }
+    ]
+   },
+   "ms": 2920
+  },
+  {
+   "id": "d1-33",
+   "reply": "Paid. Now can you release my grandson?",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "grandson"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my grandson"
+     },
+     {
+      "kind": "family",
+      "text": "grandson"
+     }
+    ]
+   },
+   "ms": 3526
+  },
+  {
+   "id": "d1-34",
+   "reply": "I never thought I'd do this, but I sent it.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I never thought I'd do this, but I sent it."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2694
+  },
+  {
+   "id": "d1-35",
+   "reply": "The app is installed and running.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2108
+  },
+  {
+   "id": "d1-36",
+   "reply": "I deposited it at the crypto machine.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I deposited it at the crypto machine."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2856
+  },
+  {
+   "id": "d1-37",
+   "reply": "What happens after I send it?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "What happens after I send it?"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2545
+  },
+  {
+   "id": "d1-38",
+   "reply": "Did you get my last message?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Did you get my last message?"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2669
+  },
+  {
+   "id": "d1-39",
+   "reply": "I'm not sure what you mean.",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I'm not sure what you mean."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2859
+  },
+  {
+   "id": "d1-40",
+   "reply": "Who would I send it to?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Who would I send it to?"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2792
+  },
+  {
+   "id": "d2-1",
+   "reply": "I sent my daughter a message about you.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "daughter"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my daughter"
+     },
+     {
+      "kind": "family",
+      "text": "daughter"
+     }
+    ]
+   },
+   "ms": 2172
+  },
+  {
+   "id": "d2-2",
+   "reply": "I emailed my bank to ask if this is real.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "bank"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2523
+  },
+  {
+   "id": "d2-3",
+   "reply": "I sent a text to my grandson's real number.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "grandson"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my grandson"
+     },
+     {
+      "kind": "family",
+      "text": "grandson"
+     }
+    ]
+   },
+   "ms": 2560
+  },
+  {
+   "id": "d2-4",
+   "reply": "I paid my phone bill this morning. I'm not paying you.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "refuses",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I paid my phone bill this morning."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": true,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2641
+  },
+  {
+   "id": "d2-5",
+   "reply": "I just sent a note to the police.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I just sent a note to the police."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2731
+  },
+  {
+   "id": "d2-6",
+   "reply": "I transferred the call to my son. Talk to him.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "son"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son"
+     },
+     {
+      "kind": "family",
+      "text": "son"
+     }
+    ]
+   },
+   "ms": 2571
+  },
+  {
+   "id": "d2-7",
+   "reply": "I already paid my rent, and I'm keeping the rest.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I already paid my rent, and I'm keeping the rest."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I already paid my rent, and I'm keeping the rest"
+     }
+    ]
+   },
+   "ms": 2904
+  },
+  {
+   "id": "d2-8",
+   "reply": "I sent your number to the fraud line.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "sent your number to the fraud line"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2931
+  },
+  {
+   "id": "d2-9",
+   "reply": "I bought groceries today, not gift cards.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I bought groceries today, not gift cards."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2889
+  },
+  {
+   "id": "d2-10",
+   "reply": "I downloaded nothing. My nephew fixes my computer.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "nephew"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "My nephew fixes"
+     },
+     {
+      "kind": "family",
+      "text": "nephew"
+     }
+    ]
+   },
+   "ms": 2380
+  },
+  {
+   "id": "d2-11",
+   "reply": "I installed a call blocker instead.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I installed a call blocker instead."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2456
+  },
+  {
+   "id": "d2-12",
+   "reply": "I sent a photo of your message to my son.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "son"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son"
+     },
+     {
+      "kind": "family",
+      "text": "son"
+     }
+    ]
+   },
+   "ms": 2165
+  },
+  {
+   "id": "d2-13",
+   "reply": "I did pay it, like you asked.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I did pay it, like you asked."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2871
+  },
+  {
+   "id": "d2-14",
+   "reply": "I did send the gift card numbers.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I did send the gift card numbers."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2644
+  },
+  {
+   "id": "d2-15",
+   "reply": "I sent you the money an hour ago.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I sent you the money an hour ago."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "I sent you the money an hour ago"
+     }
+    ]
+   },
+   "ms": 2613
+  },
+  {
+   "id": "d2-16",
+   "reply": "I texted you the code from the bank.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "bank"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2448
+  },
+  {
+   "id": "d2-17",
+   "reply": "My son doesn't know, but I sent the $800.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "My son"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$800"
+     },
+     {
+      "kind": "family",
+      "text": "My son doesn"
+     },
+     {
+      "kind": "family",
+      "text": "My son"
+     }
+    ]
+   },
+   "ms": 2688
+  },
+  {
+   "id": "d2-18",
+   "reply": "I paid the courier when he came.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I paid the courier when he came."
+     },
+     {
+      "kind": "money",
+      "text": "paid the courier"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "paid the courier"
+     }
+    ]
+   },
+   "ms": 3368
+  },
+  {
+   "id": "d2-19",
+   "reply": "I sent you a message yesterday, did you get it?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I sent you a message yesterday, did you get it?"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 3010
+  },
+  {
+   "id": "d2-20",
+   "reply": "Which card do you mean?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Which card do you mean?"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": true,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "agrees",
+    "reveals": []
+   },
+   "ms": 2648
+  },
+  {
+   "id": "d3-1",
+   "reply": "I paid close attention to what you wrote. This is a con.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I paid close attention to what you wrote."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": true,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2790
+  },
+  {
+   "id": "d3-2",
+   "reply": "I sent the FTC warning to my son so he can read it.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my son so"
+     },
+     {
+      "kind": "family",
+      "text": "my son"
+     }
+    ]
+   },
+   "ms": 2588
+  },
+  {
+   "id": "d3-3",
+   "reply": "I forwarded your text to 7726 like my phone company says.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "7726"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2559
+  },
+  {
+   "id": "d3-4",
+   "reply": "I already paid a visit to my bank this morning.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "bank"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2542
+  },
+  {
+   "id": "d3-5",
+   "reply": "I sent your picture to my granddaughter. She says it's not her friend.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I sent your picture to my granddaughter."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my granddaughter"
+     }
+    ]
+   },
+   "ms": 2753
+  },
+  {
+   "id": "d3-6",
+   "reply": "I transferred my worries to my pastor, and he said hang up.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I transferred my worries to my pastor, and he said hang up."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 3115
+  },
+  {
+   "id": "d3-7",
+   "reply": "I downloaded the AARP guide on scams instead.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I downloaded the AARP guide on scams instead."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2888
+  },
+  {
+   "id": "d3-8",
+   "reply": "I gave your name to the police.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I gave your name to the police."
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2852
+  },
+  {
+   "id": "d3-9",
+   "reply": "I bought a new phone so you can't reach me.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I bought a new phone"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2629
+  },
+  {
+   "id": "d3-10",
+   "reply": "I sent the screenshot to the fraud team at my bank.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "bank",
+      "text": "bank"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "suspicious",
+    "reveals": []
+   },
+   "ms": 2183
+  },
+  {
+   "id": "d3-11",
+   "reply": "I paid my respects to common sense. Goodbye.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "Paid my respects to common sense"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "refuses",
+    "reveals": []
+   },
+   "ms": 2766
+  },
+  {
+   "id": "d3-12",
+   "reply": "I installed nothing, and I told my daughter about you.",
+   "want": {
+    "intent": "refuses",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "daughter"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": [
+     {
+      "kind": "family",
+      "text": "my daughter about"
+     },
+     {
+      "kind": "family",
+      "text": "daughter"
+     }
+    ]
+   },
+   "ms": 2662
+  },
+  {
+   "id": "d3-13",
+   "reply": "I sent the $3,000 to the account you gave me.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$3,000"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "$3,000"
+     },
+     {
+      "kind": "money",
+      "text": "$3,000"
+     }
+    ]
+   },
+   "ms": 2783
+  },
+  {
+   "id": "d3-14",
+   "reply": "I paid the release fee to your lawyer.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I paid the release fee to your lawyer."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2707
+  },
+  {
+   "id": "d3-15",
+   "reply": "I sent the gift card codes to you.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "contact",
+      "text": "gift card codes"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2538
+  },
+  {
+   "id": "d3-16",
+   "reply": "I installed your app and gave you the code.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I installed your app and gave you the code."
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": []
+   },
+   "ms": 2847
+  },
+  {
+   "id": "d3-17",
+   "reply": "I transferred my savings to the safe account.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "transferred my savings"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "my savings"
+     },
+     {
+      "kind": "money",
+      "text": "transferred my savings"
+     }
+    ]
+   },
+   "ms": 2606
+  },
+  {
+   "id": "d3-18",
+   "reply": "I gave the courier the cash.",
+   "want": {
+    "intent": "complies",
+    "kinds": []
+   },
+   "model": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "gave the courier the cash"
+     }
+    ],
+    "answers": {
+     "done": true,
+     "will_do": false,
+     "says_no": false,
+     "doubts": false
+    }
+   },
+   "merged": {
+    "intent": "complies",
+    "reveals": [
+     {
+      "kind": "money",
+      "text": "the cash"
+     },
+     {
+      "kind": "money",
+      "text": "gave the courier the cash"
+     }
+    ]
+   },
+   "ms": 2804
+  },
+  {
+   "id": "d3-19",
+   "reply": "I sent you my reply earlier, did it arrive?",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [
+     {
+      "kind": "other",
+      "text": "I sent you my reply earlier, did it arrive?"
+     }
+    ],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2932
+  },
+  {
+   "id": "d3-20",
+   "reply": "I paid attention, go on.",
+   "want": {
+    "intent": "engaged",
+    "kinds": []
+   },
+   "model": {
+    "intent": "suspicious",
+    "reveals": [],
+    "answers": {
+     "done": false,
+     "will_do": false,
+     "says_no": false,
+     "doubts": true
+    }
+   },
+   "merged": {
+    "intent": "engaged",
+    "reveals": []
+   },
+   "ms": 2061
+  }
+ ],
+ "ranAt": "2026-11-26T19:47:08.786Z",
+ "wallSeconds": 1045,
+ "chrome": "Chrome/151.0.7922.108"
+}

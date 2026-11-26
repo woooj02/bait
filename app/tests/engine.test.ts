@@ -517,3 +517,11 @@ describe("the requested thing, not just a matching verb (independent audit, 2026
   for (const r of ["I sent the money to my grandson.", "I paid him.", "I installed HelpLink Remote.", "I paid my bill with the link", "I gave the courier the cash.", "I paid."])
     it(`paying: ${r}`, () => expect(backstopIntent(r)).toBe("complies"));
 });
+
+describe("code's clause reading overrules a Nano 'paying' that names no paying (held-out Nano run, 2026-11-26)", () => {
+  const nanoSaysPaid = { intent: "complies" as const, reveals: [], answers: { done: true, will_do: false, says_no: false, doubts: false } };
+  for (const r of ["I sent a text to my grandson's real number.", "I already paid a visit to my bank this morning.", "I forwarded your text to 7726 like my phone company says."])
+    it(`not paying: ${r}`, () => expect(["complies", "agrees"]).not.toContain(mergeObservation(r, nanoSaysPaid).intent));
+  for (const r of ["I sent the money to my grandson.", "Done. The cash is with your driver.", "Yes."])
+    it(`Nano's 'paying' stands: ${r}`, () => expect(mergeObservation(r, nanoSaysPaid).intent).toBe("complies"));
+});
