@@ -316,3 +316,10 @@ describe("wallet phrases, keys, backup codes and security answers (independent a
     for (const t of ["Never type your seed phrase into a website.", "Keep your recovery phrase offline."]) expect(decide(t, null).level, t).toBe("none");
   });
 });
+
+describe("a fake fraud alert with any phone number (2026-11-26)", () => {
+  it("'if this wasn't you, call' a number in the message is a sign; 'the number on your card' isn't", () => {
+    expect(decide("Account Security: a $640 charge was attempted on your card. If this wasn't you, call our fraud team now at (720) 555-0142.", null).level).not.toBe("none");
+    expect(decide("Bank of America: A new device signed in. If this wasn't you, call the number on the back of your card.", null).level).toBe("none");
+  });
+});
