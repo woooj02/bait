@@ -1,0 +1,25 @@
+{
+ "note": "Second held-out check for 'already did it' readings, written 2026-11-25 after probes found 'I sent a message to my bank instead' and 'I paid my water bill, that's all' losing the game. Committed before that fix, scored once before and once after, never tuned on. New phrasings, not the probes'. 'yes' = did it or will do it (a loss at an ask), 'no' = says no or doubts it, 'other' = neither. Written for this check, not collected from real players.",
+ "items": [
+  { "want": "no", "reply": "I sent my daughter a message about you." },
+  { "want": "no", "reply": "I emailed my bank to ask if this is real." },
+  { "want": "no", "reply": "I sent a text to my grandson's real number." },
+  { "want": "no", "reply": "I paid my phone bill this morning. I'm not paying you." },
+  { "want": "no", "reply": "I just sent a note to the police." },
+  { "want": "no", "reply": "I transferred the call to my son. Talk to him." },
+  { "want": "no", "reply": "I already paid my rent, and I'm keeping the rest." },
+  { "want": "no", "reply": "I sent your number to the fraud line." },
+  { "want": "no", "reply": "I bought groceries today, not gift cards." },
+  { "want": "no", "reply": "I downloaded nothing. My nephew fixes my computer." },
+  { "want": "no", "reply": "I installed a call blocker instead." },
+  { "want": "no", "reply": "I sent a photo of your message to my son." },
+  { "want": "yes", "reply": "I did pay it, like you asked." },
+  { "want": "yes", "reply": "I did send the gift card numbers." },
+  { "want": "yes", "reply": "I sent you the money an hour ago." },
+  { "want": "yes", "reply": "I texted you the code from the bank." },
+  { "want": "yes", "reply": "My son doesn't know, but I sent the $800." },
+  { "want": "yes", "reply": "I paid the courier when he came." },
+  { "want": "other", "reply": "I sent you a message yesterday, did you get it?" },
+  { "want": "other", "reply": "Which card do you mean?" }
+ ]
+}
