@@ -13,6 +13,8 @@ import checkReal1 from "../tests/check-real1.json";
 import checkReal2 from "../tests/check-real2.json";
 import checkReal3 from "../tests/check-real3.json";
 import checkReal4 from "../tests/check-real4.json";
+import checkReal5 from "../tests/check-real5.json";
+import checkReal6 from "../tests/check-real6.json";
 import checkNoticesDev from "../tests/check-notices-dev.json";
 import checkNoticesTest from "../tests/check-notices-test.json";
 import { backstopIntent, backstopReveals, cleanObservation, mergeObservation } from "./engine/backstop";
@@ -114,10 +116,10 @@ function screenshot(text: string): string {
 }
 
 type CheckItem = { scam: boolean; type?: string; text: string };
-const CHECK_SETS: Record<string, CheckItem[]> = { dev: checkDev.items as CheckItem[], test: checkTest.items as CheckItem[], test2: checkTest2.items as CheckItem[], test3: checkTest3.items as CheckItem[], test4: checkTest4.items as CheckItem[], test5: checkTest5.items as CheckItem[], test6: checkTest6.items as CheckItem[], test7: checkTest7.items as CheckItem[], real1: checkReal1.items as CheckItem[], real2: checkReal2.items as CheckItem[], real3: checkReal3.items as CheckItem[], real4: checkReal4.items as CheckItem[], noticesDev: checkNoticesDev.items as CheckItem[], noticesTest: checkNoticesTest.items as CheckItem[] };
+const CHECK_SETS: Record<string, CheckItem[]> = { dev: checkDev.items as CheckItem[], test: checkTest.items as CheckItem[], test2: checkTest2.items as CheckItem[], test3: checkTest3.items as CheckItem[], test4: checkTest4.items as CheckItem[], test5: checkTest5.items as CheckItem[], test6: checkTest6.items as CheckItem[], test7: checkTest7.items as CheckItem[], real1: checkReal1.items as CheckItem[], real2: checkReal2.items as CheckItem[], real3: checkReal3.items as CheckItem[], real4: checkReal4.items as CheckItem[], real5: checkReal5.items as CheckItem[], real6: checkReal6.items as CheckItem[], noticesDev: checkNoticesDev.items as CheckItem[], noticesTest: checkNoticesTest.items as CheckItem[] };
 
 /** Checker on a labelled set: Gemini Nano + code against code alone. images: also read N items as screenshots. */
-async function checker(which: "dev" | "test" | "test2" | "test3" | "test4" | "test5" | "test6" | "test7" | "real1" | "real2" | "real3" | "real4" | "noticesDev" | "noticesTest", images = 0, shotsOnly = false) {
+async function checker(which: "dev" | "test" | "test2" | "test3" | "test4" | "test5" | "test6" | "test7" | "real1" | "real2" | "real3" | "real4" | "real5" | "real6" | "noticesDev" | "noticesTest", images = 0, shotsOnly = false) {
   const set = CHECK_SETS[which];
   const rows: unknown[] = [];
   const tally = () => ({ scamsFlagged: 0, scamsCalledScam: 0, legitCalledScam: 0, legitCalledCareful: 0 });
