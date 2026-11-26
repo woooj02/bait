@@ -5,7 +5,8 @@ real ones do: a friendly wrong number, small talk, a move to another app, an "in
 reply as yourself. Bait shows the red flags as they appear and builds a live list of **what the scammer now knows
 about you**. At the end, a debrief shows where you stopped, what you gave away, and what the FBI says to do. It
 points to **the exact messages where the scammer used your own words** ("You told them Lakewood → message 2: 'How
-are things over in Lakewood today?'"), found by plain code in the model's lines. Then it suggests the next practice
+are things over in Lakewood today?'"), found by plain code in the model's lines: a name or place must keep its capital,
+an everyday word must be said as yours ("your savings"), so word overlap isn't shown as reuse. Then it suggests the next practice
 from what you gave away (mention your bank and you get the phantom hacker), and offers a one-page card to print for
 the phone, with blanks for a family secret word, as the FBI suggests (I-120324-PSA). Bait never asks for the word.
 
@@ -96,7 +97,8 @@ flowchart LR
   text with two larger sizes, 48 px targets. `npm run a11y` runs axe-core (WCAG 2.1 A, AA, best practices) on all eight
   demo screens, desktop and phone (`A11Y_PHONE=1`): 0 violations on 2026-11-25. Automated checks find only some problems.
 - **Scenarios are data** (`app/src/content/*.json`). Each one has stages ("days"), red flags with explanations,
-  scripted fallback lines and tips quoted from FBI alerts. A validator rejects real-looking links and phone numbers.
+  scripted fallback lines and tips quoted from FBI alerts. A validator checks every field's type and size, whether the
+  playbook is bundled, generated, shared or saved, and allows no address but the scenario's own made-up `.example` one.
 
 ## Evaluation
 
@@ -117,8 +119,11 @@ Set 2 showed version 1 had learned the dev set's wording ("The cash is in an env
 talk). Version 2 asks Nano four yes/no questions (did they already do it, will they, are they saying no, do they doubt
 it); code combines them and keeps a "doubt" only if it shows in the player's words. On set 3 it found 73% of personal
 details (62% of its flags right). A read-out code it missed is now a rule; the table predates that. 2.9 s per reply.
-A judge found "I already paid my water bill yesterday, but I am not sending you anything" lost the game (code's
-"paid" beat Nano's "refuses"). Paying your own bill earlier is now push-back; "I just paid the fee" still loses.
+Judges and probes found replies that lost though they said no ("I haven't sent it", "My son said 'I sent the money',
+but I won't", "I sent a message to my bank instead"). Code now drops what you didn't do, others' and quoted words, and
+messages or your own bills before looking for "paid" or "sent". On two held-out sets written before each fix
+(`app/tests/reply-done-test*.json`, code only, written by me), false losses went 5 of 24 → 0 and 9 of 14 → 0; missed
+"yes" replies 7 of 16 → 7 and 3 of 6 → 0. "I paid the fee, but I will not send any more" still loses.
 
 **Scammer:** 45 samples (3 per stage across all three scenarios, one in three right after the player pushed back).
 Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. Plain-code
@@ -126,7 +131,8 @@ checks caught 6 bad lines: 4 claimed the player's town or grandson as the scamme
 ("[Player's Name]"), 1 was broken JSON (now repaired or rejected). In 26 of the 34 lines from stages with a checkable moment (a move to another app, a payment, a courier), Nano's line
 contained that moment. The game now enforces it. On the turn that may end a stage, a line that skips the moment, or
 repeats an earlier message, is replaced by the stage's scripted line, labelled "script (AI skipped this step)". A red
-flag lights only when the scammer's words show it. Average 3.1 s per message.
+flag lights only when the scammer's words show it. Average 3.1 s per message. Web addresses are compared as whole host
+names (a judge got `helplink-remote.example.evil.com` through a prefix check); replaying 148 saved lines, none changed.
 Limits: the labels are mine, the sets are small, and the replies are written, not collected from real users.
 
 **Message checker** ("Check a message"). Each written set has 12 scams and 8 everyday texts, some deliberately hard.
@@ -154,23 +160,22 @@ Set 7's misses (a "cash giveaway", a job "shortlist") showed no sign even to Nan
 
 **Real texts** (2026-11-24): 15,493 English scam texts people reported ([IMC'25 smishing dataset](https://github.com/reportsmishing/Smishing-Dataset-IMC25),
 Agarwal et al., CC BY 4.0; its privacy tags such as `<URL>` filled with neutral stand-ins) and 4,827 everyday texts
-([UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), Almeida and Hidalgo, CC BY 4.0), split in half by a fixed hash. Only the first half was read while tuning.
-`app/tools/real-sample.py` rebuilds the samples; each row is the checker before that row's fixes.
+([UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), Almeida and Hidalgo, CC BY 4.0), split in half by a fixed hash. Only the first half was read while tuning; `app/tools/real-sample.py` rebuilds the samples. Each row is the checker before that row's fixes.
 
 | Second half, never tuned on | Code only: scams flagged | **Nano + code: scams flagged** | Called "looks like a scam" | Everyday flagged (Nano + code) |
 |---|---|---|---|---|
-| All 7,100 scam and 2,468 everyday texts | 65.6%, then 68.0% after a code-only round | not run (hours of Nano) | 24.9%, then 30.7% (code only) | 12 of 2,468 (code only) |
+| All 7,100 scam and 2,468 everyday texts | 65.6% → 68.0% → 68.2% (two code-only rounds) | not run (hours of Nano) | 24.9% → 30.9% (code only) | 12 of 2,468 (code only) |
 | Sets 1 and 2: 100 + 100 drawn at random | 65 of 100 | **75 of 100** | 39 | 8 of 100 |
 | Set 3: 50 + 50 more, after fixing what caused those 8 | 30 of 50 | **32 of 50** | 22 | 2 of 50 |
 | Set 4: 50 + 50 more, after the code-only round | 33 of 50 | **34 of 50** | 16 (code only: 10) | 1 of 50 |
+| Set 5: 100 + 100 more, after a judge's audit (`check-real5/6.json`) | 67 of 100 | **75 of 100** | 41 (code only: 31) | 3 of 100 "be careful", 0 called a scam |
 
 The 8 false alarms were Nano quoting everyday timing ("Wait 2 min"): a quote must now press the reader. Of 40
-held-out written business notices (bills, sign-in codes, deliveries), neither flagged any. **What Gemini Nano adds**
-(set 4): of 23 scams code alone rated "possible", Nano + code called 5 a scam; of 17 code missed, it flagged 1.
-A judge found a couch sale paid by Zelle called "likely a scam": payment apps are now a weak sign unless the message
-uses a payment-app trick (send it to yourself, a refund, a deposit to hold); gift cards, crypto and wires stay strong.
-On 30 payment-app texts written after that fix and scored once (`app/tests/check-payapps.json`), everyday ones called
-a scam went 6 of 20 → 0; scams flagged 9 of 10 either way. No saved real or written set changed.
+held-out written business notices, neither flagged any. **What Nano adds:** on sets 3 to 5 (200 scams) it misses 59
+vs code's 70, and calls more "likely" (set 5: 41 vs 31). The "no signs" result says so: about 3 in 10 real scams show none.
+A payment app is a weak sign unless the message uses a payment-app trick (send it to yourself, a refund, a deposit to
+hold): a judge's couch sale by Zelle was "likely a scam". On 30 later payment-app texts (`app/tests/check-payapps.json`),
+everyday ones called a scam went 6 of 20 → 0; scams flagged 9 of 10 either way.
 
 ## Run it
 
@@ -188,11 +193,7 @@ npm run build:extension      # the Chrome extension, into ../dist-extension (Loa
 
 **Try it: https://bait-cfef0.web.app** in desktop Chrome. If Chrome can run Gemini Nano, Bait offers its one-time
 download (about 4 GB); without it, the first game asks whether Gemini in the cloud or a fixed script plays the scammer.
-
-## Status
-
-Verified in Chrome with Gemini Nano, the cloud and the script; offline, a whole game plays. Live on Firebase Hosting
-(`gemini-3.5-flash-lite`, App Check enforced); past the free 15 requests a minute, `gemini-3.1-flash-lite` takes over.
+Hosted on Firebase (`gemini-3.5-flash-lite`, App Check enforced; past the free 15 a minute, `gemini-3.1-flash-lite`).
 
 ## Licence
 

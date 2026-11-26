@@ -108,6 +108,10 @@ const NANO_ADDS = {
   codeMisses: "Code alone misses about 1 in 3 real scam texts.",
 };
 
+/** Measured, not hoped for: of 200 real scam texts in held-out sets 3 to 5 (README, "Real texts"), Bait found no sign
+ *  in 59 with Gemini Nano and 70 with code alone. Shown with every "no signs" result. */
+const MISSES = "How often Bait misses: on 200 real scam texts people reported, it found no warning sign in about 3 in 10 with Gemini Nano, and about 1 in 3 with code alone.";
+
 export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): Promise<void> {
   clear(root);
   const [st, stImg] = await Promise.all([deviceStatus(), deviceStatus(true)]);
@@ -266,7 +270,8 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
           h("ul", { class: "tips" }, ...advice.steps.map((s) => h("li", {}, s))),
           h("p", { class: "small muted" }, "Advice from the FTC: ", ...advice.sources.flatMap((s, i) => [i ? " · " : "", ext(s.url, s.label)])));
       }
-      else if (!signs) todo.append(h("p", {}, "That doesn't prove it's safe. If it asks for money, codes or personal details, check with someone you trust first."));
+      else if (!signs) todo.append(h("p", {}, "That doesn't prove it's safe. If it asks for money, codes or personal details, check with someone you trust first."),
+        h("p", { class: "small muted miss-rate" }, MISSES));
 
       clear(practiseSlot);
       const type = lv > 0 ? typeFor(r) : "none";
