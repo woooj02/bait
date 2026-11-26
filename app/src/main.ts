@@ -26,7 +26,8 @@ addEventListener("online", () => { net.hidden = true; });
 function drawPill() {
   const sent = ledger.cloudCount();
   pill.replaceChildren("🧾 ", h("b", {}, String(stats.onDevice)), h("span", { class: "pw" }, " on this computer"), " · ", h("i", {}, String(sent)), h("span", { class: "pw" }, " sent to the cloud"));
-  pill.setAttribute("aria-label", `Receipt: ${stats.onDevice} AI calls on this computer, ${sent} request${sent === 1 ? "" : "s"} sent to the cloud`);
+  // No separate spoken name: screen readers read the pill's own words (kept for them on phones, where only the numbers
+  // show), so what is heard matches what is seen (WCAG 2.5.3). The title says where the link goes.
 }
 ledger.onChange(drawPill);
 setInterval(drawPill, 2000);

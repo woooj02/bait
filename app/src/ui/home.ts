@@ -44,19 +44,53 @@ function nanoHelp(): HTMLElement {
     h("a", { href: "https://developer.chrome.com/docs/ai/get-started", target: "_blank", rel: "noopener" }, "Chrome's requirements"));
 }
 
-/** Before the first game on a computer without Gemini Nano: ask who should play the scammer, once. */
-function choosePartner(st: DeviceStatus): Promise<boolean> {
+/** Before the first game on a computer without Gemini Nano ready: ask who should play the scammer, once. Where Chrome
+ *  can download Nano, that comes first, with progress, so the private partner is one click away; the script and the
+ *  cloud stay as fallbacks while it downloads or if it fails (an independent audit, 2026-11-26). */
+function choosePartner(st0: DeviceStatus): Promise<boolean> {
   return new Promise((resolve) => {
+    let st = st0;
     const dlg = h("dialog", { class: "chooser", "aria-labelledby": "chooser-title" }) as HTMLDialogElement;
     const go = h("button", { class: "btn primary", disabled: true }, "Start practising →");
-    const pick = (p: Partner) => { store.settings.partner = p; store.saveSettings(); go.disabled = false; for (const o of dlg.querySelectorAll(".opt")) o.classList.toggle("on", (o.querySelector("input") as HTMLInputElement).checked); };
-    dlg.append(
-      h("h2", { id: "chooser-title" }, "Who should play the scammer?"),
-      h("p", { class: "muted" }, st === "downloadable"
-        ? "Gemini Nano can run on this computer after a one-time download (about 4 GB, in Practice settings). Until then, choose one of these."
-        : "Gemini Nano isn't available in this browser, so the private on-device partner can't run here. Choose one of these:"),
-      partnerOptions(st, "chooser", pick, cloudConfigured() ? "in_cloud" : "scripted"),
+    const opts = h("div");
+    const lede = h("p", { class: "muted" });
+    const nano = h("div", { class: "get-nano chooser-nano", "aria-live": "polite" });
+    const pick = (p: Partner) => { store.settings.partner = p; store.saveSettings(); go.disabled = false; drawOpts(); };
+    const drawOpts = () => {
+      clear(opts);
+      // While Nano can be downloaded, the download is the recommendation; no badge on the fallbacks.
+      opts.append(partnerOptions(st, "chooser", pick, st === "available" ? "on_device" : st === "downloadable" || st === "downloading" ? undefined : cloudConfigured() ? "in_cloud" : "scripted"));
+      lede.textContent = st === "available" ? "Gemini Nano is ready. Your replies stay on this computer."
+        : st === "downloadable" || st === "downloading" ? "Practise privately with Gemini Nano after a one-time download, or start now with one of the others."
+        : "Gemini Nano isn't available in this browser, so the private on-device partner can't run here. Choose one of these:";
+    };
+    const drawNano = (phase: "offer" | "downloading" | "failed" | "ready", pct = -1, err = "") => {
+      clear(nano);
+      if (phase === "ready") { nano.append(h("p", { class: "small" }, "✓ Gemini Nano is ready on this computer.")); return; }
+      nano.append(h("p", { class: "small" }, h("strong", {}, "Private practice: "), "Gemini Nano plays the scammer on this computer, so your replies never leave it. One-time download, about 4 GB; after that it works offline."));
+      if (phase === "downloading") {
+        nano.append(h("div", { class: "dl-bar", role: "progressbar", "aria-label": "Downloading Gemini Nano", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.max(0, Math.round(pct * 100)) },
+          h("span", { style: `width:${Math.max(3, Math.round(Math.max(0, pct) * 100))}%` })),
+          h("p", { class: "small muted" }, pct >= 0 ? `Downloading… ${Math.round(pct * 100)}%. You can start now with another partner and switch in Practice settings later.` : "Starting the download…"));
+        return;
+      }
+      if (phase === "failed") nano.append(h("p", { class: "error small" }, `The download didn't finish (${err}). Choose the script or the cloud for now; you can try again in Practice settings.`));
+      nano.append(h("button", { class: "btn primary small", on: { click: async () => {
+        drawNano("downloading");
+        try {
+          await prepareDevice((p) => drawNano("downloading", p));
+          for (let i = 0; i < 10 && (await deviceStatus()) !== "available"; i++) await new Promise((r) => setTimeout(r, 1000));
+          st = await deviceStatus();
+          if (st !== "available") throw new Error("Chrome hasn't made it ready yet");
+          drawNano("ready"); pick("on_device"); go.focus();
+        } catch (e) { st = await deviceStatus(); drawNano("failed", -1, (e as Error).message); drawOpts(); }
+      } } }, phase === "failed" ? "Try the download again" : "Download Gemini Nano and practise privately"));
+    };
+    const canGet = st === "downloadable" || st === "downloading";
+    dlg.append(h("h2", { id: "chooser-title" }, "Who should play the scammer?"), lede, ...(canGet ? [nano] : []), opts,
       h("div", { class: "row" }, go, h("button", { class: "btn ghost", on: { click: () => { dlg.close(); resolve(false); } } }, "Cancel")));
+    drawOpts();
+    if (canGet) drawNano(st === "downloading" ? "downloading" : "offer");
     go.addEventListener("click", () => { dlg.close(); resolve(true); });
     dlg.addEventListener("cancel", () => resolve(false));
     dlg.addEventListener("close", () => dlg.remove());

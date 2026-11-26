@@ -308,7 +308,7 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
   .hero { grid-template-columns: 1fr; padding: 1.6rem 1.3rem; } .hero h1 { font-size: 2.4rem; } .demo-phone { transform: none; }
   .play, .grid2 { grid-template-columns: 1fr; } .phone { height: 72vh; position: static; } h1 { font-size: 1.9rem; }
   .verdict { grid-template-columns: 1fr; } .verdict .fish { width: 150px; } .tiles { grid-template-columns: 1fr; } .stat-band { grid-template-columns: 1fr; }
-  .pill .pw { display: none; } .top { padding: .5rem 1rem; }
+  .pill .pw { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .top { padding: .5rem 1rem; }
 }
 
 /* Round 3: side panels stay in view beside long results; a shared drill says what it is; a screenshot sits beside its reading. */
@@ -412,3 +412,8 @@ body.panel .check-out, body.panel .check-out .result { scroll-margin-top: 4.5rem
 .correct-read { margin: .6rem 0; padding: .8rem 1rem; border: 2px solid var(--line-2); background: var(--paper-2); }
 .correct-read .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
 .corrected-note { margin-top: .3rem; }
+
+/* Gemini Nano download inside the first-game chooser */
+.chooser-nano .btn { margin-top: .2rem; }
+.dl-bar { height: 10px; border-radius: 999px; background: #fff; border: 1px solid #c9dcf7; overflow: hidden; margin: .4rem 0; }
+.dl-bar span { display: block; height: 100%; background: var(--sky); transition: width .3s; }
