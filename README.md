@@ -20,7 +20,8 @@ Two more things, for the moments outside practice:
 - **Check a real message.** Paste a text or email you received, or add a screenshot. Gemini Nano reads it on this
   computer (image input for screenshots), points out the warning signs with the exact words that show them, and
   suggests the matching practice. A real message holds real names, numbers and accounts, so it is never sent anywhere.
-  A meter says **how likely** it is a scam. A clear scam gets its answer at once; otherwise Bait asks up to three
+  A meter says **how likely** it is a scam; "no signs" is a neutral "verify before acting" that says how often Bait
+  misses, never a green tick. A clear scam gets its answer at once; otherwise Bait asks up to three
   **yes/no questions only you can answer** ("Did it come from the number you have saved for them?"), picked by code
   from a fixed list. An answer can only add warning signs, never remove one: scammers are good at seeming expected.
   **What to do** fits the kind of message (a fake grandchild: call them on the number you have), from its FTC page.
@@ -28,19 +29,17 @@ Two more things, for the moments outside practice:
   before you answer for real. Only Nano or the fixed script plays it, never the cloud, and it is never shared or saved.
   **Report it** fills in what a fraud report asks for (their number or link, who they claimed to be, what they wanted,
   how, and what your answers added), by plain code, to paste into ReportFraud.ftc.gov, plus the FTC's recovery steps.
-  **Chrome extension:** select a message on any page, right-click **Check with Bait, on this computer**, and a side
-  panel checks it with Nano. Its build holds no Firebase project, so there is no cloud it could send to.
-- **Send a practice to someone you care about**, from the home page or after a game. A drill built from this month's
-  alert travels inside the link itself, so a daughter can turn an FBI warning into a drill and text it to her dad.
-  The link holds only the scenario, never replies or results, and Bait re-checks a shared drill like a fresh one.
+  **Chrome extension:** right-click a selected message, **Check with Bait, on this computer**: Nano checks it in a side
+  panel, and the build holds no Firebase project, so there is no cloud it could send to.
+- **Send a practice to someone you care about**, from home or after a game. A drill from this month's alert travels
+  inside the link (only the scenario, never replies or results; every field is checked on arrival), so a daughter
+  can turn an FBI warning into a drill and text it to her dad.
 
 ![Checking a screenshot of a made-up "new number" text: Gemini Nano read it on this computer in 19 s with 0 bytes sent, found four warning signs, and the meter says "very likely"](docs/check-screenshot.jpg)
-*A real run: a made-up "Hi Mom, new number" screenshot, read and checked by Gemini Nano in 19.7 s with 0 bytes sent.
-Each warning sign quotes the message, and code checked that the quote is really there.*
+*A real run: a made-up "Hi Mom, new number" screenshot, checked by Gemini Nano in 19.7 s with 0 bytes sent; each sign's quote is checked by code.*
 
 ![Playing "The wrong number" with Gemini Nano: the words that gave something away are highlighted, and the scammer's notebook fills up](docs/play-nano.jpg)
-*A real run on Gemini Nano. The reply's giveaway words light up, "Their notes on you" fills in, and the next message
-uses them ("Lakewood is such a nice town"). It ran on this computer in 1,976 ms with 0 bytes sent.*
+*A real run on Gemini Nano (1,976 ms, 0 bytes sent): giveaway words light up, "Their notes on you" fills in, the next message uses them.*
 
 > Practice only. Every name, app, link and phone number in Bait is made up. Not affiliated with the FBI or any
 > bank. If you think you have been scammed, report it at [ic3.gov](https://www.ic3.gov) and call your bank on the
@@ -119,11 +118,12 @@ Set 2 showed version 1 had learned the dev set's wording ("The cash is in an env
 talk). Version 2 asks Nano four yes/no questions (did they already do it, will they, are they saying no, do they doubt
 it); code combines them and keeps a "doubt" only if it shows in the player's words. On set 3 it found 73% of personal
 details (62% of its flags right). A read-out code it missed is now a rule; the table predates that. 2.9 s per reply.
-Judges and probes found replies that lost though they said no ("I haven't sent it", "My son said 'I sent the money',
-but I won't", "I sent a message to my bank instead"). Code now drops what you didn't do, others' and quoted words, and
-messages or your own bills before looking for "paid" or "sent". On two held-out sets written before each fix
-(`app/tests/reply-done-test*.json`, code only, written by me), false losses went 5 of 24 → 0 and 9 of 14 → 0; missed
-"yes" replies 7 of 16 → 7 and 3 of 6 → 0. "I paid the fee, but I will not send any more" still loses.
+Judges found replies that lost though they said no ("I haven't sent it", "I paid attention to your message, and it
+sounds like a scam", an FBI link sent to a daughter). Code now drops what you didn't do and others' or quoted words,
+then reads each "I sent / paid / installed …" for what and to whom: money, a card, a code or their app is the ask; a
+message, an idiom or the police isn't. On three held-out sets written before each fix (`app/tests/reply-done-test*.json`,
+code only, written by me), false losses went 5/24 → 0, 9/14 → 0, 9/14 → 0; missed "yes" 7/16 → 4, 3/6 → 0, 1/6 → 0.
+If a reading still ends the game wrongly, **"That's not what I meant"** lets the player say so; the debrief notes it.
 
 **Scammer:** 45 samples (3 per stage across all three scenarios, one in three right after the player pushed back).
 Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. Plain-code
@@ -164,22 +164,23 @@ Agarwal et al., CC BY 4.0; its privacy tags such as `<URL>` filled with neutral 
 
 | Second half, never tuned on | Code only: scams flagged | **Nano + code: scams flagged** | Called "looks like a scam" | Everyday flagged (Nano + code) |
 |---|---|---|---|---|
-| All 7,100 scam and 2,468 everyday texts | 65.6% → 68.0% → 68.2% (two code-only rounds) | not run (hours of Nano) | 24.9% → 30.9% (code only) | 12 of 2,468 (code only) |
+| All 7,100 scam and 2,468 everyday texts | 65.6% → 68.0% → 68.3% (code-only rounds) | not run (hours of Nano) | 24.9% → 30.9% (code only) | 12 of 2,468 (code only) |
 | Sets 1 and 2: 100 + 100 drawn at random | 65 of 100 | **75 of 100** | 39 | 8 of 100 |
 | Set 3: 50 + 50 more, after fixing what caused those 8 | 30 of 50 | **32 of 50** | 22 | 2 of 50 |
 | Set 4: 50 + 50 more, after the code-only round | 33 of 50 | **34 of 50** | 16 (code only: 10) | 1 of 50 |
 | Set 5: 100 + 100 more, after a judge's audit (`check-real5/6.json`) | 67 of 100 | **75 of 100** | 41 (code only: 31) | 3 of 100 "be careful", 0 called a scam |
 
-The 8 false alarms were Nano quoting everyday timing ("Wait 2 min"): a quote must now press the reader. Of 40
-held-out written business notices, neither flagged any. **What Nano adds:** on sets 3 to 5 (200 scams) it misses 59
-vs code's 70, and calls more "likely" (set 5: 41 vs 31). The "no signs" result says so: about 3 in 10 real scams show none.
-A payment app is a weak sign unless the message uses a payment-app trick (send it to yourself, a refund, a deposit to
-hold): a judge's couch sale by Zelle was "likely a scam". On 30 later payment-app texts (`app/tests/check-payapps.json`),
-everyday ones called a scam went 6 of 20 → 0; scams flagged 9 of 10 either way.
+Nano's 8 false alarms quoted everyday timing ("Wait 2 min"): a quote must now press the reader. 40 held-out business
+notices: neither flagged any. **What Nano adds:** on sets 3 to 5 (200 scams) it misses 59 vs code's 70 and calls more
+"likely" (41 vs 31); the "no signs" result says about 3 in 10 real scams show none. Judges' cases, each re-tested on a
+set written before the fix and scored once: a couch sale by Zelle was "likely a scam" (30 payment-app texts: everyday
+called a scam 6/20 → 0, scams flagged 9/10 both times); "Enter your recovery phrase" got nothing (16 wallet-phrase,
+code and security-answer texts, `check-secrets-test.json`: scams flagged 3/10 → 9/10, everyday 0/6 both times).
 
 ## Run it
 
-Requirements: Node 20+, desktop Chrome 139+ with built-in AI (`chrome://on-device-internals`); without it, the script plays.
+Requirements: Node 20+, desktop Chrome 139+ with built-in AI (`chrome://on-device-internals`). Where Chrome can download
+Gemini Nano, the first practice offers it, with progress; otherwise, or meanwhile, the cloud or the script plays.
 
 ```bash
 cd app
@@ -191,9 +192,8 @@ npm run a11y                 # accessibility audit of every screen (needs the de
 npm run build:extension      # the Chrome extension, into ../dist-extension (Load unpacked)
 ```
 
-**Try it: https://bait-cfef0.web.app** in desktop Chrome. If Chrome can run Gemini Nano, Bait offers its one-time
-download (about 4 GB); without it, the first game asks whether Gemini in the cloud or a fixed script plays the scammer.
-Hosted on Firebase (`gemini-3.5-flash-lite`, App Check enforced; past the free 15 a minute, `gemini-3.1-flash-lite`).
+**Try it: https://bait-cfef0.web.app** in desktop Chrome. Hosted on Firebase (`gemini-3.5-flash-lite`, App Check
+enforced; past the free 15 requests a minute, `gemini-3.1-flash-lite`).
 
 ## Licence
 
