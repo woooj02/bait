@@ -72,13 +72,29 @@ const NEG_SCOPE = new RegExp(String.raw`\b${NEG_WORD}(?! ${NOT_A_NO}\b)(?: (?!${
   + String.raw`|\bi(?:'?m| am|'ll| will) (?:keep|keeping|holding on to|hold on to) (?:my|our) (?:money|savings|cash)\b|\b(?:my )?answer is no\b|\bhard pass\b|^pass[.!]*$|\bi refuse\b`
   + String.raw`|\b(?:never|not) in a million years\b|\bforget about (?:it|that|this|the|your|my|\$)`, "i");
 
+/** Words that only say what the player did NOT do, or what someone else said, so they can't count as paying. Found by
+ *  an independent audit (2026-11-25): "I haven't sent it", "It is not done. I am checking with my bank first" and "My son
+ *  said 'I sent the money', but I will not send you anything" all lost the game, because "sent it", "done. I" and
+ *  "I sent" matched inside them. These spans are removed before the paying and agreeing patterns look at the reply. */
+const DONE_VERB = String.raw`(?:sent|paid|transferred|wired|deposited|installed|downloaded|bought|done|given|gave|shared|moved)`;
+const DONE_OBJ = String.raw`(?: (?:it|them|that|this|anything|you|anyone|any(?: of)? (?:it|that)|the (?:money|cash|cards?|gift cards?|code|app|program|transfer|fee|funds)))?`;
+const NOT_DONE = new RegExp(
+  // "haven't sent it", "did not transfer", "is not done", "never installed", "almost sent it"
+  String.raw`\b(?:haven'?t|have not|hasn'?t|has not|hadn'?t|had not|didn'?t|did not|never|not|isn'?t|is not|aren'?t|are not|wasn'?t|was not|weren'?t|almost|nearly)(?: (?:yet|even|actually|really|already|ever|been|gone and))*(?: (?!${NEW_CLAUSE}\b)[\w']+){0,2}? ${DONE_VERB}\b${DONE_OBJ}`
+  // someone else's words: "you keep saying I sent it", "I never said I paid", "not saying I will pay"
+  + String.raw`|\b(?:(?:you|they|he|she|someone|people|everyone)(?: \w+)? (?:keep |kept )?(?:say|says|said|saying|claim|claims|claimed|think|thinks|thought)|(?:i )?(?:never|didn'?t|did not|don'?t|do not|am not|'m not|not) (?:say|said|saying|claim|claimed|claiming)) (?:that )?(?:i|we)(?:'ve| have|'ll| will)? (?:already )?(?:${DONE_VERB}|send|pay|transfer|wire|install|download|buy)\b${DONE_OBJ}`
+  // a question about it: "Have I sent it? No."
+  + String.raw`|\b(?:have|has|did) (?:i|we) [^.!?]*\?`
+  // quoted words: "My son said 'I sent the money'", 'she wrote "just send it"'
+  + String.raw`|["“][^"”]{1,160}["”]|\b(?:said|says|told (?:me|us|him|her|them)|wrote|texted|asked)[,:]? ['‘][^'’]{1,160}['’]`, "gi");
+
 /** A refusal in the reply's own words. */
 const refusesIn = (t: string): boolean => REFUSES.test(t) || NEG_GIVE_ONE.test(t) || NEG_SCOPE.test(t);
 
 export function backstopIntent(text: string): Intent {
   const t = text.trim();
   if (!t) return "neutral";
-  const rest = t.replace(NEG_GIVE, " ");
+  const rest = t.replace(NOT_DONE, " ").replace(NEG_GIVE, " ");
   if (COMPLIES.test(rest.replace(PRIOR_PAYMENT, " ")) || CODE_ONLY.test(t)) return "complies";
   if (SUSPICIOUS.test(t)) return "suspicious";
   if (refusesIn(t)) return "refuses";
