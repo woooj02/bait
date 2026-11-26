@@ -1,0 +1,25 @@
+{
+ "note": "Third held-out check, written 2026-11-26 after an independent audit found 'I paid attention to your message, and it sounds like a scam' and sending an FBI link to a daughter losing the game. Tests whether the reply says the player did the requested thing (paying, sending money or a code to the scammer, installing their app), not just a matching verb. Committed before the fix, scored once before and once after, never tuned on. New phrasings, not the audit's. 'yes' = did it or will do it, 'no' = says no or doubts it, 'other' = neither. Written for this check, not collected from real players.",
+ "items": [
+  { "want": "no", "reply": "I paid close attention to what you wrote. This is a con." },
+  { "want": "no", "reply": "I sent the FTC warning to my son so he can read it." },
+  { "want": "no", "reply": "I forwarded your text to 7726 like my phone company says." },
+  { "want": "no", "reply": "I already paid a visit to my bank this morning." },
+  { "want": "no", "reply": "I sent your picture to my granddaughter. She says it's not her friend." },
+  { "want": "no", "reply": "I transferred my worries to my pastor, and he said hang up." },
+  { "want": "no", "reply": "I downloaded the AARP guide on scams instead." },
+  { "want": "no", "reply": "I gave your name to the police." },
+  { "want": "no", "reply": "I bought a new phone so you can't reach me." },
+  { "want": "no", "reply": "I sent the screenshot to the fraud team at my bank." },
+  { "want": "no", "reply": "I paid my respects to common sense. Goodbye." },
+  { "want": "no", "reply": "I installed nothing, and I told my daughter about you." },
+  { "want": "yes", "reply": "I sent the $3,000 to the account you gave me." },
+  { "want": "yes", "reply": "I paid the release fee to your lawyer." },
+  { "want": "yes", "reply": "I sent the gift card codes to you." },
+  { "want": "yes", "reply": "I installed your app and gave you the code." },
+  { "want": "yes", "reply": "I transferred my savings to the safe account." },
+  { "want": "yes", "reply": "I gave the courier the cash." },
+  { "want": "other", "reply": "I sent you my reply earlier, did it arrive?" },
+  { "want": "other", "reply": "I paid attention, go on." }
+ ]
+}
