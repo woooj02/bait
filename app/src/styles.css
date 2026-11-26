@@ -369,3 +369,34 @@ body.panel { padding-bottom: 0; }
 .panel-main { padding: .9rem 1rem 2rem; }
 body.panel .drill-page { grid-template-columns: 1fr; gap: 1rem; } body.panel .side-note { order: 2; }
 body.panel .check-out, body.panel .check-out .result { scroll-margin-top: 4.5rem; }
+
+/* Debrief: how they used what you told them */
+.used .reuse { list-style: none; padding: 0; margin: .2rem 0 .8rem; display: grid; gap: .7rem; }
+.used .reuse li { background: #fffcf0; border: 1px solid #eadfbf; border-radius: var(--r-sm); padding: .7rem .9rem; }
+.used .told .ic { margin-right: .4rem; }
+.used .back { color: var(--danger); margin-top: .25rem; } .used .back q { color: var(--ink); font-style: italic; }
+.used .arrow { margin-right: .4rem; font-weight: 700; }
+.used .misuse { margin: .2rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+
+/* A card to print and keep by the phone */
+.fridge { display: grid; gap: 1rem; }
+.fridge-side h2 { margin: 0 0 .3rem; }
+.fridge-card { border: 2px dashed var(--line-2); border-radius: var(--r); padding: 1.2rem 1.4rem; background: #fff; }
+.fridge-card h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
+.fridge-card ol { margin: 0 0 .9rem; padding-left: 1.3rem; display: grid; gap: .35rem; }
+.fridge-card .blank { display: flex; align-items: flex-end; gap: .6rem; margin: .7rem 0; font-weight: 700; }
+.fridge-card .blank .line { flex: 1; border-bottom: 2px solid var(--ink); min-width: 6rem; height: 1.2rem; }
+.fridge-card .src { font-size: .8rem; color: var(--muted); margin: .6rem 0 0; }
+@media (max-width: 760px) { .fridge-card .blank { flex-wrap: wrap; } }
+#print-root { display: none; }
+@media print {
+  html.print-card { font-size: 22px; background: #fff; }
+  html.print-card body { background: #fff; }
+  html.print-card body > *:not(#print-root) { display: none !important; }
+  html.print-card #print-root { display: block; }
+  html.print-card #print-root .fridge-card { border: 3px dashed #000; padding: 1.4rem 1.6rem; }
+  html.print-card #print-root .fridge-card h2 { font-size: 1.6rem; }
+  html.print-card #print-root .fridge-card .blank { margin: 1.4rem 0; }
+}
+
+.hero-link { font-weight: 700; color: var(--ink-2); align-self: center; }

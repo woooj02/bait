@@ -7,6 +7,7 @@ import { debrief, ledger, stats } from "../ai";
 import { cloudConfigured } from "../firebase";
 import { REVEAL_ICON, REVEAL_LABEL } from "./play";
 import { shareBox } from "./share";
+import { findReuse, MISUSE } from "../engine/reuse";
 
 const GRADE_TEXT: Record<string, string> = {
   "Spotted early": "You spotted it early.",
@@ -46,6 +47,53 @@ export function renderDebrief(root: HTMLElement): void {
   const dossier = sum.reveals.length
     ? h("div", { class: "dossier" }, ...[...byKind].map(([k, v]) => h("div", { class: "chip" }, h("span", { class: "ic" }, REVEAL_ICON[k] ?? "•"), h("span", {}, h("strong", {}, REVEAL_LABEL[k] ?? k, ": "), v.join(", ")))))
     : h("p", {}, "Nothing. They learned nothing about you. 👏");
+
+  // How they used what you told them: the lines that reused a fact (plain code over the model's own words), then how
+  // real scammers use that kind of detail, from the FBI.
+  const reuse = findReuse(s);
+  const misuse = [...new Map(sum.reveals.map((r) => [MISUSE[r.kind].text, MISUSE[r.kind]])).values()];
+  const used = sum.reveals.length
+    ? h("section", { class: "card used" }, h("h2", {}, "How they used what you told them"),
+        reuse.length
+          ? h("ul", { class: "reuse" }, ...reuse.map((u) => h("li", {},
+              h("div", { class: "told" }, h("span", { class: "ic" }, REVEAL_ICON[u.reveal.kind] ?? "•"), "You told them ", h("strong", {}, u.reveal.text.replace(/\s*\(a name you gave them\)$/, ""))),
+              h("div", { class: "back" }, h("span", { class: "arrow", "aria-hidden": "true" }, "↳"), `Message ${u.message} used it: `, h("q", {}, u.quote)))))
+          : h("p", { class: "small muted" }, cloudPartner || s.turns.some((t) => t.source === "on_device" && !t.fallback)
+            ? "This time the scammer didn't bring it up again. Real ones keep it for later."
+            : "The fixed script can't learn, so it never used them. With Gemini Nano or the cloud partner, the scammer weaves your details into its next messages."),
+        h("ul", { class: "misuse small" }, ...misuse.map((m) => h("li", {}, m.text, h("span", { class: "muted" }, ` (${m.source})`)))))
+    : null;
+
+  // A card to print and keep by the phone. Nothing typed here: the blanks are filled in by hand.
+  const card = h("div", { class: "fridge-card", id: "fridge-card", hidden: true },
+      h("h2", {}, "Before I send money or share details"),
+      h("ol", {},
+        ...pb.tips.slice(0, 2).map((t) => h("li", {}, t.text.replace(/\s*\(FBI[^)]*\)\s*$/, ""))),
+        h("li", {}, "Never pay a stranger with gift cards, crypto, a wire or cash handed to a courier.")),
+      h("div", { class: "blank" }, h("span", {}, "Our family's secret word"), h("span", { class: "line" })),
+      h("div", { class: "blank" }, h("span", {}, "I call to check (a number I already have)"), h("span", { class: "line" })),
+      h("p", { class: "src" }, "From FBI warnings ", [...new Set(pb.tips.slice(0, 2).map((t) => t.source.replace(/^FBI (?:PSA )?/, "")))].join(", "), " and I-120324-PSA. Report scams at ReportFraud.ftc.gov or ic3.gov."));
+  // Print only the card: a copy goes into its own top-level box, and print CSS hides everything else.
+  const printCard = () => {
+    const copy = card.cloneNode(true) as HTMLElement;
+    copy.hidden = false; copy.removeAttribute("id");
+    const box = h("div", { id: "print-root" }, copy);
+    document.body.append(box); document.documentElement.classList.add("print-card");
+    const done = () => { box.remove(); document.documentElement.classList.remove("print-card"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
+  };
+  const toggle = h("button", { class: "btn small ghost", "aria-expanded": "false", "aria-controls": "fridge-card", on: { click: () => {
+    card.hidden = !card.hidden; toggle.setAttribute("aria-expanded", String(!card.hidden)); toggle.textContent = card.hidden ? "See the card" : "Hide the card";
+  } } }, "See the card");
+  const fridge = h("section", { class: "card fridge", "aria-label": "A card to print and keep by the phone" },
+    h("div", { class: "fridge-side" },
+      h("h2", {}, "🖨️ A card to keep by the phone"),
+      h("p", { class: "small muted" }, "One page with two rules from this scam's FBI warning, plus blanks for your family's secret word and a number to call back. The FBI suggests a secret word only your family knows. Write it by hand: Bait never asks for it."),
+      h("div", { class: "row" },
+        h("button", { class: "btn small", on: { click: printCard } }, "Print the card"),
+        toggle)),
+    card);
 
   const flags = h("div", {},
     seen.length
@@ -111,6 +159,7 @@ export function renderDebrief(root: HTMLElement): void {
       h("section", { class: "card notebook" }, h("h2", {}, "📓 Their notes on you"), dossier,
         sum.reveals.length ? h("p", { class: "small muted" }, "Real scammers write this down and use it in their next message, or sell it.") : null),
       h("section", { class: "card" }, h("h2", {}, "The red flags"), flags)),
+    used,
     h("section", { class: "card" }, h("h2", {}, "What to do for real"),
       h("ul", { class: "tips" }, ...pb.tips.map((t) => h("li", {}, h("span", {}, t.text, h("span", { class: "small muted" }, ` (${t.source})`))))),
       pb.stat ? h("p", { class: "small" }, pb.stat.text, h("span", { class: "muted" }, ` (${pb.stat.source})`)) : null,
@@ -122,6 +171,7 @@ export function renderDebrief(root: HTMLElement): void {
             h("p", { class: "muted small" }, "Gemini explains your result in plain words for you, or for someone you'd like to share it with."),
             h("div", { class: "row" }, sel, explainBtn), out)
         : h("div")),
+    fridge,
     pb.privateMessage ? null : shareBox(pb), // a practice built from a real message is never shared
     h("div", { class: "row" },
       h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise again"),
