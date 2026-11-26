@@ -3,6 +3,7 @@ import { fish, shortKind, tile, tileFor } from "./art";
 import { store, type Partner, type TextSize } from "../store";
 import { deviceStatus, prepareDevice, type DeviceStatus } from "../ai";
 import { cloudConfigured } from "../firebase";
+import { shareBox } from "./share";
 
 const NANO_TEXT: Record<DeviceStatus, string> = {
   available: "Ready on this computer.",
@@ -163,6 +164,7 @@ export async function renderHome(root: HTMLElement): Promise<void> {
         h("a", { href: "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf", target: "_blank", rel: "noopener" }, "FBI IC3 2025 report"))),
     h("div", { class: "section-head" }, h("h2", {}, "Choose a practice scam"), h("span", { class: "muted small" }, "Each one follows a real FBI warning.")),
     cards,
+    familyBand(),
     h("a", { class: "check-band", href: "#/check" }, tile("shield"),
       h("div", {}, h("h3", {}, "Got a strange message for real?"), h("p", {}, "Paste it or add a screenshot. It's read on this computer, by Gemini Nano when Chrome has it, the warning signs are pointed out, and nothing is sent anywhere.")),
       h("span", { class: "btn" }, "Check a message →")),
@@ -181,4 +183,22 @@ export async function renderHome(root: HTMLElement): Promise<void> {
     h("p", { class: "fine" }, "Practice only. Every name, app, link and number in these scenarios is made up. Not affiliated with the FBI or any bank. If you think you have been scammed, report it at ",
       h("a", { href: "https://www.ic3.gov", target: "_blank", rel: "noopener" }, "ic3.gov"), " and call your bank using the number on your card."),
   );
+}
+
+/** For the people who worry about someone: pick a practice and send it. The link holds the scenario only. */
+function familyBand(): HTMLElement {
+  const bundled = store.playbooks().filter((p) => !p.generated && !p.privateMessage);
+  const slot = h("div");
+  const pick = h("select", { "aria-label": "Practice to send", on: { change: () => draw() } },
+    ...bundled.map((p, i) => h("option", { value: p.id, selected: i === bundled.length - 1 }, p.title))) as HTMLSelectElement;
+  const draw = () => {
+    const pb = bundled.find((p) => p.id === pick.value) ?? bundled[0];
+    slot.replaceChildren(shareBox(pb, `Send “${pb.title}” to them`));
+  };
+  draw();
+  return h("section", { class: "family-band", "aria-labelledby": "family-title" },
+    h("div", { class: "section-head" }, h("h2", { id: "family-title" }, "Worried about a parent or grandparent?")),
+    h("p", { class: "muted" }, "Send them a practice. It opens in their browser with no account and no app to install, and the link holds only the scenario. With Gemini Nano on their computer, their replies never leave it; otherwise Bait asks them who plays the scammer before anything is sent."),
+    h("label", { class: "row small" }, "Practice to send", pick),
+    slot);
 }

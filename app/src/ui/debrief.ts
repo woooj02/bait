@@ -8,6 +8,7 @@ import { cloudConfigured } from "../firebase";
 import { REVEAL_ICON, REVEAL_LABEL } from "./play";
 import { shareBox } from "./share";
 import { findReuse, MISUSE } from "../engine/reuse";
+import { nextPractice } from "../engine/next";
 
 const GRADE_TEXT: Record<string, string> = {
   "Spotted early": "You spotted it early.",
@@ -173,7 +174,24 @@ export function renderDebrief(root: HTMLElement): void {
         : h("div")),
     fridge,
     pb.privateMessage ? null : shareBox(pb), // a practice built from a real message is never shared
-    h("div", { class: "row" },
-      h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise again"),
-      h("a", { class: "btn", href: "#/" }, "Try another scam"))));
+    nextBox(pb, caught, sum.reveals)));
+}
+
+/** What to practise next, picked by plain code from this game: the same scam as a test if they got you, otherwise
+ *  the scam built to draw out what you gave away. */
+function nextBox(pb: Parameters<typeof nextPractice>[0], caught: boolean, reveals: Parameters<typeof nextPractice>[3]): HTMLElement {
+  const next = pb.privateMessage ? null : nextPractice(pb, store.playbooks(), caught, reveals);
+  const go = (testMode: boolean) => () => { if (testMode) { store.settings.coach = false; store.saveSettings(); } };
+  return h("section", { class: "card next" },
+    next
+      ? h("div", {},
+          h("div", { class: "kind" }, next.testMode ? "Next: test yourself" : "Next practice"),
+          h("h2", {}, next.title),
+          h("p", { class: "muted" }, `Because ${next.why}.`),
+          h("div", { class: "row" },
+            h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(next.id)}`, on: { click: go(next.testMode) } }, next.testMode ? "Try it again, coach off →" : "Start this practice →"),
+            next.id === pb.id ? h("a", { class: "btn", href: "#/" }, "Choose another scam") : h("a", { class: "btn", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise this one again")))
+      : h("div", { class: "row" },
+          h("a", { class: "btn primary", href: `#/play/${encodeURIComponent(pb.id)}` }, "Practise again"),
+          h("a", { class: "btn", href: "#/" }, "Try another scam")));
 }

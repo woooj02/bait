@@ -272,6 +272,10 @@ export async function renderPlay(root: HTMLElement, pb: Playbook): Promise<void>
     }
     drawTurns(); drawSide();
     if (s.outcome) return finish();
+    // Coach mode, after a first no: say it was right, and that they may stop here.
+    if (coach && s.refusalsInStage === 1 && (obs.intent === "refuses" || obs.intent === "suspicious")) {
+      list.append(h("div", { class: "note-chip good coach-nudge" }, "✋", h("span", {}, "Good. Scammers try once more, nicer. You don't owe them a reply: you can ", h("strong", {}, "Block and report"), " now.")));
+    }
     await scammerMove();
   }
 

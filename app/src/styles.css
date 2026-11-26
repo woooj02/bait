@@ -400,3 +400,10 @@ body.panel .check-out, body.panel .check-out .result { scroll-margin-top: 4.5rem
 }
 
 .hero-link { font-weight: 700; color: var(--ink-2); align-self: center; }
+.note-chip.good { background: var(--teal-soft); border: 1px solid #b7e2cf; color: #0d5c45; font-weight: 400; }
+.coach-nudge { align-self: center; max-width: 92%; font-size: .85rem; animation: pop .25s ease-out; }
+.next .kind { font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+.next h2 { margin: .2rem 0 .3rem; }
+.family-band { margin: 1.5rem 0; }
+.family-band > p { max-width: 46rem; }
+.family-band label.row { align-items: center; gap: .6rem; font-weight: 700; margin: .4rem 0 .8rem; }
