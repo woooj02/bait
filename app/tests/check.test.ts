@@ -289,3 +289,18 @@ describe("payment apps between people (a judge's case, 2026-11-24)", () => {
     expect(claimed("Your Zelle account is on hold. Verify your identity here: zelle-verify-help.com")).toBe("Zelle");
   });
 });
+
+describe("code alone, a second round on the dev half of real texts (2026-11-25)", () => {
+  const ids = (t: string) => decide(t, null).found.map((f) => f.id);
+  it("sees unpaid tolls, parcel fees, refunds you're 'entitled to' and the wrong-card money ask", () => {
+    expect(ids("<LKT-NOTICE> Your transaction for previous toll notice could not be processed due to insufficient funds. Please pay manually now.")).toContain("threat");
+    expect(ids("Please be informed that, your package is ready for delivery. Confirm the shipping fee 10.89 QR")).toContain("threat");
+    expect(ids("An examination of your account reveals you are entitled to an overdue refund")).toContain("too_good");
+    expect(ids("Congrats! You have been nominated to receive 745,000 from NCDC")).toContain("too_good");
+    expect(decide("I am at the shop and brought my old card by mistake can you please send me 1500", null).level).not.toBe("none");
+  });
+  it("leaves ordinary toll, parcel and refund notices alone", () => {
+    for (const t of ["Your E-ZPass statement is ready. Thanks for paying on time.", "Your refund has been issued to your original payment method.",
+      "Your package was delivered to the front door at 2:14 pm.", "Toll paid: $2.50 at Exit 12. Balance $41.20."]) expect(decide(t, null).level, t).toBe("none");
+  });
+});
