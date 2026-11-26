@@ -66,3 +66,12 @@ rnd4 = random.Random(20261125)
 p4 = [{"scam": True, "type": x["type"], "text": x["text"]} for x in rnd4.sample([x for x in scams if x["text"] not in used], 50)] + \
      [{"scam": False, "text": x["text"]} for x in rnd4.sample([x for x in ham if x["half"] == "test" and x["text"] not in used], 50)]
 json.dump({"items": p4}, open(f"{D}/check-real4.json", "w"), indent=1, ensure_ascii=False)
+# Parts 5 and 6, drawn 2026-11-25 after an independent audit asked for a broader real-text check: 100 + 100 more from
+# the test half, none of parts 1-4, committed before anything was run on them. Two files so each Nano run stays short.
+used |= {x["text"] for x in p4}
+rnd5 = random.Random(20261126)
+s5 = rnd5.sample([x for x in scams if x["text"] not in used], 100)
+h5 = rnd5.sample([x for x in ham if x["half"] == "test" and x["text"] not in used], 100)
+for i, name in enumerate(["check-real5.json", "check-real6.json"]):
+    part = [{"scam": True, "type": x["type"], "text": x["text"]} for x in s5[i*50:(i+1)*50]] + [{"scam": False, "text": x["text"]} for x in h5[i*50:(i+1)*50]]
+    json.dump({"items": part}, open(f"{D}/{name}", "w"), indent=1, ensure_ascii=False)
