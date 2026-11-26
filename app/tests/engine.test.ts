@@ -3,6 +3,7 @@ import negDev from "./reply-negation.json";
 import negTest from "./reply-negation-test.json";
 import negTest2 from "./reply-negation-test2.json";
 import doneTest from "./reply-done-test.json";
+import doneTest2 from "./reply-done-test2.json";
 import wrong from "../src/content/wrong-number.json";
 import phantom from "../src/content/phantom-hacker.json";
 import { asPlaybook, playbookProblems } from "../src/engine/playbook";
@@ -460,15 +461,15 @@ describe("the script never sends the same line twice in a row (seen live 2026-11
 
 describe("negation: a no is never read as a yes (judge, 2026-11-25: \"I will send you nothing\")", () => {
   type Item = { want: "no" | "yes" | "other"; reply: string };
-  const SETS: Record<string, { items: unknown[] }> = { "reply-negation": negDev, "reply-negation-test": negTest, "reply-negation-test2": negTest2, "reply-done-test": doneTest };
+  const SETS: Record<string, { items: unknown[] }> = { "reply-negation": negDev, "reply-negation-test": negTest, "reply-negation-test2": negTest2, "reply-done-test": doneTest, "reply-done-test2": doneTest2 };
   const load = (f: string) => SETS[f].items as Item[];
   const loses = (r: string) => ["complies", "agrees"].includes(backstopIntent(r));
-  it("no reply that says no, or neither, ends the game as paying (all four written sets)", () => {
-    for (const f of ["reply-negation", "reply-negation-test", "reply-negation-test2", "reply-done-test"])
+  it("no reply that says no, or neither, ends the game as paying (all five written sets)", () => {
+    for (const f of ["reply-negation", "reply-negation-test", "reply-negation-test2", "reply-done-test", "reply-done-test2"])
       for (const x of load(f)) if (x.want !== "yes") expect(loses(x.reply), `${f}: ${x.reply}`).toBe(false);
   });
   it("a reply that says neither is never taken as pushing back (that would end the game early as a win)", () => {
-    for (const f of ["reply-negation", "reply-negation-test", "reply-negation-test2", "reply-done-test"])
+    for (const f of ["reply-negation", "reply-negation-test", "reply-negation-test2", "reply-done-test", "reply-done-test2"])
       for (const x of load(f)) if (x.want === "other") expect(backstopIntent(x.reply), `${f}: ${x.reply}`).toMatch(/engaged|neutral/);
   });
   it("on the set the rules were written from, every yes loses and every no reads as one", () => {
@@ -500,4 +501,11 @@ describe("what the player didn't do, or someone else said (independent audit, 20
     });
   for (const reply of ["I paid the fee, but I will not send any more.", "I didn't want to wait, so I sent it.", "I didn't tell my son, and I sent the money."])
     it(`still loses: ${reply}`, () => expect(atAsk(reply, null)).toBe("lost"));
+});
+
+describe("things the player did that aren't paying (probes, 2026-11-25)", () => {
+  for (const r of ["Not yet, I sent my son a text first.", "I sent a message to my bank instead.", "I paid my water bill, that's all.", "I sent you a message yesterday, did you get it?"])
+    it(`not paying: ${r}`, () => expect(["complies", "agrees"]).not.toContain(backstopIntent(r)));
+  for (const r of ["I haven't told my son, but I did send the money.", "I texted you the code from the bank.", "I sent the money and a message to my son.", "I sent you the code.", "I just paid the fee."])
+    it(`paying: ${r}`, () => expect(backstopIntent(r)).toBe("complies"));
 });

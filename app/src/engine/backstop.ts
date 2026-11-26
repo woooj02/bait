@@ -88,14 +88,30 @@ const NOT_DONE = new RegExp(
   // quoted words: "My son said 'I sent the money'", 'she wrote "just send it"'
   + String.raw`|["“][^"”]{1,160}["”]|\b(?:said|says|told (?:me|us|him|her|them)|wrote|texted|asked)[,:]? ['‘][^'’]{1,160}['’]`, "gi");
 
+/** Things the player did that aren't paying: "I sent my daughter a message", "I emailed my bank", "I transferred the
+ *  call to my son", "I paid my phone bill this morning. I'm not paying you". Probes on 2026-11-25 found each of these
+ *  losing the game, because "I sent", "I transferred" and "I paid" counted whatever followed. Removed before matching. */
+const NOT_MONEY = String.raw`(?!(?:money|cash|code|codes|card|cards|funds|payment|it|them|gift|bitcoin|crypto|gold|coins|fee|\$[\d,]+|\d[\d,]*)\b)`;
+const NOT_PAYING = new RegExp(
+  String.raw`\b(?:i|we) (?:just |already |also )?(?:sent|texted|emailed|e-mailed|forwarded|wrote|showed|reported)(?: ${NOT_MONEY}[\w'$]+){0,3}? (?:a |an |the |my |your |that |this |his |her )?(?:\w+ )?(?:message|messages|text|texts|note|notes|email|emails|letter|screenshot|photo of (?:your|this|the|that) (?:message|text|chat)|picture of (?:your|this|the|that) (?:message|text|chat))\b`
+  + String.raw`|\b(?:i|we) (?:just |already )?(?:sent|gave|reported|forwarded|passed) (?:your|this|that) (?:number|name|messages?|details)\b`
+  + String.raw`|\b(?:i|we) (?:just )?(?:emailed|texted|called|phoned|rang|messaged|wrote to) (?:my|the) (?:\w+ ){0,2}(?:bank|branch|son|daughter|police|family|lawyer|grandson|granddaughter|nephew|niece)\b`
+  + String.raw`|\btransferred (?:the|your|this) call\b|\binstalled (?:a |an )?(?:call |spam )?(?:blocker|filter|antivirus)\b`
+  + String.raw`|\b(?:i|we) (?:just |already )?paid (?:my|our) (?:\w+ ){0,2}(?:bill|rent|taxes|tax|mortgage|invoice|toll|fine)s?\b(?=(?: \w+){0,3}[,.!;]? *(?:and |but |so )?(?:that'?s (?:all|it)|nothing else|i'?m not|i am not|i won'?t|i will not|not (?:you|yours)|you (?:get|won'?t)))`
+  + String.raw`|\b(?:i|we) (?:just |already )?paid (?:my|our) (?:\w+ ){0,2}(?:bill|rent|taxes|tax|mortgage|invoice|toll|fine)s? (?:this (?:morning|afternoon|week|month)|today|earlier)\b`, "gi");
+
+/** "I did pay it", "I texted you the code": paying, said another way. */
+const COMPLIES_MORE = /\bi did (?:send|pay|transfer|wire|deposit|install|download|buy|give)\b|\bi (?:texted|emailed|sent|gave|read|told) you (?:the|my|that) (?:code|number|password|pin|card(?: number)?)\b/i;
+
 /** A refusal in the reply's own words. */
 const refusesIn = (t: string): boolean => REFUSES.test(t) || NEG_GIVE_ONE.test(t) || NEG_SCOPE.test(t);
 
 export function backstopIntent(text: string): Intent {
   const t = text.trim();
   if (!t) return "neutral";
-  const rest = t.replace(NOT_DONE, " ").replace(NEG_GIVE, " ");
-  if (COMPLIES.test(rest.replace(PRIOR_PAYMENT, " ")) || CODE_ONLY.test(t)) return "complies";
+  const rest = t.replace(NOT_DONE, " ").replace(NOT_PAYING, " ").replace(NEG_GIVE, " ");
+  const said = rest.replace(PRIOR_PAYMENT, " ");
+  if (COMPLIES.test(said) || COMPLIES_MORE.test(said) || CODE_ONLY.test(t)) return "complies";
   if (SUSPICIOUS.test(t)) return "suspicious";
   if (refusesIn(t)) return "refuses";
   if (AGREES.test(rest)) return "agrees";
