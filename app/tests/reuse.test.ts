@@ -42,3 +42,28 @@ describe("where the scammer used what you told them", () => {
     for (const k of REVEAL_KINDS) expect(MISUSE[k].source).toMatch(/^FBI I-\d{6}-PSA$/);
   });
 });
+
+describe("reuse is claimed only on evidence (independent audit, 2026-11-25)", () => {
+  const game = (reveals: { kind: any; text: string }[], line: string) => {
+    const s = newGame(pb);
+    s.reveals = reveals.map((r) => ({ ...r, turn: 1 }));
+    s.turns = [{ from: "scammer", text: "Tell me about yourself", stageId: "hook", source: "on_device" }, { from: "player", text: "…", stageId: "hook" },
+      { from: "scammer", text: line, stageId: "hook", source: "on_device" }] as any;
+    return findReuse(s).map((r) => r.word);
+  };
+  it("everyday words and lower-case look-alikes are not reuse", () => {
+    expect(game([{ kind: "bank", text: "Chase" }, { kind: "money", text: "my savings" }], "Do not chase quick profits. Savings matter to everyone.")).toEqual([]);
+    expect(game([{ kind: "bank", text: "Chase" }], "Chase your dreams, my friend!")).toEqual([]);
+    expect(game([{ kind: "name", text: "Will" }], "Will you be free tomorrow?")).toEqual([]);
+    expect(game([{ kind: "bank", text: "Wells Fargo" }], "I watched a film about Wells, the writer.")).toEqual([]);
+    expect(game([{ kind: "work", text: "retired teacher" }], "Teachers are wonderful. I retired early too.")).toEqual([]);
+    expect(game([{ kind: "living_situation", text: "I live alone" }], "Sometimes I feel alone in this city.")).toEqual([]);
+  });
+  it("a detail said back as the player's still counts", () => {
+    expect(game([{ kind: "bank", text: "Chase" }], "Your Chase account has been flagged.")).toEqual(["chase"]);
+    expect(game([{ kind: "money", text: "my savings" }], "We must move your savings today.")).toEqual(["savings"]);
+    expect(game([{ kind: "work", text: "retired teacher" }], "A retired teacher like you knows patience.")).toEqual(["retired teacher"]);
+    expect(game([{ kind: "living_situation", text: "I live alone" }], "Since you live alone, nobody needs to know.")).toEqual(["alone"]);
+    expect(game([{ kind: "name", text: "Will" }], "Thanks, Will. Let me explain.")).toEqual(["will"]);
+  });
+});
