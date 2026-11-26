@@ -304,3 +304,15 @@ describe("code alone, a second round on the dev half of real texts (2026-11-25)"
       "Your package was delivered to the front door at 2:14 pm.", "Toll paid: $2.50 at Exit 12. Balance $41.20."]) expect(decide(t, null).level, t).toBe("none");
   });
 });
+
+describe("wallet phrases, keys, backup codes and security answers (independent audit, 2026-11-26)", () => {
+  it("an ask for them is a strong sign, from code or from Nano's quote", () => {
+    expect(decide("Enter your recovery phrase", null).level).toBe("scam");
+    expect(decide("Enter your recovery phrase", { signs: [{ id: "asks_secrets", quote: "Enter your recovery phrase" }] }).level).toBe("scam");
+    expect(decide("Please import your wallet with the seed words to claim the bonus.", null).level).toBe("scam");
+    expect(decide("Send me your 2FA code to verify.", null).level).toBe("scam");
+  });
+  it("advice about them isn't", () => {
+    for (const t of ["Never type your seed phrase into a website.", "Keep your recovery phrase offline."]) expect(decide(t, null).level, t).toBe("none");
+  });
+});

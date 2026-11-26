@@ -102,7 +102,7 @@ async function toPng(file: Blob): Promise<Shot> {
 export interface CheckOptions { text?: string; autoCheck?: boolean; compact?: boolean; practiseBase?: string }
 
 /** Measured on real texts (README, "What Gemini Nano adds"). On held-out set 4, of 23 scams code rated "Possible",
- *  Nano + code called 5 a scam; of 17 that code missed, it flagged only 1, so the "Low" offer claims no number. */
+ *  Nano + code called 5 a scam; of 17 that code missed, it flagged only 1, so the "None found" offer claims no number. */
 const NANO_ADDS = {
   possible: "On real scam texts that code rated “Possible”, Nano + code called about 1 in 5 “Likely a scam”.",
   codeMisses: "Code alone misses about 1 in 3 real scam texts.",
@@ -206,7 +206,7 @@ export async function renderCheck(root: HTMLElement, opts: CheckOptions = {}): P
     const todo = h("div", {}), practiseSlot = h("div", {}), reportSlot = h("div", {});
     checked = true;
     if (getNano) getNano.hidden = true;
-    // Offered where code isn't sure: "Possible" (where Nano adds most on real texts) and "Low".
+    // Offered where code isn't sure: "Possible" (where Nano adds most on real texts) and "None found".
     const offerHead = h("strong", {}), offerText = h("span", {});
     const offer = canGet ? h("div", { class: "get-nano nano-offer" }, h("p", { class: "small" }, offerHead, " ", offerText), nanoButton("Download Gemini Nano and check again")) : null;
     let reportFor: boolean | null = null;

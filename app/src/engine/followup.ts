@@ -27,7 +27,8 @@ export type Context = "code" | "job" | "prize" | "relative" | "stranger" | "comp
 
 /** Four steps, worded for the reader. Not a measured probability: the score counts warning signs. */
 export const LEVELS = [
-  { title: "No common warning signs found", short: "Low", cls: "lvl-none", icon: "✓" },
+  // Neutral, not a green tick: "no signs" isn't "safe" (an independent audit, 2026-11-26). Bait misses about 3 in 10 real scams.
+  { title: "No signs detected. Verify before acting", short: "None found", cls: "lvl-none", icon: "?" },
   { title: "Could be a scam. Be careful", short: "Possible", cls: "lvl-careful", icon: "⚠️" },
   { title: "Likely a scam", short: "Likely", cls: "lvl-scam", icon: "⛔" },
   { title: "Very likely a scam", short: "Very likely", cls: "lvl-scam", icon: "⛔" },

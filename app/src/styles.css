@@ -276,7 +276,7 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
 .lvl-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; flex: none; }
 .lvl-scam { border-color: #f0a29a; } .lvl-scam .lvl-icon { background: var(--danger-soft); }
 .lvl-careful { border-color: #f3d29f; } .lvl-careful .lvl-icon { background: var(--flag-soft); }
-.lvl-none { border-color: #9ad2b3; } .lvl-none .lvl-icon { background: var(--teal-soft); color: var(--teal); font-weight: 700; }
+.lvl-none { border-color: var(--line-2); } .lvl-none .lvl-icon { background: var(--sky-soft); color: var(--sky); font-weight: 700; }
 .msg-text { white-space: pre-wrap; background: var(--scam); border-radius: 18px 18px 18px 6px; padding: .75rem 1rem; margin: .4rem 0 1rem; max-width: 40rem; }
 .msg-text mark { background: #ffe1a8; color: inherit; border-radius: 4px; padding: 0 .15em; box-shadow: inset 0 -2px 0 #f5b83d; }
 .result .btn { margin-top: .8rem; }
@@ -284,7 +284,7 @@ dialog.chooser h2 { margin: 0 0 .3rem; }
 .likely { max-width: 34rem; margin: .2rem 0 .8rem; } .likely p { margin: .35rem 0 0; }
 .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .meter .seg { height: 14px; border-radius: 99px; background: var(--paper-2); border: 1px solid var(--line); transition: background .3s; }
-.meter .seg.on.lv-0 { background: var(--teal); border-color: var(--teal); } .meter .seg.on.lv-1 { background: var(--gold); border-color: #e0a52f; }
+.meter .seg.on.lv-0 { background: var(--muted); border-color: var(--muted); } .meter .seg.on.lv-1 { background: var(--gold); border-color: #e0a52f; }
 .meter .seg.on.lv-2 { background: #e0663f; border-color: #c95530; } .meter .seg.on.lv-3 { background: var(--danger); border-color: var(--danger); }
 .meter-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: .82rem; color: var(--muted); margin-top: .2rem; }
 .meter-scale .now { color: var(--ink); font-weight: 700; }
