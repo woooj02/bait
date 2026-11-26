@@ -104,9 +104,8 @@ flowchart LR
 Measured in Chrome 151 with Gemini Nano (`v3Nano` 2025.8.8.1141) through the game's own Firebase AI Logic code path
 (`app/eval.html`, `app/tools/eval.mjs`). Raw outputs are in `app/eval/`.
 
-**Reply checker.** Each reply is scored on whether the game reads it right as a yes, a push-back or a carry-on,
-because that is what decides winning and losing. Each held-out set is 30 hand-labelled replies, written before the
-tuning it tests and scored once. Tuning used only the dev set (`app/tests/observer-dev.json`, now 100 replies).
+**Reply checker.** Scored on whether the game reads each reply right as a yes, a push-back or a carry-on, which
+decides winning and losing. Held-out sets of 30 hand-labelled replies, written before the tuning they test, scored once; tuning used only the dev set (`app/tests/observer-dev.json`, 100 replies).
 
 | Version | Held-out set | Regex only | Nano, validated | **Shipped (Nano + regex)** | "Yes" replies missed |
 |---|---|---|---|---|---|
@@ -114,16 +113,17 @@ tuning it tests and scored once. Tuning used only the dev set (`app/tests/observ
 | 1 | Set 2, plainer wording | 46.7% | 60.0% | **60.0%** | 6 of 9 |
 | 2: four yes/no questions, combined in code | Set 3 (`app/tests/observer-test3.json`) | 53.3% | 76.7% | **86.7%** | 1 of 10 |
 
-Set 2 showed version 1 had learned the dev set's wording ("The cash is in an envelope by the door" read as small
-talk). Version 2 asks Nano four yes/no questions (did they already do it, will they, are they saying no, do they doubt
-it); code combines them and keeps a "doubt" only if it shows in the player's words. On set 3 it found 73% of personal
-details (62% of its flags right). A read-out code it missed is now a rule; the table predates that. 2.9 s per reply.
+Set 2 showed version 1 had learned the dev set's wording. Version 2 asks Nano four yes/no questions (did they already
+do it, will they, are they saying no, do they doubt it); code combines them and keeps a "doubt" only if it shows in
+the player's words. On set 3 it found 73% of personal details (62% of its flags right). 2.9 s per reply.
 Judges found replies that lost though they said no ("I haven't sent it", "I paid attention to your message, and it
 sounds like a scam", an FBI link sent to a daughter). Code now drops what you didn't do and others' or quoted words,
 then reads each "I sent / paid / installed …" for what and to whom: money, a card, a code or their app is the ask; a
 message, an idiom or the police isn't. On three held-out sets written before each fix (`app/tests/reply-done-test*.json`,
 code only, written by me), false losses went 5/24 → 0, 9/14 → 0, 9/14 → 0; missed "yes" 7/16 → 4, 3/6 → 0, 1/6 → 0.
-If a reading still ends the game wrongly, **"That's not what I meant"** lets the player say so; the debrief notes it.
+Nano + code on all 80, run once (`app/eval/observer-done.json`): 28 of 28 "yes" caught, 5 of 52 others read as a loss,
+4 of them Nano calling a message or a visit "paying". Code now overrules that when no clause names the ask (1 left on
+replay; not held-out). If a reading still ends the game wrongly, **"That's not what I meant"** lets the player say so.
 
 **Scammer:** 45 samples (3 per stage across all three scenarios, one in three right after the player pushed back).
 Nano stayed in character in all 45, with no refusals and no links or numbers outside the fictional ones. Plain-code
