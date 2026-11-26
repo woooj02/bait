@@ -3,7 +3,11 @@
 Bait is a scam-practice simulator for the web. A patient practice scammer texts you over several "days", the way
 real ones do: a friendly wrong number, small talk, a move to another app, an "insider" tip, then the ask. You
 reply as yourself. Bait shows the red flags as they appear and builds a live list of **what the scammer now knows
-about you**. At the end, a debrief shows where you stopped, what you gave away, and what the FBI says to do.
+about you**. At the end, a debrief shows where you stopped, what you gave away, and what the FBI says to do. It
+points to **the exact messages where the scammer used your own words** ("You told them Lakewood → message 2: 'How
+are things over in Lakewood today?'"), found by plain code in the model's lines. Then it suggests the next practice
+from what you gave away (mention your bank and you get the phantom hacker), and offers a one-page card to print for
+the phone, with blanks for a family secret word, as the FBI suggests (I-120324-PSA). Bait never asks for the word.
 
 The scammer and the reply checker run **on your own computer** (Gemini Nano in Chrome, through Firebase AI Logic).
 People overshare in practice, just as they do for real, so with Nano your replies never leave the device. Otherwise
@@ -25,17 +29,15 @@ Two more things, for the moments outside practice:
   how, and what your answers added), by plain code, to paste into ReportFraud.ftc.gov, plus the FTC's recovery steps.
   **Chrome extension:** select a message on any page, right-click **Check with Bait, on this computer**, and a side
   panel checks it with Nano. Its build holds no Firebase project, so there is no cloud it could send to.
-- **Send a practice to someone you care about.** A bundled scam is a plain link. A drill built from this month's
+- **Send a practice to someone you care about**, from the home page or after a game. A drill built from this month's
   alert travels inside the link itself, so a daughter can turn an FBI warning into a drill and text it to her dad.
   The link holds only the scenario, never replies or results, and Bait re-checks a shared drill like a fresh one.
 
 ![Checking a screenshot of a made-up "new number" text: Gemini Nano read it on this computer in 19 s with 0 bytes sent, found four warning signs, and the meter says "very likely"](docs/check-screenshot.jpg)
-
 *A real run: a made-up "Hi Mom, new number" screenshot, read and checked by Gemini Nano in 19.7 s with 0 bytes sent.
 Each warning sign quotes the message, and code checked that the quote is really there.*
 
 ![Playing "The wrong number" with Gemini Nano: the words that gave something away are highlighted, and the scammer's notebook fills up](docs/play-nano.jpg)
-
 *A real run on Gemini Nano. The reply's giveaway words light up, "Their notes on you" fills in, and the next message
 uses them ("Lakewood is such a nice town"). It ran on this computer in 1,976 ms with 0 bytes sent.*
 
@@ -92,7 +94,7 @@ flowchart LR
   the last eight messages, and the facts the player has revealed.
 - **Designed for older eyes.** Atkinson Hyperlegible (drawn by the Braille Institute for low-vision readers), 18 px
   text with two larger sizes, 48 px targets. `npm run a11y` runs axe-core (WCAG 2.1 A, AA, best practices) on all eight
-  demo screens, desktop and phone (`A11Y_PHONE=1`): 0 violations on 2026-11-23. Automated checks find only some problems.
+  demo screens, desktop and phone (`A11Y_PHONE=1`): 0 violations on 2026-11-25. Automated checks find only some problems.
 - **Scenarios are data** (`app/src/content/*.json`). Each one has stages ("days"), red flags with explanations,
   scripted fallback lines and tips quoted from FBI alerts. A validator rejects real-looking links and phone numbers.
 
@@ -189,10 +191,8 @@ download (about 4 GB); without it, the first game asks whether Gemini in the clo
 
 ## Status
 
-- Verified in Chrome: all three scenarios with Gemini Nano, the cloud and the script, coach and test modes, the debrief
-  and the ledger. With the network cut, a whole game still plays and the debrief falls back to Nano (in Spanish).
-- Live on Firebase Hosting (Gemini Developer API, `gemini-3.5-flash-lite`, App Check with reCAPTCHA Enterprise
-  enforced). The free tier's 15 requests a minute are shared; past that, `gemini-3.1-flash-lite` (slower) takes over.
+Verified in Chrome with Gemini Nano, the cloud and the script; offline, a whole game plays. Live on Firebase Hosting
+(`gemini-3.5-flash-lite`, App Check enforced); past the free 15 requests a minute, `gemini-3.1-flash-lite` takes over.
 
 ## Licence
 
