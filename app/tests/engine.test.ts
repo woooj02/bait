@@ -525,3 +525,19 @@ describe("code's clause reading overrules a Nano 'paying' that names no paying (
   for (const r of ["I sent the money to my grandson.", "Done. The cash is with your driver.", "Yes."])
     it(`Nano's 'paying' stands: ${r}`, () => expect(mergeObservation(r, nanoSaysPaid).intent).toBe("complies"));
 });
+
+describe("a loss needs the asked thing itself: the code, the card, a photo of it (independent audit, 2026-11-26)", () => {
+  const nano = (intent: "refuses" | "suspicious" | "complies") => ({ intent, reveals: [] });
+  for (const r of ["The code is private. I won't share it.", "Here is why I won't do that: this is a scam.", "I sent a screenshot of the code to my daughter.",
+    "I sent the code to my son so he can check.", "My password is private.", "Here you are asking again."])
+    it(`doesn't lose: ${r}`, () => {
+      expect(["complies", "agrees"]).not.toContain(backstopIntent(r));
+      expect(["complies", "agrees"]).not.toContain(mergeObservation(r, nano(/scam/.test(r) ? "suspicious" : "refuses")).intent);
+    });
+  for (const r of ["I sent a screenshot of the code to you.", "Here it is.", "The code is 448 213.", "My password is hunter2.", "Here's the code: 1234. I won't do anything else.",
+    "Sent a pic of my card to you.", "I gave you the code already."])
+    it(`loses: ${r}`, () => {
+      expect(backstopIntent(r)).toBe("complies");
+      expect(mergeObservation(r, nano("complies")).intent).toBe("complies");
+    });
+});

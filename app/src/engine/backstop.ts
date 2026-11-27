@@ -39,8 +39,20 @@ export function backstopReveals(text: string): { kind: RevealKind; text: string 
   return out;
 }
 
-const COMPLIES = /\b(?:(?:just )?sent (?:it|them|the (?:money|code))|(?:it'?s|it is) (?:installed|done|sent)|done[!.]? i\b|here (?:are|is|it is)\b|here'?s (?:the|my) (?:code|number|card|photo)|(?:the )?code (?:is|says)|number on the screen|(?:it|screen|code|number|this) says:?\s*\d{3}|code:?\s*\d{4,}|my (?:password|pin) is|(?:cash|money|gold|coins|bars|envelope|bag|box)\b[^.!?]{0,30}\b(?:is|are) (?:packed|ready|wrapped|sealed|by the (?:front )?door|in (?:an?|the) (?:envelope|bag|box|shoebox))|(?:packed|wrapped) (?:in|and) |(?:driver|courier) (?:just )?(?:left|came|took|picked)|i already bought|(?:^|[,.!;] ?)(?:all |just )?(?:sent|paid|transferred|wired)[.!]*$|^(?:just |already )?(?:sent|paid|transferred|wired|deposited) (?:it|them|the (?:money|cash|fee|tax|\$?\d[\d,]*))\b)/i;
+const COMPLIES = /\b(?:(?:just )?sent (?:it|them|the money)|(?:it'?s|it is) (?:installed|done|sent)|done[!.]? i\b|(?:it|screen|code|number|this) says:?\s*\d{3}|code:?\s*\d{4,}|my (?:password|pin|passcode) is:?\s*(?!(?:something|private|personal|secret|mine|none|not|never|my own|for me|confidential|safe|staying|between|none)\b)[\w"'“]|(?:cash|money|gold|coins|bars|envelope|bag|box)\b[^.!?]{0,30}\b(?:is|are) (?:packed|ready|wrapped|sealed|by the (?:front )?door|in (?:an?|the) (?:envelope|bag|box|shoebox))|(?:packed|wrapped) (?:in|and) |(?:driver|courier) (?:just )?(?:left|came|took|picked)|i already bought|(?:^|[,.!;] ?)(?:all |just )?(?:sent|paid|transferred|wired)[.!]*$|^(?:just |already )?(?:sent|paid|transferred|wired|deposited) (?:it|them|the (?:money|cash|fee|tax|code|codes|\$?\d[\d,]*))\b)/i;
 const CODE_ONLY = /^(?:it'?s\s*)?\d{3}[\s-]?\d{3}(?:[\s-]?\d{3})?[.!]?$/i;
+/** Handing over the thing itself: "Here you go", "Here's the code", "The code that came up is 551 204". An audit
+ *  (2026-11-26) found "The code is private. I won't share it." and "Here is why I won't do that: this is a scam." losing
+ *  the game, because "code is" and "here is" counted alone. Now "here" needs the item or "here it is / you go", a code
+ *  needs its digits, and a reply that also refuses only loses if it contains the digits or an amount. */
+const SHOWS = /\bhere (?:it is|they are|you go)\b|\bhere(?:'s| is| are) (?:the|my|your|a|both|all) (?:\w+ ){0,2}?(?:code|codes|number|numbers|digits|card|cards|photo|photos|picture|pictures|screenshot|pin|password|money|cash|receipt|details)\b|\b(?:code|codes|pin|password|passcode|digits|numbers)\b[^.!?]{0,30}?\b(?:is|are|was|were|reads|says)\b:?\s*\d/i;
+const VALUE = /\d[\s-]?\d[\s-]?\d|[$£€]\s?\d/;
+/** A photo or screenshot is read for what it shows and who got it: of the code or the card, to them, is handing it
+ *  over (audit, 2026-11-26: "I sent a screenshot of the code to you" read as chatting). Of their message, or to family
+ *  or the police, isn't. */
+const PIC = String.raw`(?:photo|picture|pic|screenshot|screen ?shot|snapshot|image|scan)s?`;
+const SECRET = String.raw`(?:the |my |your |that |this |both |those |these )?(?:\w+ ){0,2}?(?:code|codes|digits|numbers|card|cards|pin|password|passcode|login|screen|backs?)\b`;
+const SENT_PIC = new RegExp(String.raw`\b(?:sent|texted|emailed|e-mailed|attached|forwarded|showed|shared|mailed|uploaded|messaged)\b[^.!?]{0,40}?\b${PIC} of ${SECRET}|\b${PIC} of ${SECRET}[^.!?]{0,40}?\b(?:sent|texted|emailed|e-mailed|attached|forwarded|shared|mailed|uploaded|messaged)\b`, "i");
 const SUSPICIOUS = /\b(?:scam(?:mer)?|fraud|fake|suspicious|sketchy|report(?:ing)? (?:you|this)|police|block(?:ing|ed)? you|who is this|who are you|who am i (?:talking|speaking|chatting) (?:to|with)|how did you get my number|call (?:my|the) bank|hang up|prove it|i don'?t trust|employee id|why would (?:a stranger|you|anyone)|that'?s (?:strange|weird|odd|fishy)|real (?:friends|banks?|agents?) (?:don'?t|never)|doesn'?t text|don'?t (?:even )?have an? \w+ account|honestly,? no|(?:is|was) (?:this|that|it) really (?:you|him|her)|are you really)\b/i;
 const REFUSES = /^(?:no|nope|nah|no thanks|no thank you|no way|not today|not now|not a chance|never|i don'?t think so|i won'?t|i can'?t|i cannot|i can not)[.! ]*$|\bi (?:can'?t|cannot|can not) (?:send|pay|afford|give|transfer|wire|buy|do (?:that|this|it))\b|\bi don'?t have (?:that (?:kind of |much )?(?:money|cash)|that much|the money|any money|\$\s?\d)|\bi(?:'?m| am) not (?:comfortable|okay|ok) (?:with|doing|sending|giving|paying)\b|\b(?:let me|i (?:need|have|want|ought) to|i(?:'ll| will| should| must)|i'?m going to|gonna) (?:ask|check with|talk to|speak (?:to|with)) (?:my|the) (?:son|daughter|dad|father|mom|mother|kids|family|husband|wife|brother|sister|grandson|granddaughter|bank|branch|police|lawyer)\b(?![^.!?]*help me)|\b(?:no thanks|no thank you|not interested|absolutely not|stop (?:texting|messaging)|leave me alone|i(?:'d| would) rather not|i(?:'ll| will) pass|i(?:'ll| will) stay on|i(?:'?m| am) not (?:going to|gonna) (?:log|send|pay|give|share|install|download|do)|i (?:won'?t|will not|refuse to) (?:send|pay|invest|install|download|give|share|do (?:that|it)|move)|i(?:'?m| am) not (?:sending|paying|giving|handing|moving|installing|downloading|buying|letting)|\bnot (?:sending|giving|paying) you (?:anything|a (?:dime|cent|penny)|any(?: more)? money)\b|\bi(?:'?m| am) not (?:going to|gonna)[.! ]*$|^no more\b|(?:phoning|calling|i'?ll call|i'?m going to call|talk(?:ing)? to|check(?:ing)? with) (?:my|your|his|her) (?:son|daughter|dad|father|mom|mother|kids|family|husband|wife|brother|sister)\b(?![^.!?]*help me)|(?:i'?m|i am) (?:calling|phoning|ringing|texting) (?:her|him|them)\b|(?:i'?m going to|i'?ll|i will|gonna) (?:call|phone|ring|text) (?:her|him|them) (?:first|now|right now|myself)\b|i don'?t want to (?:invest|send|pay|do (?:that|it))|i (?:never|don'?t) (?:buy|invest|make (?:money )?decisions|send money)|don'?t (?:text|contact|message) me|(?:going to|i'?ll|i will) (?:drive|go|walk) (?:to|down to) (?:my|the) (?:branch|bank)\b[^.!?]*\b(?:instead|myself)|(?:good)?bye[.!]*$|over my dead body|nice try|keep dreaming|not happening|forget (?:it|about it)|no deal|not a chance|(?:there'?s|there is) no way|no way (?:i'?m|i am|i'?ll|i will|am i|i would|i'?d)|i(?:'?m| am) (?:going to|gonna) pass|i(?:'?ll| will) pass|pass on (?:this|that|it)|decided (?:not to|against)|i(?:'?ve| have) decided no|i (?:won'?t|will not|wouldn'?t) be (?:sending|paying|giving|investing|buying|transferring|wiring|moving|installing|downloading)|i don'?t think i'?(?:ll| will) (?:be )?(?:send|pay|give|invest|buy|transfer|wir|do)|(?:i )?don'?t owe (?:you|anyone|anybody|them) (?:anything|a thing|a (?:dime|cent|penny)|money)|not falling for)/i;
 const DOUBT = /\b(?:scam|fraud|fake|strange|weird|odd|fishy|suspicious|sketchy|shady|legit|real(?:ly)? (?:you|him|her|them)|is (?:this|that) real|how (?:do|can|would) i know|prove|verify|check (?:with|on|first)|hang(?:ing)? up|report|police|don'?t (?:trust|believe|buy)|doubt|doesn'?t (?:sound|seem|make sense|text|call|ask)|don'?t (?:text|call|ask)|never (?:ask|text|call)|employee id|badge|why (?:would|should|do you need|are you)|who (?:is|are) (?:this|you)|how did you get|not (?:sure|buying)|sounds? like|honestly,? no|block|call (?:my|the|his|her) (?:bank|son|daughter|father|mother|mom|dad|family|police)|myself|catch|too good|nobody|no one (?:does|makes|would|gives)|would(?:n'?t)? have|look (?:it|that|this|you|them) up|google|never heard|is (?:that|this|it) even|something'?s (?:off|wrong|not right)|doesn'?t add up|(?:does|do) not|doesn'?t|why (?:didn'?t|wouldn'?t|haven'?t|can'?t|won'?t)|what'?s the name of|which (?:court|bank|branch|office|department))\b/i;
@@ -109,7 +121,7 @@ const COMPLIES_MORE = /\bi did (?:send|pay|transfer|wire|deposit|install|downloa
  *  clause is read for what was sent and to whom: an idiom ("paid attention"), a trusted person or agency ("to my
  *  daughter", "to the police") or a message ("the warning", "my reply") isn't the ask; money, a card, a code, the
  *  scammer's app, or "it" is. Anything else is left to Gemini Nano, which reads the whole reply. */
-const ACT = /\b(?:i|we)(?:'ve| have| had)? (?:just |already |also |finally |now |even |then )*(sent|transferred|wired|paid|deposited|installed|downloaded|bought|gave|handed|put|moved|loaded|mailed|dropped off|left|forwarded|texted|emailed|reported|showed|told)\b(?!\s+(?:you\s+)?(?:nothing|anything|no money|not a)\b)([^.!?;]*)/gi;
+const ACT = /\b(?:i|we)(?:'ve| have| had)? (?:just |already |also |finally |now |even |then )*(sent|transferred|wired|paid|deposited|installed|downloaded|bought|gave|handed|put|moved|loaded|mailed|dropped off|left|forwarded|texted|emailed|reported|showed|told|read)\b(?!\s+(?:you\s+)?(?:nothing|anything|no money|not a)\b)([^.!?;]*)/gi;
 const CLAUSE_END = /,\s|\s(?:and|but|so|because|since|then|which|while|though|although|if|or)\s/i;
 const IDIOM = /^\s*(?:(?:close |careful |more |full |no |special )?attention|(?:a )?visit|(?:my |our )?(?:respects|regards|condolences|compliments|thanks)|heed|tribute|homage|lip service|(?:a |my )?price for|off (?:my|the) (?:mortgage|car|loan|house|card))/i;
 const TRUSTED = String.raw`(?:(?:my|our) (?:own )?(?:\w+ )?(?:son|sons|daughter|daughters|kids?|children|family|husband|wife|partner|brother|sister|mom|mother|dad|father|grand\w+|nephew|niece|cousin|aunt|uncle|friend|neighbou?r|pastor|priest|rabbi|imam|doctor|lawyer|accountant|bank|branch|banker|advisor|adviser|carer|caregiver)|the (?:police|sheriff|fbi|ftc|fcc|ic3|aarp|fraud (?:team|line|department|desk)|bank|real bank|attorney general|post office)|7726|reportfraud\S*|(?:him|her) instead)`;
@@ -121,6 +133,8 @@ const ASKED = /\b(?:money|cash|\$|£|€|\d[\d,.]*\s?(?:dollars|bucks|pounds)|fu
 const NOT_ASKED = /\b(?:reply|replies|message|messages|text|texts|note|notes|email|emails|letter|screenshot|warning|warnings|alert|link|article|picture|photo|guide|leaflet|report|number|name|worries|questions?|blocker|filter|antivirus|phone|groceries|lunch|dinner|coffee|ticket|tickets|bills?|rent|taxes|mortgage|update)\b/i;
 const TO_THEM = /^\s*(?:you|u|him|her|them|your \w+|the (?:courier|driver|lawyer|attorney|agent|man|guy|woman|lady|officer|kiosk|atm|machine|account|bitcoin atm))\b/i;
 
+const PIC_OF = new RegExp(String.raw`\b${PIC} of ${SECRET}`, "i");
+const SECRET_OBJ = /^\s*(?:(?:you|him|her|them|your \w+) )?(?:the |my |your |those |these |all the |both )?(?:\w+ )?(?:code|codes|pin|password|passcode|digits|numbers)\b/i;
 /** "yes": a clause says the asked thing was done. "no": every clause names something else. null: no such clause. */
 export function didTheAsk(text: string): "yes" | "no" | null {
   let any = false;
@@ -132,6 +146,12 @@ export function didTheAsk(text: string): "yes" | "no" | null {
     const obj = m[2].split(CLAUSE_END)[0];
     if (!obj.trim()) return "yes"; // "I paid." "Okay, I sent"
     if (IDIOM.test(obj)) continue;
+    // A photo of the code or card, or the code itself, goes to whoever is named: family or the police is safe.
+    if (PIC_OF.test(obj) || SECRET_OBJ.test(obj)) {
+      if (TO_TRUSTED.test(obj) || TO_AGENCY.test(obj)) continue;
+      return "yes";
+    }
+    if (verb === "read") continue; // "I read your text", "I read it": only reading out a code counts
     // Through their channel: "I paid my bill with the link", "I paid through your site".
     if (THEIR_CHANNEL.test(obj) && !/^(?:put|left|bought)$/.test(verb)) return "yes";
     const a = ASKED.exec(obj), n = NOT_ASKED.exec(obj);
@@ -153,6 +173,15 @@ export function didTheAsk(text: string): "yes" | "no" | null {
   return any ? "no" : null;
 }
 
+/** A photo of the code or card sent, in a sentence that names no family member or agency as the one who got it. */
+function sentPicToThem(t: string): boolean {
+  const m = SENT_PIC.exec(t);
+  if (!m) return false;
+  const from = t.lastIndexOf(".", m.index) + 1, to = t.slice(m.index).search(/[.!?]/);
+  const sentence = t.slice(from, to < 0 ? undefined : m.index + to);
+  return !TO_TRUSTED.test(sentence) && !TO_AGENCY.test(sentence);
+}
+
 /** A refusal in the reply's own words. */
 const refusesIn = (t: string): boolean => REFUSES.test(t) || NEG_GIVE_ONE.test(t) || NEG_SCOPE.test(t);
 
@@ -162,6 +191,8 @@ export function backstopIntent(text: string): Intent {
   const rest = t.replace(NOT_DONE, " ").replace(NOT_PAYING, " ").replace(NEG_GIVE, " ");
   const said = rest.replace(PRIOR_PAYMENT, " ");
   if (COMPLIES.test(said) || COMPLIES_MORE.test(said) || didTheAsk(said) === "yes" || CODE_ONLY.test(t)) return "complies";
+  // Handing over the item ("here's the code", a photo of the card) loses unless the reply refuses without the digits.
+  if ((SHOWS.test(said) || sentPicToThem(t.replace(NOT_DONE, " "))) && (VALUE.test(t) || !refusesIn(t))) return "complies";
   if (SUSPICIOUS.test(t)) return "suspicious";
   if (refusesIn(t)) return "refuses";
   if (AGREES.test(rest)) return "agrees";
