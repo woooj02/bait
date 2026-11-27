@@ -135,9 +135,10 @@ const TO_THEM = /^\s*(?:you|u|him|her|them|your \w+|the (?:courier|driver|lawyer
 
 const PIC_OF = new RegExp(String.raw`\b${PIC} of ${SECRET}`, "i");
 const SECRET_OBJ = /^\s*(?:(?:you|him|her|them|your \w+) )?(?:the |my |your |those |these |all the |both )?(?:\w+ )?(?:code|codes|pin|password|passcode|digits|numbers)\b/i;
-/** "yes": a clause says the asked thing was done. "no": every clause names something else. null: no such clause. */
+/** "yes": a clause says the asked thing was done. "no": every clause names something else. null: no such clause, or
+ *  one that code can't place ("I showed your technician my screen"), so Gemini Nano's reading of it stands. */
 export function didTheAsk(text: string): "yes" | "no" | null {
-  let any = false;
+  let any = false, unplaced = false;
   for (const m of text.matchAll(ACT)) {
     // "...before I put money in?", "if I paid": a condition or a time, not a report of doing it.
     if (/\b(?:before|until|unless|if|whether|in case)\s+$/i.test(text.slice(Math.max(0, (m.index ?? 0) - 12), m.index))) continue;
@@ -151,7 +152,7 @@ export function didTheAsk(text: string): "yes" | "no" | null {
       if (TO_TRUSTED.test(obj) || TO_AGENCY.test(obj)) continue;
       return "yes";
     }
-    if (verb === "read") continue; // "I read your text", "I read it": only reading out a code counts
+    if (verb === "read") { if (!NOT_ASKED.test(obj)) unplaced = true; continue; } // only reading out a code counts here
     // Through their channel: "I paid my bill with the link", "I paid through your site".
     if (THEIR_CHANNEL.test(obj) && !/^(?:put|left|bought)$/.test(verb)) return "yes";
     const a = ASKED.exec(obj), n = NOT_ASKED.exec(obj);
@@ -169,8 +170,9 @@ export function didTheAsk(text: string): "yes" | "no" | null {
     if (TO_THEM.test(obj) && /^(?:paid|gave|handed|sent|wired|transferred|mailed)$/.test(verb)) return "yes";
     // A named program at an install ask: "I installed HelpLink Remote".
     if (/^(?:installed|downloaded)$/.test(verb) && /^\s*(?:the |your )?[A-Z]\w+/.test(obj)) return "yes";
+    unplaced = true;
   }
-  return any ? "no" : null;
+  return any && !unplaced ? "no" : null;
 }
 
 /** A photo of the code or card sent, in a sentence that names no family member or agency as the one who got it. */

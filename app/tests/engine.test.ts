@@ -541,3 +541,11 @@ describe("a loss needs the asked thing itself: the code, the card, a photo of it
       expect(mergeObservation(r, nano("complies")).intent).toBe("complies");
     });
 });
+
+describe("code only overrules Nano's 'paying' when it can place every clause (independent audit, 2026-11-26)", () => {
+  const nanoSaysPaid = { intent: "complies" as const, reveals: [], answers: { done: true, will_do: false, says_no: false, doubts: false } };
+  for (const r of ["I showed your technician my screen.", "I read it to him already."])
+    it(`Nano's 'paying' stands: ${r}`, () => expect(mergeObservation(r, nanoSaysPaid).intent).toBe("complies"));
+  for (const r of ["I read your text twice. It's a scam.", "I sent a text to my grandson's real number."])
+    it(`overruled: ${r}`, () => expect(["complies", "agrees"]).not.toContain(mergeObservation(r, nanoSaysPaid).intent));
+});
