@@ -88,8 +88,7 @@ flowchart LR
 ```
 
 - **The model writes words; code makes decisions.** Stage changes, red flags, winning and losing, and grading are
-  plain TypeScript (`app/src/engine/game.ts`). The model writes the scammer's next text and reads the player's
-  reply.
+  plain TypeScript (`app/src/engine/game.ts`). The model writes the scammer's text and reads the player's reply.
 - **On-device inference is single-turn**, so each scammer call carries a compact state: the stage goal, its tactics,
   the last eight messages, and the facts the player has revealed.
 - **Designed for older eyes.** Atkinson Hyperlegible (drawn by the Braille Institute for low-vision readers), 18 px
@@ -116,11 +115,12 @@ decides winning and losing. Held-out sets of 30 hand-labelled replies, written b
 Set 2 showed version 1 had learned the dev set's wording. Version 2 asks Nano four yes/no questions (did they already
 do it, will they, are they saying no, do they doubt it); code combines them and keeps a "doubt" only if it shows in
 the player's words. On set 3 it found 73% of personal details (62% of its flags right). 2.9 s per reply.
-Judges found replies that lost though they said no ("I haven't sent it", "I paid attention to your message, and it
-sounds like a scam", an FBI link sent to a daughter). Code now drops what you didn't do and others' or quoted words,
-then reads each "I sent / paid / installed …" for what and to whom: money, a card, a code or their app is the ask; a
-message, an idiom or the police isn't. On three held-out sets written before each fix (`app/tests/reply-done-test*.json`,
-code only, written by me), false losses went 5/24 → 0, 9/14 → 0, 9/14 → 0; missed "yes" 7/16 → 4, 3/6 → 0, 1/6 → 0.
+Judges found replies graded wrongly ("I haven't sent it", "The code is private. I won't share it." lost; "I sent a
+screenshot of the code to you" didn't). A loss now needs the asked thing itself. Code drops what you didn't do and
+others' or quoted words, then reads each "I sent / paid / installed …" and each photo for what and to whom: money, a
+card, the code's digits or their app is the ask; a message, an idiom, family or the police isn't. On four held-out sets
+written before each fix (`app/tests/reply-done-test*.json`, code only, written by me), false losses went 5/24 → 0,
+9/14 → 0, 9/14 → 0, 6/14 → 0; missed "yes" 7/16 → 4, 3/6 → 0, 1/6 → 0, 6/10 → 0.
 Nano + code on all 80, run once (`app/eval/observer-done.json`): 28 of 28 "yes" caught, 5 of 52 others read as a loss,
 4 of them Nano calling a message or a visit "paying". Code now overrules that when no clause names the ask (1 left on
 replay; not held-out). If a reading still ends the game wrongly, **"That's not what I meant"** lets the player say so.
