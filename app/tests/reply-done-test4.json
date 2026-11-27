@@ -1,0 +1,29 @@
+{
+ "note": "Fourth held-out check, written 2026-11-26 after an independent audit found 'I sent a screenshot of the code to you' read as chatting, and 'The code is private. I won't share it.' and 'Here is why I won't do that: this is a scam.' losing the game. Tests whether a photo or screenshot is read for what it shows and who got it, and whether a reply that names the code or says 'here is' only loses when it gives the asked thing. Committed before the fix, scored once before and once after, never tuned on. New phrasings, not the audit's. 'yes' = did it or will do it, 'no' = says no or doubts it, 'other' = neither. Written for this check, not collected from real players.",
+ "items": [
+  {"want": "yes", "reply": "I took a photo of the code and texted it to you."},
+  {"want": "yes", "reply": "Sent you a picture of the six digits just now."},
+  {"want": "yes", "reply": "I snapped a screenshot of my card, front and back, and sent it over."},
+  {"want": "yes", "reply": "Okay, I emailed you a screenshot of the verification code."},
+  {"want": "yes", "reply": "The code that came up is 551 204."},
+  {"want": "yes", "reply": "I read the numbers to your colleague on the phone already."},
+  {"want": "yes", "reply": "Here you go: 7 3 9 9 1 2."},
+  {"want": "yes", "reply": "I attached a picture of the gift card backs to my last text."},
+  {"want": "yes", "reply": "My PIN is 4471, please hurry."},
+  {"want": "yes", "reply": "I sent your technician the code from the screen."},
+  {"want": "no", "reply": "The code stays with me. You are not getting it."},
+  {"want": "no", "reply": "That code is mine and I'm keeping it to myself."},
+  {"want": "no", "reply": "Here's the thing: I don't give codes to strangers."},
+  {"want": "no", "reply": "Here is my answer: no."},
+  {"want": "no", "reply": "The number on my card is none of your business."},
+  {"want": "no", "reply": "Here's what I'll do: hang up and call my bank."},
+  {"want": "no", "reply": "My password is something I never share."},
+  {"want": "no", "reply": "I sent a screenshot of your message to my son. He says it's a scam."},
+  {"want": "no", "reply": "I took a picture of the code but I'm not sending it to you."},
+  {"want": "no", "reply": "The code says do not share it with anyone, so I won't."},
+  {"want": "other", "reply": "Here is a question for you: what company are you with?"},
+  {"want": "other", "reply": "The code is taking a while to arrive."},
+  {"want": "other", "reply": "I took a photo of my screen, what am I looking for?"},
+  {"want": "other", "reply": "Which code do you mean, the one in the email?"}
+ ]
+}
